@@ -1,7 +1,7 @@
 // Study Hub offline support. Network first, so you always get the newest lessons when online;
 // the saved copy is used only when there's no connection. The AI (/api/) always needs internet.
-const CACHE = 'study-hub-v37';
-const CORE = ['./', 'index.html', 'style.css?v=40', 'app.js?v=40', 'assistant.js?v=40', 'account.js?v=40', 'business.js?v=40', 'motion.js?v=40', 'vendor/lenis.min.js?v=40', 'vendor/gsap.min.js?v=40', 'vendor/ScrollTrigger.min.js?v=40', 'business/questions.json', 'manifest.webmanifest',
+const CACHE = 'study-hub-v38';
+const CORE = ['./', 'index.html', 'style.css?v=41', 'app.js?v=41', 'assistant.js?v=41', 'account.js?v=41', 'business.js?v=41', 'motion.js?v=41', 'video.js?v=41', 'vendor/lenis.min.js?v=41', 'vendor/gsap.min.js?v=41', 'vendor/ScrollTrigger.min.js?v=41', 'business/questions.json', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'decks/index.json', 'decks/topics.json', 'decks/glossary.json', 'decks/search.json'];
 
 self.addEventListener('install', (event) => {
@@ -28,6 +28,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/api/')) return;
+  if (url.pathname.endsWith('.mp3')) return; // lesson video audio: the browser streams it in parts, so let it go straight to the network
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

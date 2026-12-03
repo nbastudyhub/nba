@@ -144,20 +144,20 @@ void main(){
   scan(main);
 
   // ---------- Lesson titles ----------
-  // A lesson's title slides up word by word when it opens.
+  // A lesson's title slides up word by word when it opens. Words keep their styling (e.g. the coloured "Lesson 27").
   const title = document.getElementById('d-title');
   if (title) {
-    let busy = false;
+    const esc = (w) => w.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const words = (text, cls) => text.split(/\s+/).filter(Boolean)
+      .map((w) => `<span class="w" aria-hidden="true"><span${cls ? ` class="${cls}"` : ''}>${esc(w)}</span></span>`);
     new MutationObserver(() => {
-      if (busy) return;
-      const text = title.textContent;
-      if (!text || text === 'Loading…' || title.dataset.split === text) return;
-      busy = true;
-      title.dataset.split = text;
+      const text = title.textContent.trim();
+      if (!text || text === 'Loading…' || title.querySelector('.w')) return; // already split
+      const parts = [];
+      title.childNodes.forEach((n) => parts.push(...words(n.textContent, n.nodeType === 1 ? n.className : '')));
       title.setAttribute('aria-label', text);
-      title.innerHTML = text.split(' ').map((w) => `<span class="w" aria-hidden="true"><span>${w.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]))}</span></span>`).join(' ');
+      title.innerHTML = parts.join(' ');
       gsap.from(title.querySelectorAll('.w > span'), { yPercent: 110, duration: 0.7, ease: 'power4.out', stagger: 0.035 });
-      busy = false;
     }).observe(title, { childList: true, characterData: true, subtree: true });
   }
 })();

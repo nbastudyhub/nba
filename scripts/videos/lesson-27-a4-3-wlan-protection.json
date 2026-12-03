@@ -1,0 +1,229 @@
+{
+ "title": "Lesson 27 - WLAN Protection",
+ "voice": "en_GB-cori-high",
+ "lines": [
+  {
+   "id": "i1",
+   "chapter": "Intro",
+   "say": "Hey! I'm Ramsey, and I'm your revision buddy.",
+   "cap": "Hey! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "i2",
+   "say": "I remember everything. It's literally my job!",
+   "cap": "I remember everything. It's literally my job!"
+  },
+  {
+   "id": "i3",
+   "say": "Today's big question: how do we stop strangers using, or listening in on, a Wi-Fi network?",
+   "cap": "Today's big question: how do we stop strangers using, or listening in on, a Wi-Fi network?"
+  },
+  {
+   "id": "w1",
+   "chapter": "Why Wi-Fi is at risk",
+   "say": "A double-you lan is a wireless local area network. Devices connect using radio waves, instead of cables.",
+   "cap": "A WLAN is a Wireless Local Area Network. Devices connect using radio waves instead of cables."
+  },
+  {
+   "id": "w2",
+   "say": "To attack a wired network, a hacker has to get inside the building, and plug in a cable.",
+   "cap": "To attack a wired network, a hacker has to get inside the building and plug in a cable."
+  },
+  {
+   "id": "w3",
+   "say": "But Wi-Fi signals go straight through walls. So anyone in the car park could try to connect, or listen in.",
+   "cap": "But Wi-Fi signals go straight through walls. So anyone in the car park could try to connect, or listen in."
+  },
+  {
+   "id": "w4",
+   "say": "That's why we protect it before an attack, not after.",
+   "cap": "That's why we protect it before an attack, not after."
+  },
+  {
+   "id": "m1",
+   "chapter": "MAC address filtering",
+   "say": "First up: MAC address filtering. Every device has a unique MAC address, linked to its network card.",
+   "cap": "First up: MAC address filtering. Every device has a unique MAC address, linked to its network card."
+  },
+  {
+   "id": "m2",
+   "say": "The router keeps an allow list. If your MAC address isn't on it, you're not getting in.",
+   "cap": "The router keeps an allow list. If your MAC address isn't on it, you're not getting in."
+  },
+  {
+   "id": "m3",
+   "say": "The problem? MAC addresses can be seen in Wi-Fi traffic. So a hacker can copy one, and pretend to be you. That's called spoofing.",
+   "cap": "The problem? MAC addresses can be seen in Wi-Fi traffic. So a hacker can copy one and pretend to be you. That's called spoofing."
+  },
+  {
+   "id": "s1",
+   "chapter": "Hiding the SSID",
+   "say": "Next: hiding the S-S-I-D. That's just the network's name, like Cafe Guest.",
+   "cap": "Next: hiding the SSID. That's just the network's name, like \"CafeGuest\"."
+  },
+  {
+   "id": "s2",
+   "say": "Hide it, and it vanishes from everyone's Wi-Fi list.",
+   "cap": "Hide it, and it vanishes from everyone's Wi-Fi list."
+  },
+  {
+   "id": "s3",
+   "say": "But scanning tools can still find it. So on their own, hiding the name and MAC filtering are both pretty weak. They're just extra layers.",
+   "cap": "But scanning tools can still find it. So on their own, hiding the name and MAC filtering are both pretty weak. They're just extra layers."
+  },
+  {
+   "id": "e1",
+   "chapter": "WPA2 vs WPA3",
+   "say": "The real protection is encryption. W.P.A. scrambles the data travelling through the air, so anything intercepted can't be read.",
+   "cap": "The real protection is encryption. WPA scrambles the data travelling through the air, so anything intercepted can't be read."
+  },
+  {
+   "id": "e2",
+   "say": "Wep, and the original W-P-A, are old and insecure. WPA-two is what most networks use.",
+   "cap": "WEP and the original WPA are old and insecure. WPA2 is what most networks use."
+  },
+  {
+   "id": "e3",
+   "say": "It uses one shared Wi-Fi password, and weak passwords can be cracked offline.",
+   "cap": "It uses one shared Wi-Fi password (a Pre-Shared Key), and weak passwords can be cracked offline."
+  },
+  {
+   "id": "e4",
+   "say": "WPA-three is the newest, and the most secure. It's much better at stopping password guessing. But some devices made before twenty eighteen can't use it.",
+   "cap": "WPA3 is the newest and most secure. It's much better at stopping password guessing. But some devices made before 2018 can't use it."
+  },
+  {
+   "id": "q1",
+   "say": "Quick check! Have a go at this one.",
+   "cap": "Quick check! Have a go at this one."
+  },
+  {
+   "id": "p1",
+   "chapter": "WPS",
+   "say": "Now, W-P-S. Wi-Fi Protected Setup. It lets you connect by pressing a button, or typing an eight digit PIN.",
+   "cap": "Now, WPS: Wi-Fi Protected Setup. It lets you connect by pressing a button or typing an 8-digit PIN."
+  },
+  {
+   "id": "p2",
+   "say": "Handy! But that short PIN can be cracked by automated tools, in just a few hours.",
+   "cap": "Handy! But that short PIN can be cracked by automated tools in just a few hours."
+  },
+  {
+   "id": "p3",
+   "say": "So most businesses switch W-P-S off.",
+   "cap": "So most businesses switch WPS off."
+  },
+  {
+   "id": "a1",
+   "chapter": "The attacks",
+   "say": "Time to meet the attacks.",
+   "cap": "Time to meet the attacks."
+  },
+  {
+   "id": "a2",
+   "say": "An unsecured access point has no password, and no encryption. Everything is sent in plain text.",
+   "cap": "An unsecured access point has no password and no encryption. Everything is sent in plain text."
+  },
+  {
+   "id": "a3",
+   "say": "So a hacker with a packet sniffer, like Wireshark, can capture the data from the air, and read it. They don't even need to join!",
+   "cap": "So a hacker with a packet sniffer, like Wireshark, can capture the data from the air and read it. They don't even need to join!"
+  },
+  {
+   "id": "a4",
+   "say": "Piggy-backing is using someone else's open Wi-Fi without permission. Like a neighbour streaming films on yours. It's illegal, under the Computer Misuse Act.",
+   "cap": "Piggybacking is using someone else's open Wi-Fi without permission, like a neighbour streaming films on yours. It's illegal under the Computer Misuse Act 1990."
+  },
+  {
+   "id": "a5",
+   "say": "And now, the sneakiest one. The Evil Twin.",
+   "cap": "And now, the sneakiest one: the Evil Twin."
+  },
+  {
+   "id": "a6",
+   "say": "A hacker sets up a fake hotspot, with exactly the same name as the cafe's Wi-Fi. But a stronger signal.",
+   "cap": "A hacker sets up a fake hotspot with exactly the same name as the café's Wi-Fi, but a stronger signal."
+  },
+  {
+   "id": "a7",
+   "say": "Your phone joins the fake one, and every login, and card number, goes straight to the attacker.",
+   "cap": "Your phone joins the fake one, and every login and card number goes straight to the attacker."
+  },
+  {
+   "id": "a8",
+   "say": "So if you spot two networks with the same name, that's a warning sign!",
+   "cap": "So if you spot two networks with the same name, that's a warning sign!"
+  },
+  {
+   "id": "q2",
+   "say": "Quick check! Which attack is this?",
+   "cap": "Quick check! Which attack is this?"
+  },
+  {
+   "id": "f1",
+   "chapter": "How to fight back",
+   "say": "So, how do we fight back? Here's your checklist.",
+   "cap": "So, how do we fight back? Here's your checklist."
+  },
+  {
+   "id": "f2",
+   "say": "Change the router's default passwords and names. Defaults are published online.",
+   "cap": "Change the router's default passwords and names. Defaults are published online."
+  },
+  {
+   "id": "f3",
+   "say": "Use an allow list, so only your devices can connect.",
+   "cap": "Use an allow list, so only your devices can connect."
+  },
+  {
+   "id": "f4",
+   "say": "Use a V-P-N. It wraps your traffic in an encrypted tunnel, so sniffed data is useless. Even on an Evil Twin.",
+   "cap": "Use a VPN. It wraps your traffic in an encrypted tunnel, so sniffed data is useless, even on an Evil Twin."
+  },
+  {
+   "id": "f5",
+   "say": "Use WPA-three, or at least WPA-two, with a long, strong password.",
+   "cap": "Use WPA3 (or at least WPA2) with a long, strong password."
+  },
+  {
+   "id": "f6",
+   "say": "And switch on the firewall, and switch off W-P-S.",
+   "cap": "And switch on the firewall, and switch off WPS."
+  },
+  {
+   "id": "o1",
+   "chapter": "Exam tip",
+   "say": "Here's a top tip for the exam. Always link the fix to the risk in the scenario. Say what it stops, and why.",
+   "cap": "Here's a top tip for the exam: always link the fix to the risk in the scenario. Say what it stops, and why."
+  },
+  {
+   "id": "o2",
+   "say": "Now go and smash the quiz. Don't worry, I'll remember your score!",
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "after": "q1",
+   "q": "Which Wi-Fi encryption is the newest and most secure?",
+   "o": [
+    "WEP",
+    "WPA2",
+    "WPA3"
+   ],
+   "a": 2,
+   "e": "WPA3 joins with SAE, which is much better at stopping password guessing. WEP and the original WPA are old and insecure."
+  },
+  {
+   "after": "q2",
+   "q": "A neighbour uses your open Wi-Fi every night without asking. Which attack is it?",
+   "o": [
+    "Evil Twin",
+    "Piggybacking",
+    "Wireless sniffing"
+   ],
+   "a": 1,
+   "e": "Using someone else's Wi-Fi without permission is piggybacking. An Evil Twin is a fake hotspot; sniffing is capturing data from the air."
+  }
+ ]
+}

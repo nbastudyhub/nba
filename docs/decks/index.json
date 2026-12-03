@@ -322,7 +322,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 21,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-28-a4-4-security-design-principles",

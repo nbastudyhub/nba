@@ -53,7 +53,9 @@ for (const file of readdirSync(dir).filter(f => f.endsWith('.json') && !GENERATE
   });
   // Totals for the progress tracker.
   const counts = { cards: (d.flashcards || []).length, quiz: (d.quiz || []).length, apply: ((d.apply && d.apply.items) || []).length, marks: (d.exam || []).reduce((t, q) => t + (q.m || 0), 0), long: (d.long || []).reduce((t, q) => t + (q.m || 0), 0) };
-  decks.push({ id, title: d.title, code: d.code || '', subject: d.subject, added: d.added, ...counts });
+  // A lesson video (the Watch tab) needs its timings and scenes in docs/videos/
+  const video = ['json', 'js', 'mp3'].every((ext) => existsSync(join(dir, '..', 'videos', `${id}.${ext}`)));
+  decks.push({ id, title: d.title, code: d.code || '', subject: d.subject, added: d.added, ...counts, ...(video ? { video: true } : {}) });
   for (const [term, def] of d.flashcards || []) glossary.push({ term, def, id });
   search.push({ id, title: d.title, s: [
     ...(d.sections || []).map(x => [x.heading, [x.text, ...(x.points || []), ...((x.table && [x.table.head, ...x.table.rows].flat()) || []), x.diagram && x.diagram.caption].filter(Boolean).join(' · ')]),

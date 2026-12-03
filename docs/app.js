@@ -147,6 +147,11 @@ async function openDeck(id) {
   const tm = current.title.match(/^(Lesson\s+\d+)(.*)$/i);
   $('d-title').innerHTML = tm ? `<span class="num">${esc(tm[1])}</span>${esc(tm[2])}` : esc(current.title);
   $('d-q').textContent = current.bigQuestion || '';
+  // The Watch tab only shows on lessons that have a video (docs/videos/, flagged by build-index.mjs)
+  const hasVideo = !!(index.find(d => d.id === id) || {}).video;
+  $('watch-tab').classList.toggle('hidden', !hasVideo);
+  if (window.StudyVideo) StudyVideo.unmount();
+  if (tab === 'watch' && !hasVideo) tab = 'learn';
   renderLearn(); fcStart(); qzStart(); apStart(); renderExam(); renderLong(); showTab(tab); updateRing();
   // The progress ring fills up and the lesson heading eases in when a lesson opens.
   const r = $('d-ring'); r.classList.add('draw'); setTimeout(() => r.classList.remove('draw'), 1000);
@@ -168,6 +173,7 @@ function showTab(t) {
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('hidden', p.id !== t));
   stagger($(t).children, 10);
+  if (window.StudyVideo) { if (t === 'watch' && current) StudyVideo.mount($('sv-mount'), current.id); else StudyVideo.pause(); }
 }
 
 // ---------- Learn ----------
