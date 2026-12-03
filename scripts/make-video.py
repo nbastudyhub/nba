@@ -9,7 +9,9 @@ The animation itself is code: docs/videos/<lesson id>.js, played by docs/video.j
 Needs Piper text-to-speech and ffmpeg:
     python3 -m venv .tts && .tts/bin/pip install piper-tts
     .tts/bin/python scripts/make-video.py lesson-27-a4-3-wlan-protection
-The voice model (Cori, British English, trained on public-domain LibriVox recordings) downloads once to ~/.cache/studyhub-voices.
+Install faster-whisper too (.tts/bin/pip install faster-whisper) and each line is checked by transcribing it,
+keeping the clearest of up to 4 takes; lines that still sound unclear are flagged so their "say" can be re-spelt.
+The voice model named in the script (Ram-sey: en_GB-northern_english_male-medium, CC BY-SA 4.0) downloads once to ~/.cache/studyhub-voices.
 """
 import hashlib
 import json
@@ -24,11 +26,16 @@ import numpy as np
 from piper import PiperVoice, SynthesisConfig
 
 ROOT = Path(__file__).resolve().parent.parent
-VOICES = {"en_GB-cori-high": "en/en_GB/cori/high/en_GB-cori-high"}
+VOICES = {
+    "en_GB-cori-high": "en/en_GB/cori/high/en_GB-cori-high",
+    # Ram-sey's voice since the owner chose it: a calm Northern English man. Licence CC BY-SA 4.0 (trained on
+    # OpenSLR 83, the Google crowdsourced UK and Ireland English dialect recordings), so the site credits it.
+    "en_GB-northern_english_male-medium": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium",
+}
 GAP, CHAPTER_GAP, LEAD_IN, TAIL = 0.35, 0.9, 0.5, 1.2  # seconds of silence
 ENV_STEP = 0.04  # the lip-sync track has one value every 40 ms
-# A brisk, friendly delivery: slightly quicker than the voice's default, with a little more natural variation.
-STYLE = SynthesisConfig(length_scale=0.92, noise_scale=0.62, noise_w_scale=0.8)
+# A calm, steady delivery at the voice's natural pace (the owner picked this from samples).
+STYLE = SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.75)
 
 
 def voice_path(name):
@@ -58,6 +65,39 @@ def speak(voice, text):
     return rate, pcm
 
 
+# Optional self-check: if faster-whisper is installed, each line is spoken up to TRIES times, transcribed, and the
+# take that best matches its caption is kept (the voice varies slightly on every run, so a word can come out mushy).
+TRIES = 4
+try:
+    from faster_whisper import WhisperModel
+    import difflib, re
+    _stt = WhisperModel("small.en", device="cpu", compute_type="int8")
+    _words = lambda t: re.sub(r"[^a-z0-9 ]", " ", t.lower().replace("-", " ")).split()
+
+    def clarity(rate, pcm, caption):
+        x = pcm.astype(np.float32) / 32768
+        if rate != 16000:  # whisper wants 16 kHz
+            x = np.interp(np.arange(0, len(x), rate / 16000), np.arange(len(x)), x).astype(np.float32)
+        heard = " ".join(seg.text for seg in _stt.transcribe(x, beam_size=5)[0])
+        return difflib.SequenceMatcher(None, _words(caption), _words(heard)).ratio()
+except ImportError:
+    clarity = None
+
+
+def best_take(voice, ln):
+    if clarity is None:
+        return speak(voice, ln["say"]) + (None,)
+    best = None
+    for _ in range(TRIES):
+        rate, pcm = speak(voice, ln["say"])
+        score = clarity(rate, pcm, ln["cap"])
+        if best is None or score > best[2]:
+            best = (rate, pcm, score)
+        if score >= 0.97:
+            break
+    return best
+
+
 def main(lesson):
     src = json.loads((ROOT / "scripts" / "videos" / f"{lesson}.json").read_text())
     voice = PiperVoice.load(str(voice_path(src["voice"])))
@@ -66,7 +106,7 @@ def main(lesson):
         if i and ln.get("chapter"):
             parts.append(np.zeros(int(rate * (CHAPTER_GAP - GAP)), np.int16))
             t += CHAPTER_GAP - GAP
-        r, pcm = speak(voice, ln["say"])
+        r, pcm, score = best_take(voice, ln)
         if rate is None:
             rate = r
             parts.insert(0, np.zeros(int(rate * LEAD_IN), np.int16))
@@ -76,7 +116,8 @@ def main(lesson):
         lines.append({"id": ln["id"], "t0": round(t, 2), "t1": round(t + d, 2), "cap": ln["cap"]})
         parts += [pcm, np.zeros(int(rate * GAP), np.int16)]
         t += d + GAP
-        print(f"{ln['id']:>3}  {d:5.1f}s  {ln['say'][:60]}")
+        flag = "" if score is None else f"  clarity {score:.2f}" + ("  <- check this line" if score < 0.85 else "")
+        print(f"{ln['id']:>3}  {d:5.1f}s  {ln['say'][:50]}{flag}")
     parts.append(np.zeros(int(rate * TAIL), np.int16))
     audio = np.concatenate(parts)
     duration = len(audio) / rate

@@ -1,12 +1,12 @@
 {
  "title": "Lesson 27 - WLAN Protection",
- "voice": "en_GB-cori-high",
+ "voice": "en_GB-northern_english_male-medium",
  "lines": [
   {
    "id": "i1",
    "chapter": "Intro",
-   "say": "Hey! I'm Ramsey, and I'm your revision buddy.",
-   "cap": "Hey! I'm Ram-sey, and I'm your revision buddy."
+   "say": "Hiya! I'm Ramsey, and I'm your revision buddy.",
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
   },
   {
    "id": "i2",
@@ -26,8 +26,8 @@
   },
   {
    "id": "w2",
-   "say": "To attack a wired network, a hacker has to get inside the building, and plug in a cable.",
-   "cap": "To attack a wired network, a hacker has to get inside the building and plug in a cable."
+   "say": "To attack a network that uses cables, a hacker has to get inside the building, and plug one in.",
+   "cap": "To attack a wired network (one that uses cables), a hacker has to get inside the building and plug in."
   },
   {
    "id": "w3",
@@ -52,13 +52,13 @@
   },
   {
    "id": "m3",
-   "say": "The problem? MAC addresses can be seen in Wi-Fi traffic. So a hacker can copy one, and pretend to be you. That's called spoofing.",
-   "cap": "The problem? MAC addresses can be seen in Wi-Fi traffic. So a hacker can copy one and pretend to be you. That's called spoofing."
+   "say": "The problem? MAC addresses can be seen in Wi-Fi traffic. So a hacker can copy one, and pretend to be you. That's known as spoofing.",
+   "cap": "The problem? MAC addresses can be seen in Wi-Fi traffic. So a hacker can copy one and pretend to be you. That's known as spoofing."
   },
   {
    "id": "s1",
    "chapter": "Hiding the SSID",
-   "say": "Next: hiding the S-S-I-D. That's just the network's name, like Cafe Guest.",
+   "say": "Next: hiding the S, S, I, D. That's just the network's name, like Cafe Guest.",
    "cap": "Next: hiding the SSID. That's just the network's name, like \"CafeGuest\"."
   },
   {
@@ -68,18 +68,18 @@
   },
   {
    "id": "s3",
-   "say": "But scanning tools can still find it. So on their own, hiding the name and MAC filtering are both pretty weak. They're just extra layers.",
-   "cap": "But scanning tools can still find it. So on their own, hiding the name and MAC filtering are both pretty weak. They're just extra layers."
+   "say": "But scanning tools can still find it. So on their own, hiding the name and MAC filtering are both pretty weak. They're just an extra layer of protection.",
+   "cap": "But scanning tools can still find it. So on their own, hiding the name and MAC filtering are both pretty weak. They're just an extra layer of protection."
   },
   {
    "id": "e1",
    "chapter": "WPA2 vs WPA3",
-   "say": "The real protection is encryption. W.P.A. scrambles the data travelling through the air, so anything intercepted can't be read.",
-   "cap": "The real protection is encryption. WPA scrambles the data travelling through the air, so anything intercepted can't be read."
+   "say": "The real protection is encryption. W, P, A, scrambles the data travelling through the air, so anything intercepted is unreadable.",
+   "cap": "The real protection is encryption. WPA scrambles the data travelling through the air, so anything intercepted is unreadable."
   },
   {
    "id": "e2",
-   "say": "Wep, and the original W-P-A, are old and insecure. WPA-two is what most networks use.",
+   "say": "W, E, P, and the original W, P, A, are old and insecure. W, P, A, two, is what most networks use.",
    "cap": "WEP and the original WPA are old and insecure. WPA2 is what most networks use."
   },
   {
@@ -94,23 +94,23 @@
   },
   {
    "id": "q1",
-   "say": "Quick check! Have a go at this one.",
-   "cap": "Quick check! Have a go at this one."
+   "say": "Time for a quick check! Have a go at this one.",
+   "cap": "Time for a quick check! Have a go at this one."
   },
   {
    "id": "p1",
    "chapter": "WPS",
-   "say": "Now, W-P-S. Wi-Fi Protected Setup. It lets you connect by pressing a button, or typing an eight digit PIN.",
+   "say": "Now, W, P, S. Wi-Fi Protected Setup. It lets you connect by pressing a button, or typing an eight digit pin code.",
    "cap": "Now, WPS: Wi-Fi Protected Setup. It lets you connect by pressing a button or typing an 8-digit PIN."
   },
   {
    "id": "p2",
-   "say": "Handy! But that short PIN can be cracked by automated tools, in just a few hours.",
-   "cap": "Handy! But that short PIN can be cracked by automated tools in just a few hours."
+   "say": "Very handy! But that short code can be cracked by automated tools, in just a few hours.",
+   "cap": "Very handy! But that short PIN can be cracked by automated tools in just a few hours."
   },
   {
    "id": "p3",
-   "say": "So most businesses switch W-P-S off.",
+   "say": "So most businesses switch W, P, S, off.",
    "cap": "So most businesses switch WPS off."
   },
   {
@@ -126,7 +126,7 @@
   },
   {
    "id": "a3",
-   "say": "So a hacker with a packet sniffer, like Wireshark, can capture the data from the air, and read it. They don't even need to join!",
+   "say": "So a hacker with a packet sniffer, like Wire-shark, can capture the data from the air, and read it. They don't even need to join!",
    "cap": "So a hacker with a packet sniffer, like Wireshark, can capture the data from the air and read it. They don't even need to join!"
   },
   {
@@ -136,8 +136,8 @@
   },
   {
    "id": "a5",
-   "say": "And now, the sneakiest one. The Evil Twin.",
-   "cap": "And now, the sneakiest one: the Evil Twin."
+   "say": "And now, the sneakiest attack of all. The Evil Twin.",
+   "cap": "And now, the sneakiest attack of all: the Evil Twin."
   },
   {
    "id": "a6",
@@ -156,8 +156,8 @@
   },
   {
    "id": "q2",
-   "say": "Quick check! Which attack is this?",
-   "cap": "Quick check! Which attack is this?"
+   "say": "Okay, quick check! Which attack is this?",
+   "cap": "Okay, quick check! Which attack is this?"
   },
   {
    "id": "f1",
@@ -167,8 +167,8 @@
   },
   {
    "id": "f2",
-   "say": "Change the router's default passwords and names. Defaults are published online.",
-   "cap": "Change the router's default passwords and names. Defaults are published online."
+   "say": "Change the default passwords and names on the router. Defaults are published online.",
+   "cap": "Change the default passwords and names on the router. Defaults are published online."
   },
   {
    "id": "f3",
@@ -177,17 +177,17 @@
   },
   {
    "id": "f4",
-   "say": "Use a V-P-N. It wraps your traffic in an encrypted tunnel, so sniffed data is useless. Even on an Evil Twin.",
+   "say": "Use a V, P, N. It wraps your traffic in an encrypted tunnel, so sniffed data is useless. Even on an Evil Twin.",
    "cap": "Use a VPN. It wraps your traffic in an encrypted tunnel, so sniffed data is useless, even on an Evil Twin."
   },
   {
    "id": "f5",
-   "say": "Use WPA-three, or at least WPA-two, with a long, strong password.",
+   "say": "Use W, P, A, three, or at least W, P, A, two, with a long and strong password.",
    "cap": "Use WPA3 (or at least WPA2) with a long, strong password."
   },
   {
    "id": "f6",
-   "say": "And switch on the firewall, and switch off W-P-S.",
+   "say": "And switch on the firewall, and switch off W, P, S.",
    "cap": "And switch on the firewall, and switch off WPS."
   },
   {

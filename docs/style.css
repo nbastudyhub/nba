@@ -556,3 +556,4 @@ html.gated #accountview { display: grid !important; max-width: 560px; margin: 0 
 @media (max-width: 560px) { .sv-chap { order: 9; flex: 1; max-width: none; } .sv-time { min-width: 0; } .sv-q, .sv-end { position: static; max-height: none; border-radius: 0; border-width: 1px 0; padding: 16px; } }
 .sv-q-o { counter-reset: opt; }
 @container (max-width: 520px) { .sv-big { padding: 12px; } .sv-big span { display: none; } .sv-big svg { width: 30px; height: 30px; } }
+.sv-credit { font-size: 12px; margin: 0; }
