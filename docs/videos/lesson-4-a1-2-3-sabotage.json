@@ -1,0 +1,496 @@
+{
+ "title": "Lesson 4 - Sabotage",
+ "audio": "videos/lesson-4-a1-2-3-sabotage.mp3?v=eaa12bc1",
+ "duration": 158.11,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.04,
+   "title": "What is sabotage?"
+  },
+  {
+   "t": 31.84,
+   "title": "Four types of data sabotage"
+  },
+  {
+   "t": 58.78,
+   "title": "Data poisoning"
+  },
+  {
+   "t": 81.52,
+   "title": "Deepfakes"
+  },
+  {
+   "t": 106.23,
+   "title": "Physical systems"
+  },
+  {
+   "t": 128.76,
+   "title": "Why infrastructure matters most"
+  },
+  {
+   "t": 145.96,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.04,
+   "cap": "Today: sabotage. When someone breaks things on purpose."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.39,
+   "t1": 11.14,
+   "cap": "Big question: how can digital systems be sabotaged, and what are the consequences?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.04,
+   "t1": 17.53,
+   "cap": "Sabotage is deliberately damaging, disrupting, or interfering with data, systems, devices, or infrastructure."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.88,
+   "t1": 22.13,
+   "cap": "It can target companies, governments, or individuals, and it can even be an act of terrorism."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.48,
+   "t1": 27.66,
+   "cap": "For example, a hacker injects false data into a company's AI, so it makes the wrong decisions.",
+   "ram": "worried"
+  },
+  {
+   "id": "c1l3",
+   "t0": 28.01,
+   "t1": 30.94,
+   "cap": "And the damage can spread to anyone whose devices link to the victim.",
+   "ram": "happy"
+  },
+  {
+   "id": "c2l0",
+   "t0": 31.84,
+   "t1": 34.01,
+   "cap": "There are four types of data sabotage."
+  },
+  {
+   "id": "c2l1",
+   "t0": 34.36,
+   "t1": 38.99,
+   "cap": "Data tampering: changing data, so a service stops working, or shows the wrong content."
+  },
+  {
+   "id": "c2l2",
+   "t0": 39.34,
+   "t1": 42.98,
+   "cap": "Data poisoning: adding false data to an AI's training data."
+  },
+  {
+   "id": "c2l3",
+   "t0": 43.33,
+   "t1": 48.54,
+   "cap": "Data destruction: deleting or overwriting files. Nothing's changed, it's just gone."
+  },
+  {
+   "id": "c2l4",
+   "t0": 48.89,
+   "t1": 52.07,
+   "cap": "And deepfakes: fake videos, audio, images, or documents."
+  },
+  {
+   "id": "c2l5",
+   "t0": 52.42,
+   "t1": 57.88,
+   "cap": "Remember: an accidental change by human error isn't sabotage. Sabotage is deliberate.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 58.78,
+   "t1": 64.77,
+   "cap": "AI systems learn by studying huge amounts of training data. A music AI learns from lots of songs."
+  },
+  {
+   "id": "c3l1",
+   "t0": 65.12,
+   "t1": 69.53,
+   "cap": "Data poisoning means deliberately adding errors, or false data, to that training data."
+  },
+  {
+   "id": "c3l2",
+   "t0": 69.88,
+   "t1": 73.04,
+   "cap": "The AI learns the mistakes, so it becomes biased, and makes errors.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l3",
+   "t0": 73.39,
+   "t1": 79.16,
+   "cap": "Interesting twist: some artists use a tool called Nightshade to poison their images, so AI can't copy their style.",
+   "ram": "happy look"
+  },
+  {
+   "id": "c3l4",
+   "t0": 79.51,
+   "t1": 80.62,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 81.52,
+   "t1": 85.16,
+   "cap": "A deepfake is media that's been digitally manipulated, or made by AI."
+  },
+  {
+   "id": "c4l1",
+   "t0": 85.51,
+   "t1": 88.92,
+   "cap": "It can change someone's face, voice, or words, to give a whole new meaning."
+  },
+  {
+   "id": "c4l2",
+   "t0": 89.27,
+   "t1": 93.15,
+   "cap": "Scammers use deepfakes to trick staff into handing over data or money.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l3",
+   "t0": 93.5,
+   "t1": 96.76,
+   "cap": "They cause mistrust, damage reputations, and lose people money."
+  },
+  {
+   "id": "c4l4",
+   "t0": 97.11,
+   "t1": 105.33,
+   "cap": "In 2023, a fake picture of the Pope in a puffer jacket got over twenty million views. Tip: AI is often bad at drawing hands!",
+   "ram": "happy"
+  },
+  {
+   "id": "c5l0",
+   "t0": 106.23,
+   "t1": 108.28,
+   "cap": "Sabotage can hit physical systems too."
+  },
+  {
+   "id": "c5l1",
+   "t0": 108.63,
+   "t1": 112.54,
+   "cap": "Machinery and vehicles, like power equipment, traffic lights, and self-driving cars."
+  },
+  {
+   "id": "c5l2",
+   "t0": 112.89,
+   "t1": 116.98,
+   "cap": "IoT devices, like smart door locks and cameras, which often have weak security."
+  },
+  {
+   "id": "c5l3",
+   "t0": 117.33,
+   "t1": 120.98,
+   "cap": "Industrial processes, where one weak link can expose a whole supply chain."
+  },
+  {
+   "id": "c5l4",
+   "t0": 121.33,
+   "t1": 124.91,
+   "cap": "And critical infrastructure: water, energy, communication, and transport.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l5",
+   "t0": 125.26,
+   "t1": 127.86,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 128.76,
+   "t1": 134.03,
+   "cap": "Attacking one device affects one user. Attacking critical infrastructure can cripple whole cities."
+  },
+  {
+   "id": "c6l1",
+   "t0": 134.38,
+   "t1": 137.93,
+   "cap": "Water, power, communication, and transport keep people safe and healthy."
+  },
+  {
+   "id": "c6l2",
+   "t0": 138.28,
+   "t1": 142.22,
+   "cap": "And other services depend on them. Hospitals need power and water."
+  },
+  {
+   "id": "c6l3",
+   "t0": 142.57,
+   "t1": 145.06,
+   "cap": "That's why governments protect them with top-level security.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 145.96,
+   "t1": 152.23,
+   "cap": "Top tip for the exam. When you judge impact, think about scale. The more essential the target, the more people get hurt."
+  },
+  {
+   "id": "c7l1",
+   "t0": 152.58,
+   "t1": 156.56,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 80.77,
+   "q": "False data is deliberately added to the examples an AI learns from. What is this?",
+   "o": [
+    "Data destruction",
+    "Data poisoning",
+    "A deepfake"
+   ],
+   "a": 1,
+   "e": "Adding errors to an AI's training data is data poisoning; it makes the AI biased and wrong."
+  },
+  {
+   "at": 128.01,
+   "q": "Which sabotage target would harm the most people?",
+   "o": [
+    "One smart door lock",
+    "A single laptop",
+    "A city's power and water"
+   ],
+   "a": 2,
+   "e": "Critical infrastructure affects whole cities, and other services depend on it."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000079999962000000000000023333998441114785135543334444226422220453011000000000001288999600136928313544310100000000000000177466997885069721310443442254202631012101110000000000049910385121013320136400344148111122232101553201121824011666410144455661421254323103322222110000000000000000000000000012277141399632110132401623200762211252201121351001354431344221002233111100564201422232101211110130455311121212124431233013330142001121000000000000510144116951300265102211101422343201220024444552262022433211100012100156654233225535510021002065332111000000000000006941489830652003225501442012225810110585230276612142023111310245112332100366203653100000115440144013203227877744231431111000100000000000055573078544010021210898013654433223310230565323221245410112103000122100000000000000000000000000099951000998102576211200496213343850301153111111001100000000000199812502485103431001255425541765211321000000012243222277620423310872012025630033212512358641132576531032111321100000000000001773133000999312322210014222100221010353112300011211122100001222102211012543332112100020000000000000799512613221681031443102334411244321353399831798512331004343320000000000000000000691078633023999987450100000121310388430133321100000000000059542046300066301210008741006513477520257516655455565022211144104200223210000000000000002546866669864100000323620210652112320245342006631005653332015666641242231345632312442111010000000000000000355925026753133105757334320000000000000000000000000005997666524555320433321245533204653132067386420231144555421210024965545413763101310000000000000199888833401433233334565442202566589102212214321110110000000000019991260039996545755577653220023750162233341322213455543522003100043112101654212220222302289765322045431112100000000000069999985587653144431210753023334410350144421004977312010002336610101110000000000000000038623544203211005523310002222103941111112122420215630147522331023420110128742234544245661243235200000115345420000221015853002940441422311632100000000000013999621760117600034951000000000000000000000000000292399920163045279993455033200865119812202776877610167863113010365578750055555541001333210000000000021021424598864547976864420865231006886233310003433554213026117144459986778786664321000000000000353079756744245423044100042021000114300232057630001111211543344433122007662123210002223321110000000000000274026999235330186430000874641189102212775122443210000034567621001640196555321000000000000034212881399952565112210120104433101000775000147001233102001595000231001910302860143014641354321106431011233355442023211011000000000000001299101027765301233100000021262014413332000034000144442100111111100000000000000000000000000033990501899831014334000542202423343303532202043200000000000163443999876763423430136311575000018774011710232000258102001687610320021438741029952441134221000000000000006998998111330202642123111222202235530024443396101113201354432111000201132003142013200211100321100010000000000004641994513972026541142212110000000045426964583044301455202106964261187522200145420333211000000000000665232913302765300222157002242101355213413566134012655501354121121002313186421001321100000000000000002902597531000001681006699400000000000000074929997355317996300000000000000000000000000202580024344425317852111025101023222321111110000000000000120270033221912521399620023201321053012201330195026311497422215012321120000000000004992224017962126764128532113210022124865310598101242001565014233765300000011115730003200000000000199599749564941654521022029997367432322100000000000009631009221985238892014776533445324565201221000000000000399222997169434331105124810055430219301482452210124322013310000000000000000000000000027900038900021997112875210000000003555501980376513610102641426531320574221000000000000005699999973567423342330217865214200000345799100266400471496212553210000000000059994399755311641203012431110000000000000006996679998632100676424444555533441000000255233210454310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 4 · SABOTAGE",
+   "big": "How can digital systems be sabotaged, and what are the consequences?"
+  },
+  {
+   "title": "What is sabotage?",
+   "layout": "term",
+   "term": "Sabotage",
+   "kind": "bad",
+   "icon": "bomb",
+   "iconAt": 1,
+   "def": "Deliberately damaging, disrupting or interfering with data, systems, devices or infrastructure.",
+   "example": "injecting false data into a company's AI so it makes wrong decisions",
+   "exampleAt": 2
+  },
+  {
+   "title": "Four types of data sabotage",
+   "layout": "grid",
+   "heading": "Four types of data sabotage",
+   "tiles": [
+    {
+     "icon": "file",
+     "label": "Data tampering",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "bug",
+     "label": "Data poisoning",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "trash",
+     "label": "Data destruction",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "mask",
+     "label": "Deepfakes",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Data poisoning",
+   "layout": "flow",
+   "heading": "Data poisoning",
+   "head": "Poisoning an AI",
+   "steps": [
+    {
+     "head": "Training data",
+     "sub": "AI learns from huge amounts of examples",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Poison added",
+     "sub": "errors or false data slipped in",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "AI learns it",
+     "sub": "the mistakes become part of the model",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Bad results",
+     "sub": "bias and wrong decisions",
+     "kind": "bad",
+     "at": 2,
+     "d": 1.5
+    }
+   ],
+   "note": "Nightshade: artists 'poison' their art so AI can't copy it",
+   "noteAt": 3
+  },
+  {
+   "title": "Deepfakes",
+   "layout": "stage",
+   "heading": "Deepfakes: seeing isn't believing",
+   "items": [
+    {
+     "icon": "tv",
+     "x": 560,
+     "y": 520,
+     "s": 1.6,
+     "at": 0,
+     "id": "real"
+    },
+    {
+     "icon": "mask",
+     "x": 560,
+     "y": 380,
+     "s": 0.8,
+     "at": 1
+    },
+    {
+     "chip": "Fake video, voice, images or documents",
+     "kind": "bad",
+     "x": 805,
+     "y": 160,
+     "at": 0,
+     "d": 1
+    },
+    {
+     "icon": "person",
+     "x": 1000,
+     "y": 560,
+     "at": 2,
+     "id": "p"
+    },
+    {
+     "icon": "coin",
+     "x": 1150,
+     "y": 420,
+     "at": 2,
+     "d": 1
+    },
+    {
+     "chip": "Mistrust · reputation · money",
+     "kind": "plain",
+     "x": 1010,
+     "y": 260,
+     "at": 3
+    },
+    {
+     "chip": "Fake Pope pic: 20 million views",
+     "kind": "plain",
+     "x": 805,
+     "y": 640,
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Physical systems",
+   "layout": "grid",
+   "heading": "Sabotaging physical systems",
+   "tiles": [
+    {
+     "icon": "gear",
+     "label": "Machinery & vehicles",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "camera",
+     "label": "IoT devices",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "building",
+     "label": "Industrial processes",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Critical infrastructure",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Why infrastructure matters most",
+   "layout": "list",
+   "heading": "The biggest impact on society",
+   "head": "Critical infrastructure",
+   "items": [
+    {
+     "text": "Attacking one device hurts one user. This hurts whole cities",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "They're essential services that keep people safe and healthy",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Other services depend on them, e.g. hospitals need power",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "So governments protect them with top-level security",
+     "icon": "shield",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Judge impact by scale: the more essential the target, the more people are harmed",
+   "sub": "e.g. a smart lock affects one home; a power grid affects a whole city"
+  }
+ ]
+}

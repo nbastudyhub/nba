@@ -1,0 +1,378 @@
+{
+ "title": "Lesson 9 - System Vulnerabilities",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 9 · SYSTEM VULNERABILITIES",
+   "big": "How can cyber vulnerabilities put an organisation at risk?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today we're hunting for weak spots. Not mine. I'm perfect.",
+    "Big question: how can cyber vulnerabilities put an organisation at risk?"
+   ]
+  },
+  {
+   "title": "What is a vulnerability?",
+   "layout": "term",
+   "term": "Vulnerability",
+   "kind": "bad",
+   "icon": "unlocked",
+   "iconAt": 1,
+   "def": "A weakness in a system that cybercriminals can exploit to gain unauthorised access.",
+   "example": "one unpatched device = the weak link into the whole network",
+   "exampleAt": 1,
+   "lines": [
+    "A vulnerability is a weakness in a system that criminals can exploit to get unauthorised access.",
+    {
+     "cap": "One unpatched device can be the weak link an attacker uses to get in, spread malware, or steal data.",
+     "ram": "worried"
+    },
+    {
+     "cap": "Some vulnerabilities are in the network. Others are in people, policies, and processes.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Ports and firewalls",
+   "layout": "stage",
+   "heading": "Ports: doors into a computer",
+   "items": [
+    {
+     "icon": "wall",
+     "x": 800,
+     "y": 560,
+     "s": 1.2,
+     "label": "firewall",
+     "at": 1
+    },
+    {
+     "icon": "server",
+     "x": 1120,
+     "y": 600,
+     "id": "s",
+     "label": "your network",
+     "at": 0
+    },
+    {
+     "chip": "80 HTTP",
+     "kind": "acc",
+     "x": 520,
+     "y": 230,
+     "at": 0,
+     "d": 1
+    },
+    {
+     "chip": "443 HTTPS",
+     "kind": "good",
+     "x": 520,
+     "y": 300,
+     "at": 0,
+     "d": 1.3
+    },
+    {
+     "chip": "22 SSH",
+     "kind": "acc",
+     "x": 520,
+     "y": 370,
+     "at": 0,
+     "d": 1.6
+    },
+    {
+     "chip": "25 SMTP · 53 DNS",
+     "kind": "acc",
+     "x": 520,
+     "y": 440,
+     "at": 0,
+     "d": 1.9
+    },
+    {
+     "icon": "hacker",
+     "x": 470,
+     "y": 640,
+     "s": 0.8,
+     "id": "h",
+     "at": 2
+    },
+    {
+     "icon": "magnifier",
+     "x": 650,
+     "y": 380,
+     "s": 0.6,
+     "at": 2,
+     "d": 0.6
+    },
+    {
+     "chip": "Close ports you don't need",
+     "kind": "good",
+     "x": 960,
+     "y": 170,
+     "at": 4
+    }
+   ],
+   "lines": [
+    "A port is like a door into a computer. Each network service uses its own port number, like 80 for web traffic, or 443 for secure web traffic.",
+    "A firewall controls the traffic going in and out through those ports.",
+    {
+     "cap": "Attackers scan an IP address to find open ports, and the services running behind them.",
+     "ram": "worried"
+    },
+    "Port 80 is usually open, so they can hide malicious traffic in it. Ports can also be targeted in DoS attacks.",
+    {
+     "cap": "So close any ports you don't need, and configure the firewall properly.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Unpatched software & USB drives",
+   "layout": "compare",
+   "heading": "Two classic weak spots",
+   "left": {
+    "title": "Unpatched software",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "USB drives",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "A known weakness isn't fixed",
+     "r": "Easily lost, stolen or misused",
+     "at": 0
+    },
+    {
+     "l": "Attackers use it to get in and spread",
+     "r": "Data copied, or malware brought in",
+     "at": 1
+    },
+    {
+     "l": "Fix: install patches promptly",
+     "r": "Fix: rules, encryption, remote wipe",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Unpatched software has a known weakness that hasn't been fixed. USB drives can be lost, stolen, or misused.",
+    {
+     "cap": "An unpatched device lets attackers in. A USB drive can leak data, or bring malware in.",
+     "ram": "worried"
+    },
+    {
+     "cap": "The fixes: install patches promptly. And control who can use USB drives, and encrypt them.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Poor access controls",
+   "layout": "list",
+   "heading": "Poor access controls",
+   "head": "When the rules don't work",
+   "items": [
+    {
+     "text": "Broken access control: seeing files you shouldn't",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Weak passwords: password123, or a birthday",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Privilege escalation: a normal user gets admin rights",
+     "icon": "cross",
+     "at": 3
+    },
+    {
+     "text": "IDOR: change /profile/123 to /124, see someone else",
+     "icon": "cross",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Access control decides who can get to systems and data, and what they can do: read, write, execute, or modify.",
+    "Broken access control means a user can see files they shouldn't.",
+    "Weak passwords are easy to guess, like password one two three.",
+    {
+     "cap": "Privilege escalation is when a normal user gets admin rights without permission.",
+     "ram": "worried"
+    },
+    {
+     "cap": "And IDOR: change one number in a web address, and you're looking at someone else's profile!",
+     "ram": "look"
+    }
+   ]
+  },
+  {
+   "title": "Organisational vulnerabilities",
+   "layout": "grid",
+   "heading": "Not every weakness is technical",
+   "tiles": [
+    {
+     "icon": "worried",
+     "label": "People: no training",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "file",
+     "label": "Policies: unclear rules",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Process: no incident plan",
+     "kind": "bad",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Some vulnerabilities are inside the organisation itself.",
+    "People: without training, they click phishing links and share secrets.",
+    "Policies: unclear rules on passwords, or reporting problems.",
+    {
+     "cap": "And process: no incident response plan, so the damage gets worse. Human error is one of the biggest causes of breaches.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Policies that help",
+   "layout": "grid",
+   "heading": "Security policies",
+   "tiles": [
+    {
+     "icon": "padlock",
+     "label": "Password policy",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "gear",
+     "label": "Patch management",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "keycard",
+     "label": "Access control",
+     "kind": "good",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "icon": "warn",
+     "label": "Incident response",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "staff",
+     "label": "Training",
+     "kind": "good",
+     "at": 2,
+     "d": 1.5
+    },
+    {
+     "icon": "phone",
+     "label": "BYOD",
+     "kind": "good",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Policies fix a lot of this. A password policy sets rules for strong passwords, and a password manager helps.",
+    "A patch management policy keeps software up to date. An access control policy limits who sees what.",
+    "An incident response plan, tested in advance, means people know what to do. And training reduces human error.",
+    {
+     "cap": "There's even a BYOD policy for when staff bring their own devices.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Exam method",
+   "layout": "flow",
+   "heading": "The four-step chain for top marks",
+   "steps": [
+    {
+     "head": "Cause",
+     "sub": "the till runs old, unpatched software",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Risk",
+     "sub": "an attacker uses the known weakness",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Impact",
+     "sub": "card data stolen, or the tills shut down",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "head": "Response",
+     "sub": "a patch management policy",
+     "kind": "good",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Here's how to get top marks. Link four steps. Take a school canteen's till system.",
+    "Cause: what's the weakness? The till runs old, unpatched software.",
+    "Risk: how could it be exploited? An attacker uses the known weakness to get in.",
+    "Impact: card data could be stolen, or the tills shut down.",
+    {
+     "cap": "Response: a patch management policy, so updates are installed promptly.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Cause → Risk → Impact → Response",
+   "sub": "link all four, using the scenario's details, for the top marks",
+   "lines": [
+    "Top tip for the exam. Cause, risk, impact, response. Link all four, using the details in the scenario.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "Why do attackers scan an IP address for open ports?",
+   "o": [
+    "To speed up the network",
+    "To find which services are running, and a way in",
+    "To install updates"
+   ],
+   "a": 1,
+   "e": "Open ports reveal services and protocols that can be exploited."
+  },
+  {
+   "after": "c4",
+   "q": "A normal student account gains administrator rights without permission. What is this?",
+   "o": [
+    "IDOR",
+    "Privilege escalation",
+    "A weak password"
+   ],
+   "a": 1,
+   "e": "Getting higher-level access without permission is privilege escalation."
+  }
+ ]
+}

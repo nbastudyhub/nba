@@ -1,0 +1,436 @@
+{
+ "title": "Lesson 3 - Hacking",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 3 · HACKING",
+   "big": "How does hacking threaten data, and what are the consequences?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today we're talking about hacking. Not the cough. The computer kind.",
+    "Big question: how does hacking threaten data, and what are the consequences?"
+   ]
+  },
+  {
+   "title": "What is hacking?",
+   "layout": "term",
+   "term": "Hacking",
+   "kind": "bad",
+   "icon": "hacker",
+   "iconAt": 1,
+   "def": "Gaining unauthorised access to a computer system, network or data without the owner's permission.",
+   "example": "the 2017 Equifax breach exposed millions of people's personal data",
+   "exampleAt": 3,
+   "lines": [
+    "Hacking is gaining unauthorised access to a system, network, or data, without the owner's permission.",
+    "Hackers steal information, disrupt services, change data, or take control of systems.",
+    {
+     "cap": "Anyone can be a victim, from huge companies to individuals.",
+     "ram": "worried"
+    },
+    {
+     "cap": "In 2017, hackers got into Equifax and exposed the personal data of millions of people.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Data theft",
+   "layout": "stage",
+   "heading": "Data theft: copy it, or take it",
+   "items": [
+    {
+     "icon": "server",
+     "x": 500,
+     "y": 560,
+     "id": "s",
+     "label": "company data",
+     "at": 0
+    },
+    {
+     "icon": "hacker",
+     "x": 1100,
+     "y": 560,
+     "id": "h",
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "link": [
+      "s",
+      "h"
+     ],
+     "kind": "bad",
+     "packet": "copy",
+     "at": 1,
+     "until": 2
+    },
+    {
+     "chip": "COPY: the victim may not even know",
+     "kind": "plain",
+     "x": 805,
+     "y": 170,
+     "at": 1,
+     "hide": 2
+    },
+    {
+     "chip": "REMOVE: maximum damage",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2,
+     "hide": 3
+    },
+    {
+     "chip": "Pay, or we publish it = double extortion",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 3
+    },
+    {
+     "icon": "coin",
+     "x": 1100,
+     "y": 330,
+     "at": 3,
+     "d": 1
+    }
+   ],
+   "lines": [
+    "Hackers often break in to steal confidential data.",
+    "They might copy it, so the victim doesn't even know they've been hacked...",
+    {
+     "cap": "...or remove it completely, to cause as much damage as possible.",
+     "ram": "worried"
+    },
+    "Stolen data can be sold. Or the hacker threatens to publish it unless they're paid. That's double extortion."
+   ]
+  },
+  {
+   "title": "Data tampering",
+   "layout": "compare",
+   "heading": "Data tampering: changing the data",
+   "left": {
+    "title": "Back-end",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Front-end",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Databases behind the scenes",
+     "r": "What the public sees, like a website",
+     "at": 1
+    },
+    {
+     "l": "Change financial details for personal gain",
+     "r": "Deface a website as a prank",
+     "at": 2
+    },
+    {
+     "l": "Big changes so the system stops working",
+     "r": "Take the site over and demand a ransom",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Instead of stealing data, a hacker might change it. That's data tampering.",
+    "Back-end tampering changes the databases behind the scenes. Front-end tampering changes what the public sees.",
+    "So on the back end, someone might change financial details to pay themselves.",
+    {
+     "cap": "On the front end, they might deface a website, or take it over and demand a ransom.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "DoS and DDoS",
+   "layout": "stage",
+   "heading": "Denial of service: flood it until it falls over",
+   "items": [
+    {
+     "icon": "server",
+     "x": 1080,
+     "y": 560,
+     "id": "t",
+     "label": "web server",
+     "at": 0
+    },
+    {
+     "icon": "hacker",
+     "x": 480,
+     "y": 560,
+     "id": "h",
+     "at": 0,
+     "d": 0.5,
+     "hide": 2
+    },
+    {
+     "link": [
+      "h",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.6,
+     "at": 1,
+     "until": 2,
+     "hide": 2
+    },
+    {
+     "chip": "DoS: ONE machine",
+     "kind": "plain",
+     "x": 805,
+     "y": 170,
+     "at": 0,
+     "hide": 2
+    },
+    {
+     "chip": "DDoS: a whole botnet of zombies",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2
+    },
+    {
+     "icon": "bot",
+     "x": 470,
+     "y": 240,
+     "id": "z1",
+     "at": 2,
+     "d": 0.5
+    },
+    {
+     "icon": "bot",
+     "x": 470,
+     "y": 420,
+     "id": "z2",
+     "at": 2,
+     "d": 0.8
+    },
+    {
+     "icon": "bot",
+     "x": 470,
+     "y": 600,
+     "id": "z3",
+     "at": 2,
+     "d": 1.1
+    },
+    {
+     "icon": "bot",
+     "x": 700,
+     "y": 330,
+     "id": "z4",
+     "at": 2,
+     "d": 1.4
+    },
+    {
+     "link": [
+      "z1",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.7,
+     "at": 3
+    },
+    {
+     "link": [
+      "z3",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.7,
+     "at": 3,
+     "d": 0.3
+    },
+    {
+     "link": [
+      "z4",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.7,
+     "at": 3,
+     "d": 0.6
+    },
+    {
+     "icon": "cross",
+     "x": 1080,
+     "y": 330,
+     "at": 4
+    }
+   ],
+   "lines": [
+    "A DoS, or denial of service attack, floods a server with traffic until it slows down or crashes.",
+    "In a simple DoS, it all comes from one machine.",
+    {
+     "cap": "A DDoS, distributed denial of service, uses a whole botnet of infected 'zombie' computers.",
+     "ram": "worried"
+    },
+    "They flood the target from many locations at once.",
+    "So a DDoS is much harder to block, and much harder to trace back to the attacker."
+   ]
+  },
+  {
+   "title": "DoS vs DDoS",
+   "layout": "compare",
+   "heading": "Compare them in the exam",
+   "left": {
+    "title": "DoS",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "DDoS",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "One machine",
+     "r": "Many bots in a botnet",
+     "at": 0
+    },
+    {
+     "l": "Easier to stop: cut one connection",
+     "r": "Harder: many remote locations",
+     "at": 1
+    },
+    {
+     "l": "Easier to trace",
+     "r": "Much harder to trace",
+     "at": 2
+    },
+    {
+     "l": "Limited traffic",
+     "r": "Huge traffic, fast damage",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Here's the comparison. A DoS comes from one machine, a DDoS from many bots.",
+    "A DoS is easier to stop. A good firewall can cut off the one source.",
+    "It's also easier to trace. A botnet hides where the attack really comes from.",
+    {
+     "cap": "And a DDoS sends far more traffic, far faster, so it does more damage.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Browser hijacking & cyber warfare",
+   "layout": "grid",
+   "heading": "Cyber warfare: countries hacking countries",
+   "tiles": [
+    {
+     "icon": "eye",
+     "label": "Espionage",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "bomb",
+     "label": "Sabotage",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "coin",
+     "label": "Economic",
+     "kind": "bad",
+     "at": 4
+    },
+    {
+     "icon": "gear",
+     "label": "Infrastructure",
+     "kind": "bad",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "Quick reminder: browser hijackers can steal the passwords your browser saves, then get into your bank or shopping accounts.",
+    "Now, cyber warfare. That's when governments and countries hack each other.",
+    "Espionage: spying to steal secrets.",
+    "Sabotage: damaging another country's government or military systems.",
+    "Economic: attacking banks and businesses to damage an economy.",
+    {
+     "cap": "And infrastructure: attacking power, water and transport, to cause panic.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Consequences",
+   "layout": "grid",
+   "heading": "Who gets hurt?",
+   "tiles": [
+    {
+     "icon": "building",
+     "label": "Businesses: lost sales, fines, reputation",
+     "at": 1
+    },
+    {
+     "icon": "law",
+     "label": "Governments: secrets, public services",
+     "at": 2
+    },
+    {
+     "icon": "person",
+     "label": "Individuals: identity theft, fraud",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "So who gets hurt?",
+    "Businesses lose sales and customer trust, and can be fined.",
+    "Governments can lose secrets, and public services can be disrupted.",
+    {
+     "cap": "And individuals can lose money, and suffer identity theft and fraud.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Comparing DoS and DDoS? Use source, stopping, tracing and traffic",
+   "sub": "and always say who is affected and how",
+   "lines": [
+    "Top tip for the exam. If you're asked to compare DoS and DDoS, talk about the source, stopping it, tracing it, and the traffic.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "A hacker changes the prices in a shop's database for their own benefit. What is this?",
+   "o": [
+    "Front-end tampering",
+    "Back-end tampering",
+    "A DoS attack"
+   ],
+   "a": 1,
+   "e": "The database is behind the scenes, so it's back-end tampering."
+  },
+  {
+   "after": "c5",
+   "q": "Why is a DDoS attack harder to stop than a DoS attack?",
+   "o": [
+    "It comes from many infected machines in different places",
+    "It only targets phones",
+    "It uses a single, slow connection"
+   ],
+   "a": 0,
+   "e": "A botnet attacks from many locations at once, so there's no single source to block or trace."
+  }
+ ]
+}

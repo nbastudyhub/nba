@@ -1,0 +1,636 @@
+{
+ "title": "Lesson 3 - Hacking",
+ "audio": "videos/lesson-3-a1-2-2-hacking.mp3?v=3d48529b",
+ "duration": 160.75,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.61,
+   "title": "What is hacking?"
+  },
+  {
+   "t": 31.94,
+   "title": "Data theft"
+  },
+  {
+   "t": 47.71,
+   "title": "Data tampering"
+  },
+  {
+   "t": 67.95,
+   "title": "DoS and DDoS"
+  },
+  {
+   "t": 89.0,
+   "title": "DoS vs DDoS"
+  },
+  {
+   "t": 110.61,
+   "title": "Browser hijacking & cyber warfare"
+  },
+  {
+   "t": 135.58,
+   "title": "Consequences"
+  },
+  {
+   "t": 148.97,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.51,
+   "cap": "Today we're talking about hacking. Not the cough. The computer kind."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.86,
+   "t1": 11.71,
+   "cap": "Big question: how does hacking threaten data, and what are the consequences?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.61,
+   "t1": 16.99,
+   "cap": "Hacking is gaining unauthorised access to a system, network, or data, without the owner's permission."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.34,
+   "t1": 21.99,
+   "cap": "Hackers steal information, disrupt services, change data, or take control of systems."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.34,
+   "t1": 25.37,
+   "cap": "Anyone can be a victim, from huge companies to individuals.",
+   "ram": "worried"
+  },
+  {
+   "id": "c1l3",
+   "t0": 25.72,
+   "t1": 31.04,
+   "cap": "In 2017, hackers got into Equifax and exposed the personal data of millions of people.",
+   "ram": "happy"
+  },
+  {
+   "id": "c2l0",
+   "t0": 31.94,
+   "t1": 34.26,
+   "cap": "Hackers often break in to steal confidential data."
+  },
+  {
+   "id": "c2l1",
+   "t0": 34.61,
+   "t1": 37.62,
+   "cap": "They might copy it, so the victim doesn't even know they've been hacked..."
+  },
+  {
+   "id": "c2l2",
+   "t0": 37.97,
+   "t1": 40.73,
+   "cap": "...or remove it completely, to cause as much damage as possible.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l3",
+   "t0": 41.08,
+   "t1": 46.81,
+   "cap": "Stolen data can be sold. Or the hacker threatens to publish it unless they're paid. That's double extortion."
+  },
+  {
+   "id": "c3l0",
+   "t0": 47.71,
+   "t1": 52.0,
+   "cap": "Instead of stealing data, a hacker might change it. That's data tampering."
+  },
+  {
+   "id": "c3l1",
+   "t0": 52.35,
+   "t1": 57.81,
+   "cap": "Back-end tampering changes the databases behind the scenes. Front-end tampering changes what the public sees."
+  },
+  {
+   "id": "c3l2",
+   "t0": 58.16,
+   "t1": 61.53,
+   "cap": "So on the back end, someone might change financial details to pay themselves."
+  },
+  {
+   "id": "c3l3",
+   "t0": 61.88,
+   "t1": 65.59,
+   "cap": "On the front end, they might deface a website, or take it over and demand a ransom.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l4",
+   "t0": 65.94,
+   "t1": 67.05,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 67.95,
+   "t1": 72.73,
+   "cap": "A DoS, or denial of service attack, floods a server with traffic until it slows down or crashes."
+  },
+  {
+   "id": "c4l1",
+   "t0": 73.08,
+   "t1": 75.21,
+   "cap": "In a simple DoS, it all comes from one machine."
+  },
+  {
+   "id": "c4l2",
+   "t0": 75.56,
+   "t1": 80.38,
+   "cap": "A DDoS, distributed denial of service, uses a whole botnet of infected 'zombie' computers.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l3",
+   "t0": 80.73,
+   "t1": 83.15,
+   "cap": "They flood the target from many locations at once."
+  },
+  {
+   "id": "c4l4",
+   "t0": 83.5,
+   "t1": 88.1,
+   "cap": "So a DDoS is much harder to block, and much harder to trace back to the attacker."
+  },
+  {
+   "id": "c5l0",
+   "t0": 89.0,
+   "t1": 93.46,
+   "cap": "Here's the comparison. A DoS comes from one machine, a DDoS from many bots."
+  },
+  {
+   "id": "c5l1",
+   "t0": 93.81,
+   "t1": 97.7,
+   "cap": "A DoS is easier to stop. A good firewall can cut off the one source."
+  },
+  {
+   "id": "c5l2",
+   "t0": 98.05,
+   "t1": 102.21,
+   "cap": "It's also easier to trace. A botnet hides where the attack really comes from."
+  },
+  {
+   "id": "c5l3",
+   "t0": 102.56,
+   "t1": 106.75,
+   "cap": "And a DDoS sends far more traffic, far faster, so it does more damage.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l4",
+   "t0": 107.1,
+   "t1": 109.71,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 110.61,
+   "t1": 116.58,
+   "cap": "Quick reminder: browser hijackers can steal the passwords your browser saves, then get into your bank or shopping accounts."
+  },
+  {
+   "id": "c6l1",
+   "t0": 116.93,
+   "t1": 120.62,
+   "cap": "Now, cyber warfare. That's when governments and countries hack each other."
+  },
+  {
+   "id": "c6l2",
+   "t0": 120.97,
+   "t1": 122.86,
+   "cap": "Espionage: spying to steal secrets."
+  },
+  {
+   "id": "c6l3",
+   "t0": 123.21,
+   "t1": 126.92,
+   "cap": "Sabotage: damaging another country's government or military systems."
+  },
+  {
+   "id": "c6l4",
+   "t0": 127.27,
+   "t1": 130.63,
+   "cap": "Economic: attacking banks and businesses to damage an economy."
+  },
+  {
+   "id": "c6l5",
+   "t0": 130.98,
+   "t1": 134.68,
+   "cap": "And infrastructure: attacking power, water and transport, to cause panic.",
+   "ram": "worried"
+  },
+  {
+   "id": "c7l0",
+   "t0": 135.58,
+   "t1": 136.61,
+   "cap": "So who gets hurt?"
+  },
+  {
+   "id": "c7l1",
+   "t0": 136.96,
+   "t1": 140.25,
+   "cap": "Businesses lose sales and customer trust, and can be fined."
+  },
+  {
+   "id": "c7l2",
+   "t0": 140.6,
+   "t1": 144.05,
+   "cap": "Governments can lose secrets, and public services can be disrupted."
+  },
+  {
+   "id": "c7l3",
+   "t0": 144.4,
+   "t1": 148.07,
+   "cap": "And individuals can lose money, and suffer identity theft and fraud.",
+   "ram": "worried"
+  },
+  {
+   "id": "c8l0",
+   "t0": 148.97,
+   "t1": 154.87,
+   "cap": "Top tip for the exam. If you're asked to compare DoS and DDoS, talk about the source, stopping it, tracing it, and the traffic."
+  },
+  {
+   "id": "c8l1",
+   "t0": 155.22,
+   "t1": 159.2,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 67.2,
+   "q": "A hacker changes the prices in a shop's database for their own benefit. What is this?",
+   "o": [
+    "Front-end tampering",
+    "Back-end tampering",
+    "A DoS attack"
+   ],
+   "a": 1,
+   "e": "The database is behind the scenes, so it's back-end tampering."
+  },
+  {
+   "at": 109.86,
+   "q": "Why is a DDoS attack harder to stop than a DoS attack?",
+   "o": [
+    "It comes from many infected machines in different places",
+    "It only targets phones",
+    "It uses a single, slow connection"
+   ],
+   "a": 0,
+   "e": "A botnet attacks from many locations at once, so there's no single source to block or trace."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000079999962100000000000023333998541115785235543334444227422220453011000000000001439993430379012534952132001210000000000000049915201220000000000000000019039931860345028854331100000000000000000000089202341110133210014898117331550144110471123206663014300003466822022641220013212121110000000000000000000000000076016552119965543233333210023443112410124210132334320433333013540003300796401232100226931456533002121221100000000000004940188486079797422311455412133203322510133176213234120118663300878502332000005202276201052116752013242210110001000000000000499787678662114455410520123320024410068411226301443100334553162023322101000000000000066322640999613313296464123442100001561034230452000142102010014100673001320022022006643102100286213420776131310233355431240001110010000000000000000000000000018216539113524751035312401777410254104386423414543013100000000000046569830116102201223031062012551363223123402333343200000144002311231000000000000000068797589946201130025423430110125641242132020098454112100063121001000000000000012199999662675223305542324332100000000000000019836246014211570123311130056156323523446220164100243210000000000000005943309933760214986121221000000000000000000000000000046524129935122158855654066640237324222610456652002164332121100000000000000014502204970236023854003211000000000000591249662348641063202465542122069611305542423210545556424333100001000000000000001896523597523875129551248642221044051179145014322100010000000000003399968159510132214334433432002364310253342123520351216731100037511331223211100100000000000005761136621443332100000434698011005411125950114431002002362142244213221232775533111111101000000000000035997513840148300136830000000000000000000000000000184019963553014202445553112255312113011420000482111112255304221011372004100121113220221499741029756420330004201011010000000000000575979950472059844323169502876331322478665334333210000000000004018994189971220005331120430141004555554211344876416412201000353363231465204982432203420550331259753600340044201110110000000000003831118923102997242000354585553540133123421300033211000110000000000001439998116762079952323310233103315998034201410269600000000013323102119998233201101166542100362200212331113100021000000000000000000000000004972422343018864111111000000000000000252599431276321143335875675233587432211117822993221455557678600542101110000000000003101997231632466512431011210651000000000000001651593119977654310236336511611055555321443210122000000000000312299932166766114211200134200110000000000000002106960142011665430110141221115740116854302463311101100000000000006866822541059913333433210047664455540000002670032000188720055122025310000233755200253215442043221100100000000000000029025985310000026810066994000000000000000749299973563179963000000000000000000000000012492027678655441221000000000067663133103542124103832023210576420044110033112300254333121216542000000056442165233111344008530113121740233301221000100000000000047994334996058323587310233210000000000000594352496535936654121230259723632261015511154022000000000000534069676232007864213342067652334950221001110000000000002329917046999311000000067544123444447516010431124311037255330103644574630113221112011100100000000000024301548956610000020013400044204962011543058202211111001017744531227541014624111100000000000057399950122135003343100001022720144201565432113550215410110337423006510011022754100031100000000000000000000000000001399898049402116764001100000000000299639865853246435439997654221001412154403664023494550200000354015766310195222200000000000019937774121144556764364462023510021000122101930540343897264453201656315341360000210100000000000175565484174134311002333577310244433210000121233391007620362465311012100420001220111422110000000000000000000000000021920024910053795127864320000000004406999421000012112444006984221234157622972220228841105621223265412352193014342011541213321000000111023200010000000000000059994499755311641203012431210000000000000007996689998632101776424444555533441000000255233200455310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 3 · HACKING",
+   "big": "How does hacking threaten data, and what are the consequences?"
+  },
+  {
+   "title": "What is hacking?",
+   "layout": "term",
+   "term": "Hacking",
+   "kind": "bad",
+   "icon": "hacker",
+   "iconAt": 1,
+   "def": "Gaining unauthorised access to a computer system, network or data without the owner's permission.",
+   "example": "the 2017 Equifax breach exposed millions of people's personal data",
+   "exampleAt": 3
+  },
+  {
+   "title": "Data theft",
+   "layout": "stage",
+   "heading": "Data theft: copy it, or take it",
+   "items": [
+    {
+     "icon": "server",
+     "x": 500,
+     "y": 560,
+     "id": "s",
+     "label": "company data",
+     "at": 0
+    },
+    {
+     "icon": "hacker",
+     "x": 1100,
+     "y": 560,
+     "id": "h",
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "link": [
+      "s",
+      "h"
+     ],
+     "kind": "bad",
+     "packet": "copy",
+     "at": 1,
+     "until": 2
+    },
+    {
+     "chip": "COPY: the victim may not even know",
+     "kind": "plain",
+     "x": 805,
+     "y": 170,
+     "at": 1,
+     "hide": 2
+    },
+    {
+     "chip": "REMOVE: maximum damage",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2,
+     "hide": 3
+    },
+    {
+     "chip": "Pay, or we publish it = double extortion",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 3
+    },
+    {
+     "icon": "coin",
+     "x": 1100,
+     "y": 330,
+     "at": 3,
+     "d": 1
+    }
+   ]
+  },
+  {
+   "title": "Data tampering",
+   "layout": "compare",
+   "heading": "Data tampering: changing the data",
+   "left": {
+    "title": "Back-end",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Front-end",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Databases behind the scenes",
+     "r": "What the public sees, like a website",
+     "at": 1
+    },
+    {
+     "l": "Change financial details for personal gain",
+     "r": "Deface a website as a prank",
+     "at": 2
+    },
+    {
+     "l": "Big changes so the system stops working",
+     "r": "Take the site over and demand a ransom",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "DoS and DDoS",
+   "layout": "stage",
+   "heading": "Denial of service: flood it until it falls over",
+   "items": [
+    {
+     "icon": "server",
+     "x": 1080,
+     "y": 560,
+     "id": "t",
+     "label": "web server",
+     "at": 0
+    },
+    {
+     "icon": "hacker",
+     "x": 480,
+     "y": 560,
+     "id": "h",
+     "at": 0,
+     "d": 0.5,
+     "hide": 2
+    },
+    {
+     "link": [
+      "h",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.6,
+     "at": 1,
+     "until": 2,
+     "hide": 2
+    },
+    {
+     "chip": "DoS: ONE machine",
+     "kind": "plain",
+     "x": 805,
+     "y": 170,
+     "at": 0,
+     "hide": 2
+    },
+    {
+     "chip": "DDoS: a whole botnet of zombies",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2
+    },
+    {
+     "icon": "bot",
+     "x": 470,
+     "y": 240,
+     "id": "z1",
+     "at": 2,
+     "d": 0.5
+    },
+    {
+     "icon": "bot",
+     "x": 470,
+     "y": 420,
+     "id": "z2",
+     "at": 2,
+     "d": 0.8
+    },
+    {
+     "icon": "bot",
+     "x": 470,
+     "y": 600,
+     "id": "z3",
+     "at": 2,
+     "d": 1.1
+    },
+    {
+     "icon": "bot",
+     "x": 700,
+     "y": 330,
+     "id": "z4",
+     "at": 2,
+     "d": 1.4
+    },
+    {
+     "link": [
+      "z1",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.7,
+     "at": 3
+    },
+    {
+     "link": [
+      "z3",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.7,
+     "at": 3,
+     "d": 0.3
+    },
+    {
+     "link": [
+      "z4",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "request",
+     "every": 0.7,
+     "at": 3,
+     "d": 0.6
+    },
+    {
+     "icon": "cross",
+     "x": 1080,
+     "y": 330,
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "DoS vs DDoS",
+   "layout": "compare",
+   "heading": "Compare them in the exam",
+   "left": {
+    "title": "DoS",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "DDoS",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "One machine",
+     "r": "Many bots in a botnet",
+     "at": 0
+    },
+    {
+     "l": "Easier to stop: cut one connection",
+     "r": "Harder: many remote locations",
+     "at": 1
+    },
+    {
+     "l": "Easier to trace",
+     "r": "Much harder to trace",
+     "at": 2
+    },
+    {
+     "l": "Limited traffic",
+     "r": "Huge traffic, fast damage",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Browser hijacking & cyber warfare",
+   "layout": "grid",
+   "heading": "Cyber warfare: countries hacking countries",
+   "tiles": [
+    {
+     "icon": "eye",
+     "label": "Espionage",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "bomb",
+     "label": "Sabotage",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "coin",
+     "label": "Economic",
+     "kind": "bad",
+     "at": 4
+    },
+    {
+     "icon": "gear",
+     "label": "Infrastructure",
+     "kind": "bad",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Consequences",
+   "layout": "grid",
+   "heading": "Who gets hurt?",
+   "tiles": [
+    {
+     "icon": "building",
+     "label": "Businesses: lost sales, fines, reputation",
+     "at": 1
+    },
+    {
+     "icon": "law",
+     "label": "Governments: secrets, public services",
+     "at": 2
+    },
+    {
+     "icon": "person",
+     "label": "Individuals: identity theft, fraud",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Comparing DoS and DDoS? Use source, stopping, tracing and traffic",
+   "sub": "and always say who is affected and how"
+  }
+ ]
+}

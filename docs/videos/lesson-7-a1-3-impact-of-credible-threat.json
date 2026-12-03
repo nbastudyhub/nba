@@ -1,0 +1,483 @@
+{
+ "title": "Lesson 7 - Impact of Credible Threat",
+ "audio": "videos/lesson-7-a1-3-impact-of-credible-threat.mp3?v=5c25adec",
+ "duration": 144.76,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.17,
+   "title": "Credible threats"
+  },
+  {
+   "t": 24.55,
+   "title": "The four types of loss"
+  },
+  {
+   "t": 37.41,
+   "title": "Operational loss"
+  },
+  {
+   "t": 53.85,
+   "title": "Financial loss"
+  },
+  {
+   "t": 72.52,
+   "title": "Reputational & IP loss"
+  },
+  {
+   "t": 90.52,
+   "title": "British Airways case study"
+  },
+  {
+   "t": 115.8,
+   "title": "Pizza maths"
+  },
+  {
+   "t": 132.77,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.56,
+   "cap": "Today's lesson is all about the damage. Brace yourself."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.91,
+   "t1": 10.27,
+   "cap": "Big question: what can an organisation lose from a cyber attack?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.17,
+   "t1": 16.21,
+   "cap": "A credible threat is a realistic risk that's likely to cause harm, not just something that might happen in theory."
+  },
+  {
+   "id": "c1l1",
+   "t0": 16.56,
+   "t1": 19.62,
+   "cap": "Its impact is the damage, or loss, the organisation suffers."
+  },
+  {
+   "id": "c1l2",
+   "t0": 19.97,
+   "t1": 23.65,
+   "cap": "And in most real attacks, more than one type of loss happens at the same time.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 24.55,
+   "t1": 25.77,
+   "cap": "There are four types of loss."
+  },
+  {
+   "id": "c2l1",
+   "t0": 26.12,
+   "t1": 28.65,
+   "cap": "Operational: the organisation can't run properly."
+  },
+  {
+   "id": "c2l2",
+   "t0": 29.0,
+   "t1": 30.41,
+   "cap": "Financial: it loses money."
+  },
+  {
+   "id": "c2l3",
+   "t0": 30.76,
+   "t1": 33.01,
+   "cap": "Reputational: people stop trusting it."
+  },
+  {
+   "id": "c2l4",
+   "t0": 33.36,
+   "t1": 36.51,
+   "cap": "And intellectual property: its valuable ideas get stolen."
+  },
+  {
+   "id": "c3l0",
+   "t0": 37.41,
+   "t1": 41.97,
+   "cap": "Operational loss means the organisation can't work until its systems and data are back."
+  },
+  {
+   "id": "c3l1",
+   "t0": 42.32,
+   "t1": 45.79,
+   "cap": "In a factory, production stops when the systems controlling the machines fail."
+  },
+  {
+   "id": "c3l2",
+   "t0": 46.14,
+   "t1": 47.83,
+   "cap": "Websites and apps go offline."
+  },
+  {
+   "id": "c3l3",
+   "t0": 48.18,
+   "t1": 52.95,
+   "cap": "And staff can't get to the information they need. Even a short outage can be really expensive.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l0",
+   "t0": 53.85,
+   "t1": 55.89,
+   "cap": "Financial loss comes in three kinds."
+  },
+  {
+   "id": "c4l1",
+   "t0": 56.24,
+   "t1": 60.85,
+   "cap": "Organisational: income slows, but costs keep coming, and insurance gets more expensive."
+  },
+  {
+   "id": "c4l2",
+   "t0": 61.2,
+   "t1": 65.15,
+   "cap": "Compensation: refunds, and payments to customers whose data was exposed."
+  },
+  {
+   "id": "c4l3",
+   "t0": 65.5,
+   "t1": 70.17,
+   "cap": "And legal liability: fines from the ICO, plus investigation and legal costs.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l4",
+   "t0": 70.52,
+   "t1": 71.62,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 72.52,
+   "t1": 77.25,
+   "cap": "Reputational loss is damage to how people see the organisation: lost trust, and bad reviews."
+  },
+  {
+   "id": "c5l1",
+   "t0": 77.6,
+   "t1": 83.02,
+   "cap": "It's harder to fix than financial loss. Money can be recovered. Trust takes years to rebuild."
+  },
+  {
+   "id": "c5l2",
+   "t0": 83.37,
+   "t1": 89.62,
+   "cap": "Intellectual property loss is when valuable ideas are stolen, like a product design leaked before launch, so rivals copy it.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l0",
+   "t0": 90.52,
+   "t1": 95.49,
+   "cap": "In 2018, attackers stole the payment details of around four hundred thousand British Airways customers."
+  },
+  {
+   "id": "c6l1",
+   "t0": 95.84,
+   "t1": 97.99,
+   "cap": "Operational: bookings and payments were disrupted."
+  },
+  {
+   "id": "c6l2",
+   "t0": 98.34,
+   "t1": 102.35,
+   "cap": "Financial: a twenty million pound fine from the ICO, plus compensation.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l3",
+   "t0": 102.7,
+   "t1": 105.97,
+   "cap": "Reputational: loads of media coverage, and lost trust."
+  },
+  {
+   "id": "c6l4",
+   "t0": 106.32,
+   "t1": 111.94,
+   "cap": "And intellectual property: sensitive security information was exposed. All four losses from one attack!",
+   "ram": "point"
+  },
+  {
+   "id": "c6l5",
+   "t0": 112.29,
+   "t1": 114.9,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 115.8,
+   "t1": 120.96,
+   "cap": "Let's do some pizza maths. A chain takes a hundred orders a minute, at twenty three pounds each."
+  },
+  {
+   "id": "c7l1",
+   "t0": 121.31,
+   "t1": 123.52,
+   "cap": "Ransomware wipes the last twenty minutes of orders."
+  },
+  {
+   "id": "c7l2",
+   "t0": 123.87,
+   "t1": 126.97,
+   "cap": "That's a hundred times twenty: two thousand orders lost."
+  },
+  {
+   "id": "c7l3",
+   "t0": 127.32,
+   "t1": 131.87,
+   "cap": "Times twenty three pounds: that's forty six thousand pounds of operational loss. Ouch!",
+   "ram": "worried hop"
+  },
+  {
+   "id": "c8l0",
+   "t0": 132.77,
+   "t1": 138.88,
+   "cap": "Top tip for the exam. Most attacks cause more than one type of loss, so name them, and use the numbers in the scenario."
+  },
+  {
+   "id": "c8l1",
+   "t0": 139.23,
+   "t1": 143.21,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 71.77,
+   "q": "A company pays refunds to customers whose data was exposed. Which kind of financial loss is this?",
+   "o": [
+    "Legal liability",
+    "Compensation",
+    "Organisational"
+   ],
+   "a": 1,
+   "e": "Putting things right for affected customers is compensation; fines are legal liability."
+  },
+  {
+   "at": 115.05,
+   "q": "Why is reputational loss often harder to fix than financial loss?",
+   "o": [
+    "It's always more expensive",
+    "Trust takes a long time to rebuild",
+    "It only affects staff"
+   ],
+   "a": 1,
+   "e": "Money can be recovered, but lost trust and customers may never come back."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000007999996210000000000002333399954111588623555343444422742222045302100000000000013699824952224423798919730302621010000000000000000029972215531113422100000000000005950015222112111000000671011235434752333322343232322233222012134369980233010231000000000000000000000000000000119946164000897011131356434210230015211001201028610033010001154431100078843225940014323236402323213889311850022210014210000000000000053257874023100231020077664442011000232244121044412244212531212112330001000000000000007978767976220456756810215300231546740322357511145401411662201740014421120014438544111211100000000000000000000000000999610998023961134136620111000000000001600899553367421000001456506566533985332312399823984016500111000000000000089799642335322012444212113333310000000000006401432286341455310000001984076240991003552207544310000000000000297764215950235410129201031521000000000101049864420555886156511351120263211100000000000000000000000000540499955313338711022222113224142332225324211011442102342010121323431332346113111231001104875022542134100442000000000000001657300920012432000204101122210550011021112333202221100331138643332434332232210044210000000000006970126985211002445410201554311114321110000000000004774506951016742299300121567721658722223233333320000000000000000299859894343699135982143200466878887773032273213120000000000000000000000000000089888523475461101696532320002677501134222121121000000000002994775664359842213654211343112323317997422000045021733301043100254554211111342574221203830110355532010064213220000000000000019831423698433244300000200254431100243014887675302011013320544322106421098612354323011035321111000000000000588999416534555420556620123100000988752101434554531222542135520004942255418521131165421143200134552032011431011111000000000001399963177011760003396100000000000000000000000000005400442297222433752121121019956411101125400351032343763465403455521443221221100002723131832201000321860022013331000000000000001122199953310012005300100210055433311123230011000000000000000599982013553343401131121000000000000000183402899513258899320135651786420000000000000562489001031039001011114621220031054420674333032223303676522424169975321000122101000641500033487532330001002654334654420010000001232135665112211015400121000000000000000000000000013314981684642157302455530102450013134036322001799755410673226852212333332200432224131025533048333211343332211222201111010000000000000400899933266400620132211122015544111152422360000210000000000000079889954458742000002021243023454544301555420006654300344234321344565204530004611222103212321311000000000000493005221665121232102434301241145665134530189125530010000000032222312111320110000000000000076577434695014500181001331002336323016142011887423544412457752143210002240210543211100000000000000039998006999795454310343267684023861001000000000000000590379753000000287001689820000000000000018682999726531899520000000000000000000000000193440899444630161349768620123320000000000000040269986613871124311196753423323531434655420000100156412200386200144443123200011100000000000147644335487427998112113372412053111222143124321202210000000000019932271165531301032111101153211122100000011330077651121123431432202442121000000000000127996631134311311034200133311210413210453012235420323998334301676533163003553220222121011100000000000000088300000000000000000000000000001298000289000415541125422100000000000039993129224710210258652145554222224441135320210466212111232344321033221000001334320144666653320233121444322212100000000000039996299965320552203110431121000000000000003997669999743100576423534555642542000000155323310355420000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 7 · IMPACT OF A CREDIBLE THREAT",
+   "big": "What can an organisation lose from a cyber attack?"
+  },
+  {
+   "title": "Credible threats",
+   "layout": "term",
+   "term": "Credible threat",
+   "kind": "bad",
+   "icon": "warn",
+   "iconAt": 2,
+   "def": "A realistic risk that is likely to cause harm if it happens, not just a theoretical danger.",
+   "example": "customer details stolen in a breach → fines, legal action, lost trust",
+   "exampleAt": 2
+  },
+  {
+   "title": "The four types of loss",
+   "layout": "grid",
+   "heading": "The four types of loss",
+   "tiles": [
+    {
+     "icon": "gear",
+     "label": "Operational",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "coin",
+     "label": "Financial",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "news",
+     "label": "Reputational",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "file",
+     "label": "Intellectual property",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Operational loss",
+   "layout": "list",
+   "heading": "Operational loss: can't work",
+   "head": "What stops",
+   "items": [
+    {
+     "text": "Manufacturing: production stops as machines fail",
+     "icon": "gear",
+     "at": 1
+    },
+    {
+     "text": "Services: websites and apps go offline",
+     "icon": "globe",
+     "at": 2
+    },
+    {
+     "text": "Data: staff can't reach what they need",
+     "icon": "database",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Financial loss",
+   "layout": "flow",
+   "heading": "Financial loss: three kinds",
+   "steps": [
+    {
+     "head": "Organisational",
+     "sub": "cash flow problems, lost profit, higher insurance",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Compensation",
+     "sub": "refunds and payments to affected customers",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Legal liability",
+     "sub": "ICO fines, investigations, legal fees",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Reputational & IP loss",
+   "layout": "compare",
+   "heading": "The harder losses",
+   "left": {
+    "title": "Reputational",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Intellectual property",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Loss of trust",
+     "r": "Stolen ideas, designs, trade secrets",
+     "at": 0
+    },
+    {
+     "l": "Negative reviews",
+     "r": "A design leaked before launch",
+     "at": 1
+    },
+    {
+     "l": "Trust takes years to rebuild",
+     "r": "Rivals copy it, advantage lost",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "British Airways case study",
+   "layout": "list",
+   "heading": "British Airways, 2018: 400,000 customers",
+   "head": "One attack, all four losses",
+   "items": [
+    {
+     "text": "Operational: booking and payment systems disrupted",
+     "icon": "gear",
+     "at": 1
+    },
+    {
+     "text": "Financial: a £20 million ICO fine, plus compensation",
+     "icon": "coin",
+     "at": 2
+    },
+    {
+     "text": "Reputational: huge media coverage, lost trust",
+     "icon": "news",
+     "at": 3
+    },
+    {
+     "text": "IP: internal security information exposed",
+     "icon": "file",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Pizza maths",
+   "layout": "flow",
+   "heading": "Worked example: the pizza chain",
+   "steps": [
+    {
+     "head": "100 orders / min",
+     "sub": "average order £23",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "20 minutes lost",
+     "sub": "ransomware wipes the orders",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "2,000 orders",
+     "sub": "100 × 20",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "£46,000",
+     "sub": "2,000 × £23",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name more than one type of loss, and use the scenario's numbers",
+   "sub": "show your working: orders per minute × minutes × average order"
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "title": "Lesson 4 - Sabotage",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 4 · SABOTAGE",
+   "big": "How can digital systems be sabotaged, and what are the consequences?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: sabotage. When someone breaks things on purpose.",
+    "Big question: how can digital systems be sabotaged, and what are the consequences?"
+   ]
+  },
+  {
+   "title": "What is sabotage?",
+   "layout": "term",
+   "term": "Sabotage",
+   "kind": "bad",
+   "icon": "bomb",
+   "iconAt": 1,
+   "def": "Deliberately damaging, disrupting or interfering with data, systems, devices or infrastructure.",
+   "example": "injecting false data into a company's AI so it makes wrong decisions",
+   "exampleAt": 2,
+   "lines": [
+    "Sabotage is deliberately damaging, disrupting, or interfering with data, systems, devices, or infrastructure.",
+    "It can target companies, governments, or individuals, and it can even be an act of terrorism.",
+    {
+     "cap": "For example, a hacker injects false data into a company's AI, so it makes the wrong decisions.",
+     "ram": "worried"
+    },
+    {
+     "cap": "And the damage can spread to anyone whose devices link to the victim.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Four types of data sabotage",
+   "layout": "grid",
+   "heading": "Four types of data sabotage",
+   "tiles": [
+    {
+     "icon": "file",
+     "label": "Data tampering",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "bug",
+     "label": "Data poisoning",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "trash",
+     "label": "Data destruction",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "mask",
+     "label": "Deepfakes",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "There are four types of data sabotage.",
+    "Data tampering: changing data, so a service stops working, or shows the wrong content.",
+    "Data poisoning: adding false data to an AI's training data.",
+    "Data destruction: deleting or overwriting files. Nothing's changed, it's just gone.",
+    "And deepfakes: fake videos, audio, images, or documents.",
+    {
+     "cap": "Remember: an accidental change by human error isn't sabotage. Sabotage is deliberate.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Data poisoning",
+   "layout": "flow",
+   "heading": "Data poisoning",
+   "head": "Poisoning an AI",
+   "steps": [
+    {
+     "head": "Training data",
+     "sub": "AI learns from huge amounts of examples",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Poison added",
+     "sub": "errors or false data slipped in",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "AI learns it",
+     "sub": "the mistakes become part of the model",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Bad results",
+     "sub": "bias and wrong decisions",
+     "kind": "bad",
+     "at": 2,
+     "d": 1.5
+    }
+   ],
+   "note": "Nightshade: artists 'poison' their art so AI can't copy it",
+   "noteAt": 3,
+   "lines": [
+    "AI systems learn by studying huge amounts of training data. A music AI learns from lots of songs.",
+    "Data poisoning means deliberately adding errors, or false data, to that training data.",
+    {
+     "cap": "The AI learns the mistakes, so it becomes biased, and makes errors.",
+     "ram": "worried"
+    },
+    {
+     "cap": "Interesting twist: some artists use a tool called Nightshade to poison their images, so AI can't copy their style.",
+     "ram": "happy look"
+    }
+   ]
+  },
+  {
+   "title": "Deepfakes",
+   "layout": "stage",
+   "heading": "Deepfakes: seeing isn't believing",
+   "items": [
+    {
+     "icon": "tv",
+     "x": 560,
+     "y": 520,
+     "s": 1.6,
+     "at": 0,
+     "id": "real"
+    },
+    {
+     "icon": "mask",
+     "x": 560,
+     "y": 380,
+     "s": 0.8,
+     "at": 1
+    },
+    {
+     "chip": "Fake video, voice, images or documents",
+     "kind": "bad",
+     "x": 805,
+     "y": 160,
+     "at": 0,
+     "d": 1
+    },
+    {
+     "icon": "person",
+     "x": 1000,
+     "y": 560,
+     "at": 2,
+     "id": "p"
+    },
+    {
+     "icon": "coin",
+     "x": 1150,
+     "y": 420,
+     "at": 2,
+     "d": 1
+    },
+    {
+     "chip": "Mistrust · reputation · money",
+     "kind": "plain",
+     "x": 1010,
+     "y": 260,
+     "at": 3
+    },
+    {
+     "chip": "Fake Pope pic: 20 million views",
+     "kind": "plain",
+     "x": 805,
+     "y": 640,
+     "at": 4
+    }
+   ],
+   "lines": [
+    "A deepfake is media that's been digitally manipulated, or made by AI.",
+    "It can change someone's face, voice, or words, to give a whole new meaning.",
+    {
+     "cap": "Scammers use deepfakes to trick staff into handing over data or money.",
+     "ram": "worried"
+    },
+    "They cause mistrust, damage reputations, and lose people money.",
+    {
+     "cap": "In 2023, a fake picture of the Pope in a puffer jacket got over twenty million views. Tip: AI is often bad at drawing hands!",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Physical systems",
+   "layout": "grid",
+   "heading": "Sabotaging physical systems",
+   "tiles": [
+    {
+     "icon": "gear",
+     "label": "Machinery & vehicles",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "camera",
+     "label": "IoT devices",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "building",
+     "label": "Industrial processes",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Critical infrastructure",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Sabotage can hit physical systems too.",
+    "Machinery and vehicles, like power equipment, traffic lights, and self-driving cars.",
+    "IoT devices, like smart door locks and cameras, which often have weak security.",
+    "Industrial processes, where one weak link can expose a whole supply chain.",
+    {
+     "cap": "And critical infrastructure: water, energy, communication, and transport.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Why infrastructure matters most",
+   "layout": "list",
+   "heading": "The biggest impact on society",
+   "head": "Critical infrastructure",
+   "items": [
+    {
+     "text": "Attacking one device hurts one user. This hurts whole cities",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "They're essential services that keep people safe and healthy",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Other services depend on them, e.g. hospitals need power",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "So governments protect them with top-level security",
+     "icon": "shield",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Attacking one device affects one user. Attacking critical infrastructure can cripple whole cities.",
+    "Water, power, communication, and transport keep people safe and healthy.",
+    "And other services depend on them. Hospitals need power and water.",
+    {
+     "cap": "That's why governments protect them with top-level security.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Judge impact by scale: the more essential the target, the more people are harmed",
+   "sub": "e.g. a smart lock affects one home; a power grid affects a whole city",
+   "lines": [
+    "Top tip for the exam. When you judge impact, think about scale. The more essential the target, the more people get hurt.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "False data is deliberately added to the examples an AI learns from. What is this?",
+   "o": [
+    "Data destruction",
+    "Data poisoning",
+    "A deepfake"
+   ],
+   "a": 1,
+   "e": "Adding errors to an AI's training data is data poisoning; it makes the AI biased and wrong."
+  },
+  {
+   "after": "c5",
+   "q": "Which sabotage target would harm the most people?",
+   "o": [
+    "One smart door lock",
+    "A single laptop",
+    "A city's power and water"
+   ],
+   "a": 2,
+   "e": "Critical infrastructure affects whole cities, and other services depend on it."
+  }
+ ]
+}

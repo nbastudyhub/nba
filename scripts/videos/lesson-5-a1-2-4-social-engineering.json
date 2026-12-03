@@ -1,0 +1,324 @@
+{
+ "title": "Lesson 5 - Social Engineering",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 5 · SOCIAL ENGINEERING",
+   "big": "How do social engineering attacks work?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today's attackers don't hack computers. They hack people.",
+    "Big question: how do social engineering attacks work?"
+   ]
+  },
+  {
+   "title": "What is social engineering?",
+   "layout": "term",
+   "term": "Social engineering",
+   "kind": "bad",
+   "icon": "mask",
+   "iconAt": 1,
+   "def": "Tricking people into giving away secure information, using deception rather than technical hacking.",
+   "example": "a 'bank' email asking you to verify your password",
+   "exampleAt": 2,
+   "lines": [
+    "Social engineering is tricking people into giving away secure information.",
+    "It uses deception, not technical hacking. It plays on people wanting to do the right thing.",
+    "The attacker engages you, gains your trust, then gets the information they want.",
+    {
+     "cap": "Humans are usually the weakest link, so training staff is essential.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Phishing, vishing, smishing",
+   "layout": "grid",
+   "heading": "Same trick, different channels",
+   "tiles": [
+    {
+     "icon": "phish",
+     "label": "Phishing: email",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "icon": "phone",
+     "label": "Vishing: voice call",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "phone",
+     "label": "Smishing: text message",
+     "kind": "bad",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Phishing comes by email. A fake email from your bank, with a link to a site that steals your password.",
+    "Vishing, or voice phishing, is a phone call. Someone pretends to be IT support, and asks for your login.",
+    {
+     "cap": "And smishing is by text. Like: 'Your parcel's been redirected, pay the unpaid fee here.'",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Spot the tells",
+   "layout": "list",
+   "heading": "Spot the tells",
+   "head": "Warning signs of a scam",
+   "items": [
+    {
+     "text": "Urgency or threats: 'a £250 fine', 'arrest warrant'",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Not personalised: 'Hi there'",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "Look-alike links: gov.uk-repay.com",
+     "icon": "warn",
+     "at": 3
+    },
+    {
+     "text": "Unexpected good news: a surprise tax rebate",
+     "icon": "warn",
+     "at": 4
+    },
+    {
+     "text": "Asks you to pay or update your details",
+     "icon": "warn",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "Scams are getting smarter, but they still leave clues.",
+    "A sense of urgency, or a threat, like a fine, or even an arrest warrant!",
+    "Messages that aren't personalised, like 'Hi there'.",
+    "Look-alike links that aren't the real website.",
+    "Unexpected good news, like a tax rebate you weren't expecting.",
+    {
+     "cap": "And any request to pay, or update your billing details. Stop, and check!",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Spear phishing & whaling",
+   "layout": "flow",
+   "heading": "Who's being targeted?",
+   "steps": [
+    {
+     "head": "Phishing",
+     "sub": "mass emails to lots of people: 'Hi there'",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Spear phishing",
+     "sub": "one chosen target, personalised: 'Jack, please confirm…'",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "Whaling",
+     "sub": "powerful people like a CEO: 'Dear Grace, as CEO…'",
+     "kind": "bad",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Phishing is sent to lots of people at once.",
+    "Spear phishing targets one carefully chosen person, using their name and personal details.",
+    {
+     "cap": "And whaling is spear phishing aimed at big fish: powerful people like a company's CEO.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Pretexting",
+   "layout": "stage",
+   "heading": "Pretexting: a made-up story",
+   "items": [
+    {
+     "icon": "hacker",
+     "x": 480,
+     "y": 560,
+     "id": "h",
+     "at": 0
+    },
+    {
+     "chip": "Character: 'I'm from your bank'",
+     "kind": "bad",
+     "x": 560,
+     "y": 300,
+     "at": 1
+    },
+    {
+     "chip": "Situation: 'your account's been hacked!'",
+     "kind": "bad",
+     "x": 640,
+     "y": 380,
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "icon": "worried",
+     "x": 1100,
+     "y": 560,
+     "id": "v",
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "link": [
+      "h",
+      "v"
+     ],
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "chip": "Verify: call back on the number on your card",
+     "kind": "good",
+     "x": 805,
+     "y": 160,
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Pretexting means inventing a fake situation to get information.",
+    "It has two parts: a character, like 'I'm from your bank', and a situation, like 'your account's been hacked!'",
+    {
+     "cap": "Then they pose as the trusted person who can sort it out.",
+     "ram": "worried"
+    },
+    {
+     "cap": "Protect yourself: ask for a number to call back, and check it against your bank card or statement.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "DNS spoofing",
+   "layout": "stage",
+   "heading": "DNS spoofing: the wrong address",
+   "items": [
+    {
+     "icon": "laptop",
+     "x": 460,
+     "y": 470,
+     "id": "u",
+     "label": "you type bank.com",
+     "at": 0
+    },
+    {
+     "icon": "server",
+     "x": 800,
+     "y": 470,
+     "id": "dns",
+     "label": "DNS: name → IP address",
+     "at": 0,
+     "d": 1
+    },
+    {
+     "link": [
+      "u",
+      "dns"
+     ],
+     "at": 1
+    },
+    {
+     "icon": "hacker",
+     "x": 800,
+     "y": 250,
+     "s": 0.7,
+     "at": 2
+    },
+    {
+     "icon": "unlocked",
+     "x": 1130,
+     "y": 400,
+     "id": "fake",
+     "label": "fake look-alike site",
+     "labelColor": "#ff5a5c",
+     "at": 3
+    },
+    {
+     "link": [
+      "dns",
+      "fake"
+     ],
+     "kind": "bad",
+     "packet": "password",
+     "at": 3
+    },
+    {
+     "chip": "Red flag: 'Not secure', no certificate",
+     "kind": "bad",
+     "x": 805,
+     "y": 640,
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Now, DNS. It's like the internet's phone book: it turns names like google dot com into IP addresses.",
+    "Your device asks the DNS server for the address, then goes there.",
+    {
+     "cap": "In DNS spoofing, a hacker plants a fake entry.",
+     "ram": "worried"
+    },
+    "So when you ask for the real site, you're sent to a look-alike that steals your passwords and card details.",
+    {
+     "cap": "The big red flag: the fake site usually has no security certificate, so your browser warns you it's not secure. Don't ignore it!",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name the attack AND the tell in the scenario",
+   "sub": "e.g. 'urgent threat of a fine in a text = smishing'; then say how to verify it",
+   "lines": [
+    "Top tip for the exam. Name the type of attack, point out the tell in the scenario, and say how to check it's real.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "A text says your parcel is waiting and asks you to pay a fee through a link. What is this?",
+   "o": [
+    "Vishing",
+    "Smishing",
+    "Whaling"
+   ],
+   "a": 1,
+   "e": "Phishing by text message (SMS) is smishing."
+  },
+  {
+   "after": "c4",
+   "q": "A scam email is personalised and sent only to the company's CEO. What is it called?",
+   "o": [
+    "Whaling",
+    "Phishing",
+    "DNS spoofing"
+   ],
+   "a": 0,
+   "e": "Whaling is spear phishing aimed at high-powered people such as a CEO."
+  }
+ ]
+}

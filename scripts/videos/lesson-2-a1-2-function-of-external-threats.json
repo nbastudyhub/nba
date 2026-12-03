@@ -1,0 +1,447 @@
+{
+ "title": "Lesson 2 - Function of External Threats",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 2 · EXTERNAL THREATS: MALWARE",
+   "big": "How does malware threaten systems, data and users?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today we're meeting the nasty stuff: malware.",
+    "Don't worry, I've had my antivirus jabs.",
+    "Big question: how does malware threaten systems, data and users?"
+   ]
+  },
+  {
+   "title": "What is malware?",
+   "layout": "term",
+   "term": "Malware",
+   "kind": "bad",
+   "icon": "bug",
+   "iconAt": 1,
+   "def": "Malicious software designed to harm, disrupt, steal data or gain unauthorised access to a system.",
+   "example": "WannaCry (2017) encrypted 200,000+ computers and hit the NHS",
+   "exampleAt": 3,
+   "lines": [
+    "Malware is short for malicious software.",
+    "It's built to harm, disrupt, steal data, or get unauthorised access to a system.",
+    {
+     "cap": "It can steal passwords, encrypt or delete files, and spy on what you do.",
+     "ram": "worried"
+    },
+    "In 2017, WannaCry ransomware infected over two hundred thousand computers, and badly hit the NHS.",
+    {
+     "cap": "For every threat, learn four things: what it is, how it works, how to prevent it, and how to detect it.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Viruses",
+   "layout": "list",
+   "heading": "Viruses: spread and damage files",
+   "head": "Types of virus",
+   "items": [
+    {
+     "text": "Boot sector: hides in the master boot record, loads at start-up",
+     "icon": "bug",
+     "at": 1
+    },
+    {
+     "text": "Macro: hidden in a document, runs when it's opened",
+     "icon": "bug",
+     "at": 2
+    },
+    {
+     "text": "Web scripting: injects code into web pages via bad ads",
+     "icon": "bug",
+     "at": 3
+    },
+    {
+     "text": "Resident: infects applications as you open them",
+     "icon": "bug",
+     "at": 4
+    },
+    {
+     "text": "Polymorphic: keeps changing its code to dodge antivirus",
+     "icon": "warn",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "First, viruses. A virus spreads between computers, and damages data and software.",
+    "A boot sector virus hides in the master boot record, so it loads every time the computer starts.",
+    "A macro virus hides in a document, and runs when you open it.",
+    "A web scripting virus attacks your browser through infected adverts and pop-ups.",
+    "A resident virus infects applications as you open them.",
+    {
+     "cap": "And a polymorphic virus keeps changing its code, so signature-based antivirus can't recognise it.",
+     "ram": "worried"
+    },
+    {
+     "cap": "Antivirus can detect, quarantine and delete most viruses.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Worms",
+   "layout": "stage",
+   "heading": "Worms copy THEMSELVES",
+   "items": [
+    {
+     "icon": "laptop",
+     "x": 470,
+     "y": 520,
+     "id": "a",
+     "at": 0
+    },
+    {
+     "icon": "bug",
+     "x": 470,
+     "y": 380,
+     "s": 0.6,
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "icon": "laptop",
+     "x": 800,
+     "y": 380,
+     "id": "b",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "x": 1110,
+     "y": 520,
+     "id": "c",
+     "at": 1,
+     "d": 0.6
+    },
+    {
+     "icon": "laptop",
+     "x": 800,
+     "y": 640,
+     "id": "d",
+     "at": 1,
+     "d": 1.2
+    },
+    {
+     "link": [
+      "a",
+      "b"
+     ],
+     "kind": "bad",
+     "packet": "worm",
+     "at": 1
+    },
+    {
+     "link": [
+      "b",
+      "c"
+     ],
+     "kind": "bad",
+     "packet": "worm",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "link": [
+      "a",
+      "d"
+     ],
+     "kind": "bad",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "chip": "No file needed: it spreads by itself",
+     "kind": "bad",
+     "x": 805,
+     "y": 150,
+     "at": 2
+    },
+    {
+     "text": "Infestation · Infection · Parasitism",
+     "x": 805,
+     "y": 230,
+     "size": 26,
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Next, worms. A worm is self-replicating malware.",
+    "It jumps from device to device by itself, through email attachments, links, or across the local network.",
+    {
+     "cap": "Unlike a virus, it doesn't need to infect another file to spread.",
+     "ram": "point"
+    },
+    "It can fill storage until a device crashes, open the door to more malware, or steal data through backdoors.",
+    {
+     "cap": "WannaCry used a worm to spread ransomware across the NHS.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Trojans, rootkits & hijackers",
+   "layout": "compare",
+   "heading": "Sneaky disguises",
+   "left": {
+    "title": "Threat",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Prevent / detect",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Trojan: pretends to be a useful game or app",
+     "r": "Only download from official, trusted sources",
+     "at": 0
+    },
+    {
+     "l": "Rootkit: gives attackers root-level control",
+     "r": "Scan regularly, keep apps updated",
+     "at": 2
+    },
+    {
+     "l": "Browser hijacker: changes homepage and search engine",
+     "r": "Use trusted software and antivirus",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "A Trojan pretends to be something it isn't, like a free game or a bootleg film.",
+    {
+     "cap": "So only download from official, trusted sources.",
+     "ram": "point"
+    },
+    "A rootkit gives attackers root-level, or maximum, privileges. It can even switch off your antivirus!",
+    {
+     "cap": "Watch for slow apps, crashes, or antivirus that stops working.",
+     "ram": "worried"
+    },
+    {
+     "cap": "A browser hijacker changes your homepage and search engine, and sends you to malicious sites.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Spyware & adware",
+   "layout": "grid",
+   "heading": "Spyware watches · Adware pesters",
+   "tiles": [
+    {
+     "icon": "eye",
+     "label": "Keylogger",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "System monitor",
+     "at": 2
+    },
+    {
+     "icon": "phone",
+     "label": "Stalkerware",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Tracking cookies",
+     "at": 4
+    },
+    {
+     "icon": "news",
+     "label": "Adware pop-ups",
+     "kind": "gold",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "Spyware secretly watches what you do, without your consent.",
+    "A keylogger records every key you press, so it can steal passwords and PINs.",
+    "A system monitor records websites, emails and screenshots.",
+    "Stalkerware tracks a phone's location, calls and messages.",
+    "Tracking cookies record the pages you visit, but you can decline them.",
+    {
+     "cap": "And adware bombards you with pop-ups to make money, sometimes bundling more unwanted programs.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Ransomware",
+   "layout": "grid",
+   "heading": "Ransomware: pay up or else",
+   "head": "Four types",
+   "tiles": [
+    {
+     "icon": "padlock",
+     "label": "Encryptor",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "Locker",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "warn",
+     "label": "Scareware",
+     "kind": "gold",
+     "at": 3
+    },
+    {
+     "icon": "news",
+     "label": "Leakware",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Ransomware locks or encrypts your files until a ransom is paid.",
+    {
+     "cap": "An encryptor scrambles your files, and demands payment, often in Bitcoin, for the key.",
+     "ram": "worried"
+    },
+    "A locker locks the whole computer, often with a countdown clock.",
+    "Scareware uses fake virus warnings to push you into buying fake fixes.",
+    "And leakware threatens to publish your data too. That's double extortion!",
+    {
+     "cap": "The best defence: offline backups, updates, antivirus and staff training.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Bots and botnets",
+   "layout": "stage",
+   "heading": "Botnet = an army of infected computers",
+   "items": [
+    {
+     "icon": "hacker",
+     "x": 500,
+     "y": 450,
+     "id": "h",
+     "label": "controller",
+     "labelColor": "#ff5a5c",
+     "at": 0
+    },
+    {
+     "icon": "bot",
+     "x": 800,
+     "y": 250,
+     "id": "b1",
+     "at": 1
+    },
+    {
+     "icon": "bot",
+     "x": 960,
+     "y": 380,
+     "id": "b2",
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "icon": "bot",
+     "x": 800,
+     "y": 520,
+     "id": "b3",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "icon": "server",
+     "x": 1150,
+     "y": 470,
+     "id": "t",
+     "label": "target",
+     "at": 2
+    },
+    {
+     "link": [
+      "h",
+      "b1"
+     ],
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "link": [
+      "h",
+      "b3"
+     ],
+     "kind": "bad",
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "link": [
+      "b2",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "junk",
+     "at": 2,
+     "d": 0.5
+    }
+   ],
+   "lines": [
+    "A bot is a program that does tasks automatically. Malicious bots send spam, or steal data.",
+    "A botnet is a huge network of infected computers, secretly controlled by a hacker.",
+    {
+     "cap": "Together, they can attack on a massive scale.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "For each malware: what it is, how it works, how to prevent it and detect it",
+   "sub": "e.g. worm: copies itself across the network → patch systems, use antivirus",
+   "lines": [
+    "Top tip for the exam. For every type of malware, know what it is, how it works, how to prevent it, and how to detect it.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "What makes a worm different from a virus?",
+   "o": [
+    "It only affects phones",
+    "It spreads by itself without infecting another file",
+    "It always asks for a ransom"
+   ],
+   "a": 1,
+   "e": "A worm self-replicates across devices and networks; a virus needs to infect a file."
+  },
+  {
+   "after": "c6",
+   "q": "Ransomware encrypts your files AND threatens to publish them. What is this called?",
+   "o": [
+    "Double extortion",
+    "Scareware",
+    "A boot sector virus"
+   ],
+   "a": 0,
+   "e": "Leakware (doxware) uses double extortion: pay to decrypt, and pay to stop the leak."
+  }
+ ]
+}

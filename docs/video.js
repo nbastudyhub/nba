@@ -324,7 +324,7 @@
       items.forEach((it, i) => {
         const yy = y + heights[i] / 2;
         const ic = it.icon || 'dot';
-        const mark = ic === 'tick' ? K.tick(18) : ic === 'cross' ? K.cross(18) : ic === 'warn' ? K.warn(18) : ic === 'num' ? `<circle r="18" fill="#123c60" stroke="${STONE}" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" fill="${PAPER}">${i + 1}</text>` : `<circle r="9" fill="${STONE}"/>`;
+        const mark = ic === 'tick' ? K.tick(18) : ic === 'cross' ? K.cross(18) : ic === 'warn' ? K.warn(18) : ic === 'num' ? `<circle r="18" fill="#123c60" stroke="${STONE}" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" fill="${PAPER}">${i + 1}</text>` : ICONS[ic] ? `<g transform="scale(.32) translate(0 ${-ICONS[ic].cy})">${ICONS[ic].m}</g>` : `<circle r="9" fill="${STONE}"/>`;
         const el = v.put(g, `<g transform="translate(-390 0)">${mark}</g><g transform="translate(-355 0)">${lines(rows[i], 25, PAPER, 700, 1.28, 'start')}</g>`, cx, yy);
         v.show(el, c.T(it), 14);
         y += heights[i];
@@ -355,7 +355,7 @@
       const w = wrap(sp.def, 46), h = 60 + w.length * 40;
       const y = (sp.heading ? 230 : 190) + h / 2;
       v.show(v.put(g, K.card(880, h, '') + lines(w, 29), 805, y), c.T({ at: sp.defAt != null ? sp.defAt : (sp.at || 0), d: 1 }));
-      if (sp.icon) v.pop(v.put(g, icon(sp.icon).m, 805, y + h / 2 + 110, 0.9), c.T({ at: sp.iconAt != null ? sp.iconAt : 0, d: 1.5 }));
+      if (sp.icon) v.pop(v.put(g, icon(sp.icon).m, 805, y + h / 2 + 100 - icon(sp.icon).cy * 0.8, 0.8), c.T({ at: sp.iconAt != null ? sp.iconAt : 0, d: 1.5 }));
       if (sp.example) {
         const e = wrap('e.g. ' + sp.example, 56);
         v.show(v.put(g, lines(e, 23, '#a3bbd0', 600), 805, y + h / 2 + (sp.icon ? 220 : 50) + e.length * 14), c.T({ at: sp.exampleAt != null ? sp.exampleAt : c.L.length - 1 }), 10);
@@ -372,11 +372,11 @@
       tiles.forEach((tile, i) => {
         const x = left + (i % cols) * (tw + gx) + tw / 2, y = top + Math.floor(i / cols) * (th + gy) + th / 2;
         const ic = icon(tile.icon);
-        const lab = wrap(tile.label, cols === 2 ? 24 : 18).slice(0, 2);
+        const lab = wrap(tile.label, cols === 2 ? 26 : 20).slice(0, 3);
         const col = tile.kind === 'bad' ? RED : tile.kind === 'good' ? GOOD : tile.kind === 'gold' ? GOLD : STONE;
         const el = v.put(g, `<rect x="${-tw / 2}" y="${-th / 2}" width="${tw}" height="${th}" rx="18" fill="#0f3557" stroke="${col}" stroke-width="3"/>`
-          + `<g transform="translate(0 ${-th / 2 + (th - 60) / 2 - ic.cy * 0.62}) scale(.62)">${ic.m}</g>`
-          + `<g transform="translate(0 ${th / 2 - 34 - (lab.length - 1) * 10})">${lines(lab, 21, PAPER, 800, 1.2)}</g>`, x, y);
+          + `<g transform="translate(0 ${-th / 2 + (th - 40 - lab.length * 22) / 2 - ic.cy * 0.58}) scale(.58)">${ic.m}</g>`
+          + `<g transform="translate(0 ${th / 2 - 22 - lab.length * 12})">${lines(lab, 20, PAPER, 800, 1.2)}</g>`, x, y);
         v.pop(el, c.T(tile));
       });
     }

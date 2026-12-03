@@ -1,0 +1,320 @@
+{
+ "title": "Lesson 6 - Physical Security",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 6 · PHYSICAL SECURITY",
+   "big": "How can physical security prevent unauthorised access?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today, we're guarding the actual building. No hoodie hackers allowed.",
+    "Big question: how can physical security prevent unauthorised access?"
+   ]
+  },
+  {
+   "title": "What is physical security?",
+   "layout": "stage",
+   "heading": "Physical security: hands off the hardware",
+   "items": [
+    {
+     "icon": "door",
+     "x": 560,
+     "y": 610,
+     "label": "locked server room",
+     "at": 1
+    },
+    {
+     "icon": "server",
+     "x": 560,
+     "y": 400,
+     "s": 0.6,
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "icon": "keycard",
+     "x": 820,
+     "y": 330,
+     "at": 2
+    },
+    {
+     "icon": "camera",
+     "x": 1100,
+     "y": 250,
+     "at": 2,
+     "d": 0.6
+    },
+    {
+     "icon": "fingerprint",
+     "x": 1060,
+     "y": 500,
+     "at": 2,
+     "d": 1.2
+    },
+    {
+     "chip": "Laptop left in a café = data stolen",
+     "kind": "bad",
+     "x": 805,
+     "y": 160,
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Physical security protects systems, devices, and data from unauthorised physical access, damage, or theft.",
+    "A simple method: keep the device in a locked room.",
+    "Use key cards, CCTV, security staff, and even fingerprint or face scanners.",
+    {
+     "cap": "Because if someone gets their hands on a device, like a laptop left in a café, they can get at the data.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Getting into secure areas",
+   "layout": "grid",
+   "heading": "Four ways attackers get in",
+   "tiles": [
+    {
+     "icon": "door",
+     "label": "Tailgating",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "bomb",
+     "label": "Forced entry",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "mask",
+     "label": "Impersonation",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "coin",
+     "label": "Coercion",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "There are four ways to get into a secure area.",
+    "Tailgating: following an authorised person through the door.",
+    "Forced entry: breaking the door, the lock, or even the wall.",
+    "Impersonation: pretending to be a member of staff, or a visitor.",
+    {
+     "cap": "And coercion: pressuring someone to let you in, with bribery or blackmail.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "The doughnut case study",
+   "layout": "stage",
+   "heading": "Case study: the doughnut delivery driver",
+   "items": [
+    {
+     "icon": "person",
+     "x": 520,
+     "y": 600,
+     "label": "'delivery driver'",
+     "at": 0
+    },
+    {
+     "icon": "file",
+     "x": 520,
+     "y": 360,
+     "s": 0.7,
+     "label": "CV in the box",
+     "at": 1
+    },
+    {
+     "icon": "building",
+     "x": 1030,
+     "y": 610,
+     "label": "tech company",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "chip": "Nobody checked his ID",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2
+    }
+   ],
+   "lines": [
+    "In 2016, a man got into some of Silicon Valley's biggest tech companies, dressed as a doughnut delivery driver.",
+    "He'd put his CV inside the doughnut boxes, hoping for a job interview!",
+    {
+     "cap": "The companies were shocked how easy it was. Impersonation works when nobody checks ID.",
+     "ram": "worried look"
+    }
+   ]
+  },
+  {
+   "title": "Stopping tailgating",
+   "layout": "list",
+   "heading": "Stopping tailgating",
+   "head": "How to stop it",
+   "items": [
+    {
+     "text": "Train staff not to hold doors open, and to challenge strangers",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Turnstiles: only one person through at a time",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Mantraps: two doors, check at both, one person inside",
+     "icon": "tick",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "To stop tailgating, first train staff not to hold the door for anyone, and to challenge people they don't know.",
+    "Turnstiles only let one person through at a time.",
+    {
+     "cap": "And a mantrap is a small space with two doors. You're checked at both, and only one person fits inside. Tailgating: impossible!",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Guarding against impersonation",
+   "layout": "grid",
+   "heading": "Guarding against impersonation",
+   "tiles": [
+    {
+     "icon": "keycard",
+     "label": "Check photo ID",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "person",
+     "label": "Sign in & escort visitors",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "fingerprint",
+     "label": "Access control",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "camera",
+     "label": "CCTV & monitoring",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "staff",
+     "label": "Train staff to challenge",
+     "kind": "good",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "To stop impersonators, check official photo ID, and compare it with the person in front of you.",
+    "Visitors sign in, wear a temporary badge, and are escorted at all times.",
+    "Use access control, like key cards or fingerprints, unique to each person.",
+    "Put CCTV on entrances, and watch it.",
+    {
+     "cap": "And train staff to challenge anyone they don't know. They could be trying to steal data or devices.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Getting at devices",
+   "layout": "grid",
+   "heading": "Device risks",
+   "tiles": [
+    {
+     "icon": "laptop",
+     "label": "Unattended devices",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "icon": "eye",
+     "label": "Shoulder surfing",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "keycard",
+     "label": "Lost cards & fobs",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "phone",
+     "label": "Lost phones",
+     "kind": "bad",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Devices are at risk too. Never leave them unattended, especially in public.",
+    "Shoulder surfing is reading someone's screen, or PIN, over their shoulder. ATMs are a favourite!",
+    "Small items, like access cards and fobs, are easily lost, or stolen.",
+    {
+     "cap": "And losing a phone is worse if it's used for multi-factor authentication.",
+     "ram": "worried"
+    },
+    {
+     "cap": "So lock screens, use privacy screens, encrypt devices, and report losses straight away.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Match each measure to the method it stops",
+   "sub": "e.g. a mantrap stops tailgating; photo ID checks stop impersonation",
+   "lines": [
+    "Top tip for the exam. Match each security measure to the method it stops, like a mantrap for tailgating.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "Someone follows a member of staff through a secure door before it closes. What is this?",
+   "o": [
+    "Coercion",
+    "Tailgating",
+    "Forced entry"
+   ],
+   "a": 1,
+   "e": "Following an authorised person in is tailgating."
+  },
+  {
+   "after": "c6",
+   "q": "Which measure makes tailgating impossible?",
+   "o": [
+    "A mantrap",
+    "A privacy screen",
+    "A tracking cookie"
+   ],
+   "a": 0,
+   "e": "A mantrap has two doors and checks at both, with room for only one person."
+  }
+ ]
+}

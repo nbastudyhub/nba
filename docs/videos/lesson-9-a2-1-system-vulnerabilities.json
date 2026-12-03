@@ -1,0 +1,562 @@
+{
+ "title": "Lesson 9 - System Vulnerabilities",
+ "audio": "videos/lesson-9-a2-1-system-vulnerabilities.mp3?v=b5b91851",
+ "duration": 177.84,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.57,
+   "title": "What is a vulnerability?"
+  },
+  {
+   "t": 28.29,
+   "title": "Ports and firewalls"
+  },
+  {
+   "t": 58.05,
+   "title": "Unpatched software & USB drives"
+  },
+  {
+   "t": 76.56,
+   "title": "Poor access controls"
+  },
+  {
+   "t": 102.67,
+   "title": "Organisational vulnerabilities"
+  },
+  {
+   "t": 121.23,
+   "title": "Policies that help"
+  },
+  {
+   "t": 144.97,
+   "title": "Exam method"
+  },
+  {
+   "t": 166.12,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.67,
+   "cap": "Today we're hunting for weak spots. Not mine. I'm perfect."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.02,
+   "t1": 11.67,
+   "cap": "Big question: how can cyber vulnerabilities put an organisation at risk?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.57,
+   "t1": 17.39,
+   "cap": "A vulnerability is a weakness in a system that criminals can exploit to get unauthorised access."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.74,
+   "t1": 22.44,
+   "cap": "One unpatched device can be the weak link an attacker uses to get in, spread malware, or steal data.",
+   "ram": "worried"
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.79,
+   "t1": 27.39,
+   "cap": "Some vulnerabilities are in the network. Others are in people, policies, and processes.",
+   "ram": "happy"
+  },
+  {
+   "id": "c2l0",
+   "t0": 28.29,
+   "t1": 37.3,
+   "cap": "A port is like a door into a computer. Each network service uses its own port number, like 80 for web traffic, or 443 for secure web traffic."
+  },
+  {
+   "id": "c2l1",
+   "t0": 37.65,
+   "t1": 40.89,
+   "cap": "A firewall controls the traffic going in and out through those ports."
+  },
+  {
+   "id": "c2l2",
+   "t0": 41.24,
+   "t1": 45.62,
+   "cap": "Attackers scan an IP address to find open ports, and the services running behind them.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l3",
+   "t0": 45.97,
+   "t1": 51.96,
+   "cap": "Port 80 is usually open, so they can hide malicious traffic in it. Ports can also be targeted in DoS attacks."
+  },
+  {
+   "id": "c2l4",
+   "t0": 52.31,
+   "t1": 55.69,
+   "cap": "So close any ports you don't need, and configure the firewall properly.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c2l5",
+   "t0": 56.04,
+   "t1": 57.15,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 58.05,
+   "t1": 64.28,
+   "cap": "Unpatched software has a known weakness that hasn't been fixed. USB drives can be lost, stolen, or misused."
+  },
+  {
+   "id": "c3l1",
+   "t0": 64.63,
+   "t1": 69.66,
+   "cap": "An unpatched device lets attackers in. A USB drive can leak data, or bring malware in.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l2",
+   "t0": 70.01,
+   "t1": 75.66,
+   "cap": "The fixes: install patches promptly. And control who can use USB drives, and encrypt them.",
+   "ram": "happy"
+  },
+  {
+   "id": "c4l0",
+   "t0": 76.56,
+   "t1": 82.07,
+   "cap": "Access control decides who can get to systems and data, and what they can do: read, write, execute, or modify."
+  },
+  {
+   "id": "c4l1",
+   "t0": 82.42,
+   "t1": 85.3,
+   "cap": "Broken access control means a user can see files they shouldn't."
+  },
+  {
+   "id": "c4l2",
+   "t0": 85.65,
+   "t1": 88.64,
+   "cap": "Weak passwords are easy to guess, like password one two three."
+  },
+  {
+   "id": "c4l3",
+   "t0": 88.99,
+   "t1": 92.77,
+   "cap": "Privilege escalation is when a normal user gets admin rights without permission.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l4",
+   "t0": 93.12,
+   "t1": 98.81,
+   "cap": "And IDOR: change one number in a web address, and you're looking at someone else's profile!",
+   "ram": "look"
+  },
+  {
+   "id": "c4l5",
+   "t0": 99.16,
+   "t1": 101.77,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 102.67,
+   "t1": 105.36,
+   "cap": "Some vulnerabilities are inside the organisation itself."
+  },
+  {
+   "id": "c5l1",
+   "t0": 105.71,
+   "t1": 108.92,
+   "cap": "People: without training, they click phishing links and share secrets."
+  },
+  {
+   "id": "c5l2",
+   "t0": 109.27,
+   "t1": 112.93,
+   "cap": "Policies: unclear rules on passwords, or reporting problems."
+  },
+  {
+   "id": "c5l3",
+   "t0": 113.28,
+   "t1": 120.33,
+   "cap": "And process: no incident response plan, so the damage gets worse. Human error is one of the biggest causes of breaches.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l0",
+   "t0": 121.23,
+   "t1": 127.66,
+   "cap": "Policies fix a lot of this. A password policy sets rules for strong passwords, and a password manager helps."
+  },
+  {
+   "id": "c6l1",
+   "t0": 128.01,
+   "t1": 133.51,
+   "cap": "A patch management policy keeps software up to date. An access control policy limits who sees what."
+  },
+  {
+   "id": "c6l2",
+   "t0": 133.86,
+   "t1": 139.66,
+   "cap": "An incident response plan, tested in advance, means people know what to do. And training reduces human error."
+  },
+  {
+   "id": "c6l3",
+   "t0": 140.01,
+   "t1": 144.07,
+   "cap": "There's even a BYOD policy for when staff bring their own devices.",
+   "ram": "hop"
+  },
+  {
+   "id": "c7l0",
+   "t0": 144.97,
+   "t1": 149.79,
+   "cap": "Here's how to get top marks. Link four steps. Take a school canteen's till system."
+  },
+  {
+   "id": "c7l1",
+   "t0": 150.14,
+   "t1": 153.81,
+   "cap": "Cause: what's the weakness? The till runs old, unpatched software."
+  },
+  {
+   "id": "c7l2",
+   "t0": 154.16,
+   "t1": 158.03,
+   "cap": "Risk: how could it be exploited? An attacker uses the known weakness to get in."
+  },
+  {
+   "id": "c7l3",
+   "t0": 158.38,
+   "t1": 161.18,
+   "cap": "Impact: card data could be stolen, or the tills shut down."
+  },
+  {
+   "id": "c7l4",
+   "t0": 161.53,
+   "t1": 165.22,
+   "cap": "Response: a patch management policy, so updates are installed promptly.",
+   "ram": "point"
+  },
+  {
+   "id": "c8l0",
+   "t0": 166.12,
+   "t1": 171.96,
+   "cap": "Top tip for the exam. Cause, risk, impact, response. Link all four, using the details in the scenario."
+  },
+  {
+   "id": "c8l1",
+   "t0": 172.31,
+   "t1": 176.29,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 57.3,
+   "q": "Why do attackers scan an IP address for open ports?",
+   "o": [
+    "To speed up the network",
+    "To find which services are running, and a way in",
+    "To install updates"
+   ],
+   "a": 1,
+   "e": "Open ports reveal services and protocols that can be exploited."
+  },
+  {
+   "at": 101.92,
+   "q": "A normal student account gains administrator rights without permission. What is this?",
+   "o": [
+    "IDOR",
+    "Privilege escalation",
+    "A weak password"
+   ],
+   "a": 1,
+   "e": "Getting higher-level access without permission is privilege escalation."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "00000000000000699999620000000000000233339984311147851345433344442264222203530110000000000001319999499415652487305225300330055100012100000000000000169973467641000000000000099601984105651000000000000000079111841112221168301312279993141143333102332011110000423104401367841232122122200012112200000000000000000000000000063199967760465401133113114410144121132111222033220010011666967611055411100257740012118416758864003577510022000123001100000000000049799811351010021077632002423123254200134430111011410032342122211026324442210693124679656753312313203643202431010100000000000003499849835782375841232444567778300165520010000000000000993499356544106920472003976432763200003200553111312121110000000000000000000000000010006970012117960230299996377221320143012411111000000000000002740313569300265002328945343551231121213664100049940146655243200145400000352113002348740000329610031000340005634642554115883110136610122220147645994001224100130000000000000032009998866510002100554202201660010003743233200112552000055405320000121210000000000000000010459200322200332234444100032210000431101002543213310031001110001000001221213442110110014333322223321101000000000000000799901189802245311353234313641002221000132321024204423541155462323103640010232200000000000000099923403699622413122566144015323305612230216510001100000000000013388311497511000243000764201102008960267633200011001100532523103986544410173001110000000000013999531670117600022861000000000000000000000000000045105720334364000276511222545765443200121121159933311431002200011000000000000000039999896121000005986101798852201353364661200120999664401445622246541111000000000000345540144112011099722034001201164023111100000000000000235685562110057550017753001444520001865301132111310274445896453321110000000000000420199013268624200024332199950164003387341000197300132000000000000000573157312863133002333553125656512102542013775874110012222128700011111000000000000000000000000017820024421113221784012436887311000121240011332220132211012056530224200001233102420231255531035561017840001100100023100003334422100233200000000000059921156610223210132125433455433113345320113233640008977741343122102100000000000046200027423015512222134331251199512102583001284220253005864121652000643100000000000059246941363230444442112220001035445676643223463230385001003521443366630210345664001222121110000000000049951067775100000034323775313332332100000002355410375556554236313554795065016995112100000024454431003422220244976554147633341001487310273221000000000000000780378742000000195002599720000000000000027763998616421898420000000000000000000000000011653698553099991113224322226995032157336899416642213511226762000000000000001993037542000003165113476555531510299001293335555552122543459953324101230012100000000000059876223752300014521025443368762254300164111443022000000004466200069921332000650143211010000000000006850019983222311210000003689864122222310331133200997620003444421435625400787776201102630020132110122100000000000000007999977887643311665403306917563023553132320035310212101100000000000000000000000000199863268210193011333521100111011000000000000000013026722104300007531121324610010245431100241154431014522003211310000000230117512200330454443025210342100121100000000000030039402157553112100264212300141034436300025331121001003321000000000000000006598201325330012114650009762113235444200100002215531023100000000000000457653331232235204842100064402394210222222016432131454343100038201555555533200010354200000000000000366312699755432300387221211000465421135543100000000000089323666244201643331376432003653221000544000595413232100236542330665000076443553365533024321102111000000000000000000000000008942983142950226202321000221000000000000000298401179734167400003300000000000001399025980599612633177530176358476402211000000000003699943165220548850011102100000000000000523589996359976325776422004421130122456510004432100000000000079331436503135104520410365302420000000000000015782228301334532231034556554651002100103400111100000000000059914410000179991006955012200412222199977651134221359523369303632210000000000004432059843121000010024101146653102100004331112210112321000463210100121112136420047420001100000000000000000000000000219500129800022886114432210000000021999530423114553011001022340054210111000000000000000499703798411576633674354440178111467532444243255765544200000000000038995299855310551203101431121000000000000004997669999642100566423434554532442000000155323210354410000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 9 · SYSTEM VULNERABILITIES",
+   "big": "How can cyber vulnerabilities put an organisation at risk?"
+  },
+  {
+   "title": "What is a vulnerability?",
+   "layout": "term",
+   "term": "Vulnerability",
+   "kind": "bad",
+   "icon": "unlocked",
+   "iconAt": 1,
+   "def": "A weakness in a system that cybercriminals can exploit to gain unauthorised access.",
+   "example": "one unpatched device = the weak link into the whole network",
+   "exampleAt": 1
+  },
+  {
+   "title": "Ports and firewalls",
+   "layout": "stage",
+   "heading": "Ports: doors into a computer",
+   "items": [
+    {
+     "icon": "wall",
+     "x": 800,
+     "y": 560,
+     "s": 1.2,
+     "label": "firewall",
+     "at": 1
+    },
+    {
+     "icon": "server",
+     "x": 1120,
+     "y": 600,
+     "id": "s",
+     "label": "your network",
+     "at": 0
+    },
+    {
+     "chip": "80 HTTP",
+     "kind": "acc",
+     "x": 520,
+     "y": 230,
+     "at": 0,
+     "d": 1
+    },
+    {
+     "chip": "443 HTTPS",
+     "kind": "good",
+     "x": 520,
+     "y": 300,
+     "at": 0,
+     "d": 1.3
+    },
+    {
+     "chip": "22 SSH",
+     "kind": "acc",
+     "x": 520,
+     "y": 370,
+     "at": 0,
+     "d": 1.6
+    },
+    {
+     "chip": "25 SMTP · 53 DNS",
+     "kind": "acc",
+     "x": 520,
+     "y": 440,
+     "at": 0,
+     "d": 1.9
+    },
+    {
+     "icon": "hacker",
+     "x": 470,
+     "y": 640,
+     "s": 0.8,
+     "id": "h",
+     "at": 2
+    },
+    {
+     "icon": "magnifier",
+     "x": 650,
+     "y": 380,
+     "s": 0.6,
+     "at": 2,
+     "d": 0.6
+    },
+    {
+     "chip": "Close ports you don't need",
+     "kind": "good",
+     "x": 960,
+     "y": 170,
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Unpatched software & USB drives",
+   "layout": "compare",
+   "heading": "Two classic weak spots",
+   "left": {
+    "title": "Unpatched software",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "USB drives",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "A known weakness isn't fixed",
+     "r": "Easily lost, stolen or misused",
+     "at": 0
+    },
+    {
+     "l": "Attackers use it to get in and spread",
+     "r": "Data copied, or malware brought in",
+     "at": 1
+    },
+    {
+     "l": "Fix: install patches promptly",
+     "r": "Fix: rules, encryption, remote wipe",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Poor access controls",
+   "layout": "list",
+   "heading": "Poor access controls",
+   "head": "When the rules don't work",
+   "items": [
+    {
+     "text": "Broken access control: seeing files you shouldn't",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Weak passwords: password123, or a birthday",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Privilege escalation: a normal user gets admin rights",
+     "icon": "cross",
+     "at": 3
+    },
+    {
+     "text": "IDOR: change /profile/123 to /124, see someone else",
+     "icon": "cross",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Organisational vulnerabilities",
+   "layout": "grid",
+   "heading": "Not every weakness is technical",
+   "tiles": [
+    {
+     "icon": "worried",
+     "label": "People: no training",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "file",
+     "label": "Policies: unclear rules",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Process: no incident plan",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Policies that help",
+   "layout": "grid",
+   "heading": "Security policies",
+   "tiles": [
+    {
+     "icon": "padlock",
+     "label": "Password policy",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "gear",
+     "label": "Patch management",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "keycard",
+     "label": "Access control",
+     "kind": "good",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "icon": "warn",
+     "label": "Incident response",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "staff",
+     "label": "Training",
+     "kind": "good",
+     "at": 2,
+     "d": 1.5
+    },
+    {
+     "icon": "phone",
+     "label": "BYOD",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam method",
+   "layout": "flow",
+   "heading": "The four-step chain for top marks",
+   "steps": [
+    {
+     "head": "Cause",
+     "sub": "the till runs old, unpatched software",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Risk",
+     "sub": "an attacker uses the known weakness",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Impact",
+     "sub": "card data stolen, or the tills shut down",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "head": "Response",
+     "sub": "a patch management policy",
+     "kind": "good",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Cause → Risk → Impact → Response",
+   "sub": "link all four, using the scenario's details, for the top marks"
+  }
+ ]
+}

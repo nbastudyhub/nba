@@ -1,0 +1,229 @@
+{
+ "title": "Lesson 8 - An Ever-Evolving Threat Landscape",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 8 · THE EVER-EVOLVING THREAT LANDSCAPE",
+   "big": "How do we stay ahead of cyber threats?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Cyber threats never sit still. Neither do I. Well, mostly.",
+    "Big question: how do we stay ahead of cyber threats?"
+   ]
+  },
+  {
+   "title": "The threat landscape",
+   "layout": "term",
+   "term": "The threat landscape",
+   "kind": "acc",
+   "icon": "globe",
+   "iconAt": 1,
+   "def": "The whole picture of cyber threats that exist at any one time. It keeps changing.",
+   "example": "'You've won a free gift, click here!' = phishing. Don't click, report it, delete it",
+   "exampleAt": 2,
+   "lines": [
+    "Cyber threats are attempts to damage, steal, or disrupt systems and data.",
+    "The threat landscape is the whole picture of threats out there at any one time.",
+    {
+     "cap": "Got an email saying you've won a free gift? It's probably phishing. Don't click, report it, and delete it.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Why threats keep changing",
+   "layout": "grid",
+   "heading": "Why threats keep changing",
+   "tiles": [
+    {
+     "icon": "hacker",
+     "label": "Criminals adapt",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "globe",
+     "label": "Geopolitics changes",
+     "at": 2
+    },
+    {
+     "icon": "law",
+     "label": "New laws & organisations",
+     "at": 3
+    },
+    {
+     "icon": "gear",
+     "label": "Technology changes",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "So why do threats keep changing?",
+    "Criminals adapt. From the first viruses in the nineteen seventies, to today's ransomware.",
+    "Relations between countries change who attacks whom, and why.",
+    "New laws and organisations are created to meet new threats.",
+    {
+     "cap": "And technology changes, creating brand new weaknesses. Ransomware gangs now even attack backups!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "NCSC",
+   "layout": "term",
+   "term": "NCSC (UK)",
+   "kind": "good",
+   "icon": "shield",
+   "iconAt": 1,
+   "def": "National Cyber Security Centre: launched in 2016, supported by GCHQ, the UK's central point of cyber advice.",
+   "example": "three random words for passwords · a password manager · 2-step verification",
+   "exampleAt": 3,
+   "lines": [
+    "Three organisations help us keep up. First, the NCSC: the National Cyber Security Centre.",
+    "It launched in the UK in 2016, supported by GCHQ.",
+    "It gives advice to individuals and organisations, and news on the latest threats.",
+    {
+     "cap": "Its top tips: use three random words for passwords, a password manager, and 2-step verification. And install updates!",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "NIST framework",
+   "layout": "flow",
+   "heading": "NIST (USA): the Cybersecurity Framework",
+   "head": "Five core functions",
+   "steps": [
+    {
+     "head": "Identify",
+     "sub": "know what you need to protect",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Protect",
+     "sub": "safeguards: access control, training, encryption",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "head": "Detect",
+     "sub": "spot attacks with monitoring and logs",
+     "kind": "amb",
+     "at": 4
+    },
+    {
+     "head": "Respond",
+     "sub": "contain it and limit the damage",
+     "kind": "bad",
+     "at": 5
+    },
+    {
+     "head": "Recover",
+     "sub": "restore from backups, learn lessons",
+     "kind": "good",
+     "at": 6
+    }
+   ],
+   "lines": [
+    "Next, NIST: America's National Institute of Standards and Technology, created in 1901.",
+    "Its Cybersecurity Framework is used all over the world. It has five functions.",
+    "Identify: know what you need to protect.",
+    "Protect: put safeguards in place, like access control and training.",
+    "Detect: spot attacks quickly, with monitoring and logs.",
+    "Respond: take action to contain the attack.",
+    {
+     "cap": "And recover: get back to normal, from backups, and learn from it.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "OWASP Top 10",
+   "layout": "list",
+   "heading": "OWASP: open, non-profit, since 2001",
+   "head": "Some of the OWASP Top 10 web risks",
+   "items": [
+    {
+     "text": "Broken access control: users see things they shouldn't",
+     "icon": "num",
+     "at": 1
+    },
+    {
+     "text": "Cryptographic failures: data not encrypted properly",
+     "icon": "num",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Injection, e.g. SQL injection",
+     "icon": "num",
+     "at": 2
+    },
+    {
+     "text": "Security misconfiguration: default settings left on",
+     "icon": "num",
+     "at": 3
+    },
+    {
+     "text": "Outdated components with known weaknesses",
+     "icon": "num",
+     "at": 3,
+     "d": 2
+    }
+   ],
+   "lines": [
+    "Finally, OWASP: the Open Web Application Security Project. It's a non-profit community, not linked to any government.",
+    "It publishes the OWASP Top 10, the biggest risks for web apps. Like broken access control, and poor encryption.",
+    "Injection is a big one. In SQL injection, an attacker types database commands into a website's form.",
+    {
+     "cap": "And security misconfiguration, and outdated software with known weaknesses.",
+     "ram": "point"
+    },
+    {
+     "cap": "In 2015, TalkTalk was hit by SQL injection. Around 157,000 customers' data was stolen, and it was fined £400,000.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Know which organisation does what",
+   "sub": "NCSC = UK advice · NIST = the 5-function framework · OWASP = Top 10 web risks",
+   "lines": [
+    "Top tip for the exam. Know who does what. NCSC gives UK advice. NIST has the five-function framework. OWASP has the Top 10 web risks.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "Which organisation is the UK's central point of cyber security advice, supported by GCHQ?",
+   "o": [
+    "OWASP",
+    "NCSC",
+    "NIST"
+   ],
+   "a": 1,
+   "e": "The NCSC (National Cyber Security Centre) launched in 2016 with GCHQ's support."
+  },
+  {
+   "after": "c4",
+   "q": "Which NIST function means getting systems back to normal after an attack?",
+   "o": [
+    "Detect",
+    "Protect",
+    "Recover"
+   ],
+   "a": 2,
+   "e": "Recover: restore systems and data, e.g. from backups, and learn from the incident."
+  }
+ ]
+}

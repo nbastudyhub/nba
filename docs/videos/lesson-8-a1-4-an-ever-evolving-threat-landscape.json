@@ -1,0 +1,394 @@
+{
+ "title": "Lesson 8 - An Ever-Evolving Threat Landscape",
+ "audio": "videos/lesson-8-a1-4-an-ever-evolving-threat-landscape.mp3?v=25c24fcc",
+ "duration": 147.08,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.6,
+   "title": "The threat landscape"
+  },
+  {
+   "t": 25.66,
+   "title": "Why threats keep changing"
+  },
+  {
+   "t": 45.79,
+   "title": "NCSC"
+  },
+  {
+   "t": 70.61,
+   "title": "NIST framework"
+  },
+  {
+   "t": 99.63,
+   "title": "OWASP Top 10"
+  },
+  {
+   "t": 132.82,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.68,
+   "cap": "Cyber threats never sit still. Neither do I. Well, mostly."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.03,
+   "t1": 10.7,
+   "cap": "Big question: how do we stay ahead of cyber threats?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.6,
+   "t1": 15.52,
+   "cap": "Cyber threats are attempts to damage, steal, or disrupt systems and data."
+  },
+  {
+   "id": "c1l1",
+   "t0": 15.87,
+   "t1": 19.0,
+   "cap": "The threat landscape is the whole picture of threats out there at any one time."
+  },
+  {
+   "id": "c1l2",
+   "t0": 19.35,
+   "t1": 24.76,
+   "cap": "Got an email saying you've won a free gift? It's probably phishing. Don't click, report it, and delete it.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 25.66,
+   "t1": 27.15,
+   "cap": "So why do threats keep changing?"
+  },
+  {
+   "id": "c2l1",
+   "t0": 27.5,
+   "t1": 32.19,
+   "cap": "Criminals adapt. From the first viruses in the nineteen seventies, to today's ransomware."
+  },
+  {
+   "id": "c2l2",
+   "t0": 32.54,
+   "t1": 35.45,
+   "cap": "Relations between countries change who attacks whom, and why."
+  },
+  {
+   "id": "c2l3",
+   "t0": 35.8,
+   "t1": 39.12,
+   "cap": "New laws and organisations are created to meet new threats."
+  },
+  {
+   "id": "c2l4",
+   "t0": 39.47,
+   "t1": 44.89,
+   "cap": "And technology changes, creating brand new weaknesses. Ransomware gangs now even attack backups!",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l0",
+   "t0": 45.79,
+   "t1": 51.57,
+   "cap": "Three organisations help us keep up. First, the NCSC: the National Cyber Security Centre."
+  },
+  {
+   "id": "c3l1",
+   "t0": 51.92,
+   "t1": 56.61,
+   "cap": "It launched in the UK in 2016, supported by GCHQ."
+  },
+  {
+   "id": "c3l2",
+   "t0": 56.96,
+   "t1": 60.95,
+   "cap": "It gives advice to individuals and organisations, and news on the latest threats."
+  },
+  {
+   "id": "c3l3",
+   "t0": 61.3,
+   "t1": 68.26,
+   "cap": "Its top tips: use three random words for passwords, a password manager, and 2-step verification. And install updates!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l4",
+   "t0": 68.61,
+   "t1": 69.71,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 70.61,
+   "t1": 75.15,
+   "cap": "Next, NIST: America's National Institute of Standards and Technology, created in 1901."
+  },
+  {
+   "id": "c4l1",
+   "t0": 75.5,
+   "t1": 80.36,
+   "cap": "Its Cybersecurity Framework is used all over the world. It has five functions."
+  },
+  {
+   "id": "c4l2",
+   "t0": 80.71,
+   "t1": 82.42,
+   "cap": "Identify: know what you need to protect."
+  },
+  {
+   "id": "c4l3",
+   "t0": 82.77,
+   "t1": 86.28,
+   "cap": "Protect: put safeguards in place, like access control and training."
+  },
+  {
+   "id": "c4l4",
+   "t0": 86.63,
+   "t1": 89.27,
+   "cap": "Detect: spot attacks quickly, with monitoring and logs."
+  },
+  {
+   "id": "c4l5",
+   "t0": 89.62,
+   "t1": 91.91,
+   "cap": "Respond: take action to contain the attack."
+  },
+  {
+   "id": "c4l6",
+   "t0": 92.26,
+   "t1": 95.77,
+   "cap": "And recover: get back to normal, from backups, and learn from it.",
+   "ram": "hop"
+  },
+  {
+   "id": "c4l7",
+   "t0": 96.12,
+   "t1": 98.73,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 99.63,
+   "t1": 105.69,
+   "cap": "Finally, OWASP: the Open Web Application Security Project. It's a non-profit community, not linked to any government."
+  },
+  {
+   "id": "c5l1",
+   "t0": 106.04,
+   "t1": 112.5,
+   "cap": "It publishes the OWASP Top 10, the biggest risks for web apps. Like broken access control, and poor encryption."
+  },
+  {
+   "id": "c5l2",
+   "t0": 112.85,
+   "t1": 118.4,
+   "cap": "Injection is a big one. In SQL injection, an attacker types database commands into a website's form."
+  },
+  {
+   "id": "c5l3",
+   "t0": 118.75,
+   "t1": 122.65,
+   "cap": "And security misconfiguration, and outdated software with known weaknesses.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l4",
+   "t0": 123.0,
+   "t1": 131.92,
+   "cap": "In 2015, TalkTalk was hit by SQL injection. Around 157,000 customers' data was stolen, and it was fined £400,000.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l0",
+   "t0": 132.82,
+   "t1": 141.2,
+   "cap": "Top tip for the exam. Know who does what. NCSC gives UK advice. NIST has the five-function framework. OWASP has the Top 10 web risks."
+  },
+  {
+   "id": "c6l1",
+   "t0": 141.55,
+   "t1": 145.53,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 69.86,
+   "q": "Which organisation is the UK's central point of cyber security advice, supported by GCHQ?",
+   "o": [
+    "OWASP",
+    "NCSC",
+    "NIST"
+   ],
+   "a": 1,
+   "e": "The NCSC (National Cyber Security Centre) launched in 2016 with GCHQ's support."
+  },
+  {
+   "at": 98.88,
+   "q": "Which NIST function means getting systems back to normal after an attack?",
+   "o": [
+    "Detect",
+    "Protect",
+    "Recover"
+   ],
+   "a": 2,
+   "e": "Recover: restore systems and data, e.g. from backups, and learn from the incident."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998431114785134443334434226422220353011000000000000332999243012611115944523740110332100000000000000026999931998999863100000000000000999965787423102210000000000006911146010111002761168635512301888631584013434542020101432000111000000000000000000000000001229864430047401112201032211102100531110123102332110000012002121350013332110222210023102211012000000000000010049611565432005332000102311676201620124210000630258302331034441321101111000000000000292235676654324569655442596511188316510000000000000000015232009945683005512132110000000000000399511269010530059960234201455175762013200000000000000000000000001439999930441006813215610357321111000000000000129966666631442530000000000000000004789511999722102766431225415668687762224314379724312211111232165422464212123221100000000000399996334652123114421134111331004377732166112175002119996510012223633100000000000037996799999611001211463135662157732212113301137654013012568732466610104762000110000000000002654023601343201310234343122012654023541178743223453255301111110110000000000000000365233556511554331134543431353012420006400123000111000000000000000000000000000999992344552256512122225995044301380066610000000000000009993110433221122122100111012214543200023443111044323267663041121000565420101122201110000000000003203899974141014455543000464432000000011011211675555342511301766531022220275112003332023652243315542002200100025420000000000013003933750099971100033230450155422221682134443116751112332210123344412233433652011331003321000210000000000002335226820002410021000003432003432145443222146541121030002732101332010020011732204630246554125431000000120214320494002454001023211110000000000000003357541999686001420003431000000000003799530571016710022762000000000000000000000000000048810312346242000035667520142344211144441211010310012105322342011110125125543022011442011023310022343311333121000000000000000000102554999604332017998022100986567301212674149998413684232757656552000000000000000042001222009983000654101021110000000000000049799712103421137989446676120000134200000000000000000933297100100000030226640026541012210068622146620451012423003101543210000221155332111000000000002603597001011059112127122219301143100332455541105544454553102210000000000003350099432000116721350011221001111353116644323301153000000000000002864366024991343100000000044300362000125565545430125420853002300121000112343320024421000000000000000770278642000001195002599720000000000000036753998616421988420000000000000000000000000007999999951144421541320000222310022320130003015311121210136650120005301430000000000000000035335999974118610300145654202273112452155300133554154121110000000000016000195028993437852025434431366242000276200022865322049233210264232011013179860553200022100000000000000399200039950164620353210132114764334300567655214500111100000000000013225960252343320770224874100000000000002546589211684100232395002121332024720243023794020088612044312101456643145115549602265211003421100000000000028663321127882122321001100303457631113321000000333663044300320235610039965223145655554101111100000000000000441125400999423200630015442012872001177200223360033232330003321232143011100000000000000047998864348823540333004000100011110220153201012102345310001886111211111221068653322100022111100665430004544123130033220012211111011000000000000000000000000001255000298000414752137532100000000002399992474362013899000100000000000002765354286412212332875104831113431001654200140067220343110021011009872006420022010454333013664672100122101011310011432113200131120001100000000000048995299755310551203001431120000000000000005996569998642100566423434554532442000000145223210354310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 8 · THE EVER-EVOLVING THREAT LANDSCAPE",
+   "big": "How do we stay ahead of cyber threats?"
+  },
+  {
+   "title": "The threat landscape",
+   "layout": "term",
+   "term": "The threat landscape",
+   "kind": "acc",
+   "icon": "globe",
+   "iconAt": 1,
+   "def": "The whole picture of cyber threats that exist at any one time. It keeps changing.",
+   "example": "'You've won a free gift, click here!' = phishing. Don't click, report it, delete it",
+   "exampleAt": 2
+  },
+  {
+   "title": "Why threats keep changing",
+   "layout": "grid",
+   "heading": "Why threats keep changing",
+   "tiles": [
+    {
+     "icon": "hacker",
+     "label": "Criminals adapt",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "globe",
+     "label": "Geopolitics changes",
+     "at": 2
+    },
+    {
+     "icon": "law",
+     "label": "New laws & organisations",
+     "at": 3
+    },
+    {
+     "icon": "gear",
+     "label": "Technology changes",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "NCSC",
+   "layout": "term",
+   "term": "NCSC (UK)",
+   "kind": "good",
+   "icon": "shield",
+   "iconAt": 1,
+   "def": "National Cyber Security Centre: launched in 2016, supported by GCHQ, the UK's central point of cyber advice.",
+   "example": "three random words for passwords · a password manager · 2-step verification",
+   "exampleAt": 3
+  },
+  {
+   "title": "NIST framework",
+   "layout": "flow",
+   "heading": "NIST (USA): the Cybersecurity Framework",
+   "head": "Five core functions",
+   "steps": [
+    {
+     "head": "Identify",
+     "sub": "know what you need to protect",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Protect",
+     "sub": "safeguards: access control, training, encryption",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "head": "Detect",
+     "sub": "spot attacks with monitoring and logs",
+     "kind": "amb",
+     "at": 4
+    },
+    {
+     "head": "Respond",
+     "sub": "contain it and limit the damage",
+     "kind": "bad",
+     "at": 5
+    },
+    {
+     "head": "Recover",
+     "sub": "restore from backups, learn lessons",
+     "kind": "good",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "title": "OWASP Top 10",
+   "layout": "list",
+   "heading": "OWASP: open, non-profit, since 2001",
+   "head": "Some of the OWASP Top 10 web risks",
+   "items": [
+    {
+     "text": "Broken access control: users see things they shouldn't",
+     "icon": "num",
+     "at": 1
+    },
+    {
+     "text": "Cryptographic failures: data not encrypted properly",
+     "icon": "num",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Injection, e.g. SQL injection",
+     "icon": "num",
+     "at": 2
+    },
+    {
+     "text": "Security misconfiguration: default settings left on",
+     "icon": "num",
+     "at": 3
+    },
+    {
+     "text": "Outdated components with known weaknesses",
+     "icon": "num",
+     "at": 3,
+     "d": 2
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Know which organisation does what",
+   "sub": "NCSC = UK advice · NIST = the 5-function framework · OWASP = Top 10 web risks"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "title": "Lesson 11 - Operating Systems and Mobile Devices",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 11 · OPERATING SYSTEMS & MOBILE DEVICES", "big": "How do unsupported devices create security risks?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: what happens when your device stops getting updates.",
+    "Big question: how do unsupported devices create security risks?"]},
+
+  {"title": "OS vulnerabilities", "layout": "term", "term": "OS vulnerability", "kind": "bad", "icon": "laptop", "iconAt": 1,
+   "def": "A weakness in an operating system that an attacker could exploit, especially if it's unsupported or unpatched.",
+   "example": "an old OS reaches end-of-life, so known holes are never fixed", "exampleAt": 2,
+   "lines": [
+    "The operating system runs your device. It manages the hardware, and lets apps run.",
+    "An OS vulnerability is a weakness an attacker can exploit, especially if the OS is unsupported, or unpatched.",
+    {"cap": "When an OS reaches end-of-life, the maker stops sending security updates. Known holes stay open, forever.", "ram": "worried"}]},
+
+  {"title": "Why people don't upgrade", "layout": "list", "heading": "Why old systems hang around", "head": "Reasons people delay upgrading",
+   "items": [
+    {"text": "Cost of new devices or licences", "icon": "coin", "at": 1},
+    {"text": "Compatibility: old software won't run on the new OS", "icon": "gear", "at": 1, "d": 1.5},
+    {"text": "Old hardware can't run the new version", "icon": "laptop", "at": 2},
+    {"text": "Fix: automatic updates, anti-malware, firewall on", "icon": "tick", "at": 3}],
+   "lines": [
+    "Some devices run the same OS for years. Both graphical and command line systems need regular updates.",
+    "But people delay upgrading, because of cost, or worries that their software won't work.",
+    "Or their old hardware simply can't run the new version.",
+    {"cap": "To stay safe: switch on automatic updates, anti-malware, and the firewall.", "ram": "point"}]},
+
+  {"title": "Real-world attacks", "layout": "list", "heading": "When patches weren't installed", "head": "Real attacks on OS weaknesses",
+   "items": [
+    {"text": "Blaster (2003): Windows XP worm, millions infected", "icon": "bug", "at": 0},
+    {"text": "Conficker (2008): built a huge botnet", "icon": "bot", "at": 1},
+    {"text": "WannaCry (2017): spread without opening a file", "icon": "padlock", "at": 2},
+    {"text": "Spectre & Meltdown (2018): flaws in processors", "icon": "gear", "at": 3}],
+   "lines": [
+    "Real attacks show why. In 2003, the Blaster worm spread through Windows XP, crashing millions of computers.",
+    "In 2008, Conficker spread across networks, and built a huge botnet.",
+    {"cap": "In 2017, WannaCry spread ransomware through a Windows network service, without anyone opening a file. It hit the NHS.", "ram": "worried"},
+    {"cap": "And Spectre and Meltdown were flaws in the processors themselves. So hardware can be vulnerable too!", "ram": "look"}]},
+
+  {"title": "Mobile devices & OEMs", "layout": "flow", "heading": "Who sends your phone's updates?",
+   "steps": [
+    {"head": "Google / Apple", "sub": "create the security fix", "kind": "acc", "at": 1},
+    {"head": "Phone maker (OEM)", "sub": "has to approve and release it", "kind": "amb", "at": 2},
+    {"head": "Network provider", "sub": "may need to approve it too", "kind": "amb", "at": 2, "d": 2},
+    {"head": "Your phone", "sub": "only safe once the update arrives", "kind": "good", "at": 3}],
+   "lines": [
+    "Phones run Android or iOS. Apps update themselves, but system updates depend on the OEM, the original equipment manufacturer.",
+    "Google or Apple might create the fix...",
+    "...but the phone maker, and sometimes the network provider, have to approve and release it first.",
+    {"cap": "If they're slow, your phone stays open to known threats.", "ram": "worried"}]},
+
+  {"title": "A phone's life cycle", "layout": "flow", "heading": "The life cycle of a mobile device",
+   "steps": [
+    {"head": "Release", "sub": "the device launches", "kind": "acc", "at": 0},
+    {"head": "Active updates", "sub": "regular security fixes", "kind": "good", "at": 1},
+    {"head": "End of support", "sub": "updates stop, it still works", "kind": "amb", "at": 2},
+    {"head": "Risk grows", "sub": "more and more vulnerable", "kind": "bad", "at": 3}],
+   "lines": [
+    "A phone's life has four stages. First, it's released.",
+    "Then it gets active updates, which keep it secure.",
+    "Then it reaches end of support. Updates stop, but the phone still works perfectly.",
+    {"cap": "And that's the danger. It looks fine, but it's more and more vulnerable to malware and hacking.", "ram": "worried"}]},
+
+  {"title": "Reducing the risk", "layout": "list", "heading": "Reducing the risk", "head": "What organisations should do",
+   "items": [
+    {"text": "Upgrade or replace unsupported devices", "icon": "tick", "at": 0},
+    {"text": "Turn on automatic updates", "icon": "tick", "at": 1},
+    {"text": "Check how many years of updates before buying", "icon": "tick", "at": 2},
+    {"text": "Keep unsupported devices off sensitive data", "icon": "tick", "at": 3},
+    {"text": "Track devices with MDM software", "icon": "tick", "at": 4}],
+   "lines": [
+    "So, upgrade or replace devices once they're unsupported.",
+    "Turn on automatic updates while they're still available.",
+    "Before buying, check how many years of updates the device will get.",
+    "Keep unsupported devices away from sensitive data until they're replaced.",
+    {"cap": "And use mobile device management software to track which devices are out of support.", "ram": "hop"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "A device can WORK fine but still be UNSAFE", "sub": "say why: no security updates → known vulnerabilities stay unpatched",
+   "lines": [
+    "Top tip for the exam. A device can work perfectly, but still be unsafe. Explain that no updates means known vulnerabilities stay open.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c3", "q": "What does 'end-of-life' mean for an operating system?", "o": ["It stops working", "It stops getting security updates", "It deletes your files"], "a": 1, "e": "The maker stops supporting it, so new vulnerabilities are never patched."},
+  {"after": "c5", "q": "Why might an Android phone stay vulnerable even after Google makes a fix?", "o": ["The phone maker (OEM) hasn't released it yet", "Apps never update", "Phones can't be patched"], "a": 0, "e": "The OEM, and sometimes the network provider, must approve and release the update first."}
+ ]
+}

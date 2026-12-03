@@ -47,7 +47,7 @@ SAY = [
     (r"\bDDR5\b", "D, D, R, five"), (r"\b2FA\b", "two factor"), (r"\bWLANs?\b", "double-you lan"), (r"\bDDoS\b", "dee doss"), (r"\bDoS\b", "doss"),
     (r"\bIoT\b", "I, O, T"), (r"\bIaaS\b", "I, A, A, S"), (r"\bPaaS\b", "pass"), (r"\bSaaS\b", "sass"), (r"\bRuBAC\b", "roo back"), (r"\bRBAC\b", "R, back"),
     (r"\bDAC\b", "dack"), (r"\bSQL\b", "sequel"), (r"\bOWASP\b", "oh wasp"), (r"\bNIST\b", "nist"), (r"\bTOR\b", "tor"), (r"\bPIN\b", "pin"),
-    (r"\bMAC\b", "mac"), (r"\bRAID\b", "raid"), (r"\bNAS\b", "nas"), (r"\bISO\b", "eye so"), (r"\bVMs\b", "V, Ms"), (r"\bPCs\b", "P, Cs"), (r"\bIDs\b", "I, Ds"),
+    (r"\bMAC\b", "mac"), (r"\bOR\b", "or"), (r"\bAND\b", "and"), (r"\bNOT\b", "not"), (r"\bINSIDE\b", "inside"), (r"\bBEFORE\b", "before"), (r"\bRAID\b", "raid"), (r"\bNAS\b", "nas"), (r"\bISO\b", "eye so"), (r"\bVMs\b", "V, Ms"), (r"\bPCs\b", "P, Cs"), (r"\bIDs\b", "I, Ds"),
     (r"\be\.g\.", "for example"), (r"\bi\.e\.", "that is"), (r"\bvs\.?\b", "versus"), (r"&", "and"),
     (r"£([0-9][0-9,.]*)\s*(million|billion|m|bn)?", lambda m: m.group(1) + " " + {"m": "million", "bn": "billion"}.get(m.group(2) or "", m.group(2) or "") + " pounds"),
     (r"([0-9]+)%", r"\1 percent"),
@@ -103,8 +103,8 @@ try:
         x = pcm.astype(np.float32) / 32768
         if rate != 16000:  # whisper wants 16 kHz
             x = np.interp(np.arange(0, len(x), rate / 16000), np.arange(len(x)), x).astype(np.float32)
-        heard = " ".join(seg.text for seg in _stt.transcribe(x, beam_size=5)[0])
-        return difflib.SequenceMatcher(None, _words(caption), _words(heard)).ratio()
+        heard = " ".join(seg.text for seg in _stt.transcribe(x, beam_size=5)[0]).strip()
+        return difflib.SequenceMatcher(None, _words(caption), _words(heard)).ratio(), heard
 except ImportError:
     clarity = None
 
@@ -117,22 +117,22 @@ def best_take(voice, ln, voice_name=""):
     cached = TAKES / f"{key}.npz"
     if cached.exists():
         z = np.load(cached)
-        return int(z["rate"]), z["pcm"], (None if float(z["score"]) < 0 else float(z["score"]))
+        return int(z["rate"]), z["pcm"], (None if float(z["score"]) < 0 else float(z["score"])), str(z["heard"]) if "heard" in z else ""
     take = _best_take(voice, ln)
     TAKES.mkdir(parents=True, exist_ok=True)
-    np.savez(cached, rate=take[0], pcm=take[1], score=-1 if take[2] is None else take[2])
+    np.savez(cached, rate=take[0], pcm=take[1], score=-1 if take[2] is None else take[2], heard=take[3] or "")
     return take
 
 
 def _best_take(voice, ln):
     if clarity is None:
-        return speak(voice, ln["say"]) + (None,)
+        return speak(voice, ln["say"]) + (None, None)
     best = None
     for _ in range(TRIES):
         rate, pcm = speak(voice, ln["say"])
-        score = clarity(rate, pcm, ln["cap"])
+        score, heard = clarity(rate, pcm, ln["cap"])
         if best is None or score > best[2]:
-            best = (rate, pcm, score)
+            best = (rate, pcm, score, heard)
         if score >= 0.97:
             break
     return best
@@ -175,7 +175,7 @@ def main(lesson):
         if i and ln.get("chapter"):
             parts.append(np.zeros(int(rate * (CHAPTER_GAP - GAP)), np.int16))
             t += CHAPTER_GAP - GAP
-        r, pcm, score = best_take(voice, ln, src["voice"])
+        r, pcm, score, heard = best_take(voice, ln, src["voice"])
         if rate is None:
             rate = r
             parts.insert(0, np.zeros(int(rate * LEAD_IN), np.int16))
@@ -185,7 +185,7 @@ def main(lesson):
         lines.append({"id": ln["id"], "t0": round(t, 2), "t1": round(t + d, 2), "cap": ln["cap"], **({"ram": ln["ram"]} if ln.get("ram") else {})})
         parts += [pcm, np.zeros(int(rate * GAP), np.int16)]
         t += d + GAP
-        flag = "" if score is None else f"  clarity {score:.2f}" + ("  <- check this line" if score < 0.85 else "")
+        flag = "" if score is None else f"  clarity {score:.2f}" + (f"  <- check this line. Heard: {heard}" if score < 0.85 else "")
         print(f"{ln['id']:>5}  {d:5.1f}s  {ln['say'][:50]}{flag}")
     parts.append(np.zeros(int(rate * TAIL), np.int16))
     audio = np.concatenate(parts)

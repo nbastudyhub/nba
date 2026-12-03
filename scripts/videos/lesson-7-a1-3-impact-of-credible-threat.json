@@ -1,0 +1,296 @@
+{
+ "title": "Lesson 7 - Impact of Credible Threat",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 7 · IMPACT OF A CREDIBLE THREAT",
+   "big": "What can an organisation lose from a cyber attack?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today's lesson is all about the damage. Brace yourself.",
+    "Big question: what can an organisation lose from a cyber attack?"
+   ]
+  },
+  {
+   "title": "Credible threats",
+   "layout": "term",
+   "term": "Credible threat",
+   "kind": "bad",
+   "icon": "warn",
+   "iconAt": 2,
+   "def": "A realistic risk that is likely to cause harm if it happens, not just a theoretical danger.",
+   "example": "customer details stolen in a breach → fines, legal action, lost trust",
+   "exampleAt": 2,
+   "lines": [
+    "A credible threat is a realistic risk that's likely to cause harm, not just something that might happen in theory.",
+    "Its impact is the damage, or loss, the organisation suffers.",
+    {
+     "cap": "And in most real attacks, more than one type of loss happens at the same time.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "The four types of loss",
+   "layout": "grid",
+   "heading": "The four types of loss",
+   "tiles": [
+    {
+     "icon": "gear",
+     "label": "Operational",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "coin",
+     "label": "Financial",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "news",
+     "label": "Reputational",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "file",
+     "label": "Intellectual property",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "There are four types of loss.",
+    "Operational: the organisation can't run properly.",
+    "Financial: it loses money.",
+    "Reputational: people stop trusting it.",
+    "And intellectual property: its valuable ideas get stolen."
+   ]
+  },
+  {
+   "title": "Operational loss",
+   "layout": "list",
+   "heading": "Operational loss: can't work",
+   "head": "What stops",
+   "items": [
+    {
+     "text": "Manufacturing: production stops as machines fail",
+     "icon": "gear",
+     "at": 1
+    },
+    {
+     "text": "Services: websites and apps go offline",
+     "icon": "globe",
+     "at": 2
+    },
+    {
+     "text": "Data: staff can't reach what they need",
+     "icon": "database",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Operational loss means the organisation can't work until its systems and data are back.",
+    "In a factory, production stops when the systems controlling the machines fail.",
+    "Websites and apps go offline.",
+    {
+     "cap": "And staff can't get to the information they need. Even a short outage can be really expensive.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Financial loss",
+   "layout": "flow",
+   "heading": "Financial loss: three kinds",
+   "steps": [
+    {
+     "head": "Organisational",
+     "sub": "cash flow problems, lost profit, higher insurance",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Compensation",
+     "sub": "refunds and payments to affected customers",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Legal liability",
+     "sub": "ICO fines, investigations, legal fees",
+     "kind": "bad",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Financial loss comes in three kinds.",
+    "Organisational: income slows, but costs keep coming, and insurance gets more expensive.",
+    "Compensation: refunds, and payments to customers whose data was exposed.",
+    {
+     "cap": "And legal liability: fines from the ICO, plus investigation and legal costs.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Reputational & IP loss",
+   "layout": "compare",
+   "heading": "The harder losses",
+   "left": {
+    "title": "Reputational",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Intellectual property",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Loss of trust",
+     "r": "Stolen ideas, designs, trade secrets",
+     "at": 0
+    },
+    {
+     "l": "Negative reviews",
+     "r": "A design leaked before launch",
+     "at": 1
+    },
+    {
+     "l": "Trust takes years to rebuild",
+     "r": "Rivals copy it, advantage lost",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Reputational loss is damage to how people see the organisation: lost trust, and bad reviews.",
+    "It's harder to fix than financial loss. Money can be recovered. Trust takes years to rebuild.",
+    {
+     "cap": "Intellectual property loss is when valuable ideas are stolen, like a product design leaked before launch, so rivals copy it.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "British Airways case study",
+   "layout": "list",
+   "heading": "British Airways, 2018: 400,000 customers",
+   "head": "One attack, all four losses",
+   "items": [
+    {
+     "text": "Operational: booking and payment systems disrupted",
+     "icon": "gear",
+     "at": 1
+    },
+    {
+     "text": "Financial: a £20 million ICO fine, plus compensation",
+     "icon": "coin",
+     "at": 2
+    },
+    {
+     "text": "Reputational: huge media coverage, lost trust",
+     "icon": "news",
+     "at": 3
+    },
+    {
+     "text": "IP: internal security information exposed",
+     "icon": "file",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "In 2018, attackers stole the payment details of around four hundred thousand British Airways customers.",
+    "Operational: bookings and payments were disrupted.",
+    {
+     "cap": "Financial: a twenty million pound fine from the ICO, plus compensation.",
+     "ram": "worried"
+    },
+    "Reputational: loads of media coverage, and lost trust.",
+    {
+     "cap": "And intellectual property: sensitive security information was exposed. All four losses from one attack!",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Pizza maths",
+   "layout": "flow",
+   "heading": "Worked example: the pizza chain",
+   "steps": [
+    {
+     "head": "100 orders / min",
+     "sub": "average order £23",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "20 minutes lost",
+     "sub": "ransomware wipes the orders",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "2,000 orders",
+     "sub": "100 × 20",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "£46,000",
+     "sub": "2,000 × £23",
+     "kind": "bad",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Let's do some pizza maths. A chain takes a hundred orders a minute, at twenty three pounds each.",
+    "Ransomware wipes the last twenty minutes of orders.",
+    "That's a hundred times twenty: two thousand orders lost.",
+    {
+     "cap": "Times twenty three pounds: that's forty six thousand pounds of operational loss. Ouch!",
+     "ram": "worried hop"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name more than one type of loss, and use the scenario's numbers",
+   "sub": "show your working: orders per minute × minutes × average order",
+   "lines": [
+    "Top tip for the exam. Most attacks cause more than one type of loss, so name them, and use the numbers in the scenario.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c4",
+   "q": "A company pays refunds to customers whose data was exposed. Which kind of financial loss is this?",
+   "o": [
+    "Legal liability",
+    "Compensation",
+    "Organisational"
+   ],
+   "a": 1,
+   "e": "Putting things right for affected customers is compensation; fines are legal liability."
+  },
+  {
+   "after": "c6",
+   "q": "Why is reputational loss often harder to fix than financial loss?",
+   "o": [
+    "It's always more expensive",
+    "Trust takes a long time to rebuild",
+    "It only affects staff"
+   ],
+   "a": 1,
+   "e": "Money can be recovered, but lost trust and customers may never come back."
+  }
+ ]
+}

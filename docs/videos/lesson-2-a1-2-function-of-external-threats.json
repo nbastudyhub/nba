@@ -1,0 +1,672 @@
+{
+ "title": "Lesson 2 - Function of External Threats",
+ "audio": "videos/lesson-2-a1-2-function-of-external-threats.mp3?v=286e6cb9",
+ "duration": 187.92,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.75,
+   "title": "What is malware?"
+  },
+  {
+   "t": 35.69,
+   "title": "Viruses"
+  },
+  {
+   "t": 67.57,
+   "title": "Worms"
+  },
+  {
+   "t": 90.88,
+   "title": "Trojans, rootkits & hijackers"
+  },
+  {
+   "t": 113.23,
+   "title": "Spyware & adware"
+  },
+  {
+   "t": 137.13,
+   "title": "Ransomware"
+  },
+  {
+   "t": 163.73,
+   "title": "Bots and botnets"
+  },
+  {
+   "t": 176.61,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 5.58,
+   "cap": "Today we're meeting the nasty stuff: malware."
+  },
+  {
+   "id": "c0l2",
+   "t0": 5.93,
+   "t1": 8.02,
+   "cap": "Don't worry, I've had my antivirus jabs."
+  },
+  {
+   "id": "c0l3",
+   "t0": 8.37,
+   "t1": 11.85,
+   "cap": "Big question: how does malware threaten systems, data and users?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.75,
+   "t1": 14.73,
+   "cap": "Malware is short for malicious software."
+  },
+  {
+   "id": "c1l1",
+   "t0": 15.08,
+   "t1": 19.32,
+   "cap": "It's built to harm, disrupt, steal data, or get unauthorised access to a system."
+  },
+  {
+   "id": "c1l2",
+   "t0": 19.67,
+   "t1": 23.27,
+   "cap": "It can steal passwords, encrypt or delete files, and spy on what you do.",
+   "ram": "worried"
+  },
+  {
+   "id": "c1l3",
+   "t0": 23.62,
+   "t1": 29.87,
+   "cap": "In 2017, WannaCry ransomware infected over two hundred thousand computers, and badly hit the NHS."
+  },
+  {
+   "id": "c1l4",
+   "t0": 30.22,
+   "t1": 34.79,
+   "cap": "For every threat, learn four things: what it is, how it works, how to prevent it, and how to detect it.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 35.69,
+   "t1": 41.16,
+   "cap": "First, viruses. A virus spreads between computers, and damages data and software."
+  },
+  {
+   "id": "c2l1",
+   "t0": 41.51,
+   "t1": 46.88,
+   "cap": "A boot sector virus hides in the master boot record, so it loads every time the computer starts."
+  },
+  {
+   "id": "c2l2",
+   "t0": 47.23,
+   "t1": 50.6,
+   "cap": "A macro virus hides in a document, and runs when you open it."
+  },
+  {
+   "id": "c2l3",
+   "t0": 50.95,
+   "t1": 55.28,
+   "cap": "A web scripting virus attacks your browser through infected adverts and pop-ups."
+  },
+  {
+   "id": "c2l4",
+   "t0": 55.63,
+   "t1": 58.5,
+   "cap": "A resident virus infects applications as you open them."
+  },
+  {
+   "id": "c2l5",
+   "t0": 58.85,
+   "t1": 63.67,
+   "cap": "And a polymorphic virus keeps changing its code, so signature-based antivirus can't recognise it.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l6",
+   "t0": 64.02,
+   "t1": 66.67,
+   "cap": "Antivirus can detect, quarantine and delete most viruses.",
+   "ram": "happy"
+  },
+  {
+   "id": "c3l0",
+   "t0": 67.57,
+   "t1": 70.8,
+   "cap": "Next, worms. A worm is self-replicating malware."
+  },
+  {
+   "id": "c3l1",
+   "t0": 71.15,
+   "t1": 75.96,
+   "cap": "It jumps from device to device by itself, through email attachments, links, or across the local network."
+  },
+  {
+   "id": "c3l2",
+   "t0": 76.31,
+   "t1": 79.42,
+   "cap": "Unlike a virus, it doesn't need to infect another file to spread.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l3",
+   "t0": 79.77,
+   "t1": 85.0,
+   "cap": "It can fill storage until a device crashes, open the door to more malware, or steal data through backdoors."
+  },
+  {
+   "id": "c3l4",
+   "t0": 85.35,
+   "t1": 88.53,
+   "cap": "WannaCry used a worm to spread ransomware across the NHS.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l5",
+   "t0": 88.88,
+   "t1": 89.98,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 90.88,
+   "t1": 94.67,
+   "cap": "A Trojan pretends to be something it isn't, like a free game or a bootleg film."
+  },
+  {
+   "id": "c4l1",
+   "t0": 95.02,
+   "t1": 97.99,
+   "cap": "So only download from official, trusted sources.",
+   "ram": "point"
+  },
+  {
+   "id": "c4l2",
+   "t0": 98.34,
+   "t1": 103.76,
+   "cap": "A rootkit gives attackers root-level, or maximum, privileges. It can even switch off your antivirus!"
+  },
+  {
+   "id": "c4l3",
+   "t0": 104.11,
+   "t1": 107.11,
+   "cap": "Watch for slow apps, crashes, or antivirus that stops working.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l4",
+   "t0": 107.46,
+   "t1": 112.33,
+   "cap": "A browser hijacker changes your homepage and search engine, and sends you to malicious sites.",
+   "ram": "happy"
+  },
+  {
+   "id": "c5l0",
+   "t0": 113.23,
+   "t1": 116.0,
+   "cap": "Spyware secretly watches what you do, without your consent."
+  },
+  {
+   "id": "c5l1",
+   "t0": 116.35,
+   "t1": 121.23,
+   "cap": "A keylogger records every key you press, so it can steal passwords and PINs."
+  },
+  {
+   "id": "c5l2",
+   "t0": 121.58,
+   "t1": 124.7,
+   "cap": "A system monitor records websites, emails and screenshots."
+  },
+  {
+   "id": "c5l3",
+   "t0": 125.05,
+   "t1": 127.84,
+   "cap": "Stalkerware tracks a phone's location, calls and messages."
+  },
+  {
+   "id": "c5l4",
+   "t0": 128.19,
+   "t1": 131.41,
+   "cap": "Tracking cookies record the pages you visit, but you can decline them."
+  },
+  {
+   "id": "c5l5",
+   "t0": 131.76,
+   "t1": 136.23,
+   "cap": "And adware bombards you with pop-ups to make money, sometimes bundling more unwanted programs.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l0",
+   "t0": 137.13,
+   "t1": 140.38,
+   "cap": "Ransomware locks or encrypts your files until a ransom is paid."
+  },
+  {
+   "id": "c6l1",
+   "t0": 140.73,
+   "t1": 144.67,
+   "cap": "An encryptor scrambles your files, and demands payment, often in Bitcoin, for the key.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l2",
+   "t0": 145.02,
+   "t1": 147.74,
+   "cap": "A locker locks the whole computer, often with a countdown clock."
+  },
+  {
+   "id": "c6l3",
+   "t0": 148.09,
+   "t1": 151.68,
+   "cap": "Scareware uses fake virus warnings to push you into buying fake fixes."
+  },
+  {
+   "id": "c6l4",
+   "t0": 152.03,
+   "t1": 155.8,
+   "cap": "And leakware threatens to publish your data too. That's double extortion!"
+  },
+  {
+   "id": "c6l5",
+   "t0": 156.15,
+   "t1": 159.88,
+   "cap": "The best defence: offline backups, updates, antivirus and staff training.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c6l6",
+   "t0": 160.23,
+   "t1": 162.83,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 163.73,
+   "t1": 168.98,
+   "cap": "A bot is a program that does tasks automatically. Malicious bots send spam, or steal data."
+  },
+  {
+   "id": "c7l1",
+   "t0": 169.33,
+   "t1": 173.29,
+   "cap": "A botnet is a huge network of infected computers, secretly controlled by a hacker."
+  },
+  {
+   "id": "c7l2",
+   "t0": 173.64,
+   "t1": 175.71,
+   "cap": "Together, they can attack on a massive scale.",
+   "ram": "worried"
+  },
+  {
+   "id": "c8l0",
+   "t0": 176.61,
+   "t1": 182.04,
+   "cap": "Top tip for the exam. For every type of malware, know what it is, how it works, how to prevent it, and how to detect it."
+  },
+  {
+   "id": "c8l1",
+   "t0": 182.39,
+   "t1": 186.37,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 90.13,
+   "q": "What makes a worm different from a virus?",
+   "o": [
+    "It only affects phones",
+    "It spreads by itself without infecting another file",
+    "It always asks for a ransom"
+   ],
+   "a": 1,
+   "e": "A worm self-replicates across devices and networks; a virus needs to infect a file."
+  },
+  {
+   "at": 162.98,
+   "q": "Ransomware encrypts your files AND threatens to publish them. What is this called?",
+   "o": [
+    "Double extortion",
+    "Scareware",
+    "A boot sector virus"
+   ],
+   "a": 0,
+   "e": "Leakware (doxware) uses double extortion: pay to decrypt, and pay to stop the leak."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000007999996200000000000002333399844111478513554333444422642222045301100000000000015399754864455112332345322033211510134354222210000000000007994379873321674036024433222201099975220177400111000000000000881023722112210127710532167996994010971213144534202442200079930223100012223431122111000000000000000000000000013699996753221232433200034433411131112200002210000000000000322006982012238977520354247001230278840199831154310000004402730026755202345442004400224110133213131011000000000000140116471199500155120055522233122996002003104444100009989962210013242089554336612301442000000000000474229944955433793452214422210000000353301147764454311246554321056102425321131992441230353301201563011221100000000013414992343116710454420244420011100011000000000000008569606500670114599964111465400744321010003632112111233224884022172010004118654121310002214621412512161000121000000000000000000000000000099431205753211021110000000000000000000000001207999962410166401200201222002100342102211110022204532210221100533112331001123641000221000000000000192099941547810241058864323115654402102335741203104651000044101157640000000000117640135754030298035021432322011511375022200432100111000000000000467950018987206664432202887411233039400033221010000000123236544213444443671001111000000000002769971330360013332067642322014500111430005554213100222222007910132334300046540023100000343002710033000111000000000000849834425410688541213200992010420056016884112321111111455640033211100000000000005767002765457300000079642201241010014443222201010454310000000011232111401330220254310012211056531101443134001122110010000000000001542213995101332011610101067551255444420235301265210243210111000000000000000000000000000048302123268643210110000000000000005789986522227761008600201553013444455543322100000000000231299821102123505973301015148632104330343885100003202445665501253001142112012465201100243002162214489801475583001100000000000000276699930151175543121010016315313540213543004710123454230009964100221026420000000000000211042025431320555530101320134420230375321016711441168500220015554101212343334689644431012121034553018763122005610641000210100100000000000029994117764335731143555321120099513444111345442011311044433203332001002210121000000000001399962176011760003495100000000000000000000000000016028991454121256431112023233632033541231241129950310037631897654310035551059722782000043210000000000000012999638866678249765554655200025521023122310014512023002213210111111110000000000003949940102201731251116610352128920464033210000332343002244420051222011101000000000000000032036999947757469203893006556721067665323220000000000000598121043532543123102302394123433101333331110665312052067226102223210100000000000003205999946512671113203202143331211321147541134301210000012237750202544125432100011122544421230122322311122221433100012100000000000000000000000000210499989942325401243421981243310231233036553242995269111212132100000000000000101179999923536300134302103720550011665520199311122277301143403886401253121035430021000013100266212331013443200210011100000000000054547411865686740232351014512239740125740110357656554323423201754211230002210000000000013407999101566630218301210097542287115862215401488741355541111120000000000000002791033025503411430123112013653122112042133100000000000231201443201463211111100000000000067620479137764005544278543022342005700482011034662147643112375313453310364434557988533345401300187501210110110000000000000000000000000169723144444256201210232221010320023330003975332221013232233211211110000012110000000000000467621291121210388534321143000499765332001313367551210177455310052003322105100254310001230002100000000000005989602959910102115741012201440214233014332120116320364420206730000000000000013502999999644632331008930009997522147854321010059833143001112047443100563010041010100000000000000284335740105420126201121110100261331215520543111011231100000000000006936329928923127752213210000000000004099342151058542200795004555403400030021230033210220244111654432131011231079700012221100000000000000000019224985410000014910055995000000000000000749299984462259973100000000000000000000000006608990002312001985032222200066220145111010251113330111001100000000000000004569445520067301442555321079643212211004565303431011100000000000051099557501031331058622014411344014213101701151014501330122133343011412101532285410067532220003100000000000011099927210000021004540125102444453122222003211100000000000000000000000000139000229400143883336643210000000000006218914501565023236896457422344312322022110375331135511105101013015441010001114501213101220000100000000000299962998553205522031004311210000000000000039976599997421005764235345545424420000000553233103554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 2 · EXTERNAL THREATS: MALWARE",
+   "big": "How does malware threaten systems, data and users?"
+  },
+  {
+   "title": "What is malware?",
+   "layout": "term",
+   "term": "Malware",
+   "kind": "bad",
+   "icon": "bug",
+   "iconAt": 1,
+   "def": "Malicious software designed to harm, disrupt, steal data or gain unauthorised access to a system.",
+   "example": "WannaCry (2017) encrypted 200,000+ computers and hit the NHS",
+   "exampleAt": 3
+  },
+  {
+   "title": "Viruses",
+   "layout": "list",
+   "heading": "Viruses: spread and damage files",
+   "head": "Types of virus",
+   "items": [
+    {
+     "text": "Boot sector: hides in the master boot record, loads at start-up",
+     "icon": "bug",
+     "at": 1
+    },
+    {
+     "text": "Macro: hidden in a document, runs when it's opened",
+     "icon": "bug",
+     "at": 2
+    },
+    {
+     "text": "Web scripting: injects code into web pages via bad ads",
+     "icon": "bug",
+     "at": 3
+    },
+    {
+     "text": "Resident: infects applications as you open them",
+     "icon": "bug",
+     "at": 4
+    },
+    {
+     "text": "Polymorphic: keeps changing its code to dodge antivirus",
+     "icon": "warn",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Worms",
+   "layout": "stage",
+   "heading": "Worms copy THEMSELVES",
+   "items": [
+    {
+     "icon": "laptop",
+     "x": 470,
+     "y": 520,
+     "id": "a",
+     "at": 0
+    },
+    {
+     "icon": "bug",
+     "x": 470,
+     "y": 380,
+     "s": 0.6,
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "icon": "laptop",
+     "x": 800,
+     "y": 380,
+     "id": "b",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "x": 1110,
+     "y": 520,
+     "id": "c",
+     "at": 1,
+     "d": 0.6
+    },
+    {
+     "icon": "laptop",
+     "x": 800,
+     "y": 640,
+     "id": "d",
+     "at": 1,
+     "d": 1.2
+    },
+    {
+     "link": [
+      "a",
+      "b"
+     ],
+     "kind": "bad",
+     "packet": "worm",
+     "at": 1
+    },
+    {
+     "link": [
+      "b",
+      "c"
+     ],
+     "kind": "bad",
+     "packet": "worm",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "link": [
+      "a",
+      "d"
+     ],
+     "kind": "bad",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "chip": "No file needed: it spreads by itself",
+     "kind": "bad",
+     "x": 805,
+     "y": 150,
+     "at": 2
+    },
+    {
+     "text": "Infestation · Infection · Parasitism",
+     "x": 805,
+     "y": 230,
+     "size": 26,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Trojans, rootkits & hijackers",
+   "layout": "compare",
+   "heading": "Sneaky disguises",
+   "left": {
+    "title": "Threat",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Prevent / detect",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Trojan: pretends to be a useful game or app",
+     "r": "Only download from official, trusted sources",
+     "at": 0
+    },
+    {
+     "l": "Rootkit: gives attackers root-level control",
+     "r": "Scan regularly, keep apps updated",
+     "at": 2
+    },
+    {
+     "l": "Browser hijacker: changes homepage and search engine",
+     "r": "Use trusted software and antivirus",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Spyware & adware",
+   "layout": "grid",
+   "heading": "Spyware watches · Adware pesters",
+   "tiles": [
+    {
+     "icon": "eye",
+     "label": "Keylogger",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "System monitor",
+     "at": 2
+    },
+    {
+     "icon": "phone",
+     "label": "Stalkerware",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Tracking cookies",
+     "at": 4
+    },
+    {
+     "icon": "news",
+     "label": "Adware pop-ups",
+     "kind": "gold",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Ransomware",
+   "layout": "grid",
+   "heading": "Ransomware: pay up or else",
+   "head": "Four types",
+   "tiles": [
+    {
+     "icon": "padlock",
+     "label": "Encryptor",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "Locker",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "warn",
+     "label": "Scareware",
+     "kind": "gold",
+     "at": 3
+    },
+    {
+     "icon": "news",
+     "label": "Leakware",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Bots and botnets",
+   "layout": "stage",
+   "heading": "Botnet = an army of infected computers",
+   "items": [
+    {
+     "icon": "hacker",
+     "x": 500,
+     "y": 450,
+     "id": "h",
+     "label": "controller",
+     "labelColor": "#ff5a5c",
+     "at": 0
+    },
+    {
+     "icon": "bot",
+     "x": 800,
+     "y": 250,
+     "id": "b1",
+     "at": 1
+    },
+    {
+     "icon": "bot",
+     "x": 960,
+     "y": 380,
+     "id": "b2",
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "icon": "bot",
+     "x": 800,
+     "y": 520,
+     "id": "b3",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "icon": "server",
+     "x": 1150,
+     "y": 470,
+     "id": "t",
+     "label": "target",
+     "at": 2
+    },
+    {
+     "link": [
+      "h",
+      "b1"
+     ],
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "link": [
+      "h",
+      "b3"
+     ],
+     "kind": "bad",
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "link": [
+      "b2",
+      "t"
+     ],
+     "kind": "bad",
+     "packet": "junk",
+     "at": 2,
+     "d": 0.5
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "For each malware: what it is, how it works, how to prevent it and detect it",
+   "sub": "e.g. worm: copies itself across the network → patch systems, use antivirus"
+  }
+ ]
+}

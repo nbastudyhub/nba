@@ -1,0 +1,490 @@
+{
+ "title": "Lesson 6 - Physical Security",
+ "audio": "videos/lesson-6-a1-2-5-physical-security.mp3?v=c92a54c1",
+ "duration": 143.54,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.04,
+   "title": "What is physical security?"
+  },
+  {
+   "t": 32.93,
+   "title": "Getting into secure areas"
+  },
+  {
+   "t": 49.61,
+   "title": "The doughnut case study"
+  },
+  {
+   "t": 67.18,
+   "title": "Stopping tailgating"
+  },
+  {
+   "t": 82.97,
+   "title": "Guarding against impersonation"
+  },
+  {
+   "t": 105.26,
+   "title": "Getting at devices"
+  },
+  {
+   "t": 132.67,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.04,
+   "cap": "Today, we're guarding the actual building. No hoodie hackers allowed."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.39,
+   "t1": 11.14,
+   "cap": "Big question: how can physical security prevent unauthorised access?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.04,
+   "t1": 17.89,
+   "cap": "Physical security protects systems, devices, and data from unauthorised physical access, damage, or theft."
+  },
+  {
+   "id": "c1l1",
+   "t0": 18.24,
+   "t1": 20.53,
+   "cap": "A simple method: keep the device in a locked room."
+  },
+  {
+   "id": "c1l2",
+   "t0": 20.88,
+   "t1": 26.72,
+   "cap": "Use key cards, CCTV, security staff, and even fingerprint or face scanners."
+  },
+  {
+   "id": "c1l3",
+   "t0": 27.07,
+   "t1": 32.03,
+   "cap": "Because if someone gets their hands on a device, like a laptop left in a café, they can get at the data.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 32.93,
+   "t1": 35.03,
+   "cap": "There are four ways to get into a secure area."
+  },
+  {
+   "id": "c2l1",
+   "t0": 35.38,
+   "t1": 37.97,
+   "cap": "Tailgating: following an authorised person through the door."
+  },
+  {
+   "id": "c2l2",
+   "t0": 38.32,
+   "t1": 41.22,
+   "cap": "Forced entry: breaking the door, the lock, or even the wall."
+  },
+  {
+   "id": "c2l3",
+   "t0": 41.57,
+   "t1": 44.75,
+   "cap": "Impersonation: pretending to be a member of staff, or a visitor."
+  },
+  {
+   "id": "c2l4",
+   "t0": 45.1,
+   "t1": 48.71,
+   "cap": "And coercion: pressuring someone to let you in, with bribery or blackmail.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l0",
+   "t0": 49.61,
+   "t1": 55.71,
+   "cap": "In 2016, a man got into some of Silicon Valley's biggest tech companies, dressed as a doughnut delivery driver."
+  },
+  {
+   "id": "c3l1",
+   "t0": 56.06,
+   "t1": 59.65,
+   "cap": "He'd put his CV inside the doughnut boxes, hoping for a job interview!"
+  },
+  {
+   "id": "c3l2",
+   "t0": 60.0,
+   "t1": 64.83,
+   "cap": "The companies were shocked how easy it was. Impersonation works when nobody checks ID.",
+   "ram": "worried look"
+  },
+  {
+   "id": "c3l3",
+   "t0": 65.18,
+   "t1": 66.28,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 67.18,
+   "t1": 72.08,
+   "cap": "To stop tailgating, first train staff not to hold the door for anyone, and to challenge people they don't know."
+  },
+  {
+   "id": "c4l1",
+   "t0": 72.43,
+   "t1": 74.59,
+   "cap": "Turnstiles only let one person through at a time."
+  },
+  {
+   "id": "c4l2",
+   "t0": 74.94,
+   "t1": 82.07,
+   "cap": "And a mantrap is a small space with two doors. You're checked at both, and only one person fits inside. Tailgating: impossible!",
+   "ram": "hop"
+  },
+  {
+   "id": "c5l0",
+   "t0": 82.97,
+   "t1": 87.96,
+   "cap": "To stop impersonators, check official photo ID, and compare it with the person in front of you."
+  },
+  {
+   "id": "c5l1",
+   "t0": 88.31,
+   "t1": 91.87,
+   "cap": "Visitors sign in, wear a temporary badge, and are escorted at all times."
+  },
+  {
+   "id": "c5l2",
+   "t0": 92.22,
+   "t1": 95.95,
+   "cap": "Use access control, like key cards or fingerprints, unique to each person."
+  },
+  {
+   "id": "c5l3",
+   "t0": 96.3,
+   "t1": 98.99,
+   "cap": "Put CCTV on entrances, and watch it."
+  },
+  {
+   "id": "c5l4",
+   "t0": 99.34,
+   "t1": 104.36,
+   "cap": "And train staff to challenge anyone they don't know. They could be trying to steal data or devices.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 105.26,
+   "t1": 109.48,
+   "cap": "Devices are at risk too. Never leave them unattended, especially in public."
+  },
+  {
+   "id": "c6l1",
+   "t0": 109.83,
+   "t1": 115.35,
+   "cap": "Shoulder surfing is reading someone's screen, or PIN, over their shoulder. ATMs are a favourite!"
+  },
+  {
+   "id": "c6l2",
+   "t0": 115.7,
+   "t1": 119.47,
+   "cap": "Small items, like access cards and fobs, are easily lost, or stolen."
+  },
+  {
+   "id": "c6l3",
+   "t0": 119.82,
+   "t1": 123.79,
+   "cap": "And losing a phone is worse if it's used for multi-factor authentication.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l4",
+   "t0": 124.14,
+   "t1": 128.81,
+   "cap": "So lock screens, use privacy screens, encrypt devices, and report losses straight away.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c6l5",
+   "t0": 129.16,
+   "t1": 131.77,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 132.67,
+   "t1": 137.66,
+   "cap": "Top tip for the exam. Match each security measure to the method it stops, like a mantrap for tailgating."
+  },
+  {
+   "id": "c7l1",
+   "t0": 138.01,
+   "t1": 141.99,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 66.43,
+   "q": "Someone follows a member of staff through a secure door before it closes. What is this?",
+   "o": [
+    "Coercion",
+    "Tailgating",
+    "Forced entry"
+   ],
+   "a": 1,
+   "e": "Following an authorised person in is tailgating."
+  },
+  {
+   "at": 131.92,
+   "q": "Which measure makes tailgating impossible?",
+   "o": [
+    "A mantrap",
+    "A privacy screen",
+    "A tracking cookie"
+   ],
+   "a": 0,
+   "e": "A mantrap has two doors and checks at both, with room for only one person."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999995200000000000002322399743111477513444333343412642222034201100000000000000012498512203887233335710134202542010000000000000000399998599977355100742668987610000000000002997002982211442000159702463018451156232014873021022099432000017667750013443104200121310011000000000000000000000000000076452179334200344102200102350243222033321100003228752112212100231476401410132101456781023544211100522301897001152110000087523421112000321000000000000000026649830697664102400012410052551786321123333500002321000000000000048876720258750017988740452125545985256656985024179995000999633310149983022334205999830000047887122101287744000366663100042110998433014333321221000000000005614992241224555442044011231134332011222013046631113310337400123000230001231001103542110000000002431001102322101002210002000000000000000000000000005988310387536654220321751351143443012896245532111000000000000219997034124420007757533323420135531100035522123100563120332110000000000000099611004432122531000000462024430177632333551000002554431344213332100000000000001542119975627753121110010136322211013322542114211332199962000023320231100011000000000000342003999962101000002411133221326654433100000234931355431210005874320034432200342000111000000000000000000000000002423461894542332022046532202223422237761023201022211034243200331087633120007305322021410013200112211100000014841212423104973410024487113431024443100100000000000022100095431335964108974233121532024008997663007920121311028830165002430199525521200231100000000000021012963354431134539940011443444264003432111000000000000001430169954256532145567730010335799604514102274022454310154100000000000035996413730137300136730000000000000000000000000000012306910022754136511321000486213276432305610288501323662140176654000466544433332210002113046986431100420442411642012221000000000001299755178872275443383003642038511320343101201242100000000000002456586521124300242333066723400652200510203301442210010000000000000003950339700123000199810000001357656629975017942330044021423265422000000000000002199961441235333210321212011000000000000000000000000001434179001430177421233101121100001162013022112000875102221134332000144221100002211561127754211101005552112320018611200100000000000000099332147243436443334443489876302553003530066520110001356412025772013122443012321110010000000000003554568032621034121775589301157401888631110002300655300253200210000233410111320000354112011000000000000942559945556971229991068764666799522754344221310144344000111000100000000000233032987531205630000202267543214533222212105422232100000000000003721521502258765113350387751199970226630442030454222122011000000000000000000000000016369999343662125601598220000113310000000000000006948659940065434430218766922321019322165430146113220000000000000002299945622177500434421197134221445553220166433200003410004877510364132441223653101100000000000000059951399834866133122297100798611320000000000000002279997699601244210352004201225230118982131110003882035200011122122221694330001111205332110000000000001677799944543000899744311489986222000110111114311044457311000651000143100000014401541120044211011000000000000128874870044024322222110001322100621233223023322211111021970002206761113231000022330003552126312133550165201122100000000000000008602786420000012840025896100000000000000367549985163218874100000000000000000000000000219300279000427841137653200000000137601222011000332002234213101222244001312102210340021330133444301121000001145420110001000000000000059992698654212531103002420110000000000000007995589997531001665314433544523431000000254133200444300000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 6 · PHYSICAL SECURITY",
+   "big": "How can physical security prevent unauthorised access?"
+  },
+  {
+   "title": "What is physical security?",
+   "layout": "stage",
+   "heading": "Physical security: hands off the hardware",
+   "items": [
+    {
+     "icon": "door",
+     "x": 560,
+     "y": 610,
+     "label": "locked server room",
+     "at": 1
+    },
+    {
+     "icon": "server",
+     "x": 560,
+     "y": 400,
+     "s": 0.6,
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "icon": "keycard",
+     "x": 820,
+     "y": 330,
+     "at": 2
+    },
+    {
+     "icon": "camera",
+     "x": 1100,
+     "y": 250,
+     "at": 2,
+     "d": 0.6
+    },
+    {
+     "icon": "fingerprint",
+     "x": 1060,
+     "y": 500,
+     "at": 2,
+     "d": 1.2
+    },
+    {
+     "chip": "Laptop left in a café = data stolen",
+     "kind": "bad",
+     "x": 805,
+     "y": 160,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Getting into secure areas",
+   "layout": "grid",
+   "heading": "Four ways attackers get in",
+   "tiles": [
+    {
+     "icon": "door",
+     "label": "Tailgating",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "bomb",
+     "label": "Forced entry",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "mask",
+     "label": "Impersonation",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "coin",
+     "label": "Coercion",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "The doughnut case study",
+   "layout": "stage",
+   "heading": "Case study: the doughnut delivery driver",
+   "items": [
+    {
+     "icon": "person",
+     "x": 520,
+     "y": 600,
+     "label": "'delivery driver'",
+     "at": 0
+    },
+    {
+     "icon": "file",
+     "x": 520,
+     "y": 360,
+     "s": 0.7,
+     "label": "CV in the box",
+     "at": 1
+    },
+    {
+     "icon": "building",
+     "x": 1030,
+     "y": 610,
+     "label": "tech company",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "chip": "Nobody checked his ID",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Stopping tailgating",
+   "layout": "list",
+   "heading": "Stopping tailgating",
+   "head": "How to stop it",
+   "items": [
+    {
+     "text": "Train staff not to hold doors open, and to challenge strangers",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Turnstiles: only one person through at a time",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Mantraps: two doors, check at both, one person inside",
+     "icon": "tick",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Guarding against impersonation",
+   "layout": "grid",
+   "heading": "Guarding against impersonation",
+   "tiles": [
+    {
+     "icon": "keycard",
+     "label": "Check photo ID",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "person",
+     "label": "Sign in & escort visitors",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "fingerprint",
+     "label": "Access control",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "camera",
+     "label": "CCTV & monitoring",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "staff",
+     "label": "Train staff to challenge",
+     "kind": "good",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Getting at devices",
+   "layout": "grid",
+   "heading": "Device risks",
+   "tiles": [
+    {
+     "icon": "laptop",
+     "label": "Unattended devices",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "icon": "eye",
+     "label": "Shoulder surfing",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "keycard",
+     "label": "Lost cards & fobs",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "phone",
+     "label": "Lost phones",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Match each measure to the method it stops",
+   "sub": "e.g. a mantrap stops tailgating; photo ID checks stop impersonation"
+  }
+ ]
+}
