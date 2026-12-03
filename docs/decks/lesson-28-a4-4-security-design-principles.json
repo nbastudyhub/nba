@@ -1,0 +1,703 @@
+{
+ "id": "lesson-28-a4-4-security-design-principles",
+ "title": "Lesson 28 - A4.4 Security Design Principles",
+ "code": "IT · Unit 2 · A4.4",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How do we build security into a system from the start, instead of bolting it on later?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. A standard user account can do everyday tasks only; an administrator account can change settings, install software and manage other users",
+    "2. Get data back after ransomware by restoring from a backup kept separately (offline or in the cloud)",
+    "3. Securing a finished system: expensive changes, features that break, gaps that are missed, and delays to launch",
+    "Today: the security design principles that build security in from the start. Next: securing networks (B) and cyber security policies using ISO 27001 (C1.1.1)"
+   ]
+  },
+  {
+   "heading": "What is 'secure by design'?",
+   "text": "Secure by design means security is built into a system from the very start, not bolted on once it's finished.",
+   "table": {
+    "head": [
+     "Built in (at design)",
+     "Bolted on (after launch)"
+    ],
+    "rows": [
+     [
+      "Planned with everything else",
+      "Added once the system is finished"
+     ],
+     [
+      "Cheaper, with fewer gaps",
+      "Expensive changes that can break features and leave gaps"
+     ]
+    ]
+   },
+   "points": [
+    "Who can log in, what gets monitored, what is encrypted and how data is recovered are all decided at the design stage",
+    "Security is a core requirement, just like speed or ease of use",
+    "Example: a school's new records system is planned with logins, permissions, logging and backups before any code is written",
+    "Cheaper on the plan because nothing has been built yet: changing a finished system means rewriting, retesting and possibly breaking working features"
+   ]
+  },
+  {
+   "heading": "Expect attacks to happen, and plan for them",
+   "text": "Assume attacks will happen, not that they might. Cyber attacks, hardware failure and human error are all realistic. The goal changes from 'stop every attack' to 'limit the damage'.",
+   "diagram": {
+    "src": "diagrams/detect-contain-recover.svg",
+    "alt": "Four steps: expect attacks, assuming they will happen; detect, using logging and monitoring; contain, stopping the spread with separate network segments; recover, using separate backups and an incident response plan.",
+    "caption": "The goal is to limit the damage, not to stop every attack."
+   },
+   "points": [
+    "Detect: logging and monitoring spot suspicious activity early",
+    "Contain: stop it spreading, e.g. separate network segments",
+    "Recover: backups stored separately, plus a tested incident response plan",
+    "Check-in: restoring records from last night's offline backup → recover; unplugging an infected laptop → contain; a log shows hundreds of failed 3 am logins and sends an alert → detect"
+   ]
+  },
+  {
+   "heading": "The principle of least privilege",
+   "text": "Every user, program and service gets only the access it needs to do its job, and nothing more. The specification calls this designing the system to run on the 'fewest privileges'.",
+   "points": [
+    "If a task doesn't need admin rights, it shouldn't run with them",
+    "This limits the damage if an account is stolen or misused",
+    "Example: a receptionist can book appointments but can't open payroll, so if a hacker steals the receptionist's login, payroll is still safe",
+    "One stolen ordinary login should only allow very limited damage"
+   ]
+  },
+  {
+   "heading": "Least privilege in practice",
+   "table": {
+    "head": [
+     "Area",
+     "What to do"
+    ],
+    "rows": [
+     [
+      "Standard vs admin",
+      "Use a normal account day to day; admin rights only when needed"
+     ],
+     [
+      "Service accounts",
+      "Automated programs get narrow, task-only permissions"
+     ],
+     [
+      "Files and folders",
+      "Sensitive files open only to the team that needs them"
+     ],
+     [
+      "Leavers and movers",
+      "Access is removed quickly when someone leaves or changes job"
+     ]
+    ]
+   },
+   "points": [
+    "Review permissions regularly so access doesn't quietly build up over time",
+    "Check-in: a new apprentice given the same access as the IT manager 'to save time' breaks least privilege; they should get only what their tasks need, with more added later if required"
+   ]
+  },
+  {
+   "heading": "Assume everyone will see the design",
+   "text": "Assume everyone, including attackers, will one day see how the system is built. Designs leak through insiders, leavers, contractors, suppliers or simple mistakes.",
+   "points": [
+    "A good system stays secure even when an attacker knows how it works",
+    "So security must rest on things that stay secret even when the design is known: passwords, encryption keys, authentication and access control",
+    "If a contractor leaves with a network diagram, the network should still be kept safe by strong passwords, encryption, MFA and access control"
+   ]
+  },
+  {
+   "heading": "Avoid relying on secrecy or obscurity",
+   "text": "Security through obscurity means relying on hidden details to stay safe. It may slow an attacker down, but it doesn't stop them.",
+   "table": {
+    "head": [
+     "Obscurity example",
+     "Why it fails"
+    ],
+    "rows": [
+     [
+      "Running a login page on an unusual port number",
+      "Port scanners find open ports quickly"
+     ],
+     [
+      "A hidden web address that isn't linked anywhere",
+      "It can be found by scanning tools, guessed, or leaked"
+     ],
+     [
+      "An undocumented back door 'only we know about'",
+      "Once found, it gives full access to anyone"
+     ]
+    ]
+   },
+   "points": [
+    "Real security still works when every part is known",
+    "Check-in: hiding the spare front-door key under the doormat = obscurity; a door that needs a fingerprint scan = real security"
+   ]
+  },
+  {
+   "heading": "Information security standards: ISO 27000",
+   "text": "ISO 27000 is a family of international information security standards, giving organisations a clear framework for managing risks to their data. ISO 27001 is the main standard: it sets the rules for an ISMS (Information Security Management System), the policies, processes and controls that keep information secure.",
+   "points": [
+    "Complying with ISO 27001: regular risk assessments, written security controls, staff training, internal audits, external certification, and keep reviewing and improving",
+    "Why choose an ISO 27001 certified supplier? It's independent proof they manage information security properly, so your data is safer with them"
+   ]
+  },
+  {
+   "heading": "Case study: a new student records platform",
+   "text": "A school plans a new online records platform with logging, backups and an incident response process; least privilege (teachers see only their own classes); strong encryption and logins with no hidden web addresses; and the whole project following ISO 27001.",
+   "points": [
+    "Two principles together: least privilege limits what a stolen login can reach, and expecting attacks means logging spots that misuse and backups restore any damage; neither alone covers both",
+    "If hacked, check least privilege first: it shows how far the attacker could get with the account they used",
+    "Key knowledge: build first then secure later → secure by design broken; secret web address only → reliance on obscurity; intern with full admin rights → least privilege broken; no logging or backups because 'we'll stop every attack' → expect attacks broken"
+   ]
+  },
+  {
+   "heading": "Exam technique",
+   "text": "Use command words to judge how much to write.",
+   "table": {
+    "head": [
+     "Command word",
+     "What you need to do",
+     "Marks"
+    ],
+    "rows": [
+     [
+      "Identify / State / Name",
+      "A short answer: a word, phrase or sentence",
+      "1 mark each"
+     ],
+     [
+      "Suggest",
+      "Give a sensible action that fits the scenario",
+      "1 per suitable action"
+     ],
+     [
+      "Explain",
+      "A point, then link it to a reason or effect",
+      "Usually 2: point + expansion"
+     ]
+    ]
+   },
+   "points": [
+    "Use the scenario: name the organisation. 4 marks = 2 explained points. About 1.5 minutes per mark",
+    "Model 'explain': least privilege reduces risk (point) because a stolen standard account can't change settings, so the damage is limited (expansion)"
+   ]
+  }
+ ],
+ "keyIdea": "Build security in from the start (secure by design). Expect attacks and plan to detect, contain and recover. Give every user, program and service the fewest privileges it needs. Assume the design will be exposed, so rely on passwords, keys and access control, not on obscurity. Follow ISO 27001 to manage information security with an ISMS.",
+ "flashcards": [
+  [
+   "Secure by design",
+   "Security built into a system from the very start, not bolted on after launch"
+  ],
+  [
+   "Bolted-on security",
+   "Security added after launch: expensive, can break features and leave gaps"
+  ],
+  [
+   "Expect attacks",
+   "Assume attacks will happen, so the goal is to limit the damage"
+  ],
+  [
+   "Detect",
+   "Logging and monitoring spot suspicious activity early"
+  ],
+  [
+   "Contain",
+   "Stop an attack spreading, e.g. separate network segments, disabling an account"
+  ],
+  [
+   "Recover",
+   "Backups stored separately plus a tested incident response plan"
+  ],
+  [
+   "Incident response plan",
+   "A tested plan for what to do when an attack happens"
+  ],
+  [
+   "Network segmentation",
+   "Splitting a network into separate parts so malware can't spread between them"
+  ],
+  [
+   "Principle of least privilege",
+   "Every user, program and service gets only the access it needs (fewest privileges)"
+  ],
+  [
+   "Service account",
+   "An account used by an automated program; should have narrow, task-only permissions"
+  ],
+  [
+   "Leavers and movers",
+   "Access must be removed quickly when someone leaves or changes job"
+  ],
+  [
+   "Permission creep",
+   "Access quietly building up over time; prevented by regular reviews"
+  ],
+  [
+   "Assume the design is exposed",
+   "Expect attackers to learn how the system works, so it must still be secure"
+  ],
+  [
+   "What should stay secret",
+   "Passwords, encryption keys, authentication and access control, not the design"
+  ],
+  [
+   "Security through obscurity",
+   "Relying on hidden details to stay safe; slows attackers but doesn't stop them"
+  ],
+  [
+   "Obscurity examples",
+   "An unusual port, a hidden web address, a secret back door"
+  ],
+  [
+   "ISO 27000",
+   "A family of international information security standards"
+  ],
+  [
+   "ISO 27001",
+   "The main standard, setting the rules for an ISMS"
+  ],
+  [
+   "ISMS",
+   "Information Security Management System: policies, processes and controls keeping information secure"
+  ],
+  [
+   "Complying with ISO 27001",
+   "Risk assessments, written controls, staff training, internal audits, external certification, continual improvement"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What does 'secure by design' mean?",
+   "o": [
+    "Adding security after launch",
+    "Building security in from the very start",
+    "Keeping the design secret",
+    "Buying antivirus"
+   ],
+   "a": 1,
+   "e": "Not bolted on later."
+  },
+  {
+   "q": "Why is bolting security on after launch a problem?",
+   "o": [
+    "It's free",
+    "It's expensive and can break features and leave gaps",
+    "It's required by law",
+    "It's faster"
+   ],
+   "a": 1,
+   "e": "Fixing it on the plan is cheaper."
+  },
+  {
+   "q": "What is the goal when you 'expect attacks'?",
+   "o": [
+    "Stop every attack",
+    "Limit the damage",
+    "Ignore attacks",
+    "Hide the system"
+   ],
+   "a": 1,
+   "e": "Detect, contain, recover."
+  },
+  {
+   "q": "A hospital restores records from last night's offline backup. Which job?",
+   "o": [
+    "Detect",
+    "Contain",
+    "Recover",
+    "Obscurity"
+   ],
+   "a": 2,
+   "e": "Getting data back."
+  },
+  {
+   "q": "An infected laptop is unplugged from the network at once. Which job?",
+   "o": [
+    "Detect",
+    "Contain",
+    "Recover",
+    "Least privilege"
+   ],
+   "a": 1,
+   "e": "Stopping the spread."
+  },
+  {
+   "q": "A log shows hundreds of failed 3 am logins and sends an alert. Which job?",
+   "o": [
+    "Detect",
+    "Contain",
+    "Recover",
+    "ISO 27001"
+   ],
+   "a": 0,
+   "e": "Spotting it early."
+  },
+  {
+   "q": "What is the principle of least privilege?",
+   "o": [
+    "Everyone gets admin rights",
+    "Each user, program and service gets only the access it needs",
+    "Only managers log in",
+    "Passwords are optional"
+   ],
+   "a": 1,
+   "e": "'Fewest privileges'."
+  },
+  {
+   "q": "A new apprentice gets the same access as the IT manager. Which principle is broken?",
+   "o": [
+    "Secure by design",
+    "Least privilege",
+    "ISO 27001",
+    "Expect attacks"
+   ],
+   "a": 1,
+   "e": "They should get only what they need."
+  },
+  {
+   "q": "Why assume everyone will see the design?",
+   "o": [
+    "Designs are always public",
+    "Designs leak through insiders, leavers, contractors or mistakes",
+    "It's the law",
+    "To save money"
+   ],
+   "a": 1,
+   "e": "The system must still be secure."
+  },
+  {
+   "q": "If the design is known, what should keep the system safe?",
+   "o": [
+    "A secret web address",
+    "Passwords, encryption keys, authentication and access control",
+    "An unusual port",
+    "Nothing"
+   ],
+   "a": 1,
+   "e": "Things that stay secret even when the design is known."
+  },
+  {
+   "q": "Hiding the spare key under the doormat is…",
+   "o": [
+    "Real security",
+    "Security through obscurity",
+    "Least privilege",
+    "Encryption"
+   ],
+   "a": 1,
+   "e": "It only works until someone looks."
+  },
+  {
+   "q": "Why doesn't an unusual port number protect a login page?",
+   "o": [
+    "Ports can't be changed",
+    "Scanning tools find open ports quickly",
+    "It encrypts the page",
+    "It does protect it"
+   ],
+   "a": 1,
+   "e": "Obscurity slows, doesn't stop."
+  },
+  {
+   "q": "What is ISO 27001?",
+   "o": [
+    "An antivirus",
+    "The main standard setting the rules for an ISMS",
+    "A type of firewall",
+    "A password policy"
+   ],
+   "a": 1,
+   "e": "Part of the ISO 27000 family."
+  },
+  {
+   "q": "What does ISMS stand for?",
+   "o": [
+    "Internet Security Monitoring Service",
+    "Information Security Management System",
+    "Internal Server Management Software",
+    "Integrated Safety Measure Standard"
+   ],
+   "a": 1,
+   "e": "Policies, processes and controls."
+  },
+  {
+   "q": "Which is part of complying with ISO 27001?",
+   "o": [
+    "Never changing anything",
+    "Regular risk assessments and internal audits",
+    "Sharing passwords",
+    "Hiding the design"
+   ],
+   "a": 1,
+   "e": "Plus training, certification and continual improvement."
+  },
+  {
+   "q": "A team plans to stop every attack, so sets up no logging or backups. Which principle is broken?",
+   "o": [
+    "Expect attacks",
+    "Least privilege",
+    "Obscurity",
+    "ISO 27001"
+   ],
+   "a": 0,
+   "e": "They should plan to detect and recover."
+  }
+ ],
+ "apply": {
+  "title": "Which principle or job?",
+  "intro": "Pick the principle that's broken or applied, or the job a measure does.",
+  "items": [
+   {
+    "task": "A system is built first, then the team asks how to secure it.",
+    "o": [
+     "Secure by design",
+     "Expect attacks",
+     "Least privilege",
+     "Assume the design is exposed",
+     "Avoid secrecy / obscurity",
+     "ISO 27001"
+    ],
+    "a": 0,
+    "e": "Should have been built in from the start."
+   },
+   {
+    "task": "A login page is kept safe only by a secret, unpublished web address.",
+    "o": [
+     "Secure by design",
+     "Expect attacks",
+     "Least privilege",
+     "Assume the design is exposed",
+     "Avoid secrecy / obscurity",
+     "ISO 27001"
+    ],
+    "a": 4,
+    "e": "Hidden details aren't real security."
+   },
+   {
+    "task": "An intern's account is given full administrator rights 'to save time'.",
+    "o": [
+     "Secure by design",
+     "Expect attacks",
+     "Least privilege",
+     "Assume the design is exposed",
+     "Avoid secrecy / obscurity",
+     "ISO 27001"
+    ],
+    "a": 2,
+    "e": "Least privilege."
+   },
+   {
+    "task": "The plan is to stop every attack, so no logging or backups are set up.",
+    "o": [
+     "Secure by design",
+     "Expect attacks",
+     "Least privilege",
+     "Assume the design is exposed",
+     "Avoid secrecy / obscurity",
+     "ISO 27001"
+    ],
+    "a": 1,
+    "e": "Expect attacks and plan to recover."
+   },
+   {
+    "task": "A developer says nobody can break in as long as the database structure stays private.",
+    "o": [
+     "Secure by design",
+     "Expect attacks",
+     "Least privilege",
+     "Assume the design is exposed",
+     "Avoid secrecy / obscurity",
+     "ISO 27001"
+    ],
+    "a": 3,
+    "e": "Assume the design will be exposed."
+   },
+   {
+    "task": "A project manager refuses to follow any outside security standard.",
+    "o": [
+     "Secure by design",
+     "Expect attacks",
+     "Least privilege",
+     "Assume the design is exposed",
+     "Avoid secrecy / obscurity",
+     "ISO 27001"
+    ],
+    "a": 5,
+    "e": "ISO 27001."
+   },
+   {
+    "task": "A school keeps an overnight backup on a separate, offline server.",
+    "o": [
+     "Detect",
+     "Contain",
+     "Recover"
+    ],
+    "a": 2,
+    "e": "Recover."
+   },
+   {
+    "task": "Each department's systems sit on separate network segments.",
+    "o": [
+     "Detect",
+     "Contain",
+     "Recover"
+    ],
+    "a": 1,
+    "e": "Contain."
+   },
+   {
+    "task": "All network traffic is logged so analysts can review access.",
+    "o": [
+     "Detect",
+     "Contain",
+     "Recover"
+    ],
+    "a": 0,
+    "e": "Detect."
+   },
+   {
+    "task": "A compromised account is disabled the moment suspicious behaviour is spotted.",
+    "o": [
+     "Detect",
+     "Contain",
+     "Recover"
+    ],
+    "a": 1,
+    "e": "Stops it spreading: contain."
+   },
+   {
+    "task": "An alert is sent when hundreds of failed logins happen at 3 am.",
+    "o": [
+     "Detect",
+     "Contain",
+     "Recover"
+    ],
+    "a": 0,
+    "e": "Detect."
+   },
+   {
+    "task": "A tested incident response plan is used to get systems running again.",
+    "o": [
+     "Detect",
+     "Contain",
+     "Recover"
+    ],
+    "a": 2,
+    "e": "Recover."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Four measures: A. A school keeps a full overnight backup of its student database on a separate, offline server. B. Each department's systems sit on separate network segments, so malware on one can't spread. C. All network traffic is logged so analysts can review who accessed a system and when. D. A compromised account is automatically disabled the moment suspicious behaviour is identified.",
+   "q": "1(a). For each measure A–D, state whether it is mainly there to detect, contain or recover.",
+   "m": 4,
+   "pts": [
+    "A: recover",
+    "B: contain",
+    "C: detect",
+    "D: contain"
+   ],
+   "tip": "One word each."
+  },
+  {
+   "sc": "",
+   "q": "1(b). Explain one reason why secure by design is better than adding security after a system has gone live.",
+   "m": 2,
+   "pts": [
+    "Security problems are fixed on the plan, before anything is built",
+    "so it's cheaper and avoids expensive changes that can break features or leave gaps"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "A help-desk worker's account has full administrator rights across every company system, even though their job only involves resetting passwords. The company runs its admin login page on an unusual port number, and the only protection on its staff portal is that its web address is long and not linked from anywhere.",
+   "q": "2(a). Identify the least-privilege problem.",
+   "m": 1,
+   "pts": [
+    "The help-desk worker has full admin rights across every system when they only need to reset passwords"
+   ],
+   "tip": "One sentence."
+  },
+  {
+   "sc": "A help-desk worker's account has full administrator rights across every company system, even though their job only involves resetting passwords. The company runs its admin login page on an unusual port number, and the only protection on its staff portal is that its web address is long and not linked from anywhere.",
+   "q": "2(b). Suggest one change that would fix it.",
+   "m": 1,
+   "pts": [
+    "Give them a standard account with only the permission to reset passwords (remove admin rights)"
+   ],
+   "tip": "One sensible change."
+  },
+  {
+   "sc": "A help-desk worker's account has full administrator rights across every company system, even though their job only involves resetting passwords. The company runs its admin login page on an unusual port number, and the only protection on its staff portal is that its web address is long and not linked from anywhere.",
+   "q": "2(c). Explain why each of the two protections doesn't give real protection once an attacker discovers the hidden detail.",
+   "m": 4,
+   "pts": [
+    "Unusual port: scanning tools find open ports quickly",
+    "so once found, the admin login page has no extra protection",
+    "Hidden web address: it can be guessed, found by scanning tools or leaked",
+    "so once known, anyone can reach the staff portal; it's obscurity, not security"
+   ],
+   "tip": "Two explained points, one for each protection."
+  },
+  {
+   "sc": "Meridian Health runs four GP surgeries and is building a new online system for patient records and appointment booking. Logging, backups and an incident response plan will be added later, once the system is live. All reception staff will share a single login, which will also have full administrator rights. The staff login page is on an unusual, unpublished web address, because the team believes no attacker will guess it. The lead developer says that as long as the system design and database structure stay private, nobody can break in. The project manager hasn't heard of ISO 27001 and sees no reason to follow an outside standard.",
+   "q": "3(a). Identify the detail from the scenario that shows each of the five principles being ignored.",
+   "m": 5,
+   "pts": [
+    "Expect attacks: logging, backups and the incident response plan will be added later",
+    "Least privilege: reception staff share one login with full admin rights",
+    "Assume the design is exposed: the developer relies on the design and database staying private",
+    "Avoid obscurity: the login page is on an unusual, unpublished web address",
+    "ISO 27001: the project manager sees no reason to follow an outside standard"
+   ],
+   "tip": "One detail per principle."
+  },
+  {
+   "sc": "Meridian Health runs four GP surgeries and is building a new online system for patient records and appointment booking. Logging, backups and an incident response plan will be added later, once the system is live. All reception staff will share a single login, which will also have full administrator rights. The staff login page is on an unusual, unpublished web address, because the team believes no attacker will guess it. The lead developer says that as long as the system design and database structure stay private, nobody can break in. The project manager hasn't heard of ISO 27001 and sees no reason to follow an outside standard.",
+   "q": "3(b). For each of the five principles, suggest one change Meridian Health could make.",
+   "m": 5,
+   "pts": [
+    "Expect attacks: build in logging, separate backups and a tested incident response plan before launch",
+    "Least privilege: give each receptionist their own login with only booking access, no admin rights",
+    "Assume exposure: rely on strong passwords, encryption and access control, not a private design",
+    "Avoid obscurity: protect the login page with MFA instead of a hidden address",
+    "ISO 27001: follow the standard, with risk assessments, training and audits"
+   ],
+   "tip": "One change per principle."
+  },
+  {
+   "sc": "Meridian Health runs four GP surgeries and is building a new online system for patient records and appointment booking. Logging, backups and an incident response plan will be added later, once the system is live. All reception staff will share a single login, which will also have full administrator rights. The staff login page is on an unusual, unpublished web address, because the team believes no attacker will guess it. The lead developer says that as long as the system design and database structure stay private, nobody can break in. The project manager hasn't heard of ISO 27001 and sees no reason to follow an outside standard.",
+   "q": "3(c). Choose two principles and explain how applying both would protect Meridian Health's patient data better than either alone.",
+   "m": 4,
+   "pts": [
+    "Least privilege means a stolen receptionist login can only reach bookings, not all patient records",
+    "but on its own it doesn't spot or undo misuse",
+    "Expecting attacks adds logging to detect the misuse and backups to restore any damaged records",
+    "so together the damage is small, noticed quickly and recoverable"
+   ],
+   "tip": "Say what one does that the other can't, using the patient data."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Meridian Health runs four GP surgeries and is building a new online system for patient records and appointment booking. Logging, backups and an incident response plan will be added later, once the system is live. All reception staff will share a single login, which will also have full administrator rights. The staff login page is on an unusual, unpublished web address, because the team believes no attacker will guess it. The lead developer says that as long as the system design and database structure stay private, nobody can break in. The project manager hasn't heard of ISO 27001 and sees no reason to follow an outside standard.",
+   "q": "Evaluate Meridian Health's plans for its new patient system against the security design principles, and recommend which problems it should fix first.",
+   "m": 8,
+   "pts": [
+    "Security is being bolted on later, so it isn't secure by design; costly to fix after launch",
+    "No logging, backups or response plan at launch: attacks can't be detected or recovered from",
+    "Shared admin login breaks least privilege and makes actions untraceable",
+    "Hidden web address and private design are obscurity; they fail once found or leaked",
+    "Ignoring ISO 27001 means no risk assessments, training or audits",
+    "Patient records are sensitive health data, so a breach risks UK GDPR fines and harm to patients",
+    "Priority, e.g. individual least-privilege logins and backups/logging before launch",
+    "Justified conclusion that the principles work best together"
+   ],
+   "tip": "Judge each decision against a principle, then prioritise with reasons."
+  }
+ ]
+}

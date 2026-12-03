@@ -1,0 +1,701 @@
+{
+ "id": "lesson-27-a4-3-wlan-protection",
+ "title": "Lesson 27 - A4.3 WLAN Protection",
+ "code": "IT · Unit 2 · A4.3",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How can we stop unauthorised people using or listening in on a Wi-Fi network?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. Default router admin passwords are published online, so anyone could log in to the router and change its settings",
+    "2. Encryption turns intercepted data into unreadable ciphertext, so it's useless without the key",
+    "3. A VPN creates an encrypted tunnel, so others on the public Wi-Fi can't read your traffic",
+    "Today: MAC filtering, hiding the SSID, WPA2/3 and WPS, plus known wireless attacks and how to mitigate (reduce) them. Next: security design principles (A4.4)"
+   ]
+  },
+  {
+   "heading": "What is a WLAN, and why protect it?",
+   "text": "A WLAN (Wireless Local Area Network) is a local network in a home, school or workplace where devices connect using radio waves (Wi-Fi) instead of cables, through wireless access points connected to the wired network.",
+   "points": [
+    "To attack a wired network, a hacker usually has to plug in a cable inside the building",
+    "Wi-Fi signals pass through walls, floors and windows, so they can be picked up in the street or car park",
+    "Anyone in range can try to connect or listen in, without entering the building",
+    "Prevent, don't just recover: it's far better to predict threats and protect a WLAN than to recover after an attack",
+    "Which? found 7.5 million UK broadband customers use routers that haven't had security updates, and 89% of users have never updated their router's firmware"
+   ]
+  },
+  {
+   "heading": "MAC address filtering",
+   "text": "Every network device has a unique MAC (Media Access Control) address, linked to its network interface card (NIC). The router keeps a list of devices and checks each device's MAC address when it tries to connect.",
+   "points": [
+    "Allow list (whitelist): only these devices can connect",
+    "Block list (blacklist): these devices are refused",
+    "Weakness: MAC addresses can be seen in Wi-Fi traffic and spoofed (faked) by an attacker, who copies an allowed address",
+    "Find yours: on a PC, 'getmac /v /fo list' or 'ipconfig /all' in CMD"
+   ]
+  },
+  {
+   "heading": "Hiding the SSID",
+   "text": "The SSID (Service Set Identifier) is the name of the Wi-Fi network, e.g. 'CafeGuest'. Normally the router broadcasts it so it appears in everyone's Wi-Fi list. Hiding it means users must type the name in themselves.",
+   "points": [
+    "Benefit: less visible to casual users and opportunist hackers",
+    "Drawbacks: harder to connect new, trusted devices; scanning tools can still find it, because devices still send the name when connecting",
+    "Why use MAC filtering and SSID hiding if both can be bypassed? As extra layers: they stop casual users and slow attackers down, alongside strong encryption (defence in depth)"
+   ]
+  },
+  {
+   "heading": "Wireless encryption: WPA2 vs WPA3",
+   "text": "Wi-Fi Protected Access (WPA) encrypts data travelling between devices and the access point, so intercepted traffic can't be read. WEP and WPA are old and insecure; WPA2 is widely used; WPA3 is the newest and most secure.",
+   "table": {
+    "head": [
+     "",
+     "WPA2",
+     "WPA3"
+    ],
+    "rows": [
+     [
+      "Joining the network",
+      "Pre-Shared Key (PSK): one shared Wi-Fi password, AES encryption",
+      "Simultaneous Authentication of Equals (SAE)"
+     ],
+     [
+      "Password guessing",
+      "Weak passwords can be cracked offline",
+      "Much stronger protection against guessing"
+     ],
+     [
+      "Compatibility",
+      "Works with almost all devices",
+      "Some devices made before 2018 can't use it"
+     ]
+    ]
+   },
+   "points": [
+    "Why do many networks still use WPA2? Older devices can't use WPA3, and upgrading routers and devices costs money"
+   ]
+  },
+  {
+   "heading": "Wi-Fi Protected Setup (WPS)",
+   "text": "WPS is a quick way to connect a device to Wi-Fi without typing the SSID and password, designed for home users with little technical knowledge.",
+   "table": {
+    "head": [
+     "Method",
+     "How"
+    ],
+    "rows": [
+     [
+      "PIN",
+      "Type an 8-digit code"
+     ],
+     [
+      "Push button",
+      "Press WPS on the router"
+     ],
+     [
+      "NFC",
+      "Tap the device"
+     ],
+     [
+      "USB",
+      "Settings copied by USB stick"
+     ]
+    ]
+   },
+   "points": [
+    "The weakness: the short PIN can be brute-forced by automated tools in hours",
+    "Not suitable for larger or business networks, so it's usually recommended to switch it off",
+    "WPS swaps security for convenience; it might suit a home user who struggles with passwords"
+   ]
+  },
+  {
+   "heading": "Unsecured access points and wireless sniffing",
+   "text": "An unsecured access point is a Wi-Fi network with no password and no encryption, e.g. some public hotspots. Data is sent in plain text, so all traffic can be read.",
+   "points": [
+    "Wireless sniffing (eavesdropping) is capturing Wi-Fi data as it travels through the air",
+    "On an open network, the attacker doesn't even need to join",
+    "Packet sniffers such as Wireshark, Tcpdump and Kismet collect the traffic; on an open network a password can be read",
+    "On free café Wi-Fi with no password, a sniffer could see unencrypted websites, logins and messages"
+   ]
+  },
+  {
+   "heading": "Piggybacking and Evil Twin attacks",
+   "text": "Piggybacking is using someone else's unsecured Wi-Fi without permission, e.g. a neighbour's or a nearby business's. It's illegal under the Computer Misuse Act 1990 / Communications Act 2003.",
+   "points": [
+    "A piggybacker gets free internet, hides their identity (crimes trace back to the owner) and may hijack a user's session",
+    "Evil Twin (fake access point): a fake hotspot copies a real SSID, e.g. a coffee shop or airport, and uses a stronger signal so devices connect to it instead",
+    "The attacker can then read logins and card numbers",
+    "Signs you've joined an Evil Twin: two networks with the same name, a network with no password when the real one has one, odd login pages or certificate warnings"
+   ],
+   "diagram": {
+    "src": "diagrams/evil-twin.svg",
+    "alt": "Four steps of an Evil Twin attack: the attacker's fake hotspot copies the real network name; it uses a stronger signal so it looks like the best network; victims' devices join the fake; the attacker reads their logins and card numbers.",
+    "caption": "Two networks with the same name is a warning sign."
+   }
+  },
+  {
+   "heading": "Mitigating attacks on Wi-Fi",
+   "table": {
+    "head": [
+     "Mitigation",
+     "How it helps"
+    ],
+    "rows": [
+     [
+      "Change default passwords, settings and names",
+      "Defaults are published online; changing them stops easy access to the router"
+     ],
+     [
+      "Allow and block lists",
+      "Control which devices (MAC addresses) can connect"
+     ],
+     [
+      "VPN",
+      "Encrypts traffic and hides the IP address, so sniffed data can't be read"
+     ],
+     [
+      "WPA2 / WPA3",
+      "Encrypts the WLAN; use a strong password and switch off old WEP/WPA"
+     ],
+     [
+      "Firewalls",
+      "Filter traffic on routers, servers and devices to block threats"
+     ]
+    ]
+   },
+   "points": [
+    "Also: switch off WPS, and keep guest Wi-Fi separate from the staff network",
+    "Stopping an Evil Twin: a VPN (traffic stays encrypted even through a fake hotspot) and staff/guest awareness, e.g. checking for duplicate names and using HTTPS"
+   ]
+  },
+  {
+   "heading": "Case study: the Bean Counter Café",
+   "text": "A café offers free Wi-Fi. The router still has its default admin password and SSID; WPS is on; WPA2 uses a short, simple password; and a customer sees a second network with an identical name.",
+   "points": [
+    "The duplicate network is an Evil Twin attack",
+    "Fix first, e.g. the default admin password, because anyone could take over the router and change every other setting",
+    "Mitigations: change defaults and use a long WPA2/WPA3 password; switch off WPS; warn customers and recommend a VPN",
+    "Key knowledge: fake copy of a café's network = Evil Twin; neighbour using your Wi-Fi = piggybacking; reading Wi-Fi traffic from the air = sniffing; short PIN cracked in hours = WPS",
+    "Attitude risk: 'Nobody would attack us' means no protection is set up, and many attacks are automated and target any easy network"
+   ]
+  }
+ ],
+ "keyIdea": "Wi-Fi reaches beyond the building, so anyone in range can try to connect or listen in. MAC filtering and hiding the SSID are weak on their own; WPA2/WPA3 encryption with a strong password is the main protection, and WPS should be switched off. Know the attacks (unsecured access points, sniffing, piggybacking, Evil Twin) and mitigate with changed defaults, allow lists, VPNs, WPA3 and firewalls.",
+ "flashcards": [
+  [
+   "WLAN",
+   "Wireless Local Area Network: devices connect using radio waves (Wi-Fi) instead of cables"
+  ],
+  [
+   "Why Wi-Fi is more at risk",
+   "Signals pass through walls, so anyone in range can connect or listen in without entering"
+  ],
+  [
+   "MAC address",
+   "A unique address linked to a device's network interface card (NIC)"
+  ],
+  [
+   "MAC address filtering",
+   "The router checks a device's MAC address against an allow or block list"
+  ],
+  [
+   "MAC spoofing",
+   "Faking an allowed MAC address seen in Wi-Fi traffic to get past filtering"
+  ],
+  [
+   "SSID",
+   "Service Set Identifier: the name of a Wi-Fi network"
+  ],
+  [
+   "Hiding the SSID",
+   "Stops the name appearing in Wi-Fi lists; users must type it, but scanners can still find it"
+  ],
+  [
+   "WPA",
+   "Wi-Fi Protected Access: encrypts data between devices and the access point"
+  ],
+  [
+   "WEP",
+   "An old, insecure Wi-Fi encryption standard"
+  ],
+  [
+   "WPA2",
+   "Widely used; Pre-Shared Key (one shared password) with AES; weak passwords can be cracked offline"
+  ],
+  [
+   "WPA3",
+   "Newest and most secure; uses SAE, giving much stronger protection against guessing"
+  ],
+  [
+   "SAE",
+   "Simultaneous Authentication of Equals: WPA3's method of joining a network"
+  ],
+  [
+   "WPS",
+   "Wi-Fi Protected Setup: quick connection by PIN, push button, NFC or USB"
+  ],
+  [
+   "WPS weakness",
+   "The short 8-digit PIN can be brute-forced by tools in hours"
+  ],
+  [
+   "Unsecured access point",
+   "Wi-Fi with no password and no encryption, so all traffic can be read"
+  ],
+  [
+   "Wireless sniffing",
+   "Capturing Wi-Fi data as it travels through the air"
+  ],
+  [
+   "Packet sniffer",
+   "A tool that captures network traffic, e.g. Wireshark, Tcpdump, Kismet"
+  ],
+  [
+   "Piggybacking",
+   "Using someone else's unsecured Wi-Fi without permission (illegal)"
+  ],
+  [
+   "Evil Twin",
+   "A fake hotspot copying a real SSID with a stronger signal to steal data"
+  ],
+  [
+   "Change defaults",
+   "Replace default router passwords, settings and names, which are published online"
+  ],
+  [
+   "VPN on Wi-Fi",
+   "Encrypts traffic and hides the IP address, so sniffed data can't be read"
+  ],
+  [
+   "Firewall on a WLAN",
+   "Filters traffic on routers, servers and devices to block threats"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Why is Wi-Fi more at risk than a wired network?",
+   "o": [
+    "It's slower",
+    "Signals pass through walls, so people outside can connect or listen in",
+    "It has no passwords",
+    "It uses cables"
+   ],
+   "a": 1,
+   "e": "No need to enter the building."
+  },
+  {
+   "q": "What does MAC filtering check?",
+   "o": [
+    "The Wi-Fi password",
+    "The device's MAC address against a list",
+    "The user's fingerprint",
+    "The website's certificate"
+   ],
+   "a": 1,
+   "e": "Allow or block lists."
+  },
+  {
+   "q": "How can an attacker get past MAC filtering?",
+   "o": [
+    "By guessing the SSID",
+    "By spoofing an allowed MAC address seen in traffic",
+    "By using WPA3",
+    "They can't"
+   ],
+   "a": 1,
+   "e": "MAC addresses are visible in Wi-Fi traffic."
+  },
+  {
+   "q": "What is an SSID?",
+   "o": [
+    "A password",
+    "The Wi-Fi network's name",
+    "A type of encryption",
+    "A MAC address"
+   ],
+   "a": 1,
+   "e": "E.g. 'CafeGuest'."
+  },
+  {
+   "q": "Why doesn't hiding the SSID make a network fully secure?",
+   "o": [
+    "It deletes the password",
+    "Scanning tools can still find the network",
+    "It turns off encryption",
+    "It's illegal"
+   ],
+   "a": 1,
+   "e": "It only stops casual users."
+  },
+  {
+   "q": "Which Wi-Fi standard is newest and most secure?",
+   "o": [
+    "WEP",
+    "WPA",
+    "WPA2",
+    "WPA3"
+   ],
+   "a": 3,
+   "e": "It uses SAE."
+  },
+  {
+   "q": "What method does WPA2 use to join a personal network?",
+   "o": [
+    "SAE",
+    "Pre-Shared Key (PSK)",
+    "Kerberos",
+    "DRM"
+   ],
+   "a": 1,
+   "e": "One shared Wi-Fi password."
+  },
+  {
+   "q": "Why do many networks still use WPA2?",
+   "o": [
+    "It's more secure",
+    "Some older devices can't use WPA3",
+    "WPA3 is banned",
+    "WPA2 is newer"
+   ],
+   "a": 1,
+   "e": "Compatibility and upgrade cost."
+  },
+  {
+   "q": "What is the main weakness of WPS?",
+   "o": [
+    "It's too slow",
+    "Its short PIN can be brute-forced in hours",
+    "It needs a VPN",
+    "It hides the SSID"
+   ],
+   "a": 1,
+   "e": "Usually switched off."
+  },
+  {
+   "q": "On an open network, does a sniffer need to join?",
+   "o": [
+    "Yes, always",
+    "No, it can capture data from the air",
+    "Only with WPA3",
+    "Only at night"
+   ],
+   "a": 1,
+   "e": "Unencrypted traffic can be read."
+  },
+  {
+   "q": "Which is a packet sniffer?",
+   "o": [
+    "BitLocker",
+    "Wireshark",
+    "Find My",
+    "Kerberos"
+   ],
+   "a": 1,
+   "e": "Also Tcpdump and Kismet."
+  },
+  {
+   "q": "A neighbour uses your open Wi-Fi each evening without asking. This is…",
+   "o": [
+    "Evil Twin",
+    "Piggybacking",
+    "Sniffing",
+    "WPS"
+   ],
+   "a": 1,
+   "e": "Illegal under the Computer Misuse Act."
+  },
+  {
+   "q": "A fake hotspot copies a café's network name. This is…",
+   "o": [
+    "Piggybacking",
+    "An Evil Twin attack",
+    "MAC filtering",
+    "Phishing"
+   ],
+   "a": 1,
+   "e": "A fake access point."
+  },
+  {
+   "q": "Why do devices connect to an Evil Twin?",
+   "o": [
+    "It has a stronger signal and the same name",
+    "It's encrypted",
+    "It's faster",
+    "It's on the allow list"
+   ],
+   "a": 0,
+   "e": "Devices pick the strongest signal."
+  },
+  {
+   "q": "Why change a router's default admin password?",
+   "o": [
+    "To speed it up",
+    "Defaults are published online",
+    "To hide the SSID",
+    "It's required for WPA3"
+   ],
+   "a": 1,
+   "e": "Anyone could log in otherwise."
+  },
+  {
+   "q": "Which mitigation keeps traffic unreadable even on a fake hotspot?",
+   "o": [
+    "Hiding the SSID",
+    "A VPN",
+    "WPS",
+    "A block list"
+   ],
+   "a": 1,
+   "e": "An encrypted tunnel."
+  }
+ ],
+ "apply": {
+  "title": "Attack or fix?",
+  "intro": "Pick the attack or weakness, then the best mitigation.",
+  "items": [
+   {
+    "task": "A neighbour finds the flat next door's Wi-Fi open and streams films on it each evening.",
+    "o": [
+     "Unsecured access point",
+     "Piggybacking",
+     "Evil Twin attack",
+     "Wireless sniffing",
+     "WPS weakness"
+    ],
+    "a": 1,
+    "e": "Using Wi-Fi without permission."
+   },
+   {
+    "task": "A customer's laptop joins 'CoffeeStop Free WiFi', which was created by someone sitting near the window.",
+    "o": [
+     "Unsecured access point",
+     "Piggybacking",
+     "Evil Twin attack",
+     "Wireless sniffing",
+     "WPS weakness"
+    ],
+    "a": 2,
+    "e": "A fake copy of the real network."
+   },
+   {
+    "task": "Parked outside an office, an attacker captures data travelling through the air and reads logins.",
+    "o": [
+     "Unsecured access point",
+     "Piggybacking",
+     "Evil Twin attack",
+     "Wireless sniffing",
+     "WPS weakness"
+    ],
+    "a": 3,
+    "e": "Capturing traffic from the air."
+   },
+   {
+    "task": "A traveller joins airport Wi-Fi that needs no password and has no encryption.",
+    "o": [
+     "Unsecured access point",
+     "Piggybacking",
+     "Evil Twin attack",
+     "Wireless sniffing",
+     "WPS weakness"
+    ],
+    "a": 0,
+    "e": "Open network."
+   },
+   {
+    "task": "A tool cracks a router's 8-digit setup PIN in a few hours.",
+    "o": [
+     "Unsecured access point",
+     "Piggybacking",
+     "Evil Twin attack",
+     "Wireless sniffing",
+     "WPS weakness"
+    ],
+    "a": 4,
+    "e": "The WPS PIN."
+   },
+   {
+    "task": "An unknown device has quietly used a family's Wi-Fi for weeks.",
+    "o": [
+     "Unsecured access point",
+     "Piggybacking",
+     "Evil Twin attack",
+     "Wireless sniffing",
+     "WPS weakness"
+    ],
+    "a": 1,
+    "e": "Piggybacking."
+   },
+   {
+    "task": "The router's admin login is printed on a sticker on its base.",
+    "o": [
+     "Change default passwords and names",
+     "MAC allow list",
+     "VPN",
+     "WPA3 with a strong password",
+     "Switch off WPS"
+    ],
+    "a": 0,
+    "e": "Change the defaults."
+   },
+   {
+    "task": "Staff use patient software over Wi-Fi and worry about sniffing.",
+    "o": [
+     "Change default passwords and names",
+     "MAC allow list",
+     "VPN",
+     "WPA3 with a strong password",
+     "Switch off WPS"
+    ],
+    "a": 2,
+    "e": "A VPN encrypts the traffic."
+   },
+   {
+    "task": "The staff Wi-Fi password is 'dental2020' and uses WPA2.",
+    "o": [
+     "Change default passwords and names",
+     "MAC allow list",
+     "VPN",
+     "WPA3 with a strong password",
+     "Switch off WPS"
+    ],
+    "a": 3,
+    "e": "Stronger encryption and password."
+   },
+   {
+    "task": "WPS is left on so new devices can be added quickly.",
+    "o": [
+     "Change default passwords and names",
+     "MAC allow list",
+     "VPN",
+     "WPA3 with a strong password",
+     "Switch off WPS"
+    ],
+    "a": 4,
+    "e": "Its PIN can be brute-forced."
+   },
+   {
+    "task": "Only the practice's own laptops should be able to join the staff network.",
+    "o": [
+     "Change default passwords and names",
+     "MAC allow list",
+     "VPN",
+     "WPA3 with a strong password",
+     "Switch off WPS"
+    ],
+    "a": 1,
+    "e": "An allow list of MAC addresses."
+   },
+   {
+    "task": "A café's Wi-Fi still has the router's default network name and admin password.",
+    "o": [
+     "Change default passwords and names",
+     "MAC allow list",
+     "VPN",
+     "WPA3 with a strong password",
+     "Switch off WPS"
+    ],
+    "a": 0,
+    "e": "Defaults are published online."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "The Maple Lodge is a small hotel that offers free Wi-Fi to its guests. The same wireless network is used by guests in their rooms and by reception staff to reach the hotel's online booking system. The network uses WPA2, and the password is printed on a card in every guest room. The router was set up three years ago and still uses the administrator username and password it came with. WPS is switched on. Last week, a guest reported seeing a second wireless network with exactly the same name as the hotel's.",
+   "q": "1(a). Identify two wireless vulnerabilities present at The Maple Lodge.",
+   "m": 2,
+   "pts": [
+    "The router still uses its default administrator username and password",
+    "WPS is switched on (its PIN can be brute-forced) / the WPA2 password is given to every guest / guests and staff share one network"
+   ],
+   "tip": "Two short vulnerabilities from the scenario."
+  },
+  {
+   "sc": "The Maple Lodge is a small hotel that offers free Wi-Fi to its guests. The same wireless network is used by guests in their rooms and by reception staff to reach the hotel's online booking system. The network uses WPA2, and the password is printed on a card in every guest room. The router was set up three years ago and still uses the administrator username and password it came with. WPS is switched on. Last week, a guest reported seeing a second wireless network with exactly the same name as the hotel's.",
+   "q": "1(b). Explain how an Evil Twin attack could be carried out against a guest using the hotel's Wi-Fi.",
+   "m": 4,
+   "pts": [
+    "The attacker sets up a fake hotspot with exactly the same name (SSID) as the hotel's network",
+    "and gives it a stronger signal, e.g. in or near the hotel, so guests' devices connect to it",
+    "All the guest's traffic then passes through the attacker's device",
+    "so the attacker can read logins and card details, or send the guest to fake pages"
+   ],
+   "tip": "Describe the steps in order, linked to the hotel."
+  },
+  {
+   "sc": "The Maple Lodge is a small hotel that offers free Wi-Fi to its guests. The same wireless network is used by guests in their rooms and by reception staff to reach the hotel's online booking system. The network uses WPA2, and the password is printed on a card in every guest room. The router was set up three years ago and still uses the administrator username and password it came with. WPS is switched on. Last week, a guest reported seeing a second wireless network with exactly the same name as the hotel's.",
+   "q": "1(c). Suggest two changes the hotel could make, and explain how each would reduce the risk.",
+   "m": 4,
+   "pts": [
+    "Change the router's default admin username and password",
+    "so attackers can't log in to the router using defaults published online",
+    "Put staff on a separate network with WPA3 and a strong password (and switch off WPS)",
+    "so guests and attackers can't reach the booking system or crack the PIN"
+   ],
+   "tip": "Change + how it reduces the risk, twice."
+  },
+  {
+   "sc": "Priya works from home and connects to her employer's systems over her home Wi-Fi. To make her network harder to find, she has hidden the SSID and switched on MAC address filtering. She believes these two steps mean her network is now fully secure.",
+   "q": "2(a). State why hiding the SSID does not make a wireless network fully secure.",
+   "m": 1,
+   "pts": [
+    "Scanning tools can still find the network's name (and the data isn't any more encrypted)"
+   ],
+   "tip": "One reason."
+  },
+  {
+   "sc": "Priya works from home and connects to her employer's systems over her home Wi-Fi. To make her network harder to find, she has hidden the SSID and switched on MAC address filtering. She believes these two steps mean her network is now fully secure.",
+   "q": "2(b). Explain two further measures Priya could take to protect the data she sends over her home Wi-Fi.",
+   "m": 4,
+   "pts": [
+    "Use WPA3 (or WPA2) with a long, strong password",
+    "so data between her devices and the router is encrypted and the password is hard to crack",
+    "Use her employer's VPN",
+    "so her work traffic is encrypted end to end and can't be read even if the Wi-Fi is compromised"
+   ],
+   "tip": "Two explained measures."
+  },
+  {
+   "sc": "Harbourside Dental has around 25 staff. The waiting-room Wi-Fi is open, with no password. The staff network uses WPA2 with the password \"dental2020\", unchanged since the router was installed. The router's default administrator login is on a sticker on its base, and WPS is switched on so new staff devices can be added quickly. Patient record software is used over the staff Wi-Fi with no VPN. The manager has never checked whether the router's firewall is on, and says, \"Nobody would bother attacking a dental practice.\"",
+   "q": "3. Identify four weaknesses in the WLAN setup at Harbourside Dental.",
+   "m": 4,
+   "pts": [
+    "The waiting-room Wi-Fi is open with no password or encryption",
+    "The staff WPA2 password 'dental2020' is weak and never changed",
+    "The default admin login is on a sticker on the router / WPS is switched on",
+    "No VPN is used for patient records, and the firewall may be off"
+   ],
+   "tip": "Four different weaknesses."
+  },
+  {
+   "sc": "",
+   "q": "4. Explain one reason why MAC address filtering is a weak defence on its own.",
+   "m": 2,
+   "pts": [
+    "MAC addresses can be seen in Wi-Fi traffic",
+    "so an attacker can spoof (copy) an allowed address and connect"
+   ],
+   "tip": "Point + linked reason."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Harbourside Dental has around 25 staff. The waiting-room Wi-Fi is open, with no password. The staff network uses WPA2 with the password \"dental2020\", unchanged since the router was installed. The router's default administrator login is on a sticker on its base, and WPS is switched on so new staff devices can be added quickly. Patient record software is used over the staff Wi-Fi with no VPN. The manager has never checked whether the router's firewall is on, and says, \"Nobody would bother attacking a dental practice.\"",
+   "q": "Evaluate the security of Harbourside Dental's wireless network, and recommend the improvements it should make first.",
+   "m": 8,
+   "pts": [
+    "Open waiting-room Wi-Fi allows sniffing and Evil Twin attacks; keep it separate from the staff network",
+    "Weak, unchanged WPA2 password: change to a long password, ideally WPA3",
+    "Default admin login on a sticker: change it so attackers can't take over the router",
+    "WPS on: the PIN can be brute-forced in hours, so switch it off",
+    "No VPN for patient records: sniffed data could be read; use a VPN",
+    "Firewall unknown: check it's on to filter threats",
+    "Manager's attitude is a risk: patient data is valuable, and attacks are often automated",
+    "Justified priority, e.g. change defaults and the staff password first (quick, free, big risk), then VPN; patient data means a UK GDPR breach risk"
+   ],
+   "tip": "Weigh each weakness, recommend fixes, then justify a priority."
+  }
+ ]
+}

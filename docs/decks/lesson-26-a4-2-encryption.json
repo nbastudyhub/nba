@@ -1,0 +1,703 @@
+{
+ "id": "lesson-26-a4-2-encryption",
+ "title": "Lesson 26 - A4.2 Encryption",
+ "code": "IT · Unit 2 · A4.2",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How does encryption keep data safe when it's stored and when it's sent?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. The three main authentication factors: knowledge (something you know), possession (something you have), inherence (something you are)",
+    "2. A digital certificate proves the website is genuine (its identity, checked by a trusted CA) and holds its public key",
+    "3. A laptop full of customer data left on a train: the finder could read, copy, sell or misuse the data, causing a GDPR breach",
+    "Today: storage encryption (data at rest) and communications encryption (data in transit). Next: protecting wireless networks, including WPA2/WPA3 (A4.3)"
+   ]
+  },
+  {
+   "heading": "What is encryption?",
+   "text": "Encryption scrambles readable data (plaintext) into unreadable ciphertext using an algorithm and a key. Only someone with the correct key can read it. Decryption reverses the process, and it needs the correct key.",
+   "diagram": {
+    "src": "diagrams/encryption-basics.svg",
+    "alt": "Four steps of encryption: plaintext, readable, such as Meet at 3pm; encrypt, using an algorithm and a key to scramble it; ciphertext, unreadable, such as Xq7#pL2!; decrypt, which needs the correct key.",
+    "caption": "Without the key, ciphertext is meaningless."
+   },
+   "points": [
+    "Data at rest: stored on discs, devices and servers, e.g. a lost or stolen laptop",
+    "Data in transit: travelling across networks, e.g. intercepted Wi-Fi traffic",
+    "Security depends on the strength of the algorithm and the secrecy of the key, not on hiding the algorithm. Well-known algorithms are tested by experts; if the key stays secret, knowing the algorithm doesn't help an attacker",
+    "Encryption helps organisations meet data protection laws such as UK GDPR. Thousands of UK government devices have been lost or stolen; if encrypted, whoever finds them can't read the data"
+   ]
+  },
+  {
+   "heading": "Safe password storage: hashing and salting",
+   "text": "Passwords are stored by the operating system, browser or a password manager. Storing them as plain text is a big risk: anyone who gets the file can read them.",
+   "points": [
+    "Hashing is a one-way process: it turns a password into a fixed-length value that can't be reversed. (Encryption can be reversed with the key; hashing can't)",
+    "At login, the password typed in is hashed and compared with the stored hash",
+    "A random salt is added before hashing, so identical passwords are stored differently, e.g. 'sunshine' + 'x9F2' → hash → 'a7F3…9c1B'",
+    "Why salt? Without it, two users with 'sunshine' have identical hashes, so cracking one cracks both, and attackers can use ready-made tables of common password hashes"
+   ]
+  },
+  {
+   "heading": "Digital Rights Management (DRM)",
+   "text": "DRM uses encryption to protect the copyright of digital products such as software, films, music and games.",
+   "points": [
+    "The product is supplied encrypted; the decryption key is linked to the account that bought it",
+    "Only authorised software can decrypt and play it, e.g. Netflix, Kindle, Steam",
+    "Debate: DRM can restrict what paying customers do with content they've bought, in return for protecting creators"
+   ]
+  },
+  {
+   "heading": "File, folder, disc and device encryption",
+   "table": {
+    "head": [
+     "Level",
+     "What is encrypted",
+     "Example"
+    ],
+    "rows": [
+     [
+      "File",
+      "A single sensitive document",
+      "One spreadsheet before it's emailed"
+     ],
+     [
+      "Folder",
+      "Everything inside a chosen folder",
+      "An 'HR records' folder"
+     ],
+     [
+      "Disc",
+      "A whole drive, including the OS (full disk encryption)",
+      "BitLocker (Windows), FileVault (macOS)"
+     ],
+     [
+      "Device",
+      "All storage on a mobile device",
+      "Phones encrypt once a passcode is set"
+     ],
+     [
+      "Cloud",
+      "Data stored on a provider's servers",
+      "Amazon S3 server-side encryption"
+     ]
+    ]
+   },
+   "points": [
+    "Stolen laptop: an OS login can be bypassed by removing the disc and plugging it into another computer. With full disk encryption, the thief still can't read the files without the key",
+    "Why encrypt the whole disc? Everything is protected automatically, so staff can't forget to encrypt a file, and temporary or hidden copies are covered too",
+    "Encryption is only as strong as the key's secrecy: a password on a sticky note on the screen means the data isn't really protected"
+   ]
+  },
+  {
+   "heading": "Symmetric vs asymmetric encryption",
+   "text": "Communications encryption protects data while it moves between devices. The challenge is that sender and receiver must share a way to encrypt and decrypt, safely.",
+   "table": {
+    "head": [
+     "",
+     "Symmetric",
+     "Asymmetric"
+    ],
+    "rows": [
+     [
+      "Keys",
+      "One secret key shared by sender and receiver",
+      "A key pair: a public key (shared openly) and a private key (kept secret)"
+     ],
+     [
+      "How",
+      "The same key encrypts and decrypts",
+      "Encrypt with the public key → only the private key can decrypt"
+     ],
+     [
+      "Example",
+      "AES: fast and well-tested",
+      "RSA: slower, so often used to exchange a symmetric key"
+     ],
+     [
+      "Key distribution",
+      "Weakness: how do you share the key without it being intercepted?",
+      "Solves the key distribution problem"
+     ]
+    ]
+   },
+   "points": [
+    "HTTPS uses asymmetric encryption to agree a key, then switches to symmetric AES for the rest, because symmetric is much faster for large amounts of data"
+   ]
+  },
+  {
+   "heading": "Diffie-Hellman key exchange",
+   "text": "Diffie-Hellman lets two people agree a shared secret key over an insecure channel, even if an attacker sees every message.",
+   "points": [
+    "1. Share: both agree a public value that anyone can see",
+    "2. Mix and swap: each combines it with their own private value and sends the result",
+    "3. Same key: each mixes the result they receive with their private value, and both reach the same key",
+    "Like mixing paint: easy to mix, almost impossible to 'unmix'. The eavesdropper only sees the mixes, never the private values",
+    "Used as the first step in HTTPS and VPNs; then AES does the bulk encryption"
+   ]
+  },
+  {
+   "heading": "HTTPS, digital certificates and VPNs",
+   "text": "HTTPS is the encrypted version of HTTP, used by nearly every website. It uses TLS to encrypt traffic between browser and server, and the padlock shows a secure connection.",
+   "points": [
+    "A digital certificate, issued by a trusted Certificate Authority (CA), proves the site's identity and holds its public key",
+    "Does the padlock mean a site is safe? No: it means the connection is encrypted and the certificate is valid. A scam site can still have a padlock",
+    "A VPN (Virtual Private Network) creates an encrypted tunnel between a device and a remote server",
+    "People snooping on the local network (e.g. café Wi-Fi) can't read the traffic; staff connect securely to the office from home; individuals use VPNs for privacy or to appear in another country"
+   ]
+  },
+  {
+   "heading": "TOR, end-to-end encryption and devices",
+   "text": "TOR (The Onion Router) gives anonymity, not just privacy. Traffic is wrapped in layers of encryption, like an onion, and sent through several relays; each peels off one layer, so no relay knows both the sender and the destination.",
+   "points": [
+    "End-to-end encryption (E2EE): only the sender and recipient can read a message. Even the provider can't decrypt it, because the keys stay on users' devices, e.g. WhatsApp, Signal, iMessage",
+    "Built into devices: phones encrypt storage once a passcode is set; smart speakers, smart TVs and connected cars encrypt data sent to their servers; bank cards use a built-in chip",
+    "Debate: TOR protects journalists and activists but can also hide criminals",
+    "E2EE conflicts with a manager wanting to read staff messages: not even the company can decrypt them"
+   ]
+  },
+  {
+   "heading": "Case study: Apple vs the FBI, and key knowledge",
+   "text": "In 2016 the FBI asked Apple to help unlock an encrypted iPhone. Its storage encryption couldn't be bypassed, even by Apple. Apple refused, saying a tool to break it would weaken security for every user. It became a landmark privacy vs security case.",
+   "points": [
+    "Encryption that can block police even with a warrant: device/storage encryption and E2EE, because only the user holds the key",
+    "A stolen laptop is protected by encryption at rest (full disk encryption)",
+    "Behind the padlock: HTTPS, TLS, a digital certificate from a CA, asymmetric key exchange (e.g. Diffie-Hellman), then symmetric AES",
+    "Asymmetric encryption solves key distribution: the public key can be shared openly, as only the private key can decrypt",
+    "Exam tip: Explain = a point AND a development (because / so / which means), linked to the scenario"
+   ]
+  }
+ ],
+ "keyIdea": "Encryption uses an algorithm and a secret key to turn plaintext into ciphertext. At rest, it protects stored data (hashed and salted passwords, DRM, file, folder, disc and device encryption). In transit, symmetric (AES) and asymmetric (RSA) encryption, Diffie-Hellman, HTTPS, VPNs, TOR and E2EE protect data as it moves. Security depends on keeping the key secret.",
+ "flashcards": [
+  [
+   "Encryption",
+   "Scrambling readable plaintext into unreadable ciphertext using an algorithm and a key"
+  ],
+  [
+   "Decryption",
+   "Turning ciphertext back into readable plaintext, using the correct key"
+  ],
+  [
+   "Plaintext",
+   "The original, readable data before it's scrambled"
+  ],
+  [
+   "Ciphertext",
+   "The scrambled, unreadable form of the data"
+  ],
+  [
+   "Key",
+   "The secret value used with an algorithm to scramble and unscramble data"
+  ],
+  [
+   "Data at rest",
+   "Data stored on discs, devices and servers"
+  ],
+  [
+   "Data in transit",
+   "Data travelling across networks"
+  ],
+  [
+   "Hashing",
+   "A one-way process turning a password into a fixed-length value that can't be reversed"
+  ],
+  [
+   "Salt",
+   "A random value added before hashing, so identical passwords are stored differently"
+  ],
+  [
+   "DRM",
+   "Digital Rights Management: encryption that protects the copyright of digital products"
+  ],
+  [
+   "Full disk encryption",
+   "Encrypting a whole drive, including the OS, e.g. BitLocker, FileVault"
+  ],
+  [
+   "Device encryption",
+   "Encrypting all storage on a mobile device, e.g. phones once a passcode is set"
+  ],
+  [
+   "Symmetric encryption",
+   "One shared secret key both encrypts and decrypts, e.g. AES"
+  ],
+  [
+   "Asymmetric encryption",
+   "A public key encrypts and only the matching private key decrypts, e.g. RSA"
+  ],
+  [
+   "Key distribution problem",
+   "How to share a symmetric key without it being intercepted"
+  ],
+  [
+   "AES",
+   "A fast, well-tested symmetric encryption algorithm"
+  ],
+  [
+   "RSA",
+   "A slower asymmetric algorithm, often used to exchange a symmetric key"
+  ],
+  [
+   "Diffie-Hellman",
+   "Lets two people agree a shared secret key over an insecure channel"
+  ],
+  [
+   "HTTPS",
+   "The encrypted version of HTTP, using TLS between browser and server"
+  ],
+  [
+   "Padlock icon",
+   "Shows the connection is encrypted and the certificate valid, not that the site is safe"
+  ],
+  [
+   "Certificate Authority (CA)",
+   "A trusted body that issues certificates proving a site's identity"
+  ],
+  [
+   "VPN",
+   "Virtual Private Network: an encrypted tunnel between a device and a remote server"
+  ],
+  [
+   "TOR",
+   "The Onion Router: layers of encryption through several relays, giving anonymity"
+  ],
+  [
+   "End-to-end encryption (E2EE)",
+   "Only the sender and recipient can read a message; not even the provider"
+  ],
+  [
+   "Apple vs FBI (2016)",
+   "Apple refused to build a tool to unlock an encrypted iPhone: privacy vs security"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is ciphertext?",
+   "o": [
+    "Readable data",
+    "Scrambled, unreadable data",
+    "The key",
+    "The algorithm"
+   ],
+   "a": 1,
+   "e": "Plaintext is the readable form."
+  },
+  {
+   "q": "What does decryption need?",
+   "o": [
+    "Nothing",
+    "The correct key",
+    "A faster computer",
+    "The plaintext"
+   ],
+   "a": 1,
+   "e": "Without the key, ciphertext is meaningless."
+  },
+  {
+   "q": "A laptop's data stored on its drive is…",
+   "o": [
+    "Data in transit",
+    "Data at rest",
+    "Plaintext only",
+    "DRM"
+   ],
+   "a": 1,
+   "e": "Stored = at rest."
+  },
+  {
+   "q": "Encryption security depends on…",
+   "o": [
+    "Hiding the algorithm",
+    "Keeping the key secret and using a strong algorithm",
+    "The colour of the padlock",
+    "The file name"
+   ],
+   "a": 1,
+   "e": "Algorithms are public and tested."
+  },
+  {
+   "q": "How is hashing different from encryption?",
+   "o": [
+    "Hashing is two-way",
+    "Hashing is one-way and can't be reversed",
+    "They're the same",
+    "Hashing needs a key"
+   ],
+   "a": 1,
+   "e": "Encryption can be reversed with the key."
+  },
+  {
+   "q": "Why add a salt before hashing?",
+   "o": [
+    "To make it faster",
+    "So identical passwords are stored differently",
+    "To reverse the hash",
+    "To compress the password"
+   ],
+   "a": 1,
+   "e": "It defeats ready-made hash tables."
+  },
+  {
+   "q": "Films that only play inside the streaming platform's app use…",
+   "o": [
+    "Hashing",
+    "DRM",
+    "A VPN",
+    "TOR"
+   ],
+   "a": 1,
+   "e": "DRM protects copyright."
+  },
+  {
+   "q": "BitLocker encrypting a whole laptop drive is…",
+   "o": [
+    "File encryption",
+    "Full disk encryption",
+    "DRM",
+    "E2EE"
+   ],
+   "a": 1,
+   "e": "Includes the OS."
+  },
+  {
+   "q": "Why can a thief bypass an OS login on an unencrypted laptop?",
+   "o": [
+    "They can't",
+    "By removing the disc and plugging it into another computer",
+    "By turning it off",
+    "By using Wi-Fi"
+   ],
+   "a": 1,
+   "e": "Full disk encryption stops this."
+  },
+  {
+   "q": "Symmetric encryption uses…",
+   "o": [
+    "A public and private key",
+    "One shared secret key",
+    "No key",
+    "A hash"
+   ],
+   "a": 1,
+   "e": "E.g. AES."
+  },
+  {
+   "q": "Which solves the key distribution problem?",
+   "o": [
+    "Symmetric",
+    "Asymmetric",
+    "Hashing",
+    "DRM"
+   ],
+   "a": 1,
+   "e": "The public key can be shared openly."
+  },
+  {
+   "q": "Why does HTTPS switch to AES after agreeing a key?",
+   "o": [
+    "AES is asymmetric",
+    "Symmetric encryption is much faster for lots of data",
+    "RSA is insecure",
+    "It doesn't"
+   ],
+   "a": 1,
+   "e": "Asymmetric is slower."
+  },
+  {
+   "q": "What does Diffie-Hellman do?",
+   "o": [
+    "Hashes passwords",
+    "Agrees a shared secret key over an insecure channel",
+    "Tracks devices",
+    "Blocks ports"
+   ],
+   "a": 1,
+   "e": "Like mixing paint."
+  },
+  {
+   "q": "A scam website shows a padlock. What does it mean?",
+   "o": [
+    "The site is safe",
+    "The connection is encrypted and the certificate valid",
+    "The site is run by a bank",
+    "Nothing"
+   ],
+   "a": 1,
+   "e": "A padlock isn't proof a site is honest."
+  },
+  {
+   "q": "An employee in a café needs to reach the office network securely. Best choice?",
+   "o": [
+    "TOR",
+    "VPN",
+    "DRM",
+    "Hashing"
+   ],
+   "a": 1,
+   "e": "An encrypted tunnel."
+  },
+  {
+   "q": "What does TOR mainly give?",
+   "o": [
+    "Speed",
+    "Anonymity",
+    "Backups",
+    "Copyright protection"
+   ],
+   "a": 1,
+   "e": "No relay knows both ends."
+  },
+  {
+   "q": "With E2EE, who can read a message?",
+   "o": [
+    "The provider",
+    "Only the sender and recipient",
+    "Anyone on the Wi-Fi",
+    "The police"
+   ],
+   "a": 1,
+   "e": "Keys stay on users' devices."
+  }
+ ],
+ "apply": {
+  "title": "Which encryption?",
+  "intro": "Read each scenario and pick the best answer.",
+  "items": [
+   {
+    "task": "A bank's website stores each password as a fixed-length value from a one-way process.",
+    "o": [
+     "Password hashing",
+     "DRM",
+     "File / folder encryption",
+     "Disc / device encryption"
+    ],
+    "a": 0,
+    "e": "One-way = hashing."
+   },
+   {
+    "task": "A user turns on BitLocker so the whole laptop drive, including the OS, is encrypted.",
+    "o": [
+     "Password hashing",
+     "DRM",
+     "File / folder encryption",
+     "Disc / device encryption"
+    ],
+    "a": 3,
+    "e": "Whole drive = disc."
+   },
+   {
+    "task": "An employee encrypts one confidential spreadsheet before emailing it.",
+    "o": [
+     "Password hashing",
+     "DRM",
+     "File / folder encryption",
+     "Disc / device encryption"
+    ],
+    "a": 2,
+    "e": "One document = file."
+   },
+   {
+    "task": "A games platform encrypts games so they only run for the account that bought them.",
+    "o": [
+     "Password hashing",
+     "DRM",
+     "File / folder encryption",
+     "Disc / device encryption"
+    ],
+    "a": 1,
+    "e": "Copyright protection = DRM."
+   },
+   {
+    "task": "A smartphone encrypts all its memory once the owner sets a passcode.",
+    "o": [
+     "Password hashing",
+     "DRM",
+     "File / folder encryption",
+     "Disc / device encryption"
+    ],
+    "a": 3,
+    "e": "Whole device."
+   },
+   {
+    "task": "A streaming platform's films only play inside its official app.",
+    "o": [
+     "Password hashing",
+     "DRM",
+     "File / folder encryption",
+     "Disc / device encryption"
+    ],
+    "a": 1,
+    "e": "DRM."
+   },
+   {
+    "task": "A shopper enters card details and needs the connection to the store encrypted.",
+    "o": [
+     "HTTPS",
+     "VPN",
+     "TOR",
+     "End-to-end encryption (E2EE)"
+    ],
+    "a": 0,
+    "e": "HTTPS."
+   },
+   {
+    "task": "An employee in a coffee shop connects securely to the office network over public Wi-Fi.",
+    "o": [
+     "HTTPS",
+     "VPN",
+     "TOR",
+     "End-to-end encryption (E2EE)"
+    ],
+    "a": 1,
+    "e": "VPN."
+   },
+   {
+    "task": "A journalist researches a story without anyone identifying who they are or what they access.",
+    "o": [
+     "HTTPS",
+     "VPN",
+     "TOR",
+     "End-to-end encryption (E2EE)"
+    ],
+    "a": 2,
+    "e": "Anonymity = TOR."
+   },
+   {
+    "task": "Two colleagues want messages that not even the messaging company can read.",
+    "o": [
+     "HTTPS",
+     "VPN",
+     "TOR",
+     "End-to-end encryption (E2EE)"
+    ],
+    "a": 3,
+    "e": "E2EE."
+   },
+   {
+    "task": "A website wants browsers to verify its identity and encrypt all traffic.",
+    "o": [
+     "HTTPS",
+     "VPN",
+     "TOR",
+     "End-to-end encryption (E2EE)"
+    ],
+    "a": 0,
+    "e": "HTTPS with a certificate."
+   },
+   {
+    "task": "Brightside Travel consultants connect to the booking system from home.",
+    "o": [
+     "HTTPS",
+     "VPN",
+     "TOR",
+     "End-to-end encryption (E2EE)"
+    ],
+    "a": 1,
+    "e": "VPN."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Northgate Veterinary Group runs six animal clinics. Vets carry laptops between the clinics, and these laptops store client records, payment card details and pet medical histories. Last month, a vet's laptop was stolen from a parked car. Its storage was not encrypted. The group also runs an online booking portal where clients create accounts, and the IT contractor has admitted that account passwords are stored exactly as the clients typed them.",
+   "q": "1(a). Identify two types of storage encryption that could have protected the data on the laptop.",
+   "m": 2,
+   "pts": [
+    "Full disk (disc) encryption, e.g. BitLocker",
+    "File or folder encryption (for the client records)"
+   ],
+   "tip": "Two named types."
+  },
+  {
+   "sc": "Northgate Veterinary Group runs six animal clinics. Vets carry laptops between the clinics, and these laptops store client records, payment card details and pet medical histories. Last month, a vet's laptop was stolen from a parked car. Its storage was not encrypted. The group also runs an online booking portal where clients create accounts, and the IT contractor has admitted that account passwords are stored exactly as the clients typed them.",
+   "q": "1(b). Explain how encrypting the whole disc would have protected the client data after the laptop was stolen.",
+   "m": 4,
+   "pts": [
+    "All data on the drive, including the OS, is turned into ciphertext",
+    "so the thief can't read client records, card details or medical histories without the key",
+    "Removing the disc and plugging it into another computer doesn't help",
+    "because the data stays encrypted without the key, so it isn't a breach of readable data"
+   ],
+   "tip": "Two explained points, linked to Northgate's data."
+  },
+  {
+   "sc": "Northgate Veterinary Group runs six animal clinics. Vets carry laptops between the clinics, and these laptops store client records, payment card details and pet medical histories. Last month, a vet's laptop was stolen from a parked car. Its storage was not encrypted. The group also runs an online booking portal where clients create accounts, and the IT contractor has admitted that account passwords are stored exactly as the clients typed them.",
+   "q": "1(c). Describe how the passwords should be stored instead, and explain why this is more secure if the database is stolen.",
+   "m": 4,
+   "pts": [
+    "Each password should have a random salt added, then be hashed",
+    "Only the hash is stored; at login the typed password is hashed and compared",
+    "Hashing is one-way, so a thief can't reverse the hashes to get the passwords",
+    "Salting means identical passwords have different hashes, so ready-made tables don't work"
+   ],
+   "tip": "Describe the method, then explain why it's safer."
+  },
+  {
+   "sc": "Priya is a freelance journalist. While working in a café, she uses the public Wi-Fi to log in to her online bank and to message her sources about confidential stories. Her bank's website address begins with https and shows a padlock icon. Her messaging app advertises that it uses end-to-end encryption.",
+   "q": "2(a). State what the https prefix and padlock indicate about Priya's connection to her bank.",
+   "m": 1,
+   "pts": [
+    "The connection is encrypted (with TLS) and the site has a valid digital certificate"
+   ],
+   "tip": "One clear statement."
+  },
+  {
+   "sc": "Priya is a freelance journalist. While working in a café, she uses the public Wi-Fi to log in to her online bank and to message her sources about confidential stories. Her bank's website address begins with https and shows a padlock icon. Her messaging app advertises that it uses end-to-end encryption.",
+   "q": "2(b). Explain how end-to-end encryption protects Priya's messages, and why it gives protection the café Wi-Fi alone can't.",
+   "m": 4,
+   "pts": [
+    "Messages are encrypted on Priya's device and only decrypted on her source's device",
+    "so anyone intercepting them, even the app provider, only sees ciphertext",
+    "The public café Wi-Fi is open, so others on it could intercept traffic",
+    "E2EE keeps messages unreadable however insecure the network is, protecting her sources"
+   ],
+   "tip": "How E2EE works + why the Wi-Fi isn't enough."
+  },
+  {
+   "sc": "Brightside Travel is a small UK travel agency with 25 staff. Consultants often work from home and from clients' offices, connecting to the agency's central booking system. Its public website takes holiday deposits online. Staff message one another about customer bookings, and management worries these messages could be read if a phone were lost. Laptops are often taken off-site and have twice been left on trains.",
+   "q": "3. Brightside Travel needs to protect laptops if one is lost, and let consultants connect to the booking system from home. Name a suitable method for each and justify your choice.",
+   "m": 4,
+   "pts": [
+    "Full disk encryption on laptops (e.g. BitLocker)",
+    "so data on a laptop left on a train can't be read without the key",
+    "A VPN for home working",
+    "so traffic to the booking system travels through an encrypted tunnel and can't be read"
+   ],
+   "tip": "Name it, then justify it, twice."
+  },
+  {
+   "sc": "",
+   "q": "4. Explain the difference between symmetric and asymmetric encryption.",
+   "m": 4,
+   "pts": [
+    "Symmetric uses one shared secret key to encrypt and decrypt (e.g. AES)",
+    "so it's fast but the key must be shared safely (the key distribution problem)",
+    "Asymmetric uses a public key to encrypt and a private key to decrypt (e.g. RSA)",
+    "so the public key can be shared openly, solving key distribution, but it's slower"
+   ],
+   "tip": "Compare both, with an example of each."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Brightside Travel is a small UK travel agency with 25 staff. Consultants often work from home and from clients' offices, connecting to the agency's central booking system. Its public website takes holiday deposits online. Staff message one another about customer bookings, and management worries these messages could be read if a phone were lost. Laptops are often taken off-site and have twice been left on trains.",
+   "q": "Evaluate the encryption measures Brightside Travel should use to protect its data, and recommend which to put in place first.",
+   "m": 8,
+   "pts": [
+    "HTTPS (TLS with a CA certificate) to protect customers' payment details on the website",
+    "VPN so consultants connect securely to the booking system from home and clients' offices",
+    "E2EE messaging so booking messages stay private, even from the provider",
+    "E2EE drawback: managers couldn't read staff messages if a customer complains",
+    "Full disk encryption, because laptops have been left on trains twice",
+    "Encryption is only as strong as the key/password, so staff need strong passwords",
+    "Priority judgement, e.g. full disk encryption first because losses have already happened and it's quick/cheap (BitLocker); or HTTPS first because of payment data and UK GDPR",
+    "Justified conclusion"
+   ],
+   "tip": "Cover each need, weigh up drawbacks, then justify a priority."
+  }
+ ]
+}

@@ -1,0 +1,776 @@
+{
+ "id": "lesson-29-b1-4-1-b1-4-2-virtualisation-and-cloud-computing",
+ "title": "Lesson 29 - B1.4.1-B1.4.2 Virtualisation and Cloud Computing",
+ "code": "IT · Unit 2 · B1.4.1–B1.4.2",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How does virtualisation help keep systems secure, and what are the security risks of the cloud?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. A server provides services to the clients on the network, e.g. storing files, running email or checking logins",
+    "2. Costs of running your own servers: buying the hardware, electricity and cooling, space, and IT staff to maintain them",
+    "3. Malware is malicious software designed to harm a system or steal data, e.g. a virus, worm, trojan or ransomware",
+    "Today: virtualisation and how it helps security, and cloud computing and its main security issues. Next: Bring Your Own Device (BYOD) and other modern trends"
+   ]
+  },
+  {
+   "heading": "What is virtualisation?",
+   "text": "Virtualisation uses software to create virtual computers, called virtual machines (VMs), on one physical computer. Each VM acts like its own computer, with its own operating system (OS) and apps.",
+   "diagram": {
+    "src": "diagrams/virtual-machines.svg",
+    "alt": "Three virtual machines, each with its own operating system and apps (an email server, a file server and a learning platform), sit on a hypervisor, which creates and runs them and shares out the processor, memory and storage of one physical server.",
+    "caption": "One physical server can run many VMs at once."
+   },
+   "points": [
+    "A program called the hypervisor creates and runs the VMs, sharing the processor, memory and storage between them",
+    "Example: a school runs its email server, file server and learning platform as three VMs on one server, instead of buying three machines",
+    "Risk: if the one physical server breaks, all the VMs on it stop too"
+   ]
+  },
+  {
+   "heading": "Applications of virtualisation",
+   "table": {
+    "head": [
+     "Use",
+     "How it helps"
+    ],
+    "rows": [
+     [
+      "Fewer servers",
+      "Many virtual servers run on one physical machine, saving money, space and energy"
+     ],
+     [
+      "Safe testing",
+      "Build a VM to test new software; if it goes wrong, delete the VM. The real system isn't touched"
+     ],
+     [
+      "Older software",
+      "Keep an old OS running in a VM for software that won't work on new systems"
+     ],
+     [
+      "Fast recovery",
+      "A VM is saved as files, so it can be backed up and restored onto new hardware quickly"
+     ]
+    ]
+   },
+   "points": [
+    "Safe testing and fast recovery also help security: suspicious software can't harm the real system, and systems can be restored quickly after an attack"
+   ]
+  },
+  {
+   "heading": "Segmentation",
+   "text": "Segmentation means splitting a network into smaller parts, called segments. With virtualisation, the segments are virtual networks inside the real network.",
+   "points": [
+    "Each segment has its own services and security controls, so it's easier to manage",
+    "If an attacker gets into one segment, it's much harder to move into the others, so an attack stays inside one segment",
+    "Example: a hospital keeps visitor Wi-Fi on one segment and patient records on another",
+    "Like fire doors in a building: they stop a fire (an attack) spreading from one area to the rest"
+   ]
+  },
+  {
+   "heading": "Isolation, sandboxing and containerisation",
+   "table": {
+    "head": [
+     "Technique",
+     "What it means"
+    ],
+    "rows": [
+     [
+      "Isolation",
+      "Each VM runs on its own. If one VM crashes or gets a virus, the other VMs and the host aren't affected"
+     ],
+     [
+      "Sandboxing",
+      "A safe, locked-down space. Suspicious files or new apps run inside it, so you can watch what they do without risking the real system"
+     ],
+     [
+      "Containerisation",
+      "An app is packed with everything it needs into a small 'container'. Containers share the host's OS but are kept apart from each other"
+     ]
+    ]
+   },
+   "points": [
+    "Common mistake: a container isn't a full VM. It doesn't have its own operating system",
+    "Testing a free tool from an unknown website? Use sandboxing: if it's malware, it can't harm the real system"
+   ]
+  },
+  {
+   "heading": "Reduced attack surface and faster recovery",
+   "text": "The attack surface is every point where an attacker could try to get in: open ports, services, apps and user accounts.",
+   "points": [
+    "Each VM can be set up with only the services it needs. Fewer services = fewer ways in",
+    "Example: a normal office PC running a web server, email, office apps, remote desktop and a print service has 5 ways in; a web server VM with only the web server over HTTPS has 2",
+    "Isolated segments also shrink the attack surface of the whole network",
+    "Faster disaster recovery: a VM is software, so it's easy to back up and can be restored quickly after an attack or failure",
+    "So a web server VM is safer than the same server on an office PC: fewer ways in, isolated from other systems, and quick to restore"
+   ]
+  },
+  {
+   "heading": "What is cloud computing?",
+   "text": "Cloud computing means using computing services, such as storage, processing and software, over the internet. Organisations rent what they need from a cloud provider instead of buying their own hardware.",
+   "table": {
+    "head": [
+     "Service model",
+     "What you rent",
+     "You still manage",
+     "Example"
+    ],
+    "rows": [
+     [
+      "IaaS (Infrastructure as a Service)",
+      "Virtual machines, storage and networks",
+      "The OS, apps and data",
+      "Renting VMs from Microsoft Azure or AWS"
+     ],
+     [
+      "PaaS (Platform as a Service)",
+      "A ready-made place to build and run apps",
+      "Your app's code and data",
+      "Google App Engine"
+     ],
+     [
+      "SaaS (Software as a Service)",
+      "A finished app in a web browser",
+      "Only your data and users",
+      "Microsoft 365, Google Workspace"
+     ]
+    ]
+   },
+   "points": [
+    "Going down the table, the provider does more of the work and you manage less",
+    "Virtualisation runs several VMs on one physical computer; cloud computing is renting computing services from a provider over the internet (cloud providers use virtualisation to do it)"
+   ]
+  },
+  {
+   "heading": "Applications of cloud computing",
+   "table": {
+    "head": [
+     "Use",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "File storage",
+      "Save and share files online, e.g. OneDrive, Google Drive, Dropbox"
+     ],
+     [
+      "Office apps",
+      "Email, documents and meetings in a browser, e.g. Microsoft 365, Google Workspace"
+     ],
+     [
+      "Web hosting",
+      "Websites and online shops run on the provider's servers"
+     ],
+     [
+      "Extra power",
+      "Rent more processing power when busy, then hand it back"
+     ]
+    ]
+   },
+   "points": [
+    "Example: a UK retailer rents extra cloud servers for a few hours on a big sales day so its website doesn't crash",
+    "Most everyday cloud services are SaaS, e.g. Google Drive, Microsoft 365, Gmail",
+    "But the data now leaves the organisation's building and is stored by someone else"
+   ]
+  },
+  {
+   "heading": "Cloud security issues",
+   "table": {
+    "head": [
+     "Issue",
+     "What goes wrong"
+    ],
+    "rows": [
+     [
+      "Configuration issues and default access settings",
+      "Many cloud leaks come from wrong settings, not clever hacking. Defaults are often more open than people think, e.g. 'anyone with the link can view'. Also: open ports, wrong permissions, poor passwords, default usernames and passwords not changed"
+     ],
+     [
+      "Reliance on the service provider",
+      "A third party stores your data. If they're hacked, have an outage or make a mistake, your data can be leaked, lost or stolen. You can't check their servers or staff; you must trust them to keep backups, update systems and malware protection, and lock their buildings"
+     ],
+     [
+      "Application Programming Interfaces (APIs)",
+      "An API is how one piece of software sends requests to a cloud service and gets data back. A badly designed or unmanaged API can let attackers skip the login or read protected data from anywhere on the internet"
+     ],
+     [
+      "Account hijacking",
+      "An attacker takes control of a cloud user's account, often through phishing, weak passwords or reused passwords, then steals data, reroutes messages or plants malware. Admin accounts are the biggest target"
+     ]
+    ]
+   },
+   "points": [
+    "Harder to hijack: MFA, a strong unique password, training to spot phishing, and one admin account per person",
+    "A cloud folder left open to the public is usually the customer's mistake (a configuration issue), not the provider's"
+   ]
+  },
+  {
+   "heading": "Case study and exam technique",
+   "text": "Tilbury & Cross (40 staff, four offices) moved every office's servers onto two virtual hosts at the main branch, and client financial records and email to a big cloud provider. Some cloud folders are 'anyone with the link can view', and both IT admins share one admin account.",
+   "points": [
+    "Cloud issues: default access settings (open links) and account hijacking risk (shared admin account)",
+    "Fix first: the open folders, because client financial records could already be viewed by anyone with the link",
+    "Two hosts at one branch: benefit = fewer servers and easier management/recovery; risk = a fire, power cut or failure at that branch stops every office",
+    "Key knowledge: locked-down space for a suspicious file = sandboxing; splitting a network = segmentation; folder open to 'anyone with the link' = default access settings; stolen password used on a cloud admin account = account hijacking",
+    "Command words: Identify/State/Give = 1 mark each; Explain = point + linked reason (usually 2); Describe = linked points in order (3–4); Evaluate = strengths AND weaknesses, then a judgement (9 marks, levels)"
+   ]
+  }
+ ],
+ "keyIdea": "Virtualisation runs several VMs on one physical server through a hypervisor. It helps security through segmentation, isolation, sandboxing, containerisation, a reduced attack surface and faster recovery. Cloud computing rents services (IaaS, PaaS, SaaS) over the internet, but brings risks: wrong configuration and open default settings, reliance on the provider, insecure APIs and account hijacking.",
+ "flashcards": [
+  [
+   "Virtualisation",
+   "Using software to create virtual machines on one physical computer"
+  ],
+  [
+   "Virtual machine (VM)",
+   "A software computer with its own OS and apps, running on a physical computer"
+  ],
+  [
+   "Hypervisor",
+   "The program that creates and runs VMs and shares the processor, memory and storage between them"
+  ],
+  [
+   "Uses of virtualisation",
+   "Fewer servers, safe testing, running older software, fast recovery"
+  ],
+  [
+   "Segmentation",
+   "Splitting a network into smaller segments so an attacker can't easily move between them"
+  ],
+  [
+   "Isolation",
+   "Each VM runs on its own, so a crash or virus in one doesn't affect the others or the host"
+  ],
+  [
+   "Sandboxing",
+   "Running suspicious files or new apps in a locked-down space to watch what they do safely"
+  ],
+  [
+   "Containerisation",
+   "Packing an app with everything it needs into a container that shares the host's OS"
+  ],
+  [
+   "Container vs VM",
+   "A container has no OS of its own; a VM does"
+  ],
+  [
+   "Attack surface",
+   "Every point where an attacker could try to get in: ports, services, apps, accounts"
+  ],
+  [
+   "Reduced attack surface",
+   "Running only the services needed, so there are fewer ways in"
+  ],
+  [
+   "Cloud computing",
+   "Renting computing services (storage, processing, software) from a provider over the internet"
+  ],
+  [
+   "IaaS",
+   "Infrastructure as a Service: rent VMs, storage and networks; you manage the OS, apps and data"
+  ],
+  [
+   "PaaS",
+   "Platform as a Service: rent a place to build and run apps; you manage your code and data"
+  ],
+  [
+   "SaaS",
+   "Software as a Service: a finished app in a browser; you manage only your data and users"
+  ],
+  [
+   "Configuration issues",
+   "Cloud leaks caused by wrong settings, e.g. open ports or wrong permissions"
+  ],
+  [
+   "Default access settings",
+   "Settings that are more open than expected, e.g. 'anyone with the link can view'"
+  ],
+  [
+   "Reliance on the provider",
+   "Your data depends on a third party's security, backups and reliability"
+  ],
+  [
+   "API",
+   "Application Programming Interface: how software sends requests to a cloud service and gets data back"
+  ],
+  [
+   "API risk",
+   "A badly designed or unmanaged API can let attackers skip the login or read protected data"
+  ],
+  [
+   "Account hijacking",
+   "An attacker takes control of a cloud user's account, e.g. via phishing or reused passwords"
+  ],
+  [
+   "Stopping account hijacking",
+   "MFA, strong unique passwords, phishing training, one admin account per person"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is a virtual machine?",
+   "o": [
+    "A physical server",
+    "A software computer with its own OS, running on a physical computer",
+    "A cloud provider",
+    "A type of malware"
+   ],
+   "a": 1,
+   "e": "Several can run on one server."
+  },
+  {
+   "q": "What does the hypervisor do?",
+   "o": [
+    "Encrypts data",
+    "Creates and runs VMs and shares out the hardware",
+    "Blocks ports",
+    "Hosts websites"
+   ],
+   "a": 1,
+   "e": "It shares processor, memory and storage."
+  },
+  {
+   "q": "One physical server runs three VMs and the server breaks. What happens?",
+   "o": [
+    "Nothing",
+    "All three VMs stop",
+    "Only one VM stops",
+    "The VMs move to the cloud by themselves"
+   ],
+   "a": 1,
+   "e": "A single point of failure."
+  },
+  {
+   "q": "Which use of virtualisation lets you try new software without touching the real system?",
+   "o": [
+    "Fewer servers",
+    "Safe testing",
+    "Older software",
+    "Web hosting"
+   ],
+   "a": 1,
+   "e": "Delete the VM if it goes wrong."
+  },
+  {
+   "q": "A hospital keeps visitor Wi-Fi and patient records on separate virtual networks. Which technique?",
+   "o": [
+    "Sandboxing",
+    "Segmentation",
+    "Containerisation",
+    "SaaS"
+   ],
+   "a": 1,
+   "e": "Like fire doors."
+  },
+  {
+   "q": "One VM gets a virus but the others are fine. Which technique made this possible?",
+   "o": [
+    "Isolation",
+    "API",
+    "Hijacking",
+    "PaaS"
+   ],
+   "a": 0,
+   "e": "Each VM runs on its own."
+  },
+  {
+   "q": "A developer wants to test a free tool from an unknown website. Best technique?",
+   "o": [
+    "Segmentation",
+    "Sandboxing",
+    "SaaS",
+    "Default settings"
+   ],
+   "a": 1,
+   "e": "Malware can't harm the real system."
+  },
+  {
+   "q": "How is a container different from a VM?",
+   "o": [
+    "It has its own OS",
+    "It shares the host's OS",
+    "It's a physical machine",
+    "It has no apps"
+   ],
+   "a": 1,
+   "e": "A common exam mistake."
+  },
+  {
+   "q": "Why is a web server VM safer than the same server on an office PC?",
+   "o": [
+    "It's faster",
+    "It runs only what it needs, so there are fewer ways in",
+    "It has more apps",
+    "It needs no updates"
+   ],
+   "a": 1,
+   "e": "Reduced attack surface."
+  },
+  {
+   "q": "Renting virtual machines from AWS where you manage the OS is…",
+   "o": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "DRM"
+   ],
+   "a": 0,
+   "e": "Infrastructure as a Service."
+  },
+  {
+   "q": "Microsoft 365 in a browser is…",
+   "o": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "A VM"
+   ],
+   "a": 2,
+   "e": "A finished app."
+  },
+  {
+   "q": "What causes many cloud leaks?",
+   "o": [
+    "Clever hacking only",
+    "Wrong settings, such as open default access",
+    "Too much encryption",
+    "Slow internet"
+   ],
+   "a": 1,
+   "e": "Configuration issues."
+  },
+  {
+   "q": "Which is a default setting risk?",
+   "o": [
+    "MFA",
+    "'Anyone with the link can view'",
+    "Strong passwords",
+    "Encryption"
+   ],
+   "a": 1,
+   "e": "More open than people think."
+  },
+  {
+   "q": "What is an API?",
+   "o": [
+    "A firewall",
+    "How software sends requests to a cloud service and gets data back",
+    "A password policy",
+    "A backup"
+   ],
+   "a": 1,
+   "e": "It links cloud services together."
+  },
+  {
+   "q": "Which most often leads to account hijacking?",
+   "o": [
+    "Using MFA",
+    "Phishing and reused passwords",
+    "Sandboxing",
+    "Segmentation"
+   ],
+   "a": 1,
+   "e": "Admin accounts are the biggest target."
+  },
+  {
+   "q": "What is the main risk of relying on a cloud provider?",
+   "o": [
+    "You must buy servers",
+    "If the provider is hacked or has an outage, your data can be lost or leaked",
+    "Files can't be shared",
+    "It's always slower"
+   ],
+   "a": 1,
+   "e": "You can't check their servers yourself."
+  }
+ ],
+ "apply": {
+  "title": "Which technique or issue?",
+  "intro": "Pick the best answer for each scenario.",
+  "items": [
+   {
+    "task": "A suspicious file is opened in a locked-down space so it can't harm the real system.",
+    "o": [
+     "Segmentation",
+     "Isolation",
+     "Sandboxing",
+     "Containerisation",
+     "Reduced attack surface"
+    ],
+    "a": 2,
+    "e": "Sandboxing."
+   },
+   {
+    "task": "A network is split into smaller parts so an attacker can't move easily between them.",
+    "o": [
+     "Segmentation",
+     "Isolation",
+     "Sandboxing",
+     "Containerisation",
+     "Reduced attack surface"
+    ],
+    "a": 0,
+    "e": "Segmentation."
+   },
+   {
+    "task": "One VM crashes, but the other VMs and the host keep running.",
+    "o": [
+     "Segmentation",
+     "Isolation",
+     "Sandboxing",
+     "Containerisation",
+     "Reduced attack surface"
+    ],
+    "a": 1,
+    "e": "Isolation."
+   },
+   {
+    "task": "An app is packed with everything it needs and shares the host's OS.",
+    "o": [
+     "Segmentation",
+     "Isolation",
+     "Sandboxing",
+     "Containerisation",
+     "Reduced attack surface"
+    ],
+    "a": 3,
+    "e": "Containerisation."
+   },
+   {
+    "task": "A web server VM is set up with only the web server and HTTPS, nothing else.",
+    "o": [
+     "Segmentation",
+     "Isolation",
+     "Sandboxing",
+     "Containerisation",
+     "Reduced attack surface"
+    ],
+    "a": 4,
+    "e": "Fewer ways in."
+   },
+   {
+    "task": "A cloud folder is left open to 'anyone with the link'.",
+    "o": [
+     "Configuration / default settings",
+     "Reliance on the provider",
+     "API security",
+     "Account hijacking"
+    ],
+    "a": 0,
+    "e": "Default access settings."
+   },
+   {
+    "task": "An attacker uses a stolen password to log in to a cloud admin account.",
+    "o": [
+     "Configuration / default settings",
+     "Reliance on the provider",
+     "API security",
+     "Account hijacking"
+    ],
+    "a": 3,
+    "e": "Account hijacking."
+   },
+   {
+    "task": "An online shop's API key is written in a shared document, letting attackers request client files.",
+    "o": [
+     "Configuration / default settings",
+     "Reliance on the provider",
+     "API security",
+     "Account hijacking"
+    ],
+    "a": 2,
+    "e": "API security."
+   },
+   {
+    "task": "The cloud company has a long outage and the firm can't reach its records.",
+    "o": [
+     "Configuration / default settings",
+     "Reliance on the provider",
+     "API security",
+     "Account hijacking"
+    ],
+    "a": 1,
+    "e": "Reliance on the provider."
+   },
+   {
+    "task": "A company rents a ready-made place to build and run its own app.",
+    "o": [
+     "IaaS",
+     "PaaS",
+     "SaaS"
+    ],
+    "a": 1,
+    "e": "PaaS."
+   },
+   {
+    "task": "Staff use Google Workspace in a browser.",
+    "o": [
+     "IaaS",
+     "PaaS",
+     "SaaS"
+    ],
+    "a": 2,
+    "e": "SaaS."
+   },
+   {
+    "task": "A firm rents virtual machines and installs its own OS and apps.",
+    "o": [
+     "IaaS",
+     "PaaS",
+     "SaaS"
+    ],
+    "a": 0,
+    "e": "IaaS."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Greenway Medical Practice is a doctors' surgery with 25 staff. It runs three systems as virtual machines (VMs) on one physical server: appointments, patient records and staff email. All three VMs are on the same virtual network. Each VM was built from the same template, so they all still have office apps, remote-desktop tools and a print service, even where these aren't needed. Staff often get email attachments from unknown senders.",
+   "q": "1(a). State what is meant by a virtual machine (VM).",
+   "m": 1,
+   "pts": [
+    "A computer created by software, with its own OS and apps, running on a physical computer (alongside other VMs)"
+   ],
+   "tip": "Say it's created by software on a physical computer."
+  },
+  {
+   "sc": "Greenway Medical Practice is a doctors' surgery with 25 staff. It runs three systems as virtual machines (VMs) on one physical server: appointments, patient records and staff email. All three VMs are on the same virtual network. Each VM was built from the same template, so they all still have office apps, remote-desktop tools and a print service, even where these aren't needed. Staff often get email attachments from unknown senders.",
+   "q": "1(b). Explain one way isolation helps to protect Greenway's systems.",
+   "m": 2,
+   "pts": [
+    "Each VM (appointments, patient records, email) runs on its own",
+    "so if the email VM gets a virus or crashes, the patient records VM isn't affected"
+   ],
+   "tip": "Point + linked effect, using Greenway's VMs."
+  },
+  {
+   "sc": "Greenway Medical Practice is a doctors' surgery with 25 staff. It runs three systems as virtual machines (VMs) on one physical server: appointments, patient records and staff email. All three VMs are on the same virtual network. Each VM was built from the same template, so they all still have office apps, remote-desktop tools and a print service, even where these aren't needed. Staff often get email attachments from unknown senders.",
+   "q": "1(c). Explain how sandboxing could help Greenway deal with attachments from unknown senders.",
+   "m": 2,
+   "pts": [
+    "Attachments are opened in a safe, locked-down space first",
+    "so if one contains malware, it can't harm the real systems or patient records"
+   ],
+   "tip": "Point + linked effect."
+  },
+  {
+   "sc": "Greenway Medical Practice is a doctors' surgery with 25 staff. It runs three systems as virtual machines (VMs) on one physical server: appointments, patient records and staff email. All three VMs are on the same virtual network. Each VM was built from the same template, so they all still have office apps, remote-desktop tools and a print service, even where these aren't needed. Staff often get email attachments from unknown senders.",
+   "q": "1(d). Describe how Greenway could use segmentation to reduce the impact of an attack on the email VM.",
+   "m": 3,
+   "pts": [
+    "Put the email VM on its own virtual network segment, separate from appointments and patient records",
+    "with its own security controls between the segments",
+    "so an attacker who gets into the email VM can't easily move into the patient records"
+   ],
+   "tip": "Three linked points, in order. Greenway's VMs are all on one network now."
+  },
+  {
+   "sc": "Pixel & Pine is an online design company with 20 staff. Staff use SaaS office apps, and client design files are kept in cloud storage. Shared folders were set up with the default \"anyone with the link\" setting. The online shop connects to the cloud storage through an API, and the API key is written in a shared document. The director uses the same password for her cloud admin account and her social media, and doesn't use MFA.",
+   "q": "2(a). Identify the cloud security issue shown by the shared folders.",
+   "m": 1,
+   "pts": [
+    "Default access settings / configuration issue ('anyone with the link')"
+   ],
+   "tip": "Name the issue."
+  },
+  {
+   "sc": "Pixel & Pine is an online design company with 20 staff. Staff use SaaS office apps, and client design files are kept in cloud storage. Shared folders were set up with the default \"anyone with the link\" setting. The online shop connects to the cloud storage through an API, and the API key is written in a shared document. The director uses the same password for her cloud admin account and her social media, and doesn't use MFA.",
+   "q": "2(b). State what is meant by an Application Programming Interface (API).",
+   "m": 1,
+   "pts": [
+    "How one piece of software sends requests to a cloud service and gets data back"
+   ],
+   "tip": "One sentence."
+  },
+  {
+   "sc": "Pixel & Pine is an online design company with 20 staff. Staff use SaaS office apps, and client design files are kept in cloud storage. Shared folders were set up with the default \"anyone with the link\" setting. The online shop connects to the cloud storage through an API, and the API key is written in a shared document. The director uses the same password for her cloud admin account and her social media, and doesn't use MFA.",
+   "q": "2(c). Explain one reason the director's cloud admin account is at risk of being hijacked.",
+   "m": 2,
+   "pts": [
+    "She uses the same password for social media and has no MFA",
+    "so if the social media site is breached or she's phished, the attacker can log straight into the admin account"
+   ],
+   "tip": "Point + linked effect."
+  },
+  {
+   "sc": "Pixel & Pine is an online design company with 20 staff. Staff use SaaS office apps, and client design files are kept in cloud storage. Shared folders were set up with the default \"anyone with the link\" setting. The online shop connects to the cloud storage through an API, and the API key is written in a shared document. The director uses the same password for her cloud admin account and her social media, and doesn't use MFA.",
+   "q": "2(d). Describe how an attacker could use the API to access Pixel & Pine's client files.",
+   "m": 3,
+   "pts": [
+    "The attacker finds the API key in the shared document (e.g. a leaked or overshared link)",
+    "uses it to send requests to the cloud storage API from anywhere on the internet",
+    "and the API returns the client design files without needing the normal login"
+   ],
+   "tip": "Three linked steps."
+  },
+  {
+   "sc": "Tilbury & Cross is a UK accountancy firm with 40 staff across four offices. Each office's servers were moved onto two virtual hosts at the main branch. Client financial records and staff email moved to a big cloud provider. An IT review found some cloud folders are set to \"anyone with the link can view\", and both IT admins share one admin account.",
+   "q": "3(a). Name two cloud security issues in Tilbury & Cross's set-up.",
+   "m": 2,
+   "pts": [
+    "Default access settings: folders open to 'anyone with the link'",
+    "Account hijacking risk: both IT admins share one admin account"
+   ],
+   "tip": "Two named issues."
+  },
+  {
+   "sc": "",
+   "q": "4. Explain the difference between virtualisation and cloud computing.",
+   "m": 2,
+   "pts": [
+    "Virtualisation runs several virtual machines on one physical computer",
+    "whereas cloud computing is renting computing services from a provider over the internet"
+   ],
+   "tip": "Define both and contrast them."
+  },
+  {
+   "sc": "",
+   "q": "5. Give two reasons a company might use virtualisation.",
+   "m": 2,
+   "pts": [
+    "Fewer servers, saving money, space and energy",
+    "Safe testing of new software / running older software / fast backup and recovery"
+   ],
+   "tip": "Two different reasons."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Greenway Medical Practice is a doctors' surgery with 25 staff. It runs three systems as virtual machines (VMs) on one physical server: appointments, patient records and staff email. All three VMs are on the same virtual network. Each VM was built from the same template, so they all still have office apps, remote-desktop tools and a print service, even where these aren't needed. Staff often get email attachments from unknown senders.",
+   "q": "Evaluate the security of Greenway's current virtualised set-up.",
+   "m": 9,
+   "pts": [
+    "Strength: isolation means a problem in one VM shouldn't spread to the others",
+    "Strength: VMs are files, so they can be backed up and restored quickly after an attack",
+    "Weakness: all three VMs share one virtual network, so there's no segmentation; an attack on email could reach patient records",
+    "Weakness: every VM has unneeded office apps, remote desktop and print services, so the attack surface is larger",
+    "Weakness: attachments from unknown senders are opened without sandboxing",
+    "Weakness: one physical server is a single point of failure for all three systems",
+    "Patient records are sensitive, so a breach risks UK GDPR fines and patient harm",
+    "Conclusion: only partly secure; the most important change, e.g. segment the email VM and remove unneeded services"
+   ],
+   "tip": "Level 3 (7–9): balanced strengths and weaknesses linked to Greenway, with a well-supported conclusion."
+  },
+  {
+   "sc": "Pixel & Pine is an online design company with 20 staff. Staff use SaaS office apps, and client design files are kept in cloud storage. Shared folders were set up with the default \"anyone with the link\" setting. The online shop connects to the cloud storage through an API, and the API key is written in a shared document. The director uses the same password for her cloud admin account and her social media, and doesn't use MFA.",
+   "q": "Pixel & Pine plans to move ALL its data from its office server into the cloud. Evaluate this plan.",
+   "m": 9,
+   "pts": [
+    "For: no office server to buy and maintain; rent only what they need",
+    "For: a big provider is likely to keep backups, patch servers and have strong physical security",
+    "For: staff can reach files from anywhere, and extra power can be rented when busy",
+    "Against: folders already use open default 'anyone with the link' settings, so more data could be exposed",
+    "Against: the API key in a shared document could give attackers access to everything",
+    "Against: the director's reused password with no MFA risks account hijacking of the whole store",
+    "Against: reliance on the provider: outages or provider breaches affect all their data",
+    "Conclusion: go ahead only after fixing settings, securing the API key, and adding MFA and unique passwords"
+   ],
+   "tip": "Both sides linked to Pixel & Pine, then a clear judgement about what must be fixed first."
+  }
+ ]
+}

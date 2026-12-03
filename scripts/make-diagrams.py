@@ -521,6 +521,34 @@ def build():
           [("1 Client request", "random data +", "cipher suites", "acc"), ("2 Server response", "chosen cipher +", "digital certificate", "acc"),
            ("3 Authenticate", "client checks the", "server is genuine", "amb"), ("4 Key exchange", "shared key agreed,", "data encrypted", "good")])
 
+    # ---------- Lesson 26: encryption ----------
+    chain("encryption-basics", "How encryption works",
+          "Readable plaintext is scrambled by an algorithm and a key into unreadable ciphertext. Only someone with the correct key can decrypt it back to plaintext.",
+          [("Plaintext", "readable:", "\u201cMeet at 3pm\u201d", "acc"), ("Encrypt", "algorithm + key", "scramble it", "acc"),
+           ("Ciphertext", "unreadable:", "\u201cXq7#pL2!\u201d", "amb"), ("Decrypt", "needs the", "correct key", "good")])
+
+    # ---------- Lesson 27: Evil Twin attack ----------
+    chain("evil-twin", "How an Evil Twin attack works",
+          "The attacker sets up a fake hotspot that copies a real network name, uses a stronger signal so devices connect to it, then all the victim's traffic passes through the attacker, who can read logins and card numbers.",
+          [("Copy the name", "fake hotspot uses", "the real SSID", "bad"), ("Stronger signal", "it looks like the", "best network", "bad"),
+           ("Devices join", "victims connect", "to the fake", "bad"), ("Data stolen", "attacker reads logins", "and card numbers", "bad")])
+
+    # ---------- Lesson 28: expect attacks ----------
+    chain("detect-contain-recover", "Expect attacks: limit the damage",
+          "Assume attacks will happen, then build in features to detect them early with logging and monitoring, contain them by stopping the spread with separate network segments, and recover with separate backups and a tested incident response plan.",
+          [("Expect attacks", "assume they", "will happen", "acc"), ("Detect", "logging and", "monitoring", "acc"),
+           ("Contain", "stop the spread,", "separate segments", "amb"), ("Recover", "separate backups,", "response plan", "good")])
+
+    # ---------- Lesson 29: virtual machines on a hypervisor ----------
+    b = T(20, 26, "VIRTUAL MACHINES ON ONE PHYSICAL SERVER", "h", "start")
+    for i, (nm, job) in enumerate([("VM 1", "email server"), ("VM 2", "file server"), ("VM 3", "learning platform")]):
+        x = 30 + i * 240
+        b += R(x, 44, 220, 92, "acc") + T(x + 110, 74, nm, "tb") + T(x + 110, 96, "own OS + apps", "s") + T(x + 110, 116, job, "s")
+    b += R(30, 150, 700, 50, "amb") + T(380, 172, "Hypervisor", "tb") + T(380, 191, "creates and runs the VMs, shares out the hardware", "s")
+    b += R(30, 214, 700, 50, "box") + T(380, 236, "Physical server", "tb") + T(380, 255, "processor \u2022 memory \u2022 storage", "s")
+    svg("virtual-machines", 760, 284, "Virtual machines on one physical server",
+        "Three virtual machines, each with its own operating system and apps (an email server, a file server and a learning platform), sit on a hypervisor, which creates and runs them and shares out the processor, memory and storage of one physical server.", b)
+
 
 if __name__ == "__main__":
     build()

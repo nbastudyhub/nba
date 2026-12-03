@@ -299,6 +299,54 @@
    "apply": 12,
    "marks": 22,
    "long": 6
+  },
+  {
+   "id": "lesson-26-a4-2-encryption",
+   "title": "Lesson 26 - A4.2 Encryption",
+   "code": "IT · Unit 2 · A4.2",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 25,
+   "quiz": 17,
+   "apply": 12,
+   "marks": 23,
+   "long": 8
+  },
+  {
+   "id": "lesson-27-a4-3-wlan-protection",
+   "title": "Lesson 27 - A4.3 WLAN Protection",
+   "code": "IT · Unit 2 · A4.3",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 22,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 21,
+   "long": 8
+  },
+  {
+   "id": "lesson-28-a4-4-security-design-principles",
+   "title": "Lesson 28 - A4.4 Security Design Principles",
+   "code": "IT · Unit 2 · A4.4",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 20,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 26,
+   "long": 8
+  },
+  {
+   "id": "lesson-29-b1-4-1-b1-4-2-virtualisation-and-cloud-computing",
+   "title": "Lesson 29 - B1.4.1-B1.4.2 Virtualisation and Cloud Computing",
+   "code": "IT · Unit 2 · B1.4.1–B1.4.2",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 22,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 21,
+   "long": 18
   }
  ],
  "diagrams": [
@@ -307,8 +355,11 @@
   "diagrams/backup-types.svg",
   "diagrams/cloud-transit.svg",
   "diagrams/data-laws.svg",
+  "diagrams/detect-contain-recover.svg",
   "diagrams/dns-spoofing.svg",
   "diagrams/dos-vs-ddos.svg",
+  "diagrams/encryption-basics.svg",
+  "diagrams/evil-twin.svg",
   "diagrams/firewall-layers.svg",
   "diagrams/firewall-ports.svg",
   "diagrams/four-areas.svg",
@@ -324,6 +375,7 @@
   "diagrams/security-layers.svg",
   "diagrams/sql-injection.svg",
   "diagrams/trusted-computing.svg",
+  "diagrams/virtual-machines.svg",
   "diagrams/virus-vs-worm.svg",
   "diagrams/vuln-chain.svg",
   "diagrams/vuln-management.svg"
