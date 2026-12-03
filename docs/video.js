@@ -220,8 +220,16 @@
       </div>`;
     const root = box.querySelector('.sv'), $ = (c) => root.querySelector(c);
     const svg = $('.sv-svg'), layer = $('.sv-scenes'), front = $('.sv-front');
-    const audio = new Audio(data.audio);
+    // The whole voice-over is downloaded first (about 1.6 MB) and played from memory. Some servers, including
+    // Cloudflare Pages here, send the full file instead of the part asked for, and then browsers can't jump
+    // around inside it: scrubbing, chapters and "Carry on" after a quick check would all snap back to 0:00.
+    const audio = new Audio();
     audio.preload = 'auto';
+    let blobUrl = null, wantPlay = false, gone = false;
+    fetch(data.audio).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then((b) => { if (gone) return; blobUrl = URL.createObjectURL(b); audio.src = blobUrl; })
+      .catch(() => { if (!gone) audio.src = data.audio; }); // fall back to streaming (plays, but may not seek)
+    audio.addEventListener('canplay', () => { if (wantPlay) { wantPlay = false; play(); } });
 
     // background sparkles: little memory bits drifting in the dark
     const deco = $('.sv-deco');
@@ -349,6 +357,8 @@
       $('.sv-big').classList.add('hidden'); $('.sv-end').classList.add('hidden');
       if (audio.ended || now() >= data.duration - 0.2) { audio.currentTime = pos = 0; asked = new Set(); }
       if (Math.abs(audio.currentTime - pos) > 0.3) { try { audio.currentTime = pos; } catch (e) { /* not loaded yet */ } }
+      if (!audio.src || audio.readyState < 2) { wantPlay = true; $('.sv-big').classList.remove('hidden'); $('.sv-big span').textContent = 'Loading…'; return; }
+      $('.sv-big span').textContent = `Watch with Ram-sey · ${fmt(data.duration)}`;
       audio.play().catch(() => {});
     }
     function toggle() { if (audio.paused) play(); else audio.pause(); }
@@ -392,7 +402,7 @@
       id, root, audio, tl,
       seek: (t) => jump(t), // used by tests
       pause: () => audio.pause(),
-      destroy() { cancelAnimationFrame(raf); audio.pause(); audio.src = ''; tl.kill(); }
+      destroy() { gone = true; cancelAnimationFrame(raf); audio.pause(); audio.removeAttribute('src'); audio.load(); if (blobUrl) URL.revokeObjectURL(blobUrl); tl.kill(); }
     };
   }
 
