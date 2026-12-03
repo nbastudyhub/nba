@@ -1,0 +1,89 @@
+{
+ "title": "Lesson 28 - Security Design Principles",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 28 · SECURITY DESIGN PRINCIPLES", "big": "How do we build security into a system from the start, instead of bolting it on later?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: building security in from day one. Like I was built with a heat spreader.",
+    "Big question: how do we build security into a system from the start, instead of bolting it on later?"]},
+
+  {"title": "Secure by design", "layout": "compare", "heading": "Secure by design",
+   "left": {"title": "Built in (at design)", "kind": "good"}, "right": {"title": "Bolted on (after launch)", "kind": "bad"},
+   "rows": [
+    {"l": "Planned with everything else", "r": "Added once it's finished", "at": 1},
+    {"l": "Cheaper, with fewer gaps", "r": "Expensive, can break features", "at": 2}],
+   "lines": [
+    "Secure by design means security is built in from the very start. Who can log in, what's monitored, what's encrypted: all decided at the design stage.",
+    "It's planned alongside everything else, just like speed, or ease of use.",
+    {"cap": "Bolting it on after launch is expensive, can break features, and leaves gaps. Fixing it on the plan is much cheaper!", "ram": "point"}]},
+
+  {"title": "Expect attacks", "layout": "flow", "heading": "Principle: expect attacks to happen",
+   "steps": [
+    {"head": "Expect attacks", "sub": "assume they WILL happen", "kind": "acc", "at": 0},
+    {"head": "Detect", "sub": "logging and monitoring", "kind": "acc", "at": 1},
+    {"head": "Contain", "sub": "stop the spread: separate segments", "kind": "amb", "at": 2},
+    {"head": "Recover", "sub": "separate backups, a tested plan", "kind": "good", "at": 3}],
+   "lines": [
+    "Assume attacks will happen, not that they might. The goal changes from 'stop every attack' to 'limit the damage'.",
+    "Detect: logging and monitoring spot suspicious activity early.",
+    "Contain: stop it spreading, like unplugging an infected laptop, or separating the network into segments.",
+    {"cap": "Recover: restore from backups kept separately, using a tested incident response plan.", "ram": "hop"}]},
+
+  {"title": "Least privilege", "layout": "list", "heading": "Principle: least privilege (fewest privileges)", "head": "In practice",
+   "items": [
+    {"text": "Normal account day to day; admin only when needed", "icon": "keycard", "at": 1},
+    {"text": "Service accounts: narrow, task-only permissions", "icon": "gear", "at": 2},
+    {"text": "Sensitive files open only to the right team", "icon": "file", "at": 2, "d": 2},
+    {"text": "Remove access when people leave or move", "icon": "cross", "at": 3}],
+   "lines": [
+    "Every user, program, and service gets only the access it needs. A receptionist can book appointments, but can't open payroll.",
+    "Use a normal account every day, and admin rights only when needed.",
+    "Automated programs get narrow permissions, and sensitive files only open for the team that needs them.",
+    {"cap": "And remove access quickly when people leave. Giving an apprentice the IT manager's access 'to save time'? Big no!", "ram": "worried"}]},
+
+  {"title": "Assume it's exposed", "layout": "compare", "heading": "Assume everyone will see the design",
+   "left": {"title": "Obscurity (weak)", "kind": "bad"}, "right": {"title": "Real security", "kind": "good"},
+   "rows": [
+    {"l": "Login on an unusual port", "r": "Strong passwords and MFA", "at": 2},
+    {"l": "A hidden web address", "r": "Encryption keys kept secret", "at": 3},
+    {"l": "Key under the doormat", "r": "A door with a fingerprint scanner", "at": 4}],
+   "lines": [
+    "Assume everyone, including attackers, will one day see how your system is built. Designs leak through leavers, contractors, and mistakes.",
+    "So security must rest on things that stay secret, like passwords, keys, and access control.",
+    "Security through obscurity means relying on hidden details, like running a login page on an unusual port.",
+    {"cap": "Or a secret web address. Scanning tools find those quickly!", "ram": "worried"},
+    {"cap": "It's like hiding the spare key under the doormat. It slows people down, but it doesn't stop them.", "ram": "happy look"}]},
+
+  {"title": "ISO 27001", "layout": "term", "term": "ISO 27001", "kind": "gold", "icon": "certificate", "iconAt": 1,
+   "def": "The main standard in the ISO 27000 family. It sets the rules for an ISMS: an Information Security Management System.",
+   "example": "risk assessments, written controls, training, audits, certification", "exampleAt": 2,
+   "lines": [
+    "ISO 27000 is a family of international information security standards. The main one is ISO 27001.",
+    "It sets the rules for an ISMS: the policies, processes, and controls that keep information secure.",
+    {"cap": "Complying means regular risk assessments, staff training, audits, and external certification. Customers trust certified suppliers more!", "ram": "point"}]},
+
+  {"title": "Meridian Health", "layout": "list", "heading": "Case study: Meridian Health's new system", "head": "Every principle ignored!",
+   "items": [
+    {"text": "Logging and backups 'added later'", "icon": "cross", "at": 1},
+    {"text": "One shared login with admin rights", "icon": "cross", "at": 2},
+    {"text": "Login page on a secret web address", "icon": "cross", "at": 3},
+    {"text": "'Nobody can break in if the design stays private'", "icon": "cross", "at": 3, "d": 2},
+    {"text": "'We don't need an outside standard'", "icon": "cross", "at": 4}],
+   "lines": [
+    "Let's spot the problems. A chain of GP surgeries is building a new patient system.",
+    {"cap": "Logging and backups will be added later. So they're not expecting attacks.", "ram": "worried"},
+    "All receptionists share one login, with admin rights. That breaks least privilege.",
+    "The login page is on a secret web address, and they rely on the design staying private. That's obscurity.",
+    {"cap": "And they won't follow ISO 27001. Every principle ignored!", "ram": "point"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Name the principle, quote the evidence, give the fix", "sub": "and show how TWO principles together protect better than one alone",
+   "lines": [
+    "Top tip for the exam. Name the principle, quote the evidence from the scenario, and give a fix. And explain how two principles work better together.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c2", "q": "A hospital restores its records from last night's offline backup. Detect, contain or recover?", "o": ["Detect", "Contain", "Recover"], "a": 2, "e": "Getting the data back is recovery."},
+  {"after": "c4", "q": "A login page is protected only by being on a secret, unlinked web address. What is this?", "o": ["Least privilege", "Security through obscurity", "Secure by design"], "a": 1, "e": "Relying on hidden details is obscurity; scanning tools find them quickly."}
+ ]
+}

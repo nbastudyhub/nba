@@ -1,0 +1,85 @@
+{
+ "title": "Lesson 29 - Virtualisation and Cloud Computing",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 29 · VIRTUALISATION & CLOUD COMPUTING", "big": "How does virtualisation help security, and what are the risks of the cloud?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: computers inside computers. And I'm the memory they all share!",
+    "Big question: how does virtualisation help security, and what are the risks of the cloud?"]},
+
+  {"title": "What is virtualisation?", "layout": "stage", "heading": "Virtual machines on one physical server",
+   "items": [
+    {"chip": "VM 1: email", "kind": "acc", "x": 520, "y": 260, "size": 26, "at": 1},
+    {"chip": "VM 2: files", "kind": "acc", "x": 805, "y": 260, "size": 26, "at": 1, "d": 0.6},
+    {"chip": "VM 3: learning platform", "kind": "acc", "x": 1080, "y": 260, "size": 26, "at": 1, "d": 1.2},
+    {"chip": "Hypervisor: creates the VMs, shares the hardware", "kind": "gold", "x": 805, "y": 380, "at": 2},
+    {"icon": "server", "x": 805, "y": 650, "s": 0.9, "label": "one physical server", "at": 0},
+    {"chip": "Server breaks = ALL VMs stop", "kind": "bad", "x": 805, "y": 150, "at": 3}],
+   "lines": [
+    "Virtualisation uses software to create virtual machines, or VMs, on one physical computer.",
+    "Each VM acts like its own computer, with its own operating system and apps.",
+    "A program called the hypervisor creates and runs them, and shares out the processor, memory, and storage.",
+    {"cap": "One catch: if the physical server breaks, every VM on it stops.", "ram": "worried"}]},
+
+  {"title": "Uses of virtualisation", "layout": "grid", "heading": "Why organisations use it",
+   "tiles": [
+    {"icon": "coin", "label": "Fewer servers", "kind": "good", "at": 0},
+    {"icon": "bug", "label": "Safe testing", "at": 1},
+    {"icon": "laptop", "label": "Older software", "at": 2},
+    {"icon": "disk", "label": "Fast recovery", "kind": "good", "at": 3}],
+   "lines": [
+    "Many virtual servers on one machine saves money, space, and energy.",
+    "You can test new software in a VM. If it goes wrong, just delete the VM.",
+    "You can keep an old operating system running for software that won't work on new systems.",
+    {"cap": "And a VM is just files, so it can be backed up and restored onto new hardware quickly.", "ram": "point"}]},
+
+  {"title": "Security benefits", "layout": "list", "heading": "How virtualisation helps security", "head": "Five techniques",
+   "items": [
+    {"text": "Segmentation: split the network, like fire doors", "icon": "wall", "at": 0},
+    {"text": "Isolation: a virus in one VM doesn't spread", "icon": "shield", "at": 1},
+    {"text": "Sandboxing: open suspicious files safely", "icon": "bug", "at": 2},
+    {"text": "Containerisation: apps packed in containers", "icon": "file", "at": 3},
+    {"text": "Reduced attack surface: fewer services, fewer ways in", "icon": "tick", "at": 4}],
+   "lines": [
+    "Segmentation splits a network into separate parts. Like fire doors, an attack stays in one segment.",
+    "Isolation means each VM runs on its own. If one gets a virus, the others are fine.",
+    {"cap": "Sandboxing runs suspicious files in a locked-down space, so you can watch what they do safely.", "ram": "point"},
+    "Containerisation packs an app with everything it needs. But careful: containers share the host's operating system. They're not full VMs!",
+    {"cap": "And each VM only runs the services it needs. Fewer services means fewer ways in.", "ram": "hop"}]},
+
+  {"title": "Cloud computing", "layout": "compare", "heading": "Cloud computing: rent it over the internet",
+   "left": {"title": "You rent...", "kind": "acc"}, "right": {"title": "Example", "kind": "acc"},
+   "rows": [
+    {"l": "IaaS: virtual machines and storage", "r": "Renting VMs from AWS", "at": 1},
+    {"l": "PaaS: a place to build and run apps", "r": "Google App Engine", "at": 2},
+    {"l": "SaaS: a finished app in a browser", "r": "Microsoft 365, Google Drive", "at": 3}],
+   "lines": [
+    "Cloud computing means renting storage, processing, and software over the internet, instead of buying your own hardware.",
+    "With infrastructure as a service, you rent virtual machines and storage, but manage the operating system yourself.",
+    "With platform as a service, you rent a place to build and run your own apps.",
+    {"cap": "And with software as a service, you just use a finished app in your browser, like Microsoft 365. Going down the list, you manage less.", "ram": "point"}]},
+
+  {"title": "Cloud security issues", "layout": "grid", "heading": "Four cloud security issues",
+   "tiles": [
+    {"icon": "gear", "label": "Wrong settings & defaults", "kind": "bad", "at": 1},
+    {"icon": "building", "label": "Reliance on the provider", "kind": "bad", "at": 2},
+    {"icon": "key", "label": "Insecure APIs", "kind": "bad", "at": 3},
+    {"icon": "hacker", "label": "Account hijacking", "kind": "bad", "at": 4}],
+   "lines": [
+    "Now, the cloud's four big security issues.",
+    {"cap": "Wrong settings. Many leaks happen because a folder's set to 'anyone with the link can view'. Not clever hacking!", "ram": "worried"},
+    "Reliance on the provider. If they're hacked, or go down, your data's at risk.",
+    "Insecure APIs, the way software talks to cloud services. A leaked API key can let attackers skip the login.",
+    {"cap": "And account hijacking, through phishing or reused passwords. Fix: MFA, unique passwords, and one admin account per person.", "ram": "happy point"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Evaluate = strengths AND weaknesses, then a judgement", "sub": "link every point to the organisation in the scenario, then say what to fix first",
+   "lines": [
+    "Top tip for the exam. Nine-mark evaluate questions need strengths and weaknesses, linked to the scenario, then a clear judgement.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c3", "q": "A developer wants to test a free tool from an unknown website. Which technique?", "o": ["Segmentation", "Sandboxing", "SaaS"], "a": 1, "e": "Sandboxing runs it in a locked-down space, so malware can't harm the real system."},
+  {"after": "c5", "q": "A cloud folder is left open to 'anyone with the link'. Which issue is this?", "o": ["Default access settings", "Account hijacking", "Reliance on the provider"], "a": 0, "e": "Wrong or default settings cause many cloud leaks."}
+ ]
+}

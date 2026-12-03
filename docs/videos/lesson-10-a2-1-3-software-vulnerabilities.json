@@ -1,0 +1,530 @@
+{
+ "title": "Lesson 10 - Software Vulnerabilities",
+ "audio": "videos/lesson-10-a2-1-3-software-vulnerabilities.mp3?v=46c042b4",
+ "duration": 152.13,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.62,
+   "title": "What is a software vulnerability?"
+  },
+  {
+   "t": 32.5,
+   "title": "Downloading safely"
+  },
+  {
+   "t": 45.76,
+   "title": "Hash checks"
+  },
+  {
+   "t": 67.52,
+   "title": "Illegal copies, zero-days, old software"
+  },
+  {
+   "t": 84.87,
+   "title": "SQL injection"
+  },
+  {
+   "t": 123.79,
+   "title": "Chrome zero-day case study"
+  },
+  {
+   "t": 140.51,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.12,
+   "cap": "Today: weaknesses in software. And how attackers sneak through them."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.47,
+   "t1": 11.72,
+   "cap": "Big question: how can software weaknesses put people and organisations at risk?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.62,
+   "t1": 18.44,
+   "cap": "A software vulnerability is a flaw that could be exploited to cause harm, steal data, or get unauthorised access."
+  },
+  {
+   "id": "c1l1",
+   "t0": 18.79,
+   "t1": 21.82,
+   "cap": "It can come from poor design, where security wasn't thought about."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.17,
+   "t1": 25.26,
+   "cap": "From a badly chosen, or poorly secured, operating system."
+  },
+  {
+   "id": "c1l3",
+   "t0": 25.61,
+   "t1": 28.32,
+   "cap": "From poor habits, like downloading from dodgy websites."
+  },
+  {
+   "id": "c1l4",
+   "t0": 28.67,
+   "t1": 31.6,
+   "cap": "Or from software and suppliers that weren't checked and tested properly.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 32.5,
+   "t1": 35.86,
+   "cap": "Before installing anything, download it from a trusted, official source."
+  },
+  {
+   "id": "c2l1",
+   "t0": 36.21,
+   "t1": 40.43,
+   "cap": "Check the page uses HTTPS, with the padlock, and a valid certificate."
+  },
+  {
+   "id": "c2l2",
+   "t0": 40.78,
+   "t1": 42.17,
+   "cap": "Scan the file for malware."
+  },
+  {
+   "id": "c2l3",
+   "t0": 42.52,
+   "t1": 44.86,
+   "cap": "And check its hash, to make sure it hasn't been tampered with.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 45.76,
+   "t1": 50.92,
+   "cap": "A hash is like a digital fingerprint for a file. Change one letter, and the hash is totally different."
+  },
+  {
+   "id": "c3l1",
+   "t0": 51.27,
+   "t1": 53.68,
+   "cap": "First, get the original hash from the official website."
+  },
+  {
+   "id": "c3l2",
+   "t0": 54.03,
+   "t1": 58.17,
+   "cap": "Then work out your downloaded file's hash. On Windows, use the certutil command."
+  },
+  {
+   "id": "c3l3",
+   "t0": 58.52,
+   "t1": 65.16,
+   "cap": "Compare them. If they match exactly, it's safe. If not, don't open it. It may be corrupted, or hacked.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l4",
+   "t0": 65.51,
+   "t1": 66.62,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 67.52,
+   "t1": 71.85,
+   "cap": "Illegal copies don't get security updates, and may have malware or a backdoor hidden inside."
+  },
+  {
+   "id": "c4l1",
+   "t0": 72.2,
+   "t1": 75.43,
+   "cap": "A zero-day exploit uses a flaw nobody knew about before."
+  },
+  {
+   "id": "c4l2",
+   "t0": 75.78,
+   "t1": 79.6,
+   "cap": "There's no fix yet, so the longer the patch takes, the longer criminals can use it.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l3",
+   "t0": 79.95,
+   "t1": 83.97,
+   "cap": "And outdated software leaves known weaknesses wide open. So patch quickly!",
+   "ram": "happy point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 84.87,
+   "t1": 92.27,
+   "cap": "Websites talk to their databases using SQL, which stands for structured query language. It's used for logging in, and finding products."
+  },
+  {
+   "id": "c5l1",
+   "t0": 92.62,
+   "t1": 97.3,
+   "cap": "In SQL injection, a hacker types SQL code into a login box, search bar, or form."
+  },
+  {
+   "id": "c5l2",
+   "t0": 97.65,
+   "t1": 102.24,
+   "cap": "Here's the classic trick. In the username box, they type: quote, OR one equals one, dash dash."
+  },
+  {
+   "id": "c5l3",
+   "t0": 102.59,
+   "t1": 104.48,
+   "cap": "The quote mark ends the username early."
+  },
+  {
+   "id": "c5l4",
+   "t0": 104.83,
+   "t1": 106.52,
+   "cap": "OR one equals one is always true."
+  },
+  {
+   "id": "c5l5",
+   "t0": 106.87,
+   "t1": 110.76,
+   "cap": "And the two dashes turn the rest into a comment, so the password check is ignored."
+  },
+  {
+   "id": "c5l6",
+   "t0": 111.11,
+   "t1": 114.35,
+   "cap": "The database says 'yes', and the attacker's in, without a password!",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l7",
+   "t0": 114.7,
+   "t1": 119.94,
+   "cap": "To stop it, check all input, and use parameterised queries, so input is never treated as code.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c5l8",
+   "t0": 120.29,
+   "t1": 122.89,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 123.79,
+   "t1": 128.31,
+   "cap": "In 2022, North Korean hackers found a zero-day flaw in Google Chrome."
+  },
+  {
+   "id": "c6l1",
+   "t0": 128.66,
+   "t1": 132.96,
+   "cap": "They used phishing emails to send people to a fake website, where the flaw installed spyware."
+  },
+  {
+   "id": "c6l2",
+   "t0": 133.31,
+   "t1": 139.61,
+   "cap": "Google issued an emergency patch. The lesson: even trusted software has flaws, so install patches fast.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 140.51,
+   "t1": 146.25,
+   "cap": "Top tip for the exam. Don't just name the weakness. Explain how it's exploited, then give the fix."
+  },
+  {
+   "id": "c7l1",
+   "t0": 146.6,
+   "t1": 150.58,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 66.77,
+   "q": "Your downloaded file's hash doesn't match the one on the official website. What should you do?",
+   "o": [
+    "Install it anyway",
+    "Don't open it: it may be corrupted or tampered with",
+    "Rename the file"
+   ],
+   "a": 1,
+   "e": "Any change to a file changes its hash completely, so a mismatch means it isn't the original."
+  },
+  {
+   "at": 123.04,
+   "q": "In SQL injection, what does 'OR 1=1' do?",
+   "o": [
+    "Encrypts the password",
+    "Adds a condition that is always true",
+    "Closes the website"
+   ],
+   "a": 1,
+   "e": "1 always equals 1, so the check passes without a correct password."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "00000000000000699999620000000000000233339984311147851355433344442264222203530110000000000002432976633540033226521221336930003322100000000000000564289961255017341541001699755321000000000003991016612101211000167212324581002765474144223210000850068500231000000562044233344236641133101100341220000000000000000000000000000134495000475400222122023320123211000576321002013201101432122012010332320002233221012034321026430013210000141254312222100121233200011001121000000000000000110132118520131039622434986532100043431123666402222411420004882130554200000000000000005796008861453037987312221002100006773322220113666403400078512332121210000000000000000032003655411494131010252003655348932210221277401331893011211000000000000000069101563456920038740011120015777204415552143973001120328231400143001210000000000000000000000000044006987632106653224455104442029852453203000331025523023012000021125121021100112100000000000022990002301797412231121134411101552031344200044221011002112012983796000000000033107545223102520200121000000000000014406974520067775014447888432221000000000001442148810121214613112343103269951258223105312185301011100000000000000000000000000122852214212430032086112102200333120024320004420018974200000000000000012897621996577102243100013321582324212189202302300011000000000000000008994200582034458612566411421124332004411222145101111100000000000003997656971136524533634456254003856730232101100000000000000059866986497622024411224575021123101333211000000000000147279994865310000000000003106764486200100422592000354100021232354210000000000000000031103799300039984159982011100000000000000000681999973901166620036411552244100000000000000023998521750118500034851000000000000000000000000000148954911271024110563200361111014411123230006422022201223665302588975655300355100862000330442211112132211000000000000000002434799996164431011021006740013432211100046445563056453446517640020004331000000000000596236662011610110662000011410334785333340016730101132100221000143564444014555442110333321111000000000003436995048721230235820054321453034554333310322421057652332000000000000000000013999401920402194004300000000000000000000000002992129992130319970012142047411402542122123224233892214532100000001522440296542103441950145001189875312685421210010000000000000033432999321756999279999753000231009999886111732410023210000000000023354970104222213500221221001137201310136620132362011441013653333114444564134410760032358501007855310004521102210000000000000039513027434320226850010000000000000375545752455440194001100301145100106983000023215533300243115421077412035311100000000000002021998115775200244422143454223343200233211000000000000243179665200553100353321577478622020221100000000000275440216504982222311115554315712101200200217454200000000014313100343010373032510032130034322100000000000006109950341574112213212134411110000003433002481015212333111122000006721101211000000000000011330840430003284000763333022100000000002235220035356411355422010254433221110000022253123300211032247956501265013510213110321100000000000000000680269743000000186001689820000000000000017672999715431899420000000000000000000000000168513892299756541054111100120443210000003799310227754225600851006554143357767615875100699854432632453012432111000000000003999998220195317641234576551124659860138403503252005982058412387620000064411147998644209852342005543332100000000000029991997653425410000033568776123223000320001000000000000000979822146500255223301322111023397001321002120002444542110000011422221104432000220022310022001110000000000000000000000000012491001990004144212432110000000029993126430664464412530002321121000000000000002112005995431222101110120035565112512200464420940003000310001100000000000189982999654214522122004321210000000000000019986599997421004665235344555414431000000453133101554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 10 · SOFTWARE VULNERABILITIES",
+   "big": "How can software weaknesses put people and organisations at risk?"
+  },
+  {
+   "title": "What is a software vulnerability?",
+   "layout": "grid",
+   "heading": "Software vulnerability = a flaw attackers can exploit",
+   "tiles": [
+    {
+     "icon": "gear",
+     "label": "Poor design",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "Poor OS choices",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "badusb",
+     "label": "Poor user habits",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "magnifier",
+     "label": "Poor testing",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Downloading safely",
+   "layout": "list",
+   "heading": "Before you install anything",
+   "head": "Download safely",
+   "items": [
+    {
+     "text": "Use a trusted, official source",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Check for HTTPS and the padlock",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Check the website's certificate is valid",
+     "icon": "tick",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Scan it for malware",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "Check the hash, to see it hasn't been changed",
+     "icon": "tick",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Hash checks",
+   "layout": "flow",
+   "heading": "A hash = a file's digital fingerprint",
+   "steps": [
+    {
+     "head": "1 Get the hash",
+     "sub": "copy it from the official website (SHA-256)",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "2 Hash your file",
+     "sub": "certutil -hashfile file SHA256",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "3 Compare",
+     "sub": "match = safe · no match = don't open it!",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Illegal copies, zero-days, old software",
+   "layout": "compare",
+   "heading": "More ways in",
+   "left": {
+    "title": "The weakness",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Why it's risky",
+    "kind": "plain"
+   },
+   "rows": [
+    {
+     "l": "Illegal copies",
+     "r": "No security updates; may hide malware",
+     "at": 0
+    },
+    {
+     "l": "Zero-day exploit",
+     "r": "A brand new flaw with no fix yet",
+     "at": 1
+    },
+    {
+     "l": "Outdated software",
+     "r": "Known weaknesses stay open",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "SQL injection",
+   "layout": "stage",
+   "heading": "SQL injection: typing code into a form",
+   "items": [
+    {
+     "icon": "laptop",
+     "x": 470,
+     "y": 470,
+     "id": "f",
+     "at": 0
+    },
+    {
+     "chip": "Username:  ' OR 1=1 --",
+     "kind": "bad",
+     "x": 470,
+     "y": 270,
+     "at": 2
+    },
+    {
+     "icon": "database",
+     "x": 1120,
+     "y": 400,
+     "id": "db",
+     "label": "database",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "link": [
+      "f",
+      "db"
+     ],
+     "kind": "bad",
+     "packet": "' OR 1=1 --",
+     "at": 2,
+     "d": 0.5
+    },
+    {
+     "chip": "' ends the text early",
+     "kind": "plain",
+     "x": 805,
+     "y": 560,
+     "at": 3,
+     "hide": 4
+    },
+    {
+     "chip": "OR 1=1 is always true",
+     "kind": "plain",
+     "x": 805,
+     "y": 560,
+     "at": 4,
+     "hide": 5
+    },
+    {
+     "chip": "-- ignores the password check",
+     "kind": "plain",
+     "x": 805,
+     "y": 560,
+     "at": 5
+    },
+    {
+     "icon": "unlocked",
+     "x": 1120,
+     "y": 200,
+     "s": 0.8,
+     "at": 6
+    },
+    {
+     "chip": "Fix: validate input, parameterised queries",
+     "kind": "good",
+     "x": 805,
+     "y": 640,
+     "at": 7
+    }
+   ]
+  },
+  {
+   "title": "Chrome zero-day case study",
+   "layout": "flow",
+   "heading": "Case study: Google Chrome, 2022",
+   "steps": [
+    {
+     "head": "Zero-day found",
+     "sub": "hackers find an unknown flaw in Chrome",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "head": "Phishing",
+     "sub": "emails lure users to a fake site",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Spyware",
+     "sub": "the flaw installs spyware and remote tools",
+     "kind": "bad",
+     "at": 1,
+     "d": 2
+    },
+    {
+     "head": "Emergency patch",
+     "sub": "Google fixes it fast",
+     "kind": "good",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Explain HOW the weakness is exploited, then the fix",
+   "sub": "e.g. unprotected login form → SQL injection → validate input"
+  }
+ ]
+}

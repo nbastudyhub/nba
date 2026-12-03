@@ -1,0 +1,80 @@
+{
+ "title": "Lesson 24 - Securing Your Device",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 24 · SECURING YOUR DEVICE", "big": "How can a lost or stolen device be found, and its data kept safe?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Ever left your phone somewhere? Today, we find it. Or at least, protect it.",
+    "Big question: how can a lost or stolen device be found, and its data kept safe?"]},
+
+  {"title": "When a device goes missing", "layout": "compare", "heading": "A missing device = a data risk",
+   "left": {"title": "1 Recover the device", "kind": "acc"}, "right": {"title": "2 Protect the data", "kind": "good"},
+   "rows": [
+    {"l": "Find where it is", "r": "Keep data safe even if never found", "at": 1},
+    {"l": "GPS, phone home, tracking", "r": "Lockouts, wipes, remote lock", "at": 2}],
+   "lines": [
+    "A lost device isn't just lost hardware. If it's unlocked, a stranger could reach saved passwords, email, cloud storage, and banking apps.",
+    "So there are two jobs: recover the device, and protect the data.",
+    {"cap": "Which matters more to a company? Usually the data. Laptops can be replaced. A breach brings fines, and must be reported to the ICO within 72 hours.", "ram": "point"}]},
+
+  {"title": "Locating a device", "layout": "compare", "heading": "Locating a device",
+   "left": {"title": "GPS", "kind": "acc"}, "right": {"title": "Phone home", "kind": "acc"},
+   "rows": [
+    {"l": "Satellites work out its position", "r": "Contacts a server when it goes online", "at": 1},
+    {"l": "Often within a few metres", "r": "Reports IP address and network name", "at": 2},
+    {"l": "Struggles indoors and underground", "r": "Shows the network, not exact position", "at": 3}],
+   "lines": [
+    "To be found, a device has to report where it is. And it needs a connection to send that back.",
+    "GPS uses satellite signals to work out its position. Phone home contacts a known server as soon as it connects to the internet.",
+    "GPS is often accurate to a few metres. Phone home reports the IP address, and network name.",
+    {"cap": "But GPS struggles indoors, and both need the device switched on. A thief can just turn it off!", "ram": "worried"},
+    {"cap": "Tracking software, like Apple Find My, or Google Find Hub, combines signals, and can play a sound, lock, or wipe the device.", "ram": "happy"}]},
+
+  {"title": "Lockouts", "layout": "compare", "heading": "Lockouts protect the data",
+   "left": {"title": "Timed screen lockout", "kind": "good"}, "right": {"title": "Failed-login lockout", "kind": "good"},
+   "rows": [
+    {"l": "Locks after no activity", "r": "Locks after too many wrong PINs", "at": 0},
+    {"l": "~30 seconds on a phone", "r": "Defeats brute-force guessing", "at": 1},
+    {"l": "5–10 minutes on a laptop", "r": "10,000 PINs, but only 5 guesses", "at": 2}],
+   "lines": [
+    "A timed screen lockout locks the screen after a period with no activity. A failed-login lockout locks it after too many wrong passwords.",
+    "Phones lock after about thirty seconds, because they're easily lost. The failed-login lockout defeats brute-force attacks, which try thousands of guesses.",
+    {"cap": "A four-digit PIN has ten thousand combinations. Lock after five wrong tries, and the attacker gets just five guesses. Good luck with that!", "ram": "hop"}]},
+
+  {"title": "Memory wipe & remote commands", "layout": "list", "heading": "The drastic options", "head": "Wipe it, lock it, reset it",
+   "items": [
+    {"text": "Memory wipe: erase all data after e.g. 10 wrong tries", "icon": "trash", "at": 0},
+    {"text": "Needs a backup: it can't be undone", "icon": "warn", "at": 1},
+    {"text": "Remote lock: lock the screen over the internet", "icon": "padlock", "at": 2},
+    {"text": "Remote wipe / reset: erase it, or factory settings", "icon": "trash", "at": 3},
+    {"text": "Report → locate → lock → wipe as a last resort", "icon": "tick", "at": 4}],
+   "lines": [
+    "Some devices wipe themselves after repeated wrong passcodes. An iPhone can erase everything after ten.",
+    {"cap": "It's drastic, and can't be undone, so you need a backup. Imagine a toddler tapping random codes into your phone!", "ram": "worried"},
+    {"cap": "IT can also lock a device remotely, over the internet.", "ram": "happy"},
+    "Or wipe it, or reset it to factory settings. But it must be switched on, and connected, to get the command.",
+    {"cap": "The usual order: report it, locate it, lock it, and only wipe it as a last resort. After a wipe, you can't track it any more.", "ram": "point"}]},
+
+  {"title": "The laptop in the taxi", "layout": "flow", "heading": "Case study: a laptop left in a taxi",
+   "steps": [
+    {"head": "Signed in", "sub": "email, cloud storage, customer records", "kind": "bad", "at": 0},
+    {"head": "Lock it NOW", "sub": "remote lock, and locate it", "kind": "good", "at": 1},
+    {"head": "Passwords", "sub": "change the manager's passwords", "kind": "good", "at": 2},
+    {"head": "Wipe?", "sub": "only if it can't be recovered", "kind": "amb", "at": 3}],
+   "lines": [
+    "A sales manager leaves a work laptop in a taxi. It's signed in to email and cloud storage, with customer records.",
+    {"cap": "First: lock it remotely, straight away, and locate it. Every minute of delay risks a breach.", "ram": "point"},
+    "Then change the manager's passwords.",
+    "And wipe it only if it can't be recovered. You'll lose any data that wasn't backed up."]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Locate it, or protect the data? Know which is which", "sub": "GPS and phone home LOCATE · lockouts and wipes PROTECT · switched off? only lockouts still work",
+   "lines": [
+    "Top tip for the exam. GPS and phone home locate the device. Lockouts and wipes protect the data. And if the thief switches it off, only the lockouts still help.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c2", "q": "A stolen laptop with no satellite receiver contacts a company server when the thief connects it to broadband. Which method?", "o": ["GPS", "Phone home", "Memory wipe"], "a": 1, "e": "It reports in as soon as it connects: phone home."},
+  {"after": "c4", "q": "What should IT usually do first when a signed-in laptop is lost?", "o": ["Wipe it straight away", "Lock it remotely and locate it", "Wait and see"], "a": 1, "e": "Lock first; wipe only as a last resort, because it can't be undone."}
+ ]
+}

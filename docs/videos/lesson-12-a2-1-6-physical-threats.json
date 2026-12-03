@@ -1,0 +1,527 @@
+{
+ "title": "Lesson 12 - Physical Threats",
+ "audio": "videos/lesson-12-a2-1-6-physical-threats.mp3?v=9bab3e44",
+ "duration": 135.33,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.74,
+   "title": "What is physical security?"
+  },
+  {
+   "t": 33.52,
+   "title": "Device theft"
+  },
+  {
+   "t": 50.8,
+   "title": "Physical areas"
+  },
+  {
+   "t": 67.91,
+   "title": "Security reviews"
+  },
+  {
+   "t": 89.33,
+   "title": "Managing access"
+  },
+  {
+   "t": 105.36,
+   "title": "User vulnerability"
+  },
+  {
+   "t": 121.05,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.88,
+   "cap": "Today: keeping thieves away from devices, rooms, and data."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.23,
+   "t1": 11.84,
+   "cap": "Big question: how can physical security protect devices, data, and restricted areas?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.74,
+   "t1": 18.95,
+   "cap": "Physical security protects devices, data, people, and buildings from theft, damage, and unauthorised access."
+  },
+  {
+   "id": "c1l1",
+   "t0": 19.3,
+   "t1": 22.51,
+   "cap": "Imagine a company leaves laptops in an unlocked office overnight."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.86,
+   "t1": 26.53,
+   "cap": "A thief walks in, and walks out with customer data. Not great.",
+   "ram": "worried"
+  },
+  {
+   "id": "c1l3",
+   "t0": 26.88,
+   "t1": 32.62,
+   "cap": "Now imagine a staff-only room with a locked door, a security pass, and CCTV. Much harder to get in!",
+   "ram": "happy point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 33.52,
+   "t1": 36.21,
+   "cap": "Devices hold sensitive data, so they're a target."
+  },
+  {
+   "id": "c2l1",
+   "t0": 36.56,
+   "t1": 40.65,
+   "cap": "Laptops, tablets, and phones get stolen from workplaces, or while travelling."
+  },
+  {
+   "id": "c2l2",
+   "t0": 41.0,
+   "t1": 44.57,
+   "cap": "USB drives and other storage are easily lost, or stolen."
+  },
+  {
+   "id": "c2l3",
+   "t0": 44.92,
+   "t1": 49.9,
+   "cap": "So encrypt devices and USB drives, never leave them unattended, and lock storage away.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 50.8,
+   "t1": 55.91,
+   "cap": "Poor security in restricted areas lets the wrong people in, to steal or damage servers, or get at data."
+  },
+  {
+   "id": "c3l1",
+   "t0": 56.26,
+   "t1": 59.59,
+   "cap": "If the server room's left unlocked, any employee can just wander in.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l2",
+   "t0": 59.94,
+   "t1": 65.56,
+   "cap": "Use locks, security passes, and CCTV. And only let in people with a real business need.",
+   "ram": "happy"
+  },
+  {
+   "id": "c3l3",
+   "t0": 65.91,
+   "t1": 67.01,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 67.91,
+   "t1": 70.63,
+   "cap": "Security reviews check that only the right people have access."
+  },
+  {
+   "id": "c4l1",
+   "t0": 70.98,
+   "t1": 74.31,
+   "cap": "Every day, check doors, alarms, and restricted areas are secure."
+  },
+  {
+   "id": "c4l2",
+   "t0": 74.66,
+   "t1": 78.4,
+   "cap": "Every month, review the access logs, security passes, and CCTV."
+  },
+  {
+   "id": "c4l3",
+   "t0": 78.75,
+   "t1": 82.75,
+   "cap": "Every six months, check staff access, and remove permissions nobody needs."
+  },
+  {
+   "id": "c4l4",
+   "t0": 83.1,
+   "t1": 85.54,
+   "cap": "Once a year, do a full physical security audit."
+  },
+  {
+   "id": "c4l5",
+   "t0": 85.89,
+   "t1": 88.43,
+   "cap": "And after any incident, review security straight away.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 89.33,
+   "t1": 91.98,
+   "cap": "Use least privilege: everyone gets only the access they need."
+  },
+  {
+   "id": "c5l1",
+   "t0": 92.33,
+   "t1": 94.87,
+   "cap": "Privileged access should need a manager's approval."
+  },
+  {
+   "id": "c5l2",
+   "t0": 95.22,
+   "t1": 98.04,
+   "cap": "Remove access immediately when someone leaves, or changes role.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l3",
+   "t0": 98.39,
+   "t1": 101.5,
+   "cap": "And keep records of reviews, so everything can be audited."
+  },
+  {
+   "id": "c5l4",
+   "t0": 101.85,
+   "t1": 104.46,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 105.36,
+   "t1": 109.87,
+   "cap": "Imagine an employee emails a confidential file to the wrong person, with the password in the same email!"
+  },
+  {
+   "id": "c6l1",
+   "t0": 110.22,
+   "t1": 111.76,
+   "cap": "That's an accidental data leak."
+  },
+  {
+   "id": "c6l2",
+   "t0": 112.11,
+   "t1": 115.55,
+   "cap": "Sharing passwords by email, or saying them out loud, is risky too."
+  },
+  {
+   "id": "c6l3",
+   "t0": 115.9,
+   "t1": 120.15,
+   "cap": "And weak processes, like poor password resets, or hidden backdoors, can be exploited.",
+   "ram": "worried"
+  },
+  {
+   "id": "c7l0",
+   "t0": 121.05,
+   "t1": 129.45,
+   "cap": "Top tip for the exam. For each weakness, say the risk, then a measure that matches it. Like: an unlocked server room needs locks, passes, and CCTV."
+  },
+  {
+   "id": "c7l1",
+   "t0": 129.8,
+   "t1": 133.78,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 67.16,
+   "q": "A server room is often left unlocked. Which measure fixes this best?",
+   "o": [
+    "A stronger Wi-Fi password",
+    "Locks, security passes and CCTV",
+    "Deleting old emails"
+   ],
+   "a": 1,
+   "e": "Physical areas need physical controls that keep unauthorised people out."
+  },
+  {
+   "at": 104.61,
+   "q": "How often should unnecessary staff permissions be checked and removed, according to the timetable?",
+   "o": [
+    "Every 6 months",
+    "Every 10 years",
+    "Never"
+   ],
+   "a": 0,
+   "e": "Every 6 months, check staff access and remove unnecessary permissions; and straight away when people leave."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "00000000000000699999620000000000000233339984311147851344433344342264222203530110000000000002828999910117730165300399622569940144153046863223321027999542110023204421010210000000000001750011931012330015610043104623003422320114430111001015510613861123312100037630125410000234231032014377554332201100000000000000000000000000009946301632211255301110020256020141497312131100000000007652013321000045103420102320644213111100121006920000017743330121000221234554000232310210011001000000000000000356934997301321011110002331103651002210111222224454610023500221675121111000000000000000022299822068662021322000233344303288632201222402440784301142100000000000002991000299861011000000000004877798113432132077200654521432232244472000486532101133112432011015421210000113533210231330111211013100000000000000059502159544013033100221100000000000000000000000000527995224421775201254311204920068610132000121332024322011322100200000000000049400264111013740043100221000231006654310052023159764320024459700035312132121000000433674019930221000000000000059999994221000003542015999984213305625453198655411012204763578559823410000122301532221000000000000115544311793000210332111121101111211132111001211000000016655311444225323430003330223101133345202100112430120333220111111000000000000000000000000001099675512997401233333231690133697656421049712014249542014730356651124303767532013201753320233699335312200057205422000432011200000000000033003644399961232366544211575100000555640000034444420274430156426522038854432111000000000000376560895002232201444301200166222562310000011233365424343753021645315310000000000000028558987857702353001550004313154246651197367421264300000000000002399751275012840003584100000000000000000000000000001001899931122004643034810027358766354376500013610466156013220011000000000000680861599820347200001689821444578742211101222120350012199999866510220112000232220000000000005828966763000221452333101142306972132220066201210068332432210001124436413426650115763004211000000000001992594449911402499520110002050002306930063001324234300001333567700003542212211247882252123330121000000000000289864458789850167610099720074221176222112999710144562241000000000000022246100110022222111211322000011023121001443011101540021221100000000000000000000000000352159965019924782110001842554303981110155542688202231104233210000000000000089224663110430012231110000121023333223643013211000000443011000000000000299999297102242224677468465122225496555446654111001520366632211543210000000000048830229920792013651235135213678644439984202880376206541016434889992431121000000000000000059026975300000027600157982000000000000001757199872542189952000000000000000000000000013486156644330045443201222333311010532021443112100177601132452220045411011110200563120331333232532210023222111000000000000597133766501105652113158502021221000000000000000159996610673212432020054444445444420001312346444235789812443342000021043110110103100000000000057442540000147511131223110222000006520014311023001232752001100132125322200640003211012223002100332100110000000000000000000000000012791000193002368612352221000000000031252010034200351232662223722201204534345942351330241001111110000000000000000002565200001333336200243899222344344433021159500100018634574210000124434311223542010332210131000000000000169982898654214521113003321210000000000000009986599996431003675224444545414431000000353133200544200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 12 · PHYSICAL THREATS",
+   "big": "How can physical security protect devices, data and restricted areas?"
+  },
+  {
+   "title": "What is physical security?",
+   "layout": "stage",
+   "heading": "Physical security: theft, damage, unauthorised access",
+   "items": [
+    {
+     "icon": "building",
+     "x": 620,
+     "y": 610,
+     "label": "unlocked office",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "x": 560,
+     "y": 600,
+     "s": 0.6,
+     "at": 0,
+     "d": 0.8,
+     "hide": 2
+    },
+    {
+     "icon": "laptop",
+     "x": 680,
+     "y": 600,
+     "s": 0.6,
+     "at": 0,
+     "d": 1,
+     "hide": 2
+    },
+    {
+     "icon": "hacker",
+     "x": 1100,
+     "y": 610,
+     "s": 0.9,
+     "at": 1
+    },
+    {
+     "chip": "Laptops stolen: customer data gone",
+     "kind": "bad",
+     "x": 805,
+     "y": 170,
+     "at": 2
+    },
+    {
+     "icon": "door",
+     "x": 470,
+     "y": 380,
+     "s": 0.6,
+     "at": 3
+    },
+    {
+     "icon": "keycard",
+     "x": 805,
+     "y": 300,
+     "s": 0.8,
+     "at": 3,
+     "d": 0.6
+    },
+    {
+     "icon": "camera",
+     "x": 1100,
+     "y": 300,
+     "s": 0.8,
+     "at": 3,
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Device theft",
+   "layout": "grid",
+   "heading": "Devices are targets",
+   "tiles": [
+    {
+     "icon": "laptop",
+     "label": "Laptops",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "phone",
+     "label": "Phones & tablets",
+     "kind": "bad",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "icon": "usb",
+     "label": "USB drives",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "padlock",
+     "label": "Fix: encrypt & lock away",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Physical areas",
+   "layout": "stage",
+   "heading": "Restricted areas: only those who need to",
+   "items": [
+    {
+     "icon": "door",
+     "x": 560,
+     "y": 600,
+     "label": "server room",
+     "at": 0
+    },
+    {
+     "icon": "server",
+     "x": 560,
+     "y": 380,
+     "s": 0.6,
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "icon": "person",
+     "x": 820,
+     "y": 600,
+     "at": 1
+    },
+    {
+     "icon": "person",
+     "x": 930,
+     "y": 600,
+     "at": 1,
+     "d": 0.3
+    },
+    {
+     "icon": "insider",
+     "x": 1040,
+     "y": 600,
+     "at": 1,
+     "d": 0.6
+    },
+    {
+     "chip": "Unlocked = anyone can walk in",
+     "kind": "bad",
+     "x": 930,
+     "y": 300,
+     "at": 1,
+     "d": 1
+    },
+    {
+     "chip": "Locks · passes · CCTV · access reviews",
+     "kind": "good",
+     "x": 805,
+     "y": 170,
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Security reviews",
+   "layout": "list",
+   "heading": "Security reviews: how often?",
+   "head": "A review timetable",
+   "items": [
+    {
+     "text": "Daily: doors, alarms and restricted areas secure",
+     "icon": "clock",
+     "at": 1
+    },
+    {
+     "text": "Monthly: access logs, passes and CCTV",
+     "icon": "clock",
+     "at": 2
+    },
+    {
+     "text": "Every 6 months: remove unnecessary permissions",
+     "icon": "clock",
+     "at": 3
+    },
+    {
+     "text": "Yearly: a full physical security audit",
+     "icon": "clock",
+     "at": 4
+    },
+    {
+     "text": "After an incident: review immediately",
+     "icon": "warn",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Managing access",
+   "layout": "list",
+   "heading": "Managing access",
+   "head": "The right people, the right access",
+   "items": [
+    {
+     "text": "Least privilege: only what you need",
+     "icon": "keycard",
+     "at": 0
+    },
+    {
+     "text": "Manager approval for privileged access",
+     "icon": "boss",
+     "at": 1
+    },
+    {
+     "text": "Remove access as soon as staff leave or move",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Keep records of every review",
+     "icon": "file",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "User vulnerability",
+   "layout": "grid",
+   "heading": "People make mistakes too",
+   "tiles": [
+    {
+     "icon": "email",
+     "label": "Accidental leaks",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "key",
+     "label": "Sharing passwords",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Weak processes",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Weakness → risk → a matching measure",
+   "sub": "e.g. server room left unlocked → equipment stolen → locks, passes and CCTV"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "title": "Lesson 25 - User Authentication",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 25 · USER AUTHENTICATION", "big": "How does a system check that a user, or a device, really is who they claim to be?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: proving you are who you say you are. Easy for me. I've got my name on my chips.",
+    "Big question: how does a system check that a user, or a device, really is who they claim to be?"]},
+
+  {"title": "Logins", "layout": "list", "heading": "Authentication = checking who you are", "head": "A secure login procedure will...",
+   "items": [
+    {"text": "Lock the account after several failed attempts", "icon": "padlock", "at": 1},
+    {"text": "Log unusual login activity", "icon": "eye", "at": 2},
+    {"text": "Never say which part was wrong", "icon": "warn", "at": 3}],
+   "lines": [
+    "Authentication checks who you are. Authorisation then decides what you can access. The username says which account, and the password proves it's yours.",
+    "A secure login locks the account after several failed attempts.",
+    "It logs unusual activity, so attacks are spotted.",
+    {"cap": "And it says 'username or password incorrect', not 'wrong password'. That way, hackers can't tell which usernames are real.", "ram": "point"}]},
+
+  {"title": "Strong passwords", "layout": "compare", "heading": "Strong or weak?",
+   "left": {"title": "Weak", "kind": "bad"}, "right": {"title": "Strong", "kind": "good"},
+   "rows": [
+    {"l": "sunshine · Liverpool2024", "r": "7yQ#mL2vX!pR4t", "at": 1},
+    {"l": "P@ssw0rd! (predictable swaps)", "r": "correct-horse-battery-staple-92", "at": 2},
+    {"l": "Emma14082009 (personal details)", "r": "Long, unpredictable, unique", "at": 3}],
+   "lines": [
+    "A strong password is long, at least twelve characters, unpredictable, and unique to one account.",
+    "Dictionary words and football teams are weak. Random characters are strong.",
+    "Swapping letters for symbols is too predictable. But a long string of random words is strong, even with no capitals!",
+    {"cap": "And never use personal details. Reusing passwords is dangerous too: one breach unlocks every account.", "ram": "worried"}]},
+
+  {"title": "MFA factors", "layout": "grid", "heading": "Multi-factor authentication: mix the categories",
+   "tiles": [
+    {"icon": "key", "label": "Knowledge: something you know", "at": 1},
+    {"icon": "phone", "label": "Possession: something you have", "at": 2},
+    {"icon": "fingerprint", "label": "Inherence: something you are", "at": 3},
+    {"icon": "globe", "label": "Location: where you are", "at": 4},
+    {"icon": "eye", "label": "Behaviour: how you do things", "at": 4, "d": 2}],
+   "lines": [
+    "Single-factor uses one thing, usually a password. If it's stolen, the attacker's in. Multi-factor uses two or more different types.",
+    "Knowledge: something you know, like a password, or PIN.",
+    "Possession: something you have, like a phone code, or a smartcard.",
+    "Inherence: something you are, like a fingerprint.",
+    "Plus location, like your IP address, and behaviour, like your typing style.",
+    {"cap": "Watch out: a password plus a security question isn't true MFA. They're both things you know!", "ram": "point"}]},
+
+  {"title": "Biometrics & tokens", "layout": "compare", "heading": "Biometrics and security tokens",
+   "left": {"title": "Biometrics", "kind": "acc"}, "right": {"title": "Security tokens", "kind": "acc"},
+   "rows": [
+    {"l": "Can't be forgotten or shared", "r": "A physical item you must have", "at": 0},
+    {"l": "Can't be changed if copied", "r": "Connected, contactless or disconnected", "at": 1},
+    {"l": "So combine with another factor", "r": "Can be lost or stolen", "at": 2}],
+   "lines": [
+    "Biometrics can't be forgotten or shared. Security tokens are physical items you must have, like a USB key, or an authenticator app.",
+    "But a copied fingerprint can't be changed. Tokens can be connected, contactless, or disconnected, like a code generator.",
+    {"cap": "So biometrics work best alongside another factor. And tokens can be lost or stolen.", "ram": "point"}]},
+
+  {"title": "When MFA isn't enough", "layout": "flow", "heading": "Case study: when MFA isn't enough",
+   "steps": [
+    {"head": "Phished", "sub": "she gives away her password", "kind": "bad", "at": 0},
+    {"head": "Blocked", "sub": "the app code stops the attacker", "kind": "good", "at": 1},
+    {"head": "The call", "sub": "'Hi, it's IT, read me your code'", "kind": "bad", "at": 2},
+    {"head": "Logged in", "sub": "the human was the weak link", "kind": "bad", "at": 3}],
+   "lines": [
+    "A retail manager is phished, and gives away her password.",
+    "But the login also needs a code from her app, so the attacker's blocked.",
+    {"cap": "Then the attacker phones, pretends to be IT support, and asks for her code.", "ram": "worried"},
+    {"cap": "She reads it out, and they're in. MFA worked perfectly. The human was the weak link. A USB security key would have stopped it: there's no code to read out!", "ram": "point"}]},
+
+  {"title": "Kerberos & certificates", "layout": "flow", "heading": "How devices prove who they are: key exchange",
+   "steps": [
+    {"head": "Client request", "sub": "random data + cipher suites", "kind": "acc", "at": 1},
+    {"head": "Server response", "sub": "chosen cipher + digital certificate", "kind": "acc", "at": 2},
+    {"head": "Authenticate", "sub": "client checks the server is genuine", "kind": "amb", "at": 3},
+    {"head": "Key exchange", "sub": "shared key agreed, data encrypted", "kind": "good", "at": 4}],
+   "lines": [
+    "Devices prove who they are too. Kerberos gives single sign-on: log in once, using encrypted tickets, and your password never crosses the network. Like a festival wristband!",
+    "When you visit an HTTPS website, the browser first sends random data, and the encryption methods it supports.",
+    "The server picks one, and sends its digital certificate, issued by a trusted Certificate Authority.",
+    "The browser checks the server is genuine.",
+    {"cap": "Then they agree a shared key, and everything after that is encrypted.", "ram": "hop"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "MFA = factors from DIFFERENT categories", "sub": "bank card + PIN = MFA · password + security question = NOT MFA",
+   "lines": [
+    "Top tip for the exam. MFA needs factors from different categories. A bank card and a PIN counts. A password and a security question doesn't.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c3", "q": "Which of these is true multi-factor authentication?", "o": ["Password + security question", "Bank card + PIN", "Two different passwords"], "a": 1, "e": "Possession (card) + knowledge (PIN) are different categories."},
+  {"after": "c5", "q": "In the case study, why did MFA fail?", "o": ["The app was broken", "The manager read her code to a fake IT caller", "The password was too long"], "a": 1, "e": "Social engineering beat the human, not the system."}
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "title": "Lesson 21 - Data Storage, Backup and Recovery",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 21 · BACKUP AND RECOVERY",
+   "big": "How can an organisation make sure it never permanently loses its data?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    {
+     "cap": "Today's topic is close to my heart. I AM memory, after all!",
+     "say": "Today's topic is close to my heart. I am memory, after all!"
+    },
+    "Big question: how can an organisation make sure it never permanently loses its data?"
+   ]
+  },
+  {
+   "title": "What is a backup?",
+   "layout": "term",
+   "term": "Backup",
+   "kind": "good",
+   "icon": "disk",
+   "iconAt": 1,
+   "def": "A copy of data, stored separately from the original, so it can be restored after something goes wrong.",
+   "example": "a school copies its student records to the cloud every night",
+   "exampleAt": 1,
+   "lines": [
+    "A backup is a copy of data, stored separately from the original, so it can be restored if something goes wrong.",
+    "Like a school copying its student records to the cloud every night.",
+    {
+     "cap": "It protects against hardware failure, deletion, ransomware, fire, flood, and theft. But a backup that's never been tested can't be trusted!",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Three types of backup",
+   "layout": "compare",
+   "heading": "Full, differential, incremental",
+   "left": {
+    "title": "Copies...",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "To restore you need...",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Full: everything, every time",
+     "r": "Just that 1 backup",
+     "at": 1
+    },
+    {
+     "l": "Differential: changes since the last FULL",
+     "r": "Last full + latest differential",
+     "at": 2
+    },
+    {
+     "l": "Incremental: changes since the last backup of ANY type",
+     "r": "Last full + EVERY incremental, in order",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "There are three types of backup.",
+    "A full backup copies everything, every time. Simplest to restore, but slowest to make, and uses the most space.",
+    "A differential copies everything changed since the last full backup. It gets bigger every day.",
+    {
+     "cap": "An incremental copies only what changed since the last backup of any type. Fastest and smallest. But lose one, and the whole chain breaks!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Where to store backups",
+   "layout": "grid",
+   "heading": "Where should backups live?",
+   "tiles": [
+    {
+     "icon": "server",
+     "label": "Onsite: fast, but same disaster",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "building",
+     "label": "Offsite: safe from local disasters",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "cloud",
+     "label": "Cloud: anywhere, needs internet",
+     "kind": "good",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Where you keep backups matters.",
+    "Onsite is fast to restore. But the same fire, flood, or theft can destroy it too.",
+    "Offsite is safe from local disasters, but slower to get back.",
+    {
+     "cap": "And cloud backups are offsite, and reachable from anywhere. But they need the internet, and you rely on the provider.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Strategies & recovery sites",
+   "layout": "compare",
+   "heading": "Recovery sites: a second place to run",
+   "left": {
+    "title": "Hot site",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Warm site",
+    "kind": "amb"
+   },
+   "rows": [
+    {
+     "l": "Fully working, with live data",
+     "r": "Hardware ready, but no data",
+     "at": 1
+    },
+    {
+     "l": "Back in minutes",
+     "r": "Back in hours",
+     "at": 2
+    },
+    {
+     "l": "Very expensive",
+     "r": "Cheaper",
+     "at": 2,
+     "d": 2
+    }
+   ],
+   "lines": [
+    "Automated backups run on a schedule, so nobody can forget. Just check they actually worked!",
+    "A recovery site can take over if the main site fails. A hot site is fully working, with live data. A warm site has the hardware, but no data.",
+    {
+     "cap": "A hot site gets you back in minutes, but it's very expensive. A warm site takes hours, but costs less.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "RAID vs backup vs archive",
+   "layout": "grid",
+   "heading": "Don't mix these up!",
+   "tiles": [
+    {
+     "icon": "disk",
+     "label": "RAID keeps it running",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "icon": "shield",
+     "label": "A backup gets it back",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "file",
+     "label": "An archive keeps old data",
+     "kind": "gold",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Don't mix these three up.",
+    {
+     "cap": "RAID spreads data across several disks, so one can fail without stopping. But a deletion, or ransomware, hits every disk at once. So it's NOT a backup!",
+     "say": "RAID spreads data across several disks, so one can fail without stopping. But a deletion, or ransomware, hits every disk at once. So it's not a backup!",
+     "ram": "worried"
+    },
+    {
+     "cap": "A backup is a separate copy, so it gets your data back.",
+     "ram": "happy"
+    },
+    "And an archive is old data, kept for legal reasons, like records for six years. It doesn't have the latest data."
+   ]
+  },
+  {
+   "title": "Three types of recovery",
+   "layout": "list",
+   "heading": "Three types of recovery",
+   "head": "Pick the right one",
+   "items": [
+    {
+     "text": "File restore: one deleted spreadsheet",
+     "icon": "file",
+     "at": 0
+    },
+    {
+     "text": "Image restore: an update corrupts the OS",
+     "icon": "laptop",
+     "at": 1
+    },
+    {
+     "text": "Bare-metal restore: server destroyed in a fire",
+     "icon": "bomb",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "A file restore gets back individual files. Like when someone deletes one spreadsheet.",
+    "An image restore restores a whole disk from an exact copy. Like when an update breaks the operating system.",
+    {
+     "cap": "And a full, bare-metal restore rebuilds everything onto new hardware. Like after a server burns down.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Sunrise Logistics",
+   "layout": "compare",
+   "heading": "Worked example: a bad week at Sunrise Logistics",
+   "left": {
+    "title": "Evidence",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Fix",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "'the servers use RAID'",
+     "r": "Take real backups, kept apart",
+     "at": 1
+    },
+    {
+     "l": "'backup in the same server room'",
+     "r": "Keep a copy offsite or in the cloud",
+     "at": 2
+    },
+    {
+     "l": "'no recovery site'",
+     "r": "Arrange a warm or hot site",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Ransomware encrypts every file at Sunrise Logistics. Down for two days. What went wrong?",
+    "They used RAID, and thought it was a backup. Fix: take real backups.",
+    {
+     "cap": "Their only backup was in the same server room, so it was encrypted too. Fix: keep a copy offsite, or in the cloud.",
+     "ram": "worried"
+    },
+    {
+     "cap": "And no recovery site. Fix: arrange a warm, or hot, site.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "RAID keeps it running · a backup gets it back · an archive keeps old data",
+   "sub": "and always ask: where is the backup kept, and has it been tested?",
+   "lines": [
+    "Top tip for the exam. RAID keeps it running. A backup gets it back. An archive keeps old data.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "Which backup type copies only files changed since the last backup of ANY type?",
+   "o": [
+    "Full",
+    "Differential",
+    "Incremental"
+   ],
+   "a": 2,
+   "e": "Incremental: smallest and fastest, but you need every one in the chain to restore."
+  },
+  {
+   "after": "c5",
+   "q": "Why isn't RAID a backup?",
+   "o": [
+    "It's too expensive",
+    "A deletion or ransomware hits every disk at once",
+    "It only works in the cloud"
+   ],
+   "a": 1,
+   "e": "RAID keeps the system running if one disk fails, but it doesn't keep a separate copy."
+  }
+ ]
+}

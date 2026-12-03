@@ -2,72 +2,259 @@
  "title": "Lesson 10 - Software Vulnerabilities",
  "voice": "en_GB-northern_english_male-medium",
  "chapters": [
-  {"title": "Intro", "layout": "intro", "chip": "LESSON 10 · SOFTWARE VULNERABILITIES", "big": "How can software weaknesses put people and organisations at risk?",
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 10 · SOFTWARE VULNERABILITIES",
+   "big": "How can software weaknesses put people and organisations at risk?",
    "lines": [
-    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
     "Today: weaknesses in software. And how attackers sneak through them.",
-    "Big question: how can software weaknesses put people and organisations at risk?"]},
-
-  {"title": "What is a software vulnerability?", "layout": "grid", "heading": "Software vulnerability = a flaw attackers can exploit",
+    "Big question: how can software weaknesses put people and organisations at risk?"
+   ]
+  },
+  {
+   "title": "What is a software vulnerability?",
+   "layout": "grid",
+   "heading": "Software vulnerability = a flaw attackers can exploit",
    "tiles": [
-    {"icon": "gear", "label": "Poor design", "kind": "bad", "at": 1},
-    {"icon": "laptop", "label": "Poor OS choices", "kind": "bad", "at": 2},
-    {"icon": "badusb", "label": "Poor user habits", "kind": "bad", "at": 3},
-    {"icon": "magnifier", "label": "Poor testing", "kind": "bad", "at": 4}],
+    {
+     "icon": "gear",
+     "label": "Poor design",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "Poor OS choices",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "badusb",
+     "label": "Poor user habits",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "magnifier",
+     "label": "Poor testing",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
    "lines": [
     "A software vulnerability is a flaw that could be exploited to cause harm, steal data, or get unauthorised access.",
     "It can come from poor design, where security wasn't thought about.",
     "From a badly chosen, or poorly secured, operating system.",
     "From poor habits, like downloading from dodgy websites.",
-    {"cap": "Or from software and suppliers that weren't checked and tested properly.", "ram": "point"}]},
-
-  {"title": "Downloading safely", "layout": "list", "heading": "Before you install anything", "head": "Download safely",
+    {
+     "cap": "Or from software and suppliers that weren't checked and tested properly.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Downloading safely",
+   "layout": "list",
+   "heading": "Before you install anything",
+   "head": "Download safely",
    "items": [
-    {"text": "Use a trusted, official source", "icon": "tick", "at": 0},
-    {"text": "Check for HTTPS and the padlock", "icon": "tick", "at": 1},
-    {"text": "Check the website's certificate is valid", "icon": "tick", "at": 1, "d": 1.5},
-    {"text": "Scan it for malware", "icon": "tick", "at": 2},
-    {"text": "Check the hash, to see it hasn't been changed", "icon": "tick", "at": 3}],
+    {
+     "text": "Use a trusted, official source",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Check for HTTPS and the padlock",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Check the website's certificate is valid",
+     "icon": "tick",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Scan it for malware",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "Check the hash, to see it hasn't been changed",
+     "icon": "tick",
+     "at": 3
+    }
+   ],
    "lines": [
     "Before installing anything, download it from a trusted, official source.",
     "Check the page uses HTTPS, with the padlock, and a valid certificate.",
     "Scan the file for malware.",
-    {"cap": "And check its hash, to make sure it hasn't been tampered with.", "ram": "point"}]},
-
-  {"title": "Hash checks", "layout": "flow", "heading": "A hash = a file's digital fingerprint",
+    {
+     "cap": "And check its hash, to make sure it hasn't been tampered with.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Hash checks",
+   "layout": "flow",
+   "heading": "A hash = a file's digital fingerprint",
    "steps": [
-    {"head": "1 Get the hash", "sub": "copy it from the official website (SHA-256)", "kind": "acc", "at": 1},
-    {"head": "2 Hash your file", "sub": "certutil -hashfile file SHA256", "kind": "acc", "at": 2},
-    {"head": "3 Compare", "sub": "match = safe · no match = don't open it!", "kind": "good", "at": 3}],
+    {
+     "head": "1 Get the hash",
+     "sub": "copy it from the official website (SHA-256)",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "2 Hash your file",
+     "sub": "certutil -hashfile file SHA256",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "3 Compare",
+     "sub": "match = safe · no match = don't open it!",
+     "kind": "good",
+     "at": 3
+    }
+   ],
    "lines": [
     "A hash is like a digital fingerprint for a file. Change one letter, and the hash is totally different.",
     "First, get the original hash from the official website.",
-    "Then work out your downloaded file's hash. On Windows, use the certutil command.",
-    {"cap": "Compare them. If they match exactly, it's safe. If not, don't open it. It may be corrupted, or hacked.", "ram": "point"}]},
-
-  {"title": "Illegal copies, zero-days, old software", "layout": "compare", "heading": "More ways in",
-   "left": {"title": "The weakness", "kind": "bad"}, "right": {"title": "Why it's risky", "kind": "plain"},
+    {
+     "cap": "Then work out your downloaded file's hash. On Windows, use the certutil command.",
+     "say": "Then work out your downloaded file's hash. On Windows, use the cert util command."
+    },
+    {
+     "cap": "Compare them. If they match exactly, it's safe. If not, don't open it. It may be corrupted, or hacked.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Illegal copies, zero-days, old software",
+   "layout": "compare",
+   "heading": "More ways in",
+   "left": {
+    "title": "The weakness",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Why it's risky",
+    "kind": "plain"
+   },
    "rows": [
-    {"l": "Illegal copies", "r": "No security updates; may hide malware", "at": 0},
-    {"l": "Zero-day exploit", "r": "A brand new flaw with no fix yet", "at": 1},
-    {"l": "Outdated software", "r": "Known weaknesses stay open", "at": 3}],
+    {
+     "l": "Illegal copies",
+     "r": "No security updates; may hide malware",
+     "at": 0
+    },
+    {
+     "l": "Zero-day exploit",
+     "r": "A brand new flaw with no fix yet",
+     "at": 1
+    },
+    {
+     "l": "Outdated software",
+     "r": "Known weaknesses stay open",
+     "at": 3
+    }
+   ],
    "lines": [
     "Illegal copies don't get security updates, and may have malware or a backdoor hidden inside.",
     "A zero-day exploit uses a flaw nobody knew about before.",
-    {"cap": "There's no fix yet, so the longer the patch takes, the longer criminals can use it.", "ram": "worried"},
-    {"cap": "And outdated software leaves known weaknesses wide open. So patch quickly!", "ram": "happy point"}]},
-
-  {"title": "SQL injection", "layout": "stage", "heading": "SQL injection: typing code into a form",
+    {
+     "cap": "There's no fix yet, so the longer the patch takes, the longer criminals can use it.",
+     "ram": "worried"
+    },
+    {
+     "cap": "And outdated software leaves known weaknesses wide open. So patch quickly!",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "SQL injection",
+   "layout": "stage",
+   "heading": "SQL injection: typing code into a form",
    "items": [
-    {"icon": "laptop", "x": 470, "y": 470, "id": "f", "at": 0},
-    {"chip": "Username:  ' OR 1=1 --", "kind": "bad", "x": 470, "y": 270, "at": 2},
-    {"icon": "database", "x": 1120, "y": 400, "id": "db", "label": "database", "at": 0, "d": 0.8},
-    {"link": ["f", "db"], "kind": "bad", "packet": "' OR 1=1 --", "at": 2, "d": 0.5},
-    {"chip": "' ends the text early", "kind": "plain", "x": 805, "y": 560, "at": 3, "hide": 4},
-    {"chip": "OR 1=1 is always true", "kind": "plain", "x": 805, "y": 560, "at": 4, "hide": 5},
-    {"chip": "-- ignores the password check", "kind": "plain", "x": 805, "y": 560, "at": 5},
-    {"icon": "unlocked", "x": 1120, "y": 200, "s": 0.8, "at": 6},
-    {"chip": "Fix: validate input, parameterised queries", "kind": "good", "x": 805, "y": 640, "at": 7}],
+    {
+     "icon": "laptop",
+     "x": 470,
+     "y": 470,
+     "id": "f",
+     "at": 0
+    },
+    {
+     "chip": "Username:  ' OR 1=1 --",
+     "kind": "bad",
+     "x": 470,
+     "y": 270,
+     "at": 2
+    },
+    {
+     "icon": "database",
+     "x": 1120,
+     "y": 400,
+     "id": "db",
+     "label": "database",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "link": [
+      "f",
+      "db"
+     ],
+     "kind": "bad",
+     "packet": "' OR 1=1 --",
+     "at": 2,
+     "d": 0.5
+    },
+    {
+     "chip": "' ends the text early",
+     "kind": "plain",
+     "x": 805,
+     "y": 560,
+     "at": 3,
+     "hide": 4
+    },
+    {
+     "chip": "OR 1=1 is always true",
+     "kind": "plain",
+     "x": 805,
+     "y": 560,
+     "at": 4,
+     "hide": 5
+    },
+    {
+     "chip": "-- ignores the password check",
+     "kind": "plain",
+     "x": 805,
+     "y": 560,
+     "at": 5
+    },
+    {
+     "icon": "unlocked",
+     "x": 1120,
+     "y": 200,
+     "s": 0.8,
+     "at": 6
+    },
+    {
+     "chip": "Fix: validate input, parameterised queries",
+     "kind": "good",
+     "x": 805,
+     "y": 640,
+     "at": 7
+    }
+   ],
    "lines": [
     "Websites talk to their databases using SQL, which stands for structured query language. It's used for logging in, and finding products.",
     "In SQL injection, a hacker types SQL code into a login box, search bar, or form.",
@@ -75,27 +262,92 @@
     "The quote mark ends the username early.",
     "OR one equals one is always true.",
     "And the two dashes turn the rest into a comment, so the password check is ignored.",
-    {"cap": "The database says 'yes', and the attacker's in, without a password!", "ram": "worried"},
-    {"cap": "To stop it, check all input, and use parameterised queries, so input is never treated as code.", "ram": "happy point"}]},
-
-  {"title": "Chrome zero-day case study", "layout": "flow", "heading": "Case study: Google Chrome, 2022",
+    {
+     "cap": "The database says 'yes', and the attacker's in, without a password!",
+     "ram": "worried"
+    },
+    {
+     "cap": "To stop it, check all input, and use parameterised queries, so input is never treated as code.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Chrome zero-day case study",
+   "layout": "flow",
+   "heading": "Case study: Google Chrome, 2022",
    "steps": [
-    {"head": "Zero-day found", "sub": "hackers find an unknown flaw in Chrome", "kind": "bad", "at": 0},
-    {"head": "Phishing", "sub": "emails lure users to a fake site", "kind": "bad", "at": 1},
-    {"head": "Spyware", "sub": "the flaw installs spyware and remote tools", "kind": "bad", "at": 1, "d": 2},
-    {"head": "Emergency patch", "sub": "Google fixes it fast", "kind": "good", "at": 2}],
+    {
+     "head": "Zero-day found",
+     "sub": "hackers find an unknown flaw in Chrome",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "head": "Phishing",
+     "sub": "emails lure users to a fake site",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Spyware",
+     "sub": "the flaw installs spyware and remote tools",
+     "kind": "bad",
+     "at": 1,
+     "d": 2
+    },
+    {
+     "head": "Emergency patch",
+     "sub": "Google fixes it fast",
+     "kind": "good",
+     "at": 2
+    }
+   ],
    "lines": [
     "In 2022, North Korean hackers found a zero-day flaw in Google Chrome.",
-    "They used phishing emails to send people to a fake website, where the flaw installed spyware.",
-    {"cap": "Google issued an emergency patch. The lesson: even trusted software has flaws, so install patches fast.", "ram": "point"}]},
-
-  {"title": "Exam tip", "layout": "tip", "tip": "Explain HOW the weakness is exploited, then the fix", "sub": "e.g. unprotected login form → SQL injection → validate input",
+    {
+     "cap": "They used phishing emails to send people to a fake website, where the security flaw installed spyware.",
+     "say": "They used phishing emails to send people to a fake website, where the security flaw installed spyware."
+    },
+    {
+     "cap": "Google issued an emergency patch. The lesson: even trusted software has flaws, so install patches fast.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Explain HOW the weakness is exploited, then the fix",
+   "sub": "e.g. unprotected login form → SQL injection → validate input",
    "lines": [
     "Top tip for the exam. Don't just name the weakness. Explain how it's exploited, then give the fix.",
-    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
  ],
  "questions": [
-  {"after": "c3", "q": "Your downloaded file's hash doesn't match the one on the official website. What should you do?", "o": ["Install it anyway", "Don't open it: it may be corrupted or tampered with", "Rename the file"], "a": 1, "e": "Any change to a file changes its hash completely, so a mismatch means it isn't the original."},
-  {"after": "c5", "q": "In SQL injection, what does 'OR 1=1' do?", "o": ["Encrypts the password", "Adds a condition that is always true", "Closes the website"], "a": 1, "e": "1 always equals 1, so the check passes without a correct password."}
+  {
+   "after": "c3",
+   "q": "Your downloaded file's hash doesn't match the one on the official website. What should you do?",
+   "o": [
+    "Install it anyway",
+    "Don't open it: it may be corrupted or tampered with",
+    "Rename the file"
+   ],
+   "a": 1,
+   "e": "Any change to a file changes its hash completely, so a mismatch means it isn't the original."
+  },
+  {
+   "after": "c5",
+   "q": "In SQL injection, what does 'OR 1=1' do?",
+   "o": [
+    "Encrypts the password",
+    "Adds a condition that is always true",
+    "Closes the website"
+   ],
+   "a": 1,
+   "e": "1 always equals 1, so the check passes without a correct password."
+  }
  ]
 }

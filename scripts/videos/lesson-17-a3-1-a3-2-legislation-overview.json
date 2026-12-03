@@ -1,0 +1,96 @@
+{
+ "title": "Lesson 17 - Legislation Overview",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 17 · LEGISLATION OVERVIEW", "big": "How does the law protect our data and computer systems?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today we zoom out, and see how the two big laws fit together.",
+    "Big question: how does the law protect our data and computer systems?"]},
+
+  {"title": "Why we need these laws", "layout": "list", "heading": "Why do we need cyber security laws?", "head": "Because...",
+   "items": [
+    {"text": "Computers run banking, healthcare, shopping, government", "icon": "globe", "at": 0},
+    {"text": "Without rules, little stops data being misused", "icon": "warn", "at": 1},
+    {"text": "Duties for organisations, rights for people", "icon": "law", "at": 2},
+    {"text": "Courts can act; everyone meets the same standard", "icon": "tick", "at": 3}],
+   "lines": [
+    "Computers and data now run banking, healthcare, shopping, and government.",
+    "Without rules, little would stop organisations misusing our personal data.",
+    "Laws set duties for organisations, and rights for individuals.",
+    {"cap": "And courts can act, so every organisation meets the same standard. Even if a small shop finds that harder than a tech giant!", "ram": "point"}]},
+
+  {"title": "PII", "layout": "stage", "heading": "PII: information that identifies you",
+   "items": [
+    {"chip": "Name", "kind": "acc", "x": 520, "y": 260, "at": 1},
+    {"chip": "Date of birth", "kind": "acc", "x": 760, "y": 260, "at": 1, "d": 0.6},
+    {"chip": "Postcode", "kind": "acc", "x": 1020, "y": 260, "at": 1, "d": 1.2},
+    {"icon": "person", "x": 760, "y": 560, "at": 2},
+    {"icon": "hacker", "x": 1080, "y": 560, "s": 0.8, "at": 2, "d": 0.6},
+    {"chip": "Together = identity theft", "kind": "bad", "x": 805, "y": 370, "at": 2, "d": 1}],
+   "lines": [
+    "PII, personally identifying information, is anything that can identify a living person, on its own, or combined with other information.",
+    "A name, a date of birth, and a postcode.",
+    {"cap": "On their own, not much. But together, they can be used to steal someone's identity.", "ram": "worried"}]},
+
+  {"title": "UK GDPR", "layout": "compare", "heading": "UK GDPR: enforced by the ICO",
+   "left": {"title": "Duties: the organisation", "kind": "acc"}, "right": {"title": "Rights: the person", "kind": "good"},
+   "rows": [
+    {"l": "Keep personal data secure", "r": "See the data held about them", "at": 1},
+    {"l": "Only collect what's needed", "r": "Have wrong data corrected", "at": 2},
+    {"l": "Keep it no longer than needed", "r": "Have it deleted when not needed", "at": 3}],
+   "lines": [
+    "UK GDPR is the main law on collecting, storing, using, and sharing personal data, on paper, on a server, or in the cloud.",
+    "A duty is what the organisation must do, like keep data secure. A right is what the person can ask for, like seeing their data.",
+    "Organisations should only collect what's needed. People can have wrong data corrected.",
+    {"cap": "And data shouldn't be kept longer than needed, so people can ask for it to be deleted. Fines go up to £17.5 million, or 4% of global turnover.", "ram": "worried"}]},
+
+  {"title": "Computer Misuse Act", "layout": "grid", "heading": "Computer Misuse Act 1990: four offences",
+   "tiles": [
+    {"icon": "door", "label": "1 Unauthorised access", "kind": "bad", "at": 1},
+    {"icon": "coin", "label": "2 Access with intent", "kind": "bad", "at": 2},
+    {"icon": "file", "label": "3 Modification", "kind": "bad", "at": 3},
+    {"icon": "bug", "label": "4 Hacking tools", "kind": "bad", "at": 4}],
+   "lines": [
+    "The Computer Misuse Act is the main law on unauthorised access. A crime can happen even if nothing's stolen or damaged.",
+    "One: unauthorised access. Getting in without permission.",
+    "Two: access with intent, to commit another crime, like fraud.",
+    "Three: modification. Changing, deleting, or corrupting data.",
+    {"cap": "Four: making, supplying, or getting hacking tools.", "ram": "point"}]},
+
+  {"title": "The four areas", "layout": "grid", "heading": "The four areas the laws cover",
+   "tiles": [
+    {"icon": "database", "label": "1 Data stored & sent (GDPR)", "kind": "good", "at": 1},
+    {"icon": "person", "label": "2 Privacy & PII (GDPR)", "kind": "good", "at": 2},
+    {"icon": "laptop", "label": "3 Access to computers (CMA)", "kind": "bad", "at": 3},
+    {"icon": "file", "label": "4 Changing data (CMA)", "kind": "bad", "at": 4}],
+   "lines": [
+    "The laws apply to four areas.",
+    "Area one: protecting data when it's stored, and sent. So encrypt databases, and use HTTPS or a VPN.",
+    "Area two: privacy and PII. Organisations must justify every use of it.",
+    "Area three: unauthorised access to computers. Having your own login doesn't mean you can go everywhere!",
+    {"cap": "And area four: changing or deleting data without permission, like altering exam results, or installing ransomware.", "ram": "worried"}]},
+
+  {"title": "Both laws together", "layout": "stage", "heading": "Case study: the hospital hack",
+   "items": [
+    {"icon": "hacker", "x": 470, "y": 560, "id": "h", "at": 0},
+    {"icon": "database", "x": 805, "y": 470, "id": "db", "label": "unencrypted patient records", "at": 0, "d": 0.6},
+    {"link": ["db", "h"], "kind": "bad", "packet": "records", "at": 0, "d": 1.2},
+    {"chip": "Hacker: CMA offences", "kind": "bad", "x": 470, "y": 250, "at": 1},
+    {"chip": "Hospital: GDPR breach (no encryption)", "kind": "bad", "x": 1000, "y": 250, "at": 2},
+    {"icon": "law", "x": 1120, "y": 540, "s": 0.8, "label": "ICO investigation", "at": 2, "d": 1}],
+   "lines": [
+    "A hacker breaks into a hospital's patient database, and copies thousands of records. The database was never encrypted.",
+    "The hacker has broken the Computer Misuse Act.",
+    {"cap": "But the hospital may be investigated by the ICO, for breaching UK GDPR, because it didn't encrypt the data. Two parties, two laws!", "ram": "point"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "GDPR = the organisation's duties · CMA = the individual's crime", "sub": "one incident can break both: the attacker breaks the CMA, the organisation may breach GDPR",
+   "lines": [
+    "Top tip for the exam. GDPR is about the organisation's duties. The CMA is about the individual's crime. And one incident can involve both.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c4", "q": "A student downloads a password-cracking tool. Which law does this break?", "o": ["UK GDPR", "The Computer Misuse Act", "Neither"], "a": 1, "e": "Obtaining hacking tools is a CMA offence."},
+  {"after": "c6", "q": "A website keeps customers' passport numbers for years with no reason. Which law?", "o": ["UK GDPR", "The Computer Misuse Act", "Both"], "a": 0, "e": "Keeping personal data longer than needed breaks UK GDPR (storage limitation)."}
+ ]
+}

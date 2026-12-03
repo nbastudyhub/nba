@@ -1,0 +1,262 @@
+{
+ "title": "Lesson 13 - Cloud & IoT Vulnerabilities",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 13 · CLOUD & IOT VULNERABILITIES",
+   "big": "How can cloud and IoT devices create new security risks?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: the cloud, and smart gadgets. Smart doesn't always mean secure!",
+    "Big question: how can cloud and IoT devices create new security risks?"
+   ]
+  },
+  {
+   "title": "Cloud and IoT",
+   "layout": "compare",
+   "heading": "Two new kinds of risk",
+   "left": {
+    "title": "Cloud computing",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "IoT devices",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Storage and software over the internet",
+     "r": "Everyday devices connected to a network",
+     "at": 0
+    },
+    {
+     "l": "Microsoft 365, Google Drive, AWS",
+     "r": "Smart speakers, cameras, doorbells",
+     "at": 1
+    },
+    {
+     "l": "Less physical control over your data",
+     "r": "Cheap, with fewer security features",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Cloud computing means using storage, software, or processing over the internet. The Internet of Things, or IoT, means everyday devices connected to a network.",
+    "Think Microsoft 365 and Google Drive, or smart speakers, cameras, and doorbells.",
+    {
+     "cap": "With the cloud, you have less control over where your data is. And IoT devices are cheap, with fewer security features.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Cloud vulnerabilities",
+   "layout": "compare",
+   "heading": "Cloud vulnerabilities",
+   "left": {
+    "title": "The problem",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Reduce the risk",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Wrong settings: files shared publicly",
+     "r": "Check and configure settings",
+     "at": 1
+    },
+    {
+     "l": "The provider's staff have access",
+     "r": "Choose a trustworthy provider",
+     "at": 2
+    },
+    {
+     "l": "Data intercepted on the internet",
+     "r": "Encryption: HTTPS and VPNs",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Data needs protecting when it's stored, and when it's moving.",
+    {
+     "cap": "Wrong security settings: storage accidentally shared, so outsiders can open sensitive files.",
+     "ram": "worried"
+    },
+    "Third-party access: the provider's own staff can reach your systems, so you have to trust them.",
+    {
+     "cap": "And data moving over the internet could be intercepted, so encrypt it, with HTTPS and VPNs.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "IoT vulnerabilities",
+   "layout": "grid",
+   "heading": "Every device = another way in",
+   "tiles": [
+    {
+     "icon": "key",
+     "label": "Default passwords",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "unlocked",
+     "label": "Weak encryption",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "No updates",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "phone",
+     "label": "Insecure control apps",
+     "kind": "bad",
+     "at": 4
+    },
+    {
+     "icon": "router",
+     "label": "Not checked by IT",
+     "kind": "bad",
+     "at": 5
+    },
+    {
+     "icon": "eye",
+     "label": "Always listening",
+     "kind": "bad",
+     "at": 6
+    }
+   ],
+   "lines": [
+    "Every connected device is another potential way in.",
+    "Default passwords: an attacker looks up the maker's default, and logs straight in.",
+    {
+     "cap": "Weak encryption, or none at all, so data can be intercepted.",
+     "say": "Weak encryption, or none at all, so data can be intercepted."
+    },
+    "No updates, so holes stay open for years.",
+    "Insecure control apps and dashboards, with weak logins.",
+    "Devices plugged in without the IT team checking them.",
+    {
+     "cap": "And always-listening devices, like smart speakers, which could be used to eavesdrop.",
+     "ram": "worried look"
+    }
+   ]
+  },
+  {
+   "title": "Worked scenario",
+   "layout": "stage",
+   "heading": "A business installed it all in a rush...",
+   "items": [
+    {
+     "icon": "camera",
+     "x": 480,
+     "y": 260,
+     "label": "20 cameras",
+     "at": 0
+    },
+    {
+     "icon": "house",
+     "x": 480,
+     "y": 640,
+     "s": 0.6,
+     "label": "10 doorbells",
+     "at": 0,
+     "d": 0.5
+    },
+    {
+     "icon": "cloud",
+     "x": 1110,
+     "y": 280,
+     "s": 0.8,
+     "label": "cloud storage",
+     "at": 0,
+     "d": 1
+    },
+    {
+     "chip": "Default passwords → change them",
+     "kind": "good",
+     "x": 805,
+     "y": 260,
+     "at": 1
+    },
+    {
+     "chip": "Speakers in meetings → remove them",
+     "kind": "good",
+     "x": 805,
+     "y": 360,
+     "at": 2
+    },
+    {
+     "chip": "Default cloud sharing → configure it",
+     "kind": "good",
+     "x": 805,
+     "y": 460,
+     "at": 3
+    },
+    {
+     "chip": "No IT checks → check and monitor",
+     "kind": "good",
+     "x": 805,
+     "y": 560,
+     "at": 4
+    }
+   ],
+   "lines": [
+    "A business rushed in twenty cameras, ten doorbells, smart speakers, and cloud storage. Some still use the original settings.",
+    "Cameras on default passwords? Change them to strong, unique ones.",
+    "Smart speakers in meeting rooms? Remove them, so they can't eavesdrop.",
+    "Cloud storage on default sharing settings? Configure it properly.",
+    {
+     "cap": "And devices nobody checked? IT should check, monitor, and update every one.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Point → risk → impact → control",
+   "sub": "e.g. default password → attacker logs in → cameras switched off → change it",
+   "lines": [
+    "Top tip for the exam. Don't just name the vulnerability. Explain the risk, the impact, and a control that fixes it.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "Cloud files are accidentally shared so anyone with the link can open them. Which vulnerability is this?",
+   "o": [
+    "Third-party access",
+    "Incorrect security settings",
+    "Data in transit"
+   ],
+   "a": 1,
+   "e": "The service may be secure, but it was set up wrong."
+  },
+  {
+   "after": "c3",
+   "q": "Why are smart speakers risky in a meeting room?",
+   "o": [
+    "They use too much power",
+    "They're always listening, so could be used to eavesdrop",
+    "They slow down Wi-Fi"
+   ],
+   "a": 1,
+   "e": "If compromised, always-listening devices can record confidential conversations."
+  }
+ ]
+}

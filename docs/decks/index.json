@@ -127,7 +127,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 27,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-11-a2-1-4-5-operating-systems-and-mobile-devices",
@@ -139,7 +140,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 24,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-12-a2-1-6-physical-threats",
@@ -151,7 +153,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 26,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-13-a2-1-8-cloud-and-iot-vulnerabilities",
@@ -163,7 +166,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 30,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-14-a2-3-attack-vectors",

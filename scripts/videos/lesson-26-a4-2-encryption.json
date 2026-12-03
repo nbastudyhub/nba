@@ -1,0 +1,93 @@
+{
+ "title": "Lesson 26 - Encryption",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 26 · ENCRYPTION", "big": "How does encryption keep data safe when it's stored and when it's sent?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: secret codes. Proper spy stuff.",
+    "Big question: how does encryption keep data safe when it's stored, and when it's sent?"]},
+
+  {"title": "What is encryption?", "layout": "flow", "heading": "Encryption: scramble it with a key",
+   "steps": [
+    {"head": "Plaintext", "sub": "readable: 'Meet at 3pm'", "kind": "acc", "at": 0},
+    {"head": "Encrypt", "sub": "algorithm + key", "kind": "acc", "at": 1},
+    {"head": "Ciphertext", "sub": "unreadable: 'Xq7#pL2!'", "kind": "amb", "at": 1, "d": 1.5},
+    {"head": "Decrypt", "sub": "needs the correct key", "kind": "good", "at": 2}],
+   "note": "Security depends on keeping the KEY secret, not the algorithm", "noteAt": 3,
+   "lines": [
+    "Encryption turns readable data, called plaintext...",
+    "...into unreadable ciphertext, using an algorithm and a key.",
+    "Only someone with the correct key can decrypt it back.",
+    {"cap": "The algorithms are public and well tested. What keeps it safe is keeping the key secret.", "ram": "point"},
+    "It protects data at rest, like on a lost laptop, and data in transit, like Wi-Fi traffic."]},
+
+  {"title": "Hashing passwords", "layout": "flow", "heading": "Safe password storage: hash and salt",
+   "steps": [
+    {"head": "Password + salt", "sub": "'sunshine' + random 'x9F2'", "kind": "acc", "at": 1},
+    {"head": "Hash function", "sub": "one-way: can't be reversed", "kind": "amb", "at": 1, "d": 2},
+    {"head": "Stored hash", "sub": "'a7F3…9c1B'", "kind": "good", "at": 2}],
+   "lines": [
+    "Passwords should never be stored as plain text. Instead, they're hashed: turned into a fixed-length value, by a one-way process.",
+    "A random salt is added first, so two people with 'sunshine' get different hashes.",
+    {"cap": "At login, what you type is hashed, and compared. Encryption can be reversed with a key. Hashing can't!", "ram": "point"}]},
+
+  {"title": "Storage encryption", "layout": "list", "heading": "Encrypting data at rest", "head": "Levels of storage encryption",
+   "items": [
+    {"text": "File: one spreadsheet before emailing it", "icon": "file", "at": 0},
+    {"text": "Folder: everything in 'HR records'", "icon": "file", "at": 0, "d": 1.5},
+    {"text": "Disc: the whole drive, e.g. BitLocker", "icon": "disk", "at": 1},
+    {"text": "Device: phones encrypt once a passcode is set", "icon": "phone", "at": 2},
+    {"text": "DRM: films and games locked to your account", "icon": "tv", "at": 3}],
+   "lines": [
+    "You can encrypt one file, or a whole folder.",
+    {"cap": "Full disk encryption, like BitLocker, protects the whole drive. Even if a thief pulls out the disk, they can't read it.", "ram": "point"},
+    "Phones encrypt all their storage once you set a passcode.",
+    "And Digital Rights Management, or DRM, encrypts films and games, so only your account can play them."]},
+
+  {"title": "Symmetric vs asymmetric", "layout": "compare", "heading": "Encrypting data in transit",
+   "left": {"title": "Symmetric", "kind": "acc"}, "right": {"title": "Asymmetric", "kind": "good"},
+   "rows": [
+    {"l": "One shared secret key", "r": "A public key + a private key", "at": 1},
+    {"l": "e.g. AES: fast", "r": "e.g. RSA: slower", "at": 2},
+    {"l": "Problem: how do you share the key?", "r": "Solves key distribution", "at": 3}],
+   "lines": [
+    "To send data securely, there are two types of encryption.",
+    "Symmetric uses one shared secret key. Asymmetric uses a key pair: a public key, shared openly, and a private key, kept secret.",
+    "Symmetric, like AES, is fast. Asymmetric, like RSA, is slower.",
+    {"cap": "But symmetric has a problem: how do you share the key safely? Asymmetric solves that. Anyone can encrypt with your public key, but only your private key can decrypt.", "ram": "hop"}]},
+
+  {"title": "HTTPS, VPN, TOR, E2EE", "layout": "grid", "heading": "Encryption you use every day",
+   "tiles": [
+    {"icon": "padlock", "label": "HTTPS: the padlock", "kind": "good", "at": 0},
+    {"icon": "shield", "label": "VPN: an encrypted tunnel", "kind": "good", "at": 2},
+    {"icon": "globe", "label": "TOR: layers, for anonymity", "at": 3},
+    {"icon": "phone", "label": "E2EE: only you two can read it", "kind": "good", "at": 4}],
+   "lines": [
+    "HTTPS encrypts traffic between your browser and a website, using TLS. The padlock shows the connection's encrypted.",
+    {"cap": "But a padlock doesn't mean a site is safe! Scam sites have padlocks too.", "ram": "worried"},
+    {"cap": "A VPN creates an encrypted tunnel, so snoopers on café Wi-Fi can't read your traffic.", "ram": "happy"},
+    "TOR, the onion router, wraps traffic in layers through several relays, for anonymity.",
+    {"cap": "And end-to-end encryption means only the sender and receiver can read a message. Not even WhatsApp itself!", "ram": "point"}]},
+
+  {"title": "Apple vs the FBI", "layout": "flow", "heading": "Case study: Apple vs the FBI, 2016",
+   "steps": [
+    {"head": "The request", "sub": "unlock an encrypted iPhone", "kind": "acc", "at": 0},
+    {"head": "The problem", "sub": "not even Apple could bypass it", "kind": "amb", "at": 1},
+    {"head": "The refusal", "sub": "a tool would weaken every user", "kind": "bad", "at": 1, "d": 2},
+    {"head": "The debate", "sub": "privacy vs security", "kind": "good", "at": 2}],
+   "lines": [
+    "In 2016, the FBI asked Apple to help unlock an encrypted iPhone.",
+    "Its encryption couldn't be bypassed, even by Apple. And Apple refused to build a tool, because it would weaken security for everyone.",
+    {"cap": "It became a landmark case: where do we draw the line between privacy and security?", "ram": "look"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Match the encryption to the need in the scenario", "sub": "stolen laptop → full disk · paying online → HTTPS · home working → VPN · private messages → E2EE",
+   "lines": [
+    "Top tip for the exam. Match the encryption to the need. Stolen laptop? Full disk encryption. Working from home? A VPN.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c2", "q": "Why is a random salt added before hashing a password?", "o": ["To make it reversible", "So identical passwords are stored differently", "To make it shorter"], "a": 1, "e": "Without a salt, everyone with the same password has the same hash."},
+  {"after": "c5", "q": "A scam website shows a padlock. What does the padlock mean?", "o": ["The site is safe", "The connection is encrypted", "The site is run by a bank"], "a": 1, "e": "The padlock means HTTPS encryption and a valid certificate, not that the site is honest."}
+ ]
+}

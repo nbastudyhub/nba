@@ -1,0 +1,101 @@
+{
+ "title": "Lesson 19 - Independent Review and Pen Testing",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 19 · INDEPENDENT REVIEW & PEN TESTING", "big": "How do independent reviews, pen tests and passive risk measures keep systems secure?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Would you let a builder be the only one to inspect their own work? Neither would I.",
+    "Big question: how do independent reviews, penetration tests, and passive risk measures keep systems secure?"]},
+
+  {"title": "Due diligence", "layout": "term", "term": "Due diligence", "kind": "good", "icon": "magnifier", "iconAt": 1,
+   "def": "Taking reasonable steps to check something is secure and suitable before relying on it.",
+   "example": "a clinic pays an independent firm to review its new patient portal's design", "exampleAt": 1,
+   "lines": [
+    "Due diligence means taking reasonable steps to check something is secure, before you rely on it. Like before buying software, or choosing a supplier.",
+    "For example, a clinic pays an independent security firm to review its new patient portal, before it's built.",
+    {"cap": "And if there's ever a breach, records of due diligence show the organisation took reasonable care. That helps its legal position.", "ram": "point"}]},
+
+  {"title": "Independent review", "layout": "list", "heading": "Independent third-party review", "head": "An outside expert checks the design",
+   "items": [
+    {"text": "Fresh eyes, with no assumptions", "icon": "eye", "at": 1},
+    {"text": "No bias: it isn't their own work", "icon": "tick", "at": 1, "d": 1.5},
+    {"text": "Specialist knowledge of threats", "icon": "shield", "at": 2},
+    {"text": "BEFORE it's built: cheaper to fix on paper", "icon": "coin", "at": 3}],
+   "lines": [
+    "An independent review is when an outside expert, who didn't build the system, checks the designs.",
+    "They bring fresh eyes, and no bias, because it isn't their own work.",
+    "Plus specialist knowledge of the latest threats.",
+    {"cap": "And it happens before the system's built, because it's much cheaper to fix a problem on paper.", "ram": "point"}]},
+
+  {"title": "Certification", "layout": "grid", "heading": "Certification: independently checked",
+   "tiles": [
+    {"icon": "certificate", "label": "ISO 27001: whole organisation", "kind": "gold", "at": 1},
+    {"icon": "shield", "label": "Cyber Essentials: basic protections", "kind": "good", "at": 2},
+    {"icon": "keycard", "label": "PCI DSS: payment card data", "kind": "gold", "at": 3}],
+   "lines": [
+    "Certification shows something's been independently tested, and passed. It builds trust, and can win contracts.",
+    "ISO 27001 is the international standard for managing security across a whole organisation.",
+    "Cyber Essentials is a UK scheme, backed by the NCSC, for basic protections like firewalls.",
+    {"cap": "And PCI DSS is required if you store, process, or send payment card data.", "ram": "point"}]},
+
+  {"title": "Penetration testing", "layout": "list", "heading": "Pen testing: an authorised, simulated attack", "head": "Techniques testers combine",
+   "items": [
+    {"text": "Port and network scanning", "icon": "magnifier", "at": 1},
+    {"text": "Vulnerability scanning", "icon": "database", "at": 1, "d": 1.2},
+    {"text": "Manual exploitation: actually breaking in", "icon": "hacker", "at": 2},
+    {"text": "Social engineering: fake emails and calls", "icon": "phish", "at": 3},
+    {"text": "Physical testing: e.g. tailgating", "icon": "door", "at": 3, "d": 1.5}],
+   "lines": [
+    "A penetration test is an authorised, simulated attack. Ethical hackers try to force their way in.",
+    "They scan ports and networks, and compare software versions with known weaknesses.",
+    "They actually break in, to prove the impact.",
+    "And they test people too, with fake phishing emails, and by trying to tailgate into buildings.",
+    {"cap": "It must always be authorised. Otherwise, it's unauthorised access: a crime!", "ram": "worried"}]},
+
+  {"title": "Kingsway pen test", "layout": "compare", "heading": "Worked example: Kingsway College's pen test",
+   "left": {"title": "Finding", "kind": "bad"}, "right": {"title": "Fix", "kind": "good"},
+   "rows": [
+    {"l": "Remote Desktop open to the internet", "r": "Close the port, or use a VPN", "at": 0},
+    {"l": "Server software 3 versions out of date", "r": "Install the security update", "at": 1},
+    {"l": "9 of 40 staff used a fake login page", "r": "Phishing training", "at": 2},
+    {"l": "Tester followed a visitor into the server room", "r": "Door access control", "at": 3}],
+   "lines": [
+    "Here's a real-style example. The testers found Remote Desktop open to the internet. Fix: close the port, or use a VPN.",
+    "Server software three versions out of date. Fix: install the update.",
+    {"cap": "Nine out of forty staff typed their details into a fake login page! Fix: phishing training.", "ram": "worried"},
+    {"cap": "And a tester followed a visitor into the server room. Fix: door access control.", "ram": "happy"}]},
+
+  {"title": "OWASP & reports", "layout": "compare", "heading": "The pen test report: two audiences",
+   "left": {"title": "Executive summary", "kind": "gold"}, "right": {"title": "Technical findings", "kind": "acc"},
+   "rows": [
+    {"l": "For directors and managers", "r": "For the IT team", "at": 1},
+    {"l": "Plain English, no jargon", "r": "Evidence and severity", "at": 2},
+    {"l": "Business impact and costs", "r": "Step-by-step fixes, then a retest", "at": 3}],
+   "lines": [
+    "For websites, testers use the OWASP Top 10 as a baseline checklist, so nothing important is missed.",
+    "Then they write a report, with two parts. An executive summary for directors and managers, and technical findings for the IT team.",
+    "The summary's in plain English. The technical part has the evidence, and how serious each problem is.",
+    {"cap": "The summary covers business impact and costs. The technical part gives step-by-step fixes.", "ram": "point"}]},
+
+  {"title": "Passive risk management", "layout": "grid", "heading": "Passive risk management",
+   "tiles": [
+    {"icon": "building", "label": "Transfer: pay a third party", "kind": "acc", "at": 1},
+    {"icon": "cross", "label": "Avoidance: stop the activity", "kind": "bad", "at": 2},
+    {"icon": "tick", "label": "Acceptance: live with it", "kind": "gold", "at": 3}],
+   "lines": [
+    "Organisations can't manage every risk themselves, so they use passive measures.",
+    "Risk transfer: pay a third party to maintain and monitor it, like a company hosting the school website.",
+    "Risk avoidance: stop the activity, so the risk disappears. Like no longer storing card details.",
+    {"cap": "And risk acceptance: live with it, because fixing it would cost more than the likely loss.", "ram": "point"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Review designs BEFORE building, pen test the REAL system", "sub": "and know who each report section is for: summary = managers, technical = IT team",
+   "lines": [
+    "Top tip for the exam. A design review checks the plans, before they're built. A pen test attacks the real system.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c3", "q": "Which certification is required to handle payment card data?", "o": ["Cyber Essentials", "PCI DSS", "ISO 27001"], "a": 1, "e": "PCI DSS: the Payment Card Industry Data Security Standard."},
+  {"after": "c7", "q": "A charity pays an IT firm to run its email system securely. Which passive measure?", "o": ["Risk transfer", "Risk avoidance", "Risk acceptance"], "a": 0, "e": "Paying a third party to manage it transfers the risk."}
+ ]
+}

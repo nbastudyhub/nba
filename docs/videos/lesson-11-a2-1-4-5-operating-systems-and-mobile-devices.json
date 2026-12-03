@@ -1,0 +1,440 @@
+{
+ "title": "Lesson 11 - Operating Systems and Mobile Devices",
+ "audio": "videos/lesson-11-a2-1-4-5-operating-systems-and-mobile-devices.mp3?v=74d05e17",
+ "duration": 143.27,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.35,
+   "title": "OS vulnerabilities"
+  },
+  {
+   "t": 28.96,
+   "title": "Why people don't upgrade"
+  },
+  {
+   "t": 47.19,
+   "title": "Real-world attacks"
+  },
+  {
+   "t": 73.45,
+   "title": "Mobile devices & OEMs"
+  },
+  {
+   "t": 91.8,
+   "title": "A phone's life cycle"
+  },
+  {
+   "t": 111.64,
+   "title": "Reducing the risk"
+  },
+  {
+   "t": 129.88,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.47,
+   "cap": "Today: what happens when your device stops getting updates."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.82,
+   "t1": 10.45,
+   "cap": "Big question: how do unsupported devices create security risks?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.35,
+   "t1": 15.55,
+   "cap": "The operating system runs your device. It manages the hardware, and lets apps run."
+  },
+  {
+   "id": "c1l1",
+   "t0": 15.9,
+   "t1": 21.73,
+   "cap": "An OS vulnerability is a weakness an attacker can exploit, especially if the OS is unsupported, or unpatched."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.08,
+   "t1": 28.06,
+   "cap": "When an OS reaches end-of-life, the maker stops sending security updates. Known holes stay open, forever.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 28.96,
+   "t1": 35.14,
+   "cap": "Some devices run the same OS for years. Both graphical and command line systems need regular updates."
+  },
+  {
+   "id": "c2l1",
+   "t0": 35.49,
+   "t1": 39.2,
+   "cap": "But people delay upgrading, because of cost, or worries that their software won't work."
+  },
+  {
+   "id": "c2l2",
+   "t0": 39.55,
+   "t1": 42.01,
+   "cap": "Or their old hardware simply can't run the new version."
+  },
+  {
+   "id": "c2l3",
+   "t0": 42.36,
+   "t1": 46.29,
+   "cap": "To stay safe: switch on automatic updates, anti-malware, and the firewall.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 47.19,
+   "t1": 53.87,
+   "cap": "Real attacks show why. In 2003, the Blaster worm spread through Windows XP, crashing millions of computers."
+  },
+  {
+   "id": "c3l1",
+   "t0": 54.22,
+   "t1": 57.99,
+   "cap": "In 2008, Conficker spread across networks, and built a huge botnet."
+  },
+  {
+   "id": "c3l2",
+   "t0": 58.34,
+   "t1": 65.45,
+   "cap": "In 2017, WannaCry spread ransomware through a Windows network service, without anyone opening a file. It hit the NHS.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l3",
+   "t0": 65.8,
+   "t1": 71.09,
+   "cap": "And Spectre and Meltdown were flaws in the processors themselves. So hardware can be vulnerable too!",
+   "ram": "look"
+  },
+  {
+   "id": "c3l4",
+   "t0": 71.44,
+   "t1": 72.55,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 73.45,
+   "t1": 80.73,
+   "cap": "Phones run Android or iOS. Apps update themselves, but system updates depend on the OEM, the original equipment manufacturer."
+  },
+  {
+   "id": "c4l1",
+   "t0": 81.08,
+   "t1": 83.04,
+   "cap": "Google or Apple might create the fix..."
+  },
+  {
+   "id": "c4l2",
+   "t0": 83.39,
+   "t1": 87.77,
+   "cap": "...but the phone maker, and sometimes the network provider, have to approve and release it first."
+  },
+  {
+   "id": "c4l3",
+   "t0": 88.12,
+   "t1": 90.9,
+   "cap": "If they're slow, your phone stays open to known threats.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l0",
+   "t0": 91.8,
+   "t1": 95.19,
+   "cap": "A phone's life has four stages. First, it's released."
+  },
+  {
+   "id": "c5l1",
+   "t0": 95.54,
+   "t1": 97.93,
+   "cap": "Then it gets active updates, which keep it secure."
+  },
+  {
+   "id": "c5l2",
+   "t0": 98.28,
+   "t1": 102.83,
+   "cap": "Then it reaches end of support. Updates stop, but the phone still works perfectly."
+  },
+  {
+   "id": "c5l3",
+   "t0": 103.18,
+   "t1": 107.78,
+   "cap": "And that's the danger. It looks fine, but it's more and more vulnerable to malware and hacking.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l4",
+   "t0": 108.13,
+   "t1": 110.74,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 111.64,
+   "t1": 114.85,
+   "cap": "So, upgrade or replace devices once they're unsupported."
+  },
+  {
+   "id": "c6l1",
+   "t0": 115.2,
+   "t1": 117.83,
+   "cap": "Turn on automatic updates while they're still available."
+  },
+  {
+   "id": "c6l2",
+   "t0": 118.18,
+   "t1": 120.75,
+   "cap": "Before buying, check how many years of updates the device will get."
+  },
+  {
+   "id": "c6l3",
+   "t0": 121.1,
+   "t1": 124.78,
+   "cap": "Keep unsupported devices away from sensitive data until they're replaced."
+  },
+  {
+   "id": "c6l4",
+   "t0": 125.13,
+   "t1": 128.98,
+   "cap": "And use mobile device management software to track which devices are out of support.",
+   "ram": "hop"
+  },
+  {
+   "id": "c7l0",
+   "t0": 129.88,
+   "t1": 137.39,
+   "cap": "Top tip for the exam. A device can work perfectly, but still be unsafe. Explain that no updates means known vulnerabilities stay open."
+  },
+  {
+   "id": "c7l1",
+   "t0": 137.74,
+   "t1": 141.72,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 72.7,
+   "q": "What does 'end-of-life' mean for an operating system?",
+   "o": [
+    "It stops working",
+    "It stops getting security updates",
+    "It deletes your files"
+   ],
+   "a": 1,
+   "e": "The maker stops supporting it, so new vulnerabilities are never patched."
+  },
+  {
+   "at": 110.89,
+   "q": "Why might an Android phone stay vulnerable even after Google makes a fix?",
+   "o": [
+    "The phone maker (OEM) hasn't released it yet",
+    "Apps never update",
+    "Phones can't be patched"
+   ],
+   "a": 0,
+   "e": "The OEM, and sometimes the network provider, must approve and release the update first."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "00000000000000699999620000000000000233339984311147851344433344342264222203530110000000000003648999961189412520023210122343130443111100631002056202345000111000100000000000089101271120133100004786028886423210044202510032059641213101156410120014552133121111012210000000000000000000000000068900079711441133200443795531374010322100000000000000000324797724213325999502543312334402455102123211000000000000367998324522100333221025340123212122101211221115500200243201100057650012210591214641004323211004631221000311001321100343011310012113420022001000000000000006676676542123121024310211003554204997100023443022220582013345431221210126631133200121100111000000000000001599997315763220365202441003331000343200100000000000000000000000000127837399962244145445243397556564210383210222332100100000000000000199201860020022000001321143565433332111100000001242101232112665159504652120003210001110000000000056100352003103245520017652121100014211001033012000231199962122025122362000244335520132210000000000000299378899992117996018923386401401363147655546678514432111110000000000000254635975245498520000000220420355435402353113103300262002145422368775354200003542002975532221100000000000000000000000002655611257002332232210121000000000000000005611367206978524441000455431000010014411024224432111019910025444454464311001101100032011661211123344654422201220021010000100000000000047422872099751443255630000033004003440495400531214520144102200122038621231026771203620111000000000000004642284054332227234113332155310127612003874016865111344200233435654165420254013200211344156311000002226400664423311330144430006542100000000000000005121970399978751023552112321000000000000443221029610145431111234410321100365211221014542123211112023212224210001100000000000000002368994249895014310124542143222320104332000000000001399953167011660002286100000000000000000000000000000099996217988646414543210003543454455322110111000000000000004404638104997236423376431231000024035484314877501675312022027999856644444455435565566660346520065139513899971063102232100000000000049943998600342572005337520113541011002320012210000000000056121039995686300143000002234763134432134564002320004227886166242002450000566530000022223133121100121101210000000000000200699923359999652001200665412058762228400241114566531004520000121000000000000000000000000000000899975411455310002010003553011043100101000000000000000009993104201106654301100000000000007997710499222500141671027542121000211101751494122301353210000000000009989400255102254214475423330054332100000000000000006900297313430398510000000062211974221984794110189841062002100000000000036515932101128444210100000000000000120136500331164321100422010455651035567861565445630241134378986444013112100100000000000000006802697520000001860015798200000000000000175719986154218985200000000000000000000000000234399981590015765303332540004763201505752112210377533147766410111120021000100000000000002599566542004620144411400200553110046520376522314553056423201110000000000065009970098533201272015644654444413128600442010214146210220222000000000002199300133222003641221031079722343217850022345422124300056750134133114204443520032200012000000000000044334520454420243310310653102554442011101140003320110114310000101030598411322333410023220022110000000000000000000000000119800029900053551015422200000000000031631999753037655885000399960097007751000002144179436642124321000000000000000011310896543112321242004630124433112554422643332165501131311643221000100000000000049995299755310551203001431120000000000000005996569998642100566323434554533442000000145223210354310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 11 · OPERATING SYSTEMS & MOBILE DEVICES",
+   "big": "How do unsupported devices create security risks?"
+  },
+  {
+   "title": "OS vulnerabilities",
+   "layout": "term",
+   "term": "OS vulnerability",
+   "kind": "bad",
+   "icon": "laptop",
+   "iconAt": 1,
+   "def": "A weakness in an operating system that an attacker could exploit, especially if it's unsupported or unpatched.",
+   "example": "an old OS reaches end-of-life, so known holes are never fixed",
+   "exampleAt": 2
+  },
+  {
+   "title": "Why people don't upgrade",
+   "layout": "list",
+   "heading": "Why old systems hang around",
+   "head": "Reasons people delay upgrading",
+   "items": [
+    {
+     "text": "Cost of new devices or licences",
+     "icon": "coin",
+     "at": 1
+    },
+    {
+     "text": "Compatibility: old software won't run on the new OS",
+     "icon": "gear",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Old hardware can't run the new version",
+     "icon": "laptop",
+     "at": 2
+    },
+    {
+     "text": "Fix: automatic updates, anti-malware, firewall on",
+     "icon": "tick",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Real-world attacks",
+   "layout": "list",
+   "heading": "When patches weren't installed",
+   "head": "Real attacks on OS weaknesses",
+   "items": [
+    {
+     "text": "Blaster (2003): Windows XP worm, millions infected",
+     "icon": "bug",
+     "at": 0
+    },
+    {
+     "text": "Conficker (2008): built a huge botnet",
+     "icon": "bot",
+     "at": 1
+    },
+    {
+     "text": "WannaCry (2017): spread without opening a file",
+     "icon": "padlock",
+     "at": 2
+    },
+    {
+     "text": "Spectre & Meltdown (2018): flaws in processors",
+     "icon": "gear",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Mobile devices & OEMs",
+   "layout": "flow",
+   "heading": "Who sends your phone's updates?",
+   "steps": [
+    {
+     "head": "Google / Apple",
+     "sub": "create the security fix",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Phone maker (OEM)",
+     "sub": "has to approve and release it",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Network provider",
+     "sub": "may need to approve it too",
+     "kind": "amb",
+     "at": 2,
+     "d": 2
+    },
+    {
+     "head": "Your phone",
+     "sub": "only safe once the update arrives",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "A phone's life cycle",
+   "layout": "flow",
+   "heading": "The life cycle of a mobile device",
+   "steps": [
+    {
+     "head": "Release",
+     "sub": "the device launches",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Active updates",
+     "sub": "regular security fixes",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "head": "End of support",
+     "sub": "updates stop, it still works",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Risk grows",
+     "sub": "more and more vulnerable",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Reducing the risk",
+   "layout": "list",
+   "heading": "Reducing the risk",
+   "head": "What organisations should do",
+   "items": [
+    {
+     "text": "Upgrade or replace unsupported devices",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Turn on automatic updates",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Check how many years of updates before buying",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "Keep unsupported devices off sensitive data",
+     "icon": "tick",
+     "at": 3
+    },
+    {
+     "text": "Track devices with MDM software",
+     "icon": "tick",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "A device can WORK fine but still be UNSAFE",
+   "sub": "say why: no security updates → known vulnerabilities stay unpatched"
+  }
+ ]
+}

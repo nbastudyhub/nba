@@ -1,0 +1,105 @@
+{
+ "title": "Lesson 20 - Software and Hardware Firewalls",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 20 · SOFTWARE & HARDWARE FIREWALLS", "big": "How do firewalls decide which network traffic to allow or block?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: firewalls. The bouncers of the network.",
+    "Big question: how do firewalls decide which traffic to allow, or block?"]},
+
+  {"title": "What is a firewall?", "layout": "stage", "heading": "A firewall checks every packet against rules",
+   "items": [
+    {"icon": "globe", "x": 460, "y": 400, "id": "net", "label": "untrusted: the internet", "at": 0},
+    {"icon": "wall", "x": 805, "y": 520, "s": 1.2, "id": "fw", "at": 0, "d": 0.6},
+    {"icon": "building", "x": 1110, "y": 610, "s": 0.8, "id": "lan", "label": "trusted: school network", "at": 0, "d": 1},
+    {"link": ["net", "fw"], "kind": "good", "packet": "allowed", "at": 1, "until": 2},
+    {"icon": "tick", "x": 805, "y": 230, "s": 0.8, "at": 1, "d": 0.8, "hide": 2},
+    {"link": ["net", "fw"], "kind": "bad", "packet": "hacker", "at": 2, "d": 0.2},
+    {"icon": "cross", "x": 805, "y": 230, "s": 0.8, "at": 2, "d": 1},
+    {"chip": "No firewall = every device exposed", "kind": "bad", "x": 805, "y": 140, "at": 3}],
+   "lines": [
+    "A firewall sits between a trusted network, like a school, and an untrusted one, like the internet.",
+    "Every packet of data is checked against its rules. If it matches an allow rule, it goes through.",
+    "If it matches a block rule, it's stopped.",
+    {"cap": "Without a firewall, every device is open to traffic from the internet.", "ram": "worried"}]},
+
+  {"title": "Software vs hardware", "layout": "compare", "heading": "Two types of firewall",
+   "left": {"title": "Software firewall", "kind": "acc"}, "right": {"title": "Hardware firewall", "kind": "acc"},
+   "rows": [
+    {"l": "A program on one device", "r": "A separate physical box", "at": 1},
+    {"l": "Protects only that device", "r": "Protects the whole network", "at": 2},
+    {"l": "Allows or blocks each app", "r": "Sits at the edge (perimeter)", "at": 3},
+    {"l": "e.g. Windows Defender Firewall", "r": "Handles lots of traffic at once", "at": 4}],
+   "lines": [
+    "There are two types.",
+    "A software firewall is a program on one device. A hardware firewall is a separate physical box.",
+    "Software protects only its own device. Hardware protects every device behind it.",
+    "A software firewall decides which apps can connect. A hardware firewall sits at the edge of the network.",
+    {"cap": "Windows Defender Firewall is software. Schools usually have a hardware firewall too.", "ram": "point"}]},
+
+  {"title": "Layered defence", "layout": "stage", "heading": "Use both: layered defence",
+   "items": [
+    {"icon": "wall", "x": 560, "y": 560, "s": 1.1, "label": "hardware: at the edge", "at": 0},
+    {"icon": "laptop", "x": 870, "y": 560, "id": "l1", "at": 1},
+    {"icon": "laptop", "x": 1100, "y": 560, "id": "l2", "at": 1, "d": 0.4},
+    {"icon": "shield", "x": 870, "y": 420, "s": 0.5, "at": 1, "d": 0.8},
+    {"icon": "shield", "x": 1100, "y": 420, "s": 0.5, "at": 1, "d": 1},
+    {"icon": "badusb", "x": 985, "y": 300, "s": 0.8, "label": "virus from INSIDE", "labelColor": "#ff5a5c", "at": 2},
+    {"chip": "Software firewalls stop it spreading", "kind": "good", "x": 900, "y": 150, "at": 3}],
+   "lines": [
+    "Most organisations use both. The hardware firewall stops most unwanted traffic at the edge.",
+    "Software firewalls add a second layer on each device.",
+    {"cap": "So if a virus starts inside, say from a USB stick, it hasn't crossed the edge at all.", "ram": "worried"},
+    {"cap": "But the software firewalls on each PC can still stop it spreading. One layer leaves big gaps!", "ram": "happy point"}]},
+
+  {"title": "Filtering techniques", "layout": "compare", "heading": "How firewalls check traffic",
+   "left": {"title": "Packet filtering", "kind": "acc"}, "right": {"title": "Stateful inspection", "kind": "good"},
+   "rows": [
+    {"l": "Checks the header only: IP, port, protocol", "r": "Tracks every active connection", "at": 1},
+    {"l": "Stateless: no memory of connections", "r": "Spots packets faking a connection", "at": 2},
+    {"l": "Fast, few resources", "r": "More resources, stronger protection", "at": 3}],
+   "lines": [
+    "Firewalls use different techniques.",
+    "Packet filtering checks just the header of each packet, like the address label on a parcel: the IP address, port, and protocol.",
+    "It's stateless, with no memory of connections. Stateful inspection tracks every active connection, so it spots a packet pretending to be a reply.",
+    {"cap": "Packet filtering is fast, and suits busy networks. Stateful inspection uses more resources, but protects much better.", "ram": "point"}]},
+
+  {"title": "Application layer & rules", "layout": "list", "heading": "Smarter checks", "head": "More techniques",
+   "items": [
+    {"text": "Application layer awareness: checks the CONTENT", "icon": "magnifier", "at": 0},
+    {"text": "Inbound rules: what can come in", "icon": "door", "at": 2},
+    {"text": "Outbound rules: what can leave", "icon": "email", "at": 3},
+    {"text": "Allow-list: only trusted addresses (strongest)", "icon": "tick", "at": 4},
+    {"text": "Block-list: stop known bad addresses", "icon": "cross", "at": 4, "d": 2}],
+   "lines": [
+    "Application layer awareness understands protocols like web and email, and checks the actual content.",
+    "It's used by next-generation firewalls, and can find a virus hidden inside an email.",
+    "Inbound rules control what comes in, like blocking remote logins from untrusted addresses.",
+    {"cap": "Outbound rules control what leaves. They stop an infected device phoning home to the hacker!", "ram": "point"},
+    {"cap": "And address filtering uses an allow-list, which is strongest, or a block-list of known bad addresses.", "ram": "happy"}]},
+
+  {"title": "A gap in the defences", "layout": "stage", "heading": "Case study: only one layer",
+   "items": [
+    {"icon": "wall", "x": 1100, "y": 560, "s": 1.1, "label": "hardware firewall only", "at": 0},
+    {"icon": "laptop", "x": 560, "y": 560, "id": "inf", "label": "infected laptop", "labelColor": "#ff5a5c", "at": 1},
+    {"icon": "bug", "x": 560, "y": 350, "s": 0.6, "at": 1, "d": 0.5},
+    {"icon": "hacker", "x": 1100, "y": 300, "s": 0.7, "id": "h", "at": 2},
+    {"link": ["inf", "h"], "kind": "bad", "packet": "data", "at": 2, "d": 0.4},
+    {"chip": "Fix: outbound rules + software firewalls", "kind": "good", "x": 805, "y": 150, "at": 3}],
+   "lines": [
+    "An organisation only had a hardware firewall, at the edge.",
+    {"cap": "A laptop with malware was plugged into the internal network.", "ram": "worried"},
+    "With no software firewalls, and no outbound rules, the malware quietly sent data out. Nobody noticed!",
+    {"cap": "Outbound rules, or software firewalls, would have made the biggest difference.", "ram": "happy point"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Name the technique from its clue", "sub": "headers only → packet filtering · tracks connections → stateful · checks content → application layer",
+   "lines": [
+    "Top tip for the exam. Learn the clues. Headers only? Packet filtering. Tracks connections? Stateful inspection. Checks content? Application layer awareness.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c3", "q": "A virus on a USB stick attacks other PCs inside an office. Which firewall can stop it?", "o": ["Only the hardware firewall at the edge", "Software firewalls on each PC", "Neither"], "a": 1, "e": "The threat started inside, so it never crossed the edge; device firewalls add the second layer."},
+  {"after": "c5", "q": "Which rules stop an infected device 'phoning home' to a hacker's server?", "o": ["Inbound rules", "Outbound rules", "Block-lists only"], "a": 1, "e": "Outbound rules control what can leave the network."}
+ ]
+}

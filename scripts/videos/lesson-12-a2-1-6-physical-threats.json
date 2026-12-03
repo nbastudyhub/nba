@@ -1,0 +1,100 @@
+{
+ "title": "Lesson 12 - Physical Threats",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 12 · PHYSICAL THREATS", "big": "How can physical security protect devices, data and restricted areas?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: keeping thieves away from devices, rooms, and data.",
+    "Big question: how can physical security protect devices, data, and restricted areas?"]},
+
+  {"title": "What is physical security?", "layout": "stage", "heading": "Physical security: theft, damage, unauthorised access",
+   "items": [
+    {"icon": "building", "x": 620, "y": 610, "label": "unlocked office", "at": 0},
+    {"icon": "laptop", "x": 560, "y": 600, "s": 0.6, "at": 0, "d": 0.8, "hide": 2},
+    {"icon": "laptop", "x": 680, "y": 600, "s": 0.6, "at": 0, "d": 1, "hide": 2},
+    {"icon": "hacker", "x": 1100, "y": 610, "s": 0.9, "at": 1},
+    {"chip": "Laptops stolen: customer data gone", "kind": "bad", "x": 805, "y": 170, "at": 2},
+    {"icon": "door", "x": 470, "y": 380, "s": 0.6, "at": 3},
+    {"icon": "keycard", "x": 805, "y": 300, "s": 0.8, "at": 3, "d": 0.6},
+    {"icon": "camera", "x": 1100, "y": 300, "s": 0.8, "at": 3, "d": 1.2}],
+   "lines": [
+    "Physical security protects devices, data, people, and buildings from theft, damage, and unauthorised access.",
+    "Imagine a company leaves laptops in an unlocked office overnight.",
+    {"cap": "A thief walks in, and walks out with customer data. Not great.", "ram": "worried"},
+    {"cap": "Now imagine a staff-only room with a locked door, a security pass, and CCTV. Much harder to get in!", "ram": "happy point"}]},
+
+  {"title": "Device theft", "layout": "grid", "heading": "Devices are targets",
+   "tiles": [
+    {"icon": "laptop", "label": "Laptops", "kind": "bad", "at": 1},
+    {"icon": "phone", "label": "Phones & tablets", "kind": "bad", "at": 1, "d": 1},
+    {"icon": "usb", "label": "USB drives", "kind": "bad", "at": 2},
+    {"icon": "padlock", "label": "Fix: encrypt & lock away", "kind": "good", "at": 3}],
+   "lines": [
+    "Devices hold sensitive data, so they're a target.",
+    "Laptops, tablets, and phones get stolen from workplaces, or while travelling.",
+    "USB drives and other storage are easily lost, or stolen.",
+    {"cap": "So encrypt devices and USB drives, never leave them unattended, and lock storage away.", "ram": "point"}]},
+
+  {"title": "Physical areas", "layout": "stage", "heading": "Restricted areas: only those who need to",
+   "items": [
+    {"icon": "door", "x": 560, "y": 600, "label": "server room", "at": 0},
+    {"icon": "server", "x": 560, "y": 380, "s": 0.6, "at": 0, "d": 0.6},
+    {"icon": "person", "x": 820, "y": 600, "at": 1},
+    {"icon": "person", "x": 930, "y": 600, "at": 1, "d": 0.3},
+    {"icon": "insider", "x": 1040, "y": 600, "at": 1, "d": 0.6},
+    {"chip": "Unlocked = anyone can walk in", "kind": "bad", "x": 930, "y": 300, "at": 1, "d": 1},
+    {"chip": "Locks · passes · CCTV · access reviews", "kind": "good", "x": 805, "y": 170, "at": 2}],
+   "lines": [
+    "Poor security in restricted areas lets the wrong people in, to steal or damage servers, or get at data.",
+    {"cap": "If the server room's left unlocked, any employee can just wander in.", "ram": "worried"},
+    {"cap": "Use locks, security passes, and CCTV. And only let in people with a real business need.", "ram": "happy"}]},
+
+  {"title": "Security reviews", "layout": "list", "heading": "Security reviews: how often?", "head": "A review timetable",
+   "items": [
+    {"text": "Daily: doors, alarms and restricted areas secure", "icon": "clock", "at": 1},
+    {"text": "Monthly: access logs, passes and CCTV", "icon": "clock", "at": 2},
+    {"text": "Every 6 months: remove unnecessary permissions", "icon": "clock", "at": 3},
+    {"text": "Yearly: a full physical security audit", "icon": "clock", "at": 4},
+    {"text": "After an incident: review immediately", "icon": "warn", "at": 5}],
+   "lines": [
+    "Security reviews check that only the right people have access.",
+    "Every day, check doors, alarms, and restricted areas are secure.",
+    "Every month, review the access logs, security passes, and CCTV.",
+    "Every six months, check staff access, and remove permissions nobody needs.",
+    "Once a year, do a full physical security audit.",
+    {"cap": "And after any incident, review security straight away.", "ram": "point"}]},
+
+  {"title": "Managing access", "layout": "list", "heading": "Managing access", "head": "The right people, the right access",
+   "items": [
+    {"text": "Least privilege: only what you need", "icon": "keycard", "at": 0},
+    {"text": "Manager approval for privileged access", "icon": "boss", "at": 1},
+    {"text": "Remove access as soon as staff leave or move", "icon": "cross", "at": 2},
+    {"text": "Keep records of every review", "icon": "file", "at": 3}],
+   "lines": [
+    "Use least privilege: everyone gets only the access they need.",
+    "Privileged access should need a manager's approval.",
+    {"cap": "Remove access immediately when someone leaves, or changes role.", "ram": "point"},
+    "And keep records of reviews, so everything can be audited."]},
+
+  {"title": "User vulnerability", "layout": "grid", "heading": "People make mistakes too",
+   "tiles": [
+    {"icon": "email", "label": "Accidental leaks", "kind": "bad", "at": 1},
+    {"icon": "key", "label": "Sharing passwords", "kind": "bad", "at": 2},
+    {"icon": "gear", "label": "Weak processes", "kind": "bad", "at": 3}],
+   "lines": [
+    "Imagine an employee emails a confidential file to the wrong person, with the password in the same email!",
+    "That's an accidental data leak.",
+    "Sharing passwords by email, or saying them out loud, is risky too.",
+    {"cap": "And weak processes, like poor password resets, or hidden backdoors, can be exploited.", "ram": "worried"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Weakness → risk → a matching measure", "sub": "e.g. server room left unlocked → equipment stolen → locks, passes and CCTV",
+   "lines": [
+    "Top tip for the exam. For each weakness, say the risk, then a measure that matches it. Like: an unlocked server room needs locks, passes, and CCTV.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c3", "q": "A server room is often left unlocked. Which measure fixes this best?", "o": ["A stronger Wi-Fi password", "Locks, security passes and CCTV", "Deleting old emails"], "a": 1, "e": "Physical areas need physical controls that keep unauthorised people out."},
+  {"after": "c5", "q": "How often should unnecessary staff permissions be checked and removed, according to the timetable?", "o": ["Every 6 months", "Every 10 years", "Never"], "a": 0, "e": "Every 6 months, check staff access and remove unnecessary permissions; and straight away when people leave."}
+ ]
+}

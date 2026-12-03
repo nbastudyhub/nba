@@ -1,0 +1,393 @@
+{
+ "title": "Lesson 18 - Physical Security Measures",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 18 · PHYSICAL SECURITY MEASURES",
+   "big": "How can physical security protect IT systems and data?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: the locks, cards, cameras, and guards that keep intruders out.",
+    "Big question: how can physical security protect IT systems and data?"
+   ]
+  },
+  {
+   "title": "The Kingsway break-in",
+   "layout": "flow",
+   "heading": "7:40am: a man in hi-vis walks up to the college...",
+   "steps": [
+    {
+     "head": "Side door",
+     "sub": "tailgates in behind a member of staff",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Reception",
+     "sub": "watches a teacher type the door code",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "IT room",
+     "sub": "laptops left out on the desks",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "head": "8:15am",
+     "sub": "two laptops and a switch gone",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Seven forty AM. A man in a hi-vis jacket, carrying a toolbox, walks up to a college.",
+    "He slips through the side door, right behind a member of staff. That's tailgating.",
+    "At reception, he watches a teacher type a door code. That's shoulder surfing.",
+    {
+     "cap": "In an empty IT room, laptops are just left out on the desks.",
+     "ram": "worried"
+    },
+    "By eight fifteen, two laptops and a network switch have gone. So how could we have stopped him?"
+   ]
+  },
+  {
+   "title": "The 8 measures",
+   "layout": "grid",
+   "heading": "The 8 physical security measures",
+   "tiles": [
+    {
+     "icon": "padlock",
+     "label": "1 Locks",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "keycard",
+     "label": "2 Card entry",
+     "kind": "good",
+     "at": 1,
+     "d": 0.8
+    },
+    {
+     "icon": "fingerprint",
+     "label": "3 Biometrics",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "camera",
+     "label": "4 CCTV",
+     "kind": "good",
+     "at": 2,
+     "d": 0.8
+    },
+    {
+     "icon": "person",
+     "label": "5 Security staff",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "warn",
+     "label": "6 Alarms",
+     "kind": "good",
+     "at": 3,
+     "d": 0.8
+    }
+   ],
+   "lines": [
+    "There are eight physical security measures. A firewall can't stop someone walking off with the server!",
+    "Site security locks, and card entry systems.",
+    "Biometrics, and CCTV.",
+    "Security staff, and alarms.",
+    {
+     "cap": "Plus protected cabling and cabinets, and staff training. They work in layers: if one fails, another should catch the intruder.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Locks",
+   "layout": "compare",
+   "heading": "Site security locks",
+   "left": {
+    "title": "Strength",
+    "kind": "good"
+   },
+   "right": {
+    "title": "Weakness",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Mechanical: cheap, no power needed",
+     "r": "Keys lost, copied or stolen",
+     "at": 1
+    },
+    {
+     "l": "Electronic: change codes when staff leave",
+     "r": "Codes shared or seen; needs power",
+     "at": 2
+    },
+    {
+     "l": "Network: lock remotely, logs who entered",
+     "r": "Could be attacked over the network",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "There are three types of lock.",
+    "Mechanical locks use a key. They're cheap, and need no power, but keys can be lost, copied, or stolen.",
+    "Electronic locks use a code, card, or fob. You can change the code when staff leave, but codes can be shared, or seen.",
+    {
+     "cap": "And network-connected smart locks can be locked remotely, and log who went in. But they could be attacked over the network.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Card entry",
+   "layout": "list",
+   "heading": "A card proves you HAVE it, not who you are",
+   "head": "Card technologies, weakest to strongest",
+   "items": [
+    {
+     "text": "Magnetic stripe: swiped, old and easy to copy",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Barcode / QR: easy to photograph",
+     "icon": "cross",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "RFID: read from a distance, can be cloned",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "NFC: a few centimetres, harder to listen in on",
+     "icon": "tick",
+     "at": 3
+    },
+    {
+     "text": "Chip: swaps encrypted data, very hard to copy",
+     "icon": "tick",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Card entry systems let a card, fob, or phone open the door. But a card only proves you have it. Whoever holds it gets in!",
+    "Magnetic stripes and barcodes are old, and easy to copy.",
+    "RFID cards can be read from a distance, and secretly cloned.",
+    "NFC only works a few centimetres away, so it's harder to listen in on.",
+    {
+     "cap": "And an embedded chip swaps encrypted data with the reader, so it's very hard to copy. Perfect for a bank's server room.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Biometrics",
+   "layout": "compare",
+   "heading": "Card entry vs biometrics",
+   "left": {
+    "title": "Card entry",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Biometrics",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Something you HAVE",
+     "r": "Something you ARE or DO",
+     "at": 1
+    },
+    {
+     "l": "Can be lost, lent or stolen",
+     "r": "Part of you: can't be lent",
+     "at": 2
+    },
+    {
+     "l": "Cheaper to set up",
+     "r": "Scanners cost more",
+     "at": 3
+    },
+    {
+     "l": "Low privacy concern",
+     "r": "Special category data (UK GDPR)",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Biometrics check your fingerprint, iris, face, voice, or signature. The hardest to fool? Iris or retina scans.",
+    "A card is something you have. A biometric is something you are, or do.",
+    "Cards can be lost, lent, or stolen. You can't lend someone your fingerprint!",
+    "Cards are cheaper. Biometric scanners cost more.",
+    {
+     "cap": "And biometric data is special category data under UK GDPR. High-security rooms often use both: that's two-factor authentication.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Deter, detect, respond",
+   "layout": "flow",
+   "heading": "CCTV, security staff and alarms",
+   "steps": [
+    {
+     "head": "Deter",
+     "sub": "put intruders off: visible CCTV",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Detect",
+     "sub": "spot them: alarms, sensors",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Respond",
+     "sub": "act: security staff",
+     "kind": "good",
+     "at": 3
+    }
+   ],
+   "note": "An alarm doesn't STOP an intruder. Someone has to respond",
+   "noteAt": 4,
+   "lines": [
+    "Measures can deter, detect, or help staff respond.",
+    "CCTV deters intruders, and records evidence. But footage is personal data, so store it securely.",
+    "Alarms detect intruders, with motion sensors, or when equipment is moved.",
+    "Security staff respond. They check ID, and challenge anyone without a pass.",
+    {
+     "cap": "But careful: an alarm doesn't stop anyone. It just alerts people. Someone still has to respond!",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Cabling, cabinets & training",
+   "layout": "list",
+   "heading": "Measures 7 and 8",
+   "head": "Cabling, cabinets and training",
+   "items": [
+    {
+     "text": "Exposed cables can be tapped or cut",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "Use trunking, lock cabinets and server rooms",
+     "icon": "padlock",
+     "at": 1
+    },
+    {
+     "text": "Training: don't hold doors, report strangers",
+     "icon": "staff",
+     "at": 2
+    },
+    {
+     "text": "Train every new starter, and repeat it",
+     "icon": "tick",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Exposed cables can be tapped, or cut, taking the network down.",
+    "So run them through trunking, and lock the cabinets and server rooms.",
+    "Locks fail if staff don't use them. Training explains why: don't hold doors open, and report strangers and lost cards.",
+    {
+     "cap": "Back at the college, trained staff could have stopped all three steps of that break-in!",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Exam skill: W-R-E",
+   "layout": "flow",
+   "heading": "Recommend and justify with W-R-E",
+   "steps": [
+    {
+     "head": "Weakness",
+     "sub": "quote it: 'reception was empty'",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Recommend",
+     "sub": "a specific measure: security staff on reception",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Explain",
+     "sub": "they check ID, so the intruder never reaches the server room",
+     "kind": "good",
+     "at": 3
+    }
+   ],
+   "note": "Never just write 'improve security': say what, where and why",
+   "noteAt": 4,
+   "lines": [
+    {
+     "cap": "When you recommend a measure, use W-R-E.",
+     "say": "When you recommend a measure, use W, R, E."
+    },
+    "Weakness: find the problem, and quote it. 'Reception was empty.'",
+    "Recommend: a specific measure. 'A security guard on reception at all times.'",
+    "Explain: how it reduces the risk, in the scenario. 'They'd check ID, so the intruder wouldn't reach the server room.'",
+    {
+     "cap": "Never just write 'improve security'. Say what, where, and why.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Use more than one layer, and link each to the scenario",
+   "sub": "one measure on its own isn't enough: if it's bypassed, nothing else stops the intruder",
+   "lines": [
+    "Top tip for the exam. One measure on its own isn't enough. Recommend layers, and link each one to the scenario.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c4",
+   "q": "Which card technology is the hardest to copy?",
+   "o": [
+    "Magnetic stripe",
+    "RFID",
+    "Embedded chip (microprocessor)"
+   ],
+   "a": 2,
+   "e": "The chip swaps encrypted data with the reader, so it's very hard to clone."
+  },
+  {
+   "after": "c6",
+   "q": "Why isn't an alarm enough on its own?",
+   "o": [
+    "Alarms are too loud",
+    "It only alerts people: someone still has to respond",
+    "Alarms only work in daylight"
+   ],
+   "a": 1,
+   "e": "An alarm detects; staff must respond, so layers are needed."
+  }
+ ]
+}

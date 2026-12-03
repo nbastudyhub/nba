@@ -1,0 +1,94 @@
+{
+ "title": "Lesson 23 - Access Control and Trusted Computing",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 23 · ACCESS CONTROL & TRUSTED COMPUTING", "big": "How do access controls decide who can reach what, and how does trusted computing help?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: who's allowed in where. And a chip that guards your computer.",
+    "Big question: how do access controls decide who can reach what, and how does trusted computing help?"]},
+
+  {"title": "Access control", "layout": "compare", "heading": "Two different questions",
+   "left": {"title": "Authentication", "kind": "acc"}, "right": {"title": "Access control", "kind": "good"},
+   "rows": [
+    {"l": "Who are you?", "r": "What are you allowed to do?", "at": 0},
+    {"l": "Password, card, fingerprint", "r": "Read, edit, delete, run", "at": 1},
+    {"l": "Logging in to the school network", "r": "Your folder: yes. Staff folders: no", "at": 2}],
+   "lines": [
+    "Authentication asks: who are you? Access control asks: what are you allowed to do?",
+    "Access control decides which resources you can reach, and whether you can read, edit, delete, or run them.",
+    {"cap": "At school, you can open your own folder, but not the staff folders, or the exam results.", "ram": "point"}]},
+
+  {"title": "Least privilege", "layout": "stage", "heading": "Least privilege: only what you need",
+   "items": [
+    {"icon": "phish", "x": 450, "y": 300, "s": 0.8, "at": 0},
+    {"icon": "person", "x": 450, "y": 620, "id": "r", "label": "receptionist (hacked)", "labelColor": "#ff5a5c", "at": 0, "d": 0.5},
+    {"icon": "database", "x": 1110, "y": 260, "id": "all", "label": "ALL patient records", "at": 1},
+    {"link": ["r", "all"], "kind": "bad", "at": 1, "d": 0.8, "hide": 2},
+    {"icon": "file", "x": 1110, "y": 560, "s": 0.8, "id": "appt", "label": "appointments only", "at": 2},
+    {"link": ["r", "appt"], "kind": "good", "at": 2, "d": 0.6},
+    {"chip": "Hacked account = small damage", "kind": "good", "x": 805, "y": 140, "at": 3}],
+   "lines": [
+    "Least privilege means people get only the access their job needs. Nothing more.",
+    {"cap": "Without it: a receptionist's account is phished, and the attacker opens every patient record.", "ram": "worried"},
+    "With it: the same hacked account only reaches the appointments system.",
+    {"cap": "So mistakes and attacks are limited to a small area. And access is removed when people change role or leave.", "ram": "happy point"}]},
+
+  {"title": "Three access control models", "layout": "compare", "heading": "DAC · RBAC · RuBAC",
+   "left": {"title": "Model", "kind": "acc"}, "right": {"title": "Who decides, and how", "kind": "good"},
+   "rows": [
+    {"l": "Discretionary (DAC)", "r": "The OWNER shares, e.g. OneDrive", "at": 1},
+    {"l": "Role-Based (RBAC)", "r": "Admin sets access per JOB ROLE", "at": 2},
+    {"l": "Rule-Based (RuBAC)", "r": "Admin sets RULES: time, place, device", "at": 4}],
+   "lines": [
+    "There are three access control models.",
+    "Discretionary Access Control: the owner decides who can see their file, like sharing a OneDrive document. Flexible, but it depends on people making sensible choices.",
+    "Role-Based Access Control: an admin sets access for each job role. A new nurse joins the nurses group, and gets the right access straight away.",
+    {"cap": "But roles must be kept up to date, or people keep access they shouldn't have.", "ram": "worried"},
+    {"cap": "Rule-Based Access Control: rules check every attempt, like only between eight and six, only from head office, only on company laptops.", "ram": "happy point"}]},
+
+  {"title": "Choosing a model", "layout": "grid", "heading": "Northgate Logistics: which model where?",
+   "tiles": [
+    {"icon": "building", "label": "Warehouse roles → RBAC", "kind": "good", "at": 1},
+    {"icon": "file", "label": "Design office → DAC", "kind": "good", "at": 2},
+    {"icon": "coin", "label": "Finance, office hours → RuBAC", "kind": "good", "at": 3}],
+   "lines": [
+    "Let's choose. At Northgate Logistics...",
+    "The warehouse has clear job roles, and lots of new starters. Role-Based.",
+    "In the design office, designers decide who edits their own files. Discretionary.",
+    {"cap": "And finance should only be reached in office hours, from head office. Rule-Based. You can even combine them!", "ram": "hop"}]},
+
+  {"title": "Trusted computing", "layout": "flow", "heading": "Trusted computing: a TPM chip on the motherboard",
+   "steps": [
+    {"head": "Measure", "sub": "start-up code and OS checked as they load", "kind": "acc", "at": 1},
+    {"head": "Record", "sub": "results stored in the TPM", "kind": "acc", "at": 2},
+    {"head": "Protect keys", "sub": "encryption keys stay in the chip", "kind": "amb", "at": 3},
+    {"head": "Unlock", "sub": "only if the checks match", "kind": "good", "at": 4}],
+   "lines": [
+    "In trusted computing, the hardware itself enforces security. Most modern PCs have a Trusted Platform Module, or TPM, chip.",
+    "As the PC starts, it measures the start-up code and the operating system.",
+    "It records the results in the TPM. Tampered code gives different results.",
+    "Encryption keys stay locked inside the chip.",
+    {"cap": "And they're only released if the checks match, like with BitLocker. Malware can't fool the chip!", "ram": "point"}]},
+
+  {"title": "Trusted computing: pros and cons", "layout": "compare", "heading": "Worth it?",
+   "left": {"title": "Benefits: security", "kind": "good"}, "right": {"title": "Drawbacks: control & privacy", "kind": "bad"},
+   "rows": [
+    {"l": "Tampering detected before it runs", "r": "Unapproved software can be blocked", "at": 0},
+    {"l": "Stolen drives won't unlock elsewhere", "r": "Repairs and OS changes get harder", "at": 1},
+    {"l": "Keys safe from malware", "r": "Each device can be identified", "at": 2}],
+   "lines": [
+    "The benefits: tampering is caught before it runs. The drawback: you might be blocked from installing software the maker hasn't approved.",
+    "Data on a stolen device won't unlock on other hardware. But repairs and upgrades get harder.",
+    {"cap": "And keys are safe from malware. But every device can be identified, so anonymity is harder. Great for a hospital, less so for a gamer who wants control.", "ram": "look"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Write 'Role-Based' and 'Rule-Based' in full", "sub": "both shorten to RBAC, so spell them out to get the mark",
+   "lines": [
+    "Top tip for the exam. Write Role-Based and Rule-Based in full. They can both shorten to the same letters, so spell them out.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c2", "q": "A hacked receptionist account can only reach the appointments system. Which principle is working?", "o": ["Least privilege", "Data minimisation", "Risk transfer"], "a": 0, "e": "Least privilege limits each account to what the job needs, so damage stays small."},
+  {"after": "c4", "q": "Payroll can only be opened from head office during office hours. Which model?", "o": ["Discretionary", "Role-Based", "Rule-Based"], "a": 2, "e": "Rules about time, location or device are Rule-Based Access Control."}
+ ]
+}

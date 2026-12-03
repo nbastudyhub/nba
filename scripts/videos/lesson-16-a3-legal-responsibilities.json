@@ -1,0 +1,116 @@
+{
+ "title": "Lesson 16 - Legal Responsibilities",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {"title": "Intro", "layout": "intro", "chip": "LESSON 16 · LEGAL RESPONSIBILITIES", "big": "What must organisations do by law to protect personal data?",
+   "lines": [
+    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    "Today: the law. Don't worry, no wigs required.",
+    "Big question: what must organisations do by law to protect personal data?"]},
+
+  {"title": "Personal data", "layout": "term", "term": "Personal data (PII)", "kind": "acc", "icon": "file", "iconAt": 1,
+   "def": "Any information that can identify a living person, on its own or combined with other data.",
+   "example": "name, address, date of birth, bank details, photo, medical notes, IP address", "exampleAt": 1,
+   "lines": [
+    "Personal data is any information that can identify a living person, on its own, or combined with other data. You'll also see it called PII.",
+    "Your name, address, date of birth, bank details, photos, medical notes, even your IP address.",
+    {"cap": "The laws cover it when it's stored, when it's sent, and who can access or change it.", "ram": "point"}]},
+
+  {"title": "Two key laws", "layout": "compare", "heading": "Two laws you need to know",
+   "left": {"title": "UK GDPR + DPA 2018", "kind": "acc"}, "right": {"title": "Computer Misuse Act 1990", "kind": "bad"},
+   "rows": [
+    {"l": "Rules for handling personal data", "r": "Makes breaking in a crime", "at": 1},
+    {"l": "Gives people rights over their data", "r": "Protects data from access and changes", "at": 2},
+    {"l": "ICO fines: up to £17.5m or 4% of turnover", "r": "Organisations must take due care", "at": 3}],
+   "lines": [
+    "There are two key laws. Remember: GDPR is the rules for handling data. The CMA is the crime of breaking in.",
+    "UK GDPR, with the Data Protection Act 2018, controls how organisations collect, store, use, and share personal data.",
+    "It gives people rights over their data. The Computer Misuse Act makes accessing or changing computer material without permission a crime.",
+    {"cap": "The ICO can fine organisations up to £17.5 million, or 4% of their turnover!", "ram": "worried"}]},
+
+  {"title": "The 7 GDPR principles", "layout": "list", "heading": "The 7 UK GDPR principles", "head": "All seven are compulsory",
+   "items": [
+    {"text": "Lawfulness: a valid legal reason", "icon": "num", "at": 1},
+    {"text": "Fairness and transparency: be open about it", "icon": "num", "at": 2},
+    {"text": "Purpose limitation: only use it as you said", "icon": "num", "at": 3},
+    {"text": "Accuracy: keep it correct", "icon": "num", "at": 4},
+    {"text": "Data minimisation: collect only what you need", "icon": "num", "at": 5},
+    {"text": "Storage limitation: don't keep it forever", "icon": "num", "at": 6},
+    {"text": "Integrity and confidentiality: keep it secure", "icon": "num", "at": 7}],
+   "lines": [
+    "There are seven principles, and all seven are compulsory.",
+    "Lawfulness: you need a valid legal reason to use the data.",
+    "Fairness and transparency: be open about what you collect, and why.",
+    "Purpose limitation: only use it for the purpose you told people. That's what you do with it.",
+    "Accuracy: keep it correct, and fix mistakes quickly.",
+    "Data minimisation: only collect what you actually need. That's how much you collect.",
+    "Storage limitation: don't keep it longer than you need to.",
+    {"cap": "And integrity and confidentiality: keep it secure. Like not leaving unencrypted patient records on a train!", "ram": "point"}]},
+
+  {"title": "Spotting a breach", "layout": "flow", "heading": "SnapPrint keeps every photo and address forever",
+   "steps": [
+    {"head": "1 Evidence", "sub": "'keeps details forever, even after delivery'", "kind": "amb", "at": 1},
+    {"head": "2 Principle", "sub": "storage limitation", "kind": "bad", "at": 2},
+    {"head": "3 Explain", "sub": "it keeps data longer than it needs it", "kind": "good", "at": 3}],
+   "lines": [
+    "Let's spot a breach. SnapPrint, a photo printer, keeps every customer's photos and details forever, even after delivery.",
+    "Step one: find the evidence. 'Keeps details forever, even after delivery'.",
+    "Step two: match it to a principle. Storage limitation.",
+    {"cap": "Step three: explain it, using the scenario. It keeps data longer than it needs it. And asking for a date of birth breaks data minimisation too!", "ram": "hop"}]},
+
+  {"title": "Lawful bases & rights", "layout": "grid", "heading": "6 lawful bases · 6 personal rights",
+   "tiles": [
+    {"icon": "tick", "label": "Consent", "kind": "good", "at": 1},
+    {"icon": "file", "label": "Contract", "kind": "good", "at": 1, "d": 1},
+    {"icon": "building", "label": "Legitimate interest", "kind": "good", "at": 2},
+    {"icon": "warn", "label": "Vital interest", "kind": "good", "at": 2, "d": 1.2},
+    {"icon": "law", "label": "Legal requirement", "kind": "good", "at": 3},
+    {"icon": "globe", "label": "Public interest", "kind": "good", "at": 3, "d": 1.2}],
+   "lines": [
+    "A lawful basis is the legal reason for using someone's data. There are six.",
+    "Consent, where the person clearly agrees. And contract, like a gym taking your bank details for membership.",
+    "Legitimate interest, like CCTV in a car park. Vital interest, to protect someone's life.",
+    "Legal requirement, because the law says so. And public interest, like the DVLA issuing driving licences.",
+    {"cap": "Myth buster: organisations don't always need your consent. It's just one of six! And a pre-ticked box doesn't count.", "ram": "point"},
+    {"cap": "People also have six rights, like seeing their data, correcting it, or objecting to direct marketing. Organisations usually have a month to respond.", "ram": "happy"}]},
+
+  {"title": "Computer Misuse Act", "layout": "list", "heading": "Computer Misuse Act 1990: the crimes", "head": "Sections and maximum sentences",
+   "items": [
+    {"text": "S1: unauthorised access (2 years)", "icon": "num", "at": 1},
+    {"text": "S2: access to commit a further crime (5 years)", "icon": "num", "at": 2},
+    {"text": "S3: impairing a computer, e.g. malware (10 years)", "icon": "num", "at": 3},
+    {"text": "S3A: making or supplying hacking tools (2 years)", "icon": "num", "at": 4},
+    {"text": "S3ZA: serious damage, e.g. infrastructure (14 years to life)", "icon": "num", "at": 5}],
+   "lines": [
+    "Before 1990, hacking wasn't even a crime! Two men got into BT's Prestel system, and their conviction was overturned. So the CMA was created.",
+    "Section one: unauthorised access. Like guessing a colleague's password to read their emails. Up to two years.",
+    "Section two: access with intent to commit another crime. Up to five years.",
+    "Section three: impairing a computer or data, like malware, or a DoS attack. Up to ten years.",
+    "Section 3A: making or supplying hacking tools.",
+    {"cap": "And section 3ZA: serious damage, like to critical infrastructure. Up to life in prison!", "ram": "worried"}]},
+
+  {"title": "Due care", "layout": "grid", "heading": "Due care: organisations must try to stop it",
+   "tiles": [
+    {"icon": "keycard", "label": "Access controls", "kind": "good", "at": 1},
+    {"icon": "padlock", "label": "Strong passwords + MFA", "kind": "good", "at": 1, "d": 1},
+    {"icon": "cross", "label": "Disable leavers' accounts", "kind": "good", "at": 2},
+    {"icon": "gear", "label": "Patch and update", "kind": "good", "at": 2, "d": 1},
+    {"icon": "eye", "label": "Monitor and log", "kind": "good", "at": 3},
+    {"icon": "staff", "label": "Train staff", "kind": "good", "at": 3, "d": 1}],
+   "lines": [
+    "The CMA makes the attacker a criminal. But organisations must take due care: reasonable steps to stop unauthorised access.",
+    "Access controls, strong passwords with MFA.",
+    "Disabling leavers' accounts, and patching systems.",
+    "Monitoring access, and training staff.",
+    {"cap": "So even a hacked organisation can be fined, if it didn't take due care to keep data secure.", "ram": "point"}]},
+
+  {"title": "Exam tip", "layout": "tip", "tip": "Evidence → responsibility → control", "sub": "quote the scenario, name the principle or law it breaks, then the fix",
+   "lines": [
+    "Top tip for the exam. Quote the evidence in the scenario, name the principle or law it breaks, then give the control that fixes it.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+ ],
+ "questions": [
+  {"after": "c4", "q": "A takeaway app asks for your mother's maiden name to order a pizza. Which GDPR principle does this break?", "o": ["Accuracy", "Data minimisation", "Lawfulness"], "a": 1, "e": "It collects data it doesn't need: data minimisation."},
+  {"after": "c6", "q": "Someone guesses a colleague's password to read their emails. Which CMA section?", "o": ["Section 1: unauthorised access", "Section 3A: hacking tools", "Section 3ZA: serious damage"], "a": 0, "e": "Getting in without permission is section 1, unauthorised access."}
+ ]
+}
