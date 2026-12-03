@@ -478,6 +478,19 @@ table.levels td:first-child { width: 110px; white-space: nowrap; }
 .helper:not(.open) .helper-fab { animation: pop-in .2s var(--ease-out) backwards; }
 .helper-msg.typing { animation: fade .2s ease backwards; }
 
+/* ---------- Motion extras (docs/motion.js) ----------
+   Lenis smooth scrolling, a moving silk background, a reading bar and word-by-word lesson titles. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+#silk-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+body { background: transparent; }
+html { background: var(--bg); }
+#read-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--stone), #ffffff); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+#d-title .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+#d-title .w > span { display: inline-block; }
+
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
