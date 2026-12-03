@@ -497,6 +497,30 @@ def build():
     svg("backup-types", 760, 300, "Differential vs incremental backups over a week",
         "Both start with a full backup of everything on Sunday. A differential backup copies everything changed since Sunday, so it grows each night: Monday, then Monday to Tuesday, then Monday to Wednesday; restoring on Thursday needs Sunday plus Wednesday, 2 backups. An incremental backup copies only what changed since the night before, so each one is small: Monday only, Tuesday only, Wednesday only; restoring on Thursday needs Sunday, Monday, Tuesday and Wednesday in order, 4 backups.", b)
 
+    # ---------- Lesson 22: file integrity check ----------
+    chain("integrity-check", "How a file integrity check works",
+          "Calculate a checksum while the file is clean, store it, recalculate later and compare: a mismatch means the file has changed.",
+          [("Clean file", "system known", "to be safe", "good"), ("Checksum", "calculated from", "the contents", "acc"),
+           ("Store it", "kept for", "later", "box"), ("Recalculate", "later, from", "the file now", "acc"), ("Compare", "mismatch =", "file changed", "bad")])
+
+    # ---------- Lesson 23: trusted computing with a TPM ----------
+    chain("trusted-computing", "How a TPM chip helps a PC start securely",
+          "Measure the start-up code and OS as they load, record the results in the TPM, keep encryption keys inside the chip, and only unlock them if the checks match.",
+          [("Measure", "start-up code and", "OS checked", "acc"), ("Record", "results stored", "in the TPM", "acc"),
+           ("Protect keys", "keys stay", "inside the chip", "amb"), ("Unlock", "keys released only", "if checks match", "good")])
+
+    # ---------- Lesson 24: responding to a lost device ----------
+    chain("lost-device-response", "Responding to a lost or stolen device",
+          "Report it at once, locate it with GPS, phone home or tracking software, lock it remotely, and wipe it only as a last resort because a wipe can't be undone and the device can no longer be found.",
+          [("Report", "staff tell IT", "straight away", "acc"), ("Locate", "GPS, phone home,", "tracking software", "acc"),
+           ("Lock", "remote lock", "blocks the thief", "amb"), ("Wipe", "last resort:", "can't be undone", "good")])
+
+    # ---------- Lesson 25: basic key exchange ----------
+    chain("key-exchange", "Basic key exchange (e.g. visiting an https:// website)",
+          "Client request with random data and supported cipher suites, server response with its chosen cipher suite and digital certificate, the client checks the server is genuine, then both sides agree a shared key and all data is encrypted.",
+          [("1 Client request", "random data +", "cipher suites", "acc"), ("2 Server response", "chosen cipher +", "digital certificate", "acc"),
+           ("3 Authenticate", "client checks the", "server is genuine", "amb"), ("4 Key exchange", "shared key agreed,", "data encrypted", "good")])
+
 
 if __name__ == "__main__":
     build()

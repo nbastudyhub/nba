@@ -1,0 +1,632 @@
+{
+ "id": "lesson-24-a4-1-8-a4-1-9-securing-your-device",
+ "title": "Lesson 24 - A4.1.8-A4.1.9 Securing Your Device",
+ "code": "IT · Unit 2 · A4.1.8–A4.1.9",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How can a lost or stolen device be found, and its data kept safe?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. Least privilege: users get only the access they need for their job, and nothing more",
+    "2. The model where the owner of a file decides who can open it: Discretionary Access Control (DAC)",
+    "3. An unlocked phone left on a train: a stranger could open saved passwords, email, cloud storage, banking apps, photos and messages",
+    "Today: finding lost or stolen devices (GPS, phone home, tracking software) and device-based security (lockouts, memory wipe, remote lock/wipe/reset). Next: storage encryption (A4.2.1)"
+   ]
+  },
+  {
+   "heading": "Device-based security",
+   "text": "Device-based security is protection set on the device itself (screen locks, lockouts and wipes), so its data stays safe if it's left unattended, lost or stolen.",
+   "points": [
+    "Example: your phone locks itself after 30 seconds and needs your PIN, fingerprint or face to open again",
+    "Organisations track staff laptops and can lock or wipe them remotely, so one lost device doesn't become a data breach"
+   ]
+  },
+  {
+   "heading": "When a device goes missing",
+   "text": "A missing device isn't just lost hardware. If it's unlocked, a stranger may reach saved passwords, work email, cloud storage and banking apps.",
+   "points": [
+    "For an organisation, one lost laptop can expose customer data. Under UK GDPR, a serious breach must be reported to the ICO within 72 hours",
+    "Two jobs: 1. Recover the device: find where it is (GPS, phone home, tracking software). 2. Protect the data: keep it safe even if the device is never found",
+    "Which matters more to a company? Usually the data: a laptop can be replaced, but a data breach brings fines, lost trust and harm to customers"
+   ]
+  },
+  {
+   "heading": "Locating a device: GPS and phone home",
+   "text": "To be found, a device must report its own location. This needs location technology plus a network connection to send the data back.",
+   "table": {
+    "head": [
+     "",
+     "GPS (Global Positioning System)",
+     "Phone home on connection"
+    ],
+    "rows": [
+     [
+      "How it works",
+      "Uses satellite signals to work out its position",
+      "Contacts a known server as soon as it connects to the internet"
+     ],
+     [
+      "What it gives",
+      "Position, often to within a few metres",
+      "Details such as IP address and network name"
+     ],
+     [
+      "Limitations",
+      "Struggles indoors, underground or between tall buildings; needs the device on with location services on",
+      "Shows the network, not the exact position; only works once the device goes online"
+     ]
+    ]
+   },
+   "points": [
+    "Why might GPS still fail to find a stolen laptop? The thief may switch it off or turn location off, it may be indoors, and it still needs a connection to send its position back"
+   ]
+  },
+  {
+   "heading": "Tracking and location reporting software",
+   "text": "Tracking software combines several signals (GPS, Wi-Fi, mobile network, IP address) for more reliable tracking.",
+   "points": [
+    "Examples: Apple Find My, Google Find Hub (formerly Find My Device), and enterprise IT tools",
+    "Features: live location and history, alerts when the device comes back online, and remote sound, lock or wipe",
+    "Often part of Mobile Device Management (MDM), which lets IT manage every company device from one console",
+    "Check-in: a laptop with no satellite receiver contacts a company server when the thief joins their broadband → phone home; IT see each iPad's live location and history and play a sound → tracking software; a phone outdoors works out its exact position from satellites → GPS"
+   ]
+  },
+  {
+   "heading": "Timed screen lockout",
+   "text": "Locks the screen after a set time with no activity. The user re-enters a password, PIN or biometric to get back in.",
+   "points": [
+    "Typical: about 30 seconds on a phone, 5–10 minutes on a work laptop",
+    "Shorter is safer but annoys users, so a security policy balances the two",
+    "Why different times? Phones are carried around and more easily lost or picked up, so they need a short lockout; laptops are used for longer work at a desk, where frequent locking would interrupt staff",
+    "Linux example: with TMOUT=10, the shell logs Priya out after 10 seconds with no key pressed ('timed out waiting for input: auto-logout')"
+   ]
+  },
+  {
+   "heading": "Lockout after failed login attempts",
+   "text": "Locks the device after a set number of wrong passwords or PINs. The lockout may last minutes, grow longer with each failure, or need an administrator to lift it.",
+   "points": [
+    "Designed to defeat brute-force attacks, which guess thousands of combinations",
+    "It makes even a 4-digit PIN impractical to crack: there are 10,000 combinations, but if the phone locks after 5 wrong tries the attacker only gets 5 guesses at a time",
+    "Linux example: after 3 wrong passwords for 'su sam', the account is locked ('The account is locked due to 3 failed logins', 10 minutes left to unlock)"
+   ]
+  },
+  {
+   "heading": "Memory wipe after failed logins",
+   "text": "Some devices erase all data after repeated failed login attempts, e.g. an iPhone can erase all content and settings after ten wrong passcodes.",
+   "points": [
+    "A deliberately drastic measure, used when the data matters more than the device",
+    "It assumes a recent backup exists, because the wipe can't be undone",
+    "Risk: a toddler tapping wrong codes into a parent's phone could wipe all the photos and data by accident",
+    "If a device holds the only copy of important work, a wipe destroys it for good"
+   ]
+  },
+  {
+   "heading": "Remote lock, wipe and reset",
+   "text": "Remote management sends commands over the internet from a web console or linked account.",
+   "table": {
+    "head": [
+     "Command",
+     "What it does"
+    ],
+    "rows": [
+     [
+      "Lock",
+      "Instantly locks the screen and asks for credentials"
+     ],
+     [
+      "Wipe",
+      "Erases all data on the device, often for good"
+     ],
+     [
+      "Reset",
+      "Returns the device to factory settings"
+     ]
+    ]
+   },
+   "points": [
+    "The device must be on and connected to receive a command",
+    "A wipe can't be reversed, and afterwards the device can no longer be located",
+    "Usual order: report → locate → lock → wipe only as a last resort",
+    "Check-in: locking the screen so the thief can't reach the desktop → remote lock; erasing an unrecoverable tablet → remote wipe; a leaver's laptop returned to factory settings over the internet → remote reset"
+   ],
+   "diagram": {
+    "src": "diagrams/lost-device-response.svg",
+    "alt": "Four steps for responding to a lost or stolen device: report, where staff tell IT straight away; locate, using GPS, phone home or tracking software; lock, where a remote lock blocks the thief; wipe, a last resort because it can't be undone.",
+    "caption": "Lock first; wipe only as a last resort."
+   }
+  },
+  {
+   "heading": "Case study and key knowledge",
+   "text": "A sales manager leaves a work laptop in a taxi. It has cached customer records and is signed in to email and cloud storage. It has tracking software and a timed screen lockout, and IT can lock and wipe it through the MDM console.",
+   "points": [
+    "First action: remotely lock it at once (and locate it), because it's signed in to email and cloud storage; then change the manager's passwords",
+    "Each minute of delay is more time for someone to read customer data or use the signed-in accounts, risking a GDPR breach",
+    "Wipe rather than lock when the laptop can't be recovered or the data is very sensitive; you lose any data not backed up and the ability to track it",
+    "Locate or protect? GPS and phone home locate; timed lockout and memory wipe protect the data",
+    "Challenge: if a thief switches the device off, GPS, phone home and remote commands become useless, but lockouts and the failed-login wipe still protect the data when it's switched on",
+    "Exam technique: Identify = short answer; Describe = linked points; Explain = point + 'because/so'. Use the scenario's name and details. About 1.5 minutes per mark"
+   ]
+  }
+ ],
+ "keyIdea": "A lost device is a data risk, not just lost hardware. GPS, phone home and tracking software help locate it, but need it switched on and connected. Device-based security protects the data: timed lockouts, lockouts after failed logins (defeating brute force), memory wipe, and remote lock, wipe or reset. Lock first; wipe only as a last resort, as it can't be undone.",
+ "flashcards": [
+  [
+   "Device-based security",
+   "Protection set on the device itself (screen locks, lockouts, wipes) so its data stays safe if lost or stolen"
+  ],
+  [
+   "ICO 72 hours",
+   "Under UK GDPR, a serious personal data breach must be reported to the ICO within 72 hours"
+  ],
+  [
+   "GPS",
+   "Uses satellite signals to work out a device's position, often to within a few metres"
+  ],
+  [
+   "GPS limitations",
+   "Struggles indoors, underground or between tall buildings; needs the device on with location services on"
+  ],
+  [
+   "Phone home on connection",
+   "The device contacts a known server when it goes online and reports details like its IP address and network name"
+  ],
+  [
+   "Phone home limitation",
+   "Shows the network, not the exact position, and only works once the device connects"
+  ],
+  [
+   "Tracking software",
+   "Combines several signals for reliable tracking, e.g. Apple Find My, Google Find Hub"
+  ],
+  [
+   "Tracking software features",
+   "Live location and history, alerts when back online, remote sound, lock or wipe"
+  ],
+  [
+   "Mobile Device Management (MDM)",
+   "Software that lets IT track and manage every company device from one console"
+  ],
+  [
+   "Timed screen lockout",
+   "Locks the screen after a set time with no activity; needs a password, PIN or biometric to unlock"
+  ],
+  [
+   "Typical lockout times",
+   "About 30 seconds on a phone, 5–10 minutes on a work laptop"
+  ],
+  [
+   "Failed-login lockout",
+   "Locks the device after a set number of wrong passwords or PINs"
+  ],
+  [
+   "Brute-force attack",
+   "Guessing thousands of password or PIN combinations until one works"
+  ],
+  [
+   "Memory wipe after failed logins",
+   "Erases all data after repeated wrong passcodes, e.g. iPhone after ten"
+  ],
+  [
+   "Memory wipe drawback",
+   "Can't be undone, so data is lost unless backed up; could be triggered by accident"
+  ],
+  [
+   "Remote lock",
+   "Instantly locks the screen over the internet and asks for credentials"
+  ],
+  [
+   "Remote wipe",
+   "Erases all the device's data over the internet, often for good"
+  ],
+  [
+   "Remote reset",
+   "Returns the device to factory settings over the internet"
+  ],
+  [
+   "Remote command limitation",
+   "The device must be on and connected to receive it"
+  ],
+  [
+   "Locate vs protect",
+   "GPS, phone home and tracking locate the device; lockouts and wipes protect the data"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is device-based security?",
+   "o": [
+    "A firewall on the network",
+    "Protection set on the device itself, like screen locks and wipes",
+    "A security guard",
+    "Antivirus on the server"
+   ],
+   "a": 1,
+   "e": "It keeps data safe if the device is lost or stolen."
+  },
+  {
+   "q": "Within how long must a serious data breach be reported to the ICO?",
+   "o": [
+    "24 hours",
+    "72 hours",
+    "7 days",
+    "30 days"
+   ],
+   "a": 1,
+   "e": "UK GDPR sets 72 hours."
+  },
+  {
+   "q": "Where does GPS struggle?",
+   "o": [
+    "Outdoors in a field",
+    "Indoors, underground or between tall buildings",
+    "On a phone",
+    "In daylight"
+   ],
+   "a": 1,
+   "e": "Satellite signals are blocked."
+  },
+  {
+   "q": "What does 'phone home' report?",
+   "o": [
+    "The exact street address",
+    "Details like the IP address and network name",
+    "The user's password",
+    "Nothing"
+   ],
+   "a": 1,
+   "e": "It shows the network, not the exact position."
+  },
+  {
+   "q": "A stolen laptop contacts a company server when the thief joins their home broadband. Which method?",
+   "o": [
+    "GPS",
+    "Phone home",
+    "Remote wipe",
+    "Timed lockout"
+   ],
+   "a": 1,
+   "e": "It reports in when it connects."
+  },
+  {
+   "q": "Which is an example of tracking software?",
+   "o": [
+    "BitLocker",
+    "Apple Find My",
+    "chmod",
+    "TMOUT"
+   ],
+   "a": 1,
+   "e": "Also Google Find Hub."
+  },
+  {
+   "q": "What is a typical screen lockout time on a phone?",
+   "o": [
+    "About 30 seconds",
+    "2 hours",
+    "1 day",
+    "Never"
+   ],
+   "a": 0,
+   "e": "Work laptops are usually 5–10 minutes."
+  },
+  {
+   "q": "What attack is a lockout after failed logins designed to defeat?",
+   "o": [
+    "Phishing",
+    "Brute force",
+    "Shoulder surfing",
+    "DDoS"
+   ],
+   "a": 1,
+   "e": "It stops thousands of guesses."
+  },
+  {
+   "q": "A 4-digit PIN has how many combinations?",
+   "o": [
+    "1,000",
+    "10,000",
+    "100",
+    "1,000,000"
+   ],
+   "a": 1,
+   "e": "0000 to 9999."
+  },
+  {
+   "q": "Why is memory wipe after failed logins 'drastic'?",
+   "o": [
+    "It's slow",
+    "It can't be undone, so data without a backup is lost",
+    "It needs GPS",
+    "It locks the screen"
+   ],
+   "a": 1,
+   "e": "Used when data matters more than the device."
+  },
+  {
+   "q": "What must be true for a remote wipe command to work?",
+   "o": [
+    "The device must be switched off",
+    "The device must be on and connected",
+    "The user must agree",
+    "GPS must be off"
+   ],
+   "a": 1,
+   "e": "It receives commands over the internet."
+  },
+  {
+   "q": "What happens after a remote wipe?",
+   "o": [
+    "The device can still be tracked",
+    "The device can no longer be located",
+    "The data can be restored remotely",
+    "Nothing changes"
+   ],
+   "a": 1,
+   "e": "The tracking software is erased too."
+  },
+  {
+   "q": "A leaver's laptop is returned to factory settings over the internet. Which command?",
+   "o": [
+    "Remote lock",
+    "Remote wipe",
+    "Remote reset",
+    "Phone home"
+   ],
+   "a": 2,
+   "e": "Reset = factory settings."
+  },
+  {
+   "q": "Which measure mainly protects the data rather than locating the device?",
+   "o": [
+    "GPS",
+    "Phone home",
+    "Timed screen lockout",
+    "Tracking history"
+   ],
+   "a": 2,
+   "e": "Lockouts and wipes protect data."
+  },
+  {
+   "q": "A thief switches the stolen device off at once. Which measure still does its job?",
+   "o": [
+    "GPS",
+    "Phone home",
+    "Remote wipe",
+    "Failed-login lockout"
+   ],
+   "a": 3,
+   "e": "It still blocks guesses when the device is switched on."
+  },
+  {
+   "q": "What should IT usually do first when a signed-in laptop is lost?",
+   "o": [
+    "Wipe it straight away",
+    "Lock it remotely (and locate it)",
+    "Wait a week",
+    "Buy a new one"
+   ],
+   "a": 1,
+   "e": "Lock first; wipe is the last resort."
+  }
+ ],
+ "apply": {
+  "title": "Which method?",
+  "intro": "Read each scenario and pick the best answer.",
+  "items": [
+   {
+    "task": "Standing outdoors, a phone works out its exact position from satellites.",
+    "o": [
+     "GPS",
+     "Phone home",
+     "Tracking software"
+    ],
+    "a": 0,
+    "e": "Satellites = GPS."
+   },
+   {
+    "task": "A stolen laptop with no satellite receiver contacts a company server when it connects to Wi-Fi.",
+    "o": [
+     "GPS",
+     "Phone home",
+     "Tracking software"
+    ],
+    "a": 1,
+    "e": "Reporting in on connection = phone home."
+   },
+   {
+    "task": "IT use one console to see each iPad's live location and history and play a sound on any that are mislaid.",
+    "o": [
+     "GPS",
+     "Phone home",
+     "Tracking software"
+    ],
+    "a": 2,
+    "e": "Several features in one tool = tracking software."
+   },
+   {
+    "task": "IT send a command that locks the screen so the thief can't reach the desktop.",
+    "o": [
+     "Remote lock",
+     "Remote wipe",
+     "Remote reset"
+    ],
+    "a": 0,
+    "e": "Remote lock."
+   },
+   {
+    "task": "A tablet can't be recovered, so IT send a command that erases all its data.",
+    "o": [
+     "Remote lock",
+     "Remote wipe",
+     "Remote reset"
+    ],
+    "a": 1,
+    "e": "Remote wipe."
+   },
+   {
+    "task": "A leaver's laptop is returned to factory settings over the internet.",
+    "o": [
+     "Remote lock",
+     "Remote wipe",
+     "Remote reset"
+    ],
+    "a": 2,
+    "e": "Remote reset."
+   },
+   {
+    "task": "GPS",
+    "o": [
+     "Locate the device",
+     "Protect the data"
+    ],
+    "a": 0,
+    "e": "It finds where the device is."
+   },
+   {
+    "task": "Timed screen lockout",
+    "o": [
+     "Locate the device",
+     "Protect the data"
+    ],
+    "a": 1,
+    "e": "It stops a stranger using the device."
+   },
+   {
+    "task": "Memory wipe after failed logins",
+    "o": [
+     "Locate the device",
+     "Protect the data"
+    ],
+    "a": 1,
+    "e": "It destroys the data before an attacker reaches it."
+   },
+   {
+    "task": "Phone home on connection",
+    "o": [
+     "Locate the device",
+     "Protect the data"
+    ],
+    "a": 0,
+    "e": "It reports the device's network."
+   },
+   {
+    "task": "Lockout after five wrong PINs",
+    "o": [
+     "Locate the device",
+     "Protect the data"
+    ],
+    "a": 1,
+    "e": "It defeats brute-force guessing."
+   },
+   {
+    "task": "Live location history in Google Find Hub",
+    "o": [
+     "Locate the device",
+     "Protect the data"
+    ],
+    "a": 0,
+    "e": "It shows where the device has been."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Northgate Veterinary Group runs six animal clinics. Its vets and nurses each carry a company tablet that holds confidential client and animal records, and the tablets stay signed in to the practice's cloud booking and records system throughout the day. The tablets have GPS and tracking software installed, but staff have not been required to set a screen lock. One evening, a vet's tablet is stolen from her car. The theft is not noticed until the IT manager carries out a routine check two days later.",
+   "q": "1(a). Identify two risks to the practice that result directly from the tablet being stolen.",
+   "m": 2,
+   "pts": [
+    "With no screen lock, the thief can read confidential client and animal records",
+    "The tablet is still signed in to the cloud booking and records system, so the thief can reach/change more data (a possible GDPR breach to report to the ICO)"
+   ],
+   "tip": "Two short risks taken from the scenario."
+  },
+  {
+   "sc": "Northgate Veterinary Group runs six animal clinics. Its vets and nurses each carry a company tablet that holds confidential client and animal records, and the tablets stay signed in to the practice's cloud booking and records system throughout the day. The tablets have GPS and tracking software installed, but staff have not been required to set a screen lock. One evening, a vet's tablet is stolen from her car. The theft is not noticed until the IT manager carries out a routine check two days later.",
+   "q": "1(b). Explain how GPS and tracking software could help the practice respond to the theft.",
+   "m": 4,
+   "pts": [
+    "GPS uses satellite signals to find the tablet's position, often to within a few metres",
+    "so the practice/police could find and recover it (if it's on with location services on)",
+    "Tracking software shows live location and history and alerts when it's back online",
+    "and lets IT remotely lock or wipe the tablet, so the records are protected even if it's never found"
+   ],
+   "tip": "Explain each technology: what it does, then how it helps Northgate."
+  },
+  {
+   "sc": "Northgate Veterinary Group runs six animal clinics. Its vets and nurses each carry a company tablet that holds confidential client and animal records, and the tablets stay signed in to the practice's cloud booking and records system throughout the day. The tablets have GPS and tracking software installed, but staff have not been required to set a screen lock. One evening, a vet's tablet is stolen from her car. The theft is not noticed until the IT manager carries out a routine check two days later.",
+   "q": "1(c). Suggest two device-based security measures Northgate could introduce, and explain how each would help.",
+   "m": 4,
+   "pts": [
+    "A timed screen lockout (with a PIN or biometric)",
+    "so a thief can't open the tablet and read client records once it's left idle",
+    "A lockout (or memory wipe) after a number of failed logins",
+    "so a thief can't brute-force the PIN, and the data is erased before it can be read"
+   ],
+   "tip": "Measure + how it helps, twice."
+  },
+  {
+   "sc": "Priya is the IT manager at Hartwell Architects. All staff laptops are set to lock after five incorrect password attempts, and to erase all of their data after ten incorrect attempts. One laptop, which holds the only copy of a current building design, is reported stolen.",
+   "q": "2(a). Identify the type of attack the lockout after five incorrect password attempts is designed to defeat.",
+   "m": 1,
+   "pts": [
+    "Brute-force attack"
+   ],
+   "tip": "One phrase."
+  },
+  {
+   "sc": "Priya is the IT manager at Hartwell Architects. All staff laptops are set to lock after five incorrect password attempts, and to erase all of their data after ten incorrect attempts. One laptop, which holds the only copy of a current building design, is reported stolen.",
+   "q": "2(b). Explain two points Priya should consider before relying on the memory wipe to protect the stolen laptop.",
+   "m": 4,
+   "pts": [
+    "The laptop holds the only copy of the building design",
+    "so a wipe would destroy it for good unless a backup exists, so she should check/make backups",
+    "The wipe only happens after ten wrong guesses while the laptop is on",
+    "so a thief who removes the drive or never tries to log in isn't stopped; encryption may also be needed"
+   ],
+   "tip": "Two considerations, each linked to the scenario."
+  },
+  {
+   "sc": "Meridian Travel is a busy holiday booking agency with around 60 staff. Each consultant's company laptop stores cached customer booking records and stays signed in to company email and cloud storage all day. The screen-lockout timeout is set to 30 minutes. Tracking and management software is installed on every laptop and controlled from a central console, but the IT team rarely check it. Staff have had no training on what to do if a device goes missing. One Friday evening, a consultant leaves her laptop on a train and doesn't report it until Monday morning.",
+   "q": "3(a). Identify two reasons why the missing laptop is a serious risk to Meridian Travel.",
+   "m": 2,
+   "pts": [
+    "It stores cached customer booking records and stays signed in to email and cloud storage",
+    "It wasn't reported for the whole weekend, and the 30-minute lockout leaves it open for a long time"
+   ],
+   "tip": "Two short reasons from the scenario."
+  },
+  {
+   "sc": "Meridian Travel is a busy holiday booking agency with around 60 staff. Each consultant's company laptop stores cached customer booking records and stays signed in to company email and cloud storage all day. The screen-lockout timeout is set to 30 minutes. Tracking and management software is installed on every laptop and controlled from a central console, but the IT team rarely check it. Staff have had no training on what to do if a device goes missing. One Friday evening, a consultant leaves her laptop on a train and doesn't report it until Monday morning.",
+   "q": "3(b). Describe two actions the IT team could take using the tracking and management software to reduce the risk.",
+   "m": 4,
+   "pts": [
+    "Use the console to locate the laptop (live location / last known location)",
+    "so it can be recovered from the train company or police",
+    "Send a remote lock (or wipe if it can't be recovered)",
+    "so no one can reach the customer records or signed-in accounts"
+   ],
+   "tip": "Action + how it reduces the risk, twice."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Meridian Travel is a busy holiday booking agency with around 60 staff. Each consultant's company laptop stores cached customer booking records and stays signed in to company email and cloud storage all day. The screen-lockout timeout is set to 30 minutes. Tracking and management software is installed on every laptop and controlled from a central console, but the IT team rarely check it. Staff have had no training on what to do if a device goes missing. One Friday evening, a consultant leaves her laptop on a train and doesn't report it until Monday morning.",
+   "q": "Evaluate how well Meridian Travel's current approach protects its laptops if they are lost or stolen, and recommend improvements.",
+   "m": 8,
+   "pts": [
+    "Strength: tracking and management software is installed, so laptops can be located and remotely locked or wiped",
+    "Weakness: IT rarely check the console, so a missing laptop may not be noticed or acted on",
+    "Weakness: a 30-minute lockout leaves an unattended laptop open for a long time; reduce it to 5–10 minutes",
+    "Weakness: laptops stay signed in to email and cloud storage with cached customer records, so a breach is likely",
+    "Weakness: no training, so the loss wasn't reported until Monday; staff should report straight away",
+    "Recommend a lockout after failed logins to defeat brute force, and possibly a memory wipe with backups",
+    "Remote commands need the laptop on and connected, so the device-based protections matter most",
+    "Possible GDPR breach to report to the ICO within 72 hours; justified conclusion"
+   ],
+   "tip": "Weigh strengths against weaknesses, recommend specific fixes, then conclude."
+  }
+ ]
+}

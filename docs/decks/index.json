@@ -251,6 +251,54 @@
    "apply": 12,
    "marks": 25,
    "long": 8
+  },
+  {
+   "id": "lesson-22-a4-1-3-antivirus-detection-techniques",
+   "title": "Lesson 22 - A4.1.3 Antivirus Detection Techniques",
+   "code": "IT · Unit 2 · A4.1.3",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 21,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 20,
+   "long": 8
+  },
+  {
+   "id": "lesson-23-a4-1-6-a4-1-7-access-control-and-trusted-computing",
+   "title": "Lesson 23 - A4.1.6-A4.1.7 Access Control and Trusted Computing",
+   "code": "IT · Unit 2 · A4.1.6–A4.1.7",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 20,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 21,
+   "long": 8
+  },
+  {
+   "id": "lesson-24-a4-1-8-a4-1-9-securing-your-device",
+   "title": "Lesson 24 - A4.1.8-A4.1.9 Securing Your Device",
+   "code": "IT · Unit 2 · A4.1.8–A4.1.9",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 20,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 21,
+   "long": 8
+  },
+  {
+   "id": "lesson-25-a4-1-5-user-authentication",
+   "title": "Lesson 25 - A4.1.5 User Authentication",
+   "code": "IT · Unit 2 · A4.1.5",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 28,
+   "quiz": 17,
+   "apply": 12,
+   "marks": 22,
+   "long": 6
   }
  ],
  "diagrams": [
@@ -265,6 +313,9 @@
   "diagrams/firewall-ports.svg",
   "diagrams/four-areas.svg",
   "diagrams/four-losses.svg",
+  "diagrams/integrity-check.svg",
+  "diagrams/key-exchange.svg",
+  "diagrams/lost-device-response.svg",
   "diagrams/mantrap.svg",
   "diagrams/mobile-lifecycle.svg",
   "diagrams/nist-csf.svg",
@@ -272,6 +323,7 @@
   "diagrams/review-timescales.svg",
   "diagrams/security-layers.svg",
   "diagrams/sql-injection.svg",
+  "diagrams/trusted-computing.svg",
   "diagrams/virus-vs-worm.svg",
   "diagrams/vuln-chain.svg",
   "diagrams/vuln-management.svg"

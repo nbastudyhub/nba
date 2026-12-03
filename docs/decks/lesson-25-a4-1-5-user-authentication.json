@@ -1,0 +1,775 @@
+{
+ "id": "lesson-25-a4-1-5-user-authentication",
+ "title": "Lesson 25 - A4.1.5 User Authentication",
+ "code": "IT · Unit 2 · A4.1.5",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How does a system check that a user, or a device, really is who they claim to be?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. A firewall checks traffic coming in and out of a network or device and blocks anything that breaks its rules",
+    "2. Physical security for a server room: e.g. a keycard or biometric door lock, CCTV, security guards, a locked cabinet",
+    "3. 'password123' is short, predictable and one of the first passwords attackers try, so it can be guessed or cracked in seconds",
+    "Today: logins, passwords, biometrics, MFA and security tokens, and how devices prove their identity (Kerberos, key exchange, digital certificates). Next: access controls (A4.1.6)"
+   ]
+  },
+  {
+   "heading": "What is user authentication?",
+   "text": "User authentication is checking that a user (or device) really is who they claim to be, before giving access to a system. It's the first line of defence against unauthorised access.",
+   "points": [
+    "Example: you log in to online banking with your password, then type a six-digit code sent to your phone",
+    "The username says which account you want; the password proves the account is yours",
+    "Authentication = checking who you are. Authorisation = deciding what you can access"
+   ]
+  },
+  {
+   "heading": "Secure login procedures",
+   "text": "A secure login procedure does more than check a username and password.",
+   "points": [
+    "Lock the account after several failed attempts (stops brute-force guessing)",
+    "Record (log) unusual login activity, so attacks can be spotted",
+    "Never say which part of the login was wrong",
+    "Why 'Username or password incorrect' and not 'Wrong password'? It doesn't confirm the username exists, so a hacker can't build a list of real usernames to attack"
+   ]
+  },
+  {
+   "heading": "Strong passwords and password policies",
+   "text": "A strong password is long (at least 12 characters), unpredictable (no names, pets or 'password123') and unique (only used for one account).",
+   "points": [
+    "A password policy is a set of rules all users must follow: minimum length and a mix of character types; no reusing old passwords or personal details; lock out after too many failed attempts; never share your password",
+    "Reusing one password is dangerous: one data breach gives attackers the password for every other account (credential stuffing)",
+    "Examples: 'sunshine' and 'Liverpool2024' are weak (dictionary word, easy to guess); 'P@ssw0rd!' is weak (a common word with predictable swaps); 'Emma14082009' is weak (personal details); '7yQ#mL2vX!pR4t' is strong",
+    "'correct-horse-battery-staple-92' is strong even with no capitals, because its length (31 characters) of random words makes it very hard to guess or crack"
+   ]
+  },
+  {
+   "heading": "Biometric authentication",
+   "text": "Biometrics identify you by a physical or behavioural feature that is unique to you: fingerprint, iris/retina, face, voice, signature or touchscreen pattern.",
+   "table": {
+    "head": [
+     "Benefits",
+     "Drawbacks"
+    ],
+    "rows": [
+     [
+      "Can't be forgotten or shared",
+      "Can't be changed if copied"
+     ],
+     [
+      "Very hard to guess or fake",
+      "Scanners cost more than passwords"
+     ],
+     [
+      "Quick and easy to use",
+      "Can fail, e.g. a wet finger"
+     ]
+    ]
+   },
+   "points": [
+    "Should a biometric ever be the only factor? Usually not: if it's copied it can't be changed, so it's safer combined with another factor (MFA)"
+   ]
+  },
+  {
+   "heading": "Single-factor vs multi-factor authentication (MFA)",
+   "text": "Single-factor uses one piece of evidence, usually a password: if it's stolen, the attacker gets in. MFA uses two or more factors from different categories, so one stolen factor isn't enough.",
+   "table": {
+    "head": [
+     "Factor",
+     "What it means",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "Knowledge",
+      "Something you know",
+      "Password, PIN, security question"
+     ],
+     [
+      "Possession",
+      "Something you have",
+      "Phone code, smartcard, USB key"
+     ],
+     [
+      "Inherence",
+      "Something you are",
+      "Fingerprint, face or iris scan"
+     ],
+     [
+      "Location",
+      "Where you are",
+      "IP address, MAC address, GPS"
+     ],
+     [
+      "Behaviour",
+      "How you do things",
+      "Signature, pattern, typing style"
+     ]
+    ]
+   },
+   "points": [
+    "MFA is often linked to your smartphone, making it very hard for a cybercriminal to get in",
+    "A bank card + PIN is MFA (possession + knowledge); a fingerprint alone is single-factor",
+    "A password AND a security question is NOT true MFA: both are knowledge factors from the same category"
+   ]
+  },
+  {
+   "heading": "Security tokens",
+   "text": "A security token is a physical item you must have to log in: the possession factor in MFA.",
+   "table": {
+    "head": [
+     "Type",
+     "How it works",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "Connected",
+      "Plugs in or is read by the device",
+      "USB key; smartcard + reader"
+     ],
+     [
+      "Contactless",
+      "Talks to the device wirelessly over a short range",
+      "Bluetooth-enabled dongle"
+     ],
+     [
+      "Disconnected",
+      "No link to the device; makes a code you type in",
+      "Smartphone security app; a device from a bank"
+     ]
+    ]
+   },
+   "points": [
+    "Risk: tokens can be lost or stolen",
+    "Tokens resist phishing better than a password, because the attacker would need the physical token too, not just something they can trick the user into typing"
+   ]
+  },
+  {
+   "heading": "Case study: when MFA isn't enough",
+   "text": "A retail manager is phished and gives away her password. The login also needs an app code, so the attacker is blocked. The attacker then phones, pretends to be IT support, and she reads out her six-digit code. The attacker gets straight in.",
+   "points": [
+    "The MFA worked as designed; the failure was the human (social engineering)",
+    "Prevention: staff training (IT never asks for codes) and a policy of checking callers; or phishing-resistant tokens",
+    "A connected token (e.g. a USB security key) would have stopped it: it has no code to read out, and it must be physically plugged in"
+   ]
+  },
+  {
+   "heading": "Kerberos",
+   "text": "Kerberos is a network authentication protocol used on Windows and Linux networks. You prove who you are once, then use many services without typing your password again: single sign-on (SSO).",
+   "points": [
+    "It uses encrypted tickets from a trusted server, the Key Distribution Centre (KDC)",
+    "Your password is never sent across the network, so it can't be captured",
+    "Like a festival wristband: show your ID once at the gate, then your wristband gets you into every area"
+   ]
+  },
+  {
+   "heading": "Key exchange and digital certificates",
+   "text": "Before two devices can talk securely over a public network, they must agree a secret key without an eavesdropper learning it. This happens every time you visit an https:// website.",
+   "diagram": {
+    "src": "diagrams/key-exchange.svg",
+    "alt": "Four steps of a basic key exchange: 1 client request, where the client sends random data and the cipher suites it supports; 2 server response, where the server chooses a cipher suite and sends its digital certificate; 3 authentication, where the client checks the server is genuine; 4 key exchange, where both sides agree a shared key and all data is encrypted.",
+    "caption": "The server proves who it is before any data is sent."
+   },
+   "table": {
+    "head": [
+     "Term",
+     "What it means"
+    ],
+    "rows": [
+     [
+      "Digital certificate",
+      "An electronic ID for a website, person or device, holding a public key and owner details"
+     ],
+     [
+      "TLS (Transport Layer Security)",
+      "Encrypts browser-to-website connections (HTTPS)"
+     ],
+     [
+      "SSL (Secure Sockets Layer)",
+      "Older version of TLS, now insecure and replaced"
+     ],
+     [
+      "Client/device certificate",
+      "Proves the identity of a device, e.g. an IoT device"
+     ],
+     [
+      "PKI (Public Key Infrastructure)",
+      "Creates, manages and checks keys and certificates"
+     ],
+     [
+      "CA (Certificate Authority)",
+      "Trusted body that issues and signs certificates"
+     ],
+     [
+      "Self-signed certificate",
+      "Signed by its owner, not a CA, so browsers warn users"
+     ]
+    ]
+   },
+   "points": [
+    "Only trust certificates from reputable CAs and check they haven't expired",
+    "Exam technique: Identify/State = name it; Explain = point + so/because, linked to the scenario; Recommend = name a measure and how it reduces the risk. Use W-R-E: Weakness, Recommend, Explain"
+   ]
+  }
+ ],
+ "keyIdea": "Authentication checks who you are before access is given. Use strong, unique passwords, a password policy and secure login procedures. MFA combines factors from different categories (knowledge, possession, inherence, location, behaviour) so one stolen factor isn't enough. Kerberos gives single sign-on without sending passwords, and key exchange with digital certificates proves a server is genuine before data is encrypted.",
+ "flashcards": [
+  [
+   "User authentication",
+   "Checking that a user or device really is who they claim to be, before giving access"
+  ],
+  [
+   "Authentication vs authorisation",
+   "Authentication = checking who you are; authorisation = deciding what you can access"
+  ],
+  [
+   "Secure login procedure",
+   "Locks after failed attempts, logs unusual activity, never says which part was wrong"
+  ],
+  [
+   "Strong password",
+   "Long (12+ characters), unpredictable and unique to one account"
+  ],
+  [
+   "Password policy",
+   "Rules all users must follow, e.g. minimum length, character mix, no reuse, lockout, never share"
+  ],
+  [
+   "Biometrics",
+   "Identifying you by a unique physical or behavioural feature, e.g. fingerprint, face, voice"
+  ],
+  [
+   "Biometric drawback",
+   "Can't be changed if copied; scanners cost more; can fail, e.g. a wet finger"
+  ],
+  [
+   "Single-factor authentication",
+   "One piece of evidence, usually a password; if stolen, the attacker gets in"
+  ],
+  [
+   "Multi-factor authentication (MFA)",
+   "Two or more factors from different categories, so one stolen factor isn't enough"
+  ],
+  [
+   "Knowledge factor",
+   "Something you know: password, PIN, security question"
+  ],
+  [
+   "Possession factor",
+   "Something you have: phone code, smartcard, USB key"
+  ],
+  [
+   "Inherence factor",
+   "Something you are: fingerprint, face or iris scan"
+  ],
+  [
+   "Location factor",
+   "Where you are: IP address, MAC address, GPS"
+  ],
+  [
+   "Behaviour factor",
+   "How you do things: signature, pattern, typing style"
+  ],
+  [
+   "Security token",
+   "A physical item you must have to log in (the possession factor)"
+  ],
+  [
+   "Connected token",
+   "Plugs in or is read by the device, e.g. USB key, smartcard + reader"
+  ],
+  [
+   "Contactless token",
+   "Talks to the device wirelessly over a short range, e.g. Bluetooth dongle"
+  ],
+  [
+   "Disconnected token",
+   "No link to the device; makes a code you type in, e.g. authenticator app, bank device"
+  ],
+  [
+   "Kerberos",
+   "A network authentication protocol giving single sign-on with encrypted tickets; passwords never cross the network"
+  ],
+  [
+   "Single sign-on (SSO)",
+   "Prove who you are once, then use many services without logging in again"
+  ],
+  [
+   "Key Distribution Centre (KDC)",
+   "The trusted Kerberos server that issues encrypted tickets"
+  ],
+  [
+   "Key exchange",
+   "Two devices securely agree a shared secret key before encrypting data"
+  ],
+  [
+   "Cipher suite",
+   "A set of encryption methods a client or server supports"
+  ],
+  [
+   "Digital certificate",
+   "An electronic ID holding a public key and owner details, checked automatically"
+  ],
+  [
+   "TLS",
+   "Transport Layer Security: encrypts browser-to-website connections (HTTPS); replaced SSL"
+  ],
+  [
+   "Certificate Authority (CA)",
+   "A trusted body that issues and signs certificates"
+  ],
+  [
+   "PKI",
+   "Public Key Infrastructure: creates, manages and checks keys and certificates"
+  ],
+  [
+   "Self-signed certificate",
+   "Signed by its owner, not a CA, so browsers warn users"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is user authentication?",
+   "o": [
+    "Deciding what a user can access",
+    "Checking a user really is who they claim to be",
+    "Encrypting a file",
+    "Backing up data"
+   ],
+   "a": 1,
+   "e": "Authorisation decides what you can access."
+  },
+  {
+   "q": "Why should a login say 'Username or password incorrect'?",
+   "o": [
+    "It's shorter",
+    "It doesn't reveal whether the username exists",
+    "It's required by law",
+    "It locks the account"
+   ],
+   "a": 1,
+   "e": "Hackers can't confirm real usernames."
+  },
+  {
+   "q": "Which is the strongest password?",
+   "o": [
+    "Liverpool2024",
+    "P@ssw0rd!",
+    "7yQ#mL2vX!pR4t",
+    "Emma14082009"
+   ],
+   "a": 2,
+   "e": "Long, random and not based on words or personal details."
+  },
+  {
+   "q": "Why is reusing a password dangerous?",
+   "o": [
+    "It's hard to remember",
+    "One breach exposes every account using it",
+    "It's against the law",
+    "It slows the computer"
+   ],
+   "a": 1,
+   "e": "Attackers try leaked passwords on other sites."
+  },
+  {
+   "q": "Which is a drawback of biometrics?",
+   "o": [
+    "Can be forgotten",
+    "Can't be changed if copied",
+    "Easy to share",
+    "Easy to guess"
+   ],
+   "a": 1,
+   "e": "You can't get a new fingerprint."
+  },
+  {
+   "q": "A fingerprint scan is which factor?",
+   "o": [
+    "Knowledge",
+    "Possession",
+    "Inherence",
+    "Location"
+   ],
+   "a": 2,
+   "e": "Something you are."
+  },
+  {
+   "q": "A code from an authenticator app is which factor?",
+   "o": [
+    "Knowledge",
+    "Possession",
+    "Inherence",
+    "Behaviour"
+   ],
+   "a": 1,
+   "e": "It proves you have the phone."
+  },
+  {
+   "q": "Typing style is which factor?",
+   "o": [
+    "Behaviour",
+    "Location",
+    "Knowledge",
+    "Possession"
+   ],
+   "a": 0,
+   "e": "How you do things."
+  },
+  {
+   "q": "Is a password plus a security question true MFA?",
+   "o": [
+    "Yes",
+    "No, both are knowledge factors",
+    "Only on phones",
+    "Only with biometrics"
+   ],
+   "a": 1,
+   "e": "MFA needs different categories."
+  },
+  {
+   "q": "Withdrawing cash with a bank card and PIN is…",
+   "o": [
+    "Single-factor",
+    "Multi-factor",
+    "No authentication",
+    "Biometric"
+   ],
+   "a": 1,
+   "e": "Possession + knowledge."
+  },
+  {
+   "q": "A Bluetooth dongle that logs you in when nearby is which token type?",
+   "o": [
+    "Connected",
+    "Contactless",
+    "Disconnected",
+    "Biometric"
+   ],
+   "a": 1,
+   "e": "Wireless, short range."
+  },
+  {
+   "q": "A bank device that shows a one-time code at the press of a button is…",
+   "o": [
+    "Connected",
+    "Contactless",
+    "Disconnected",
+    "Inherence"
+   ],
+   "a": 2,
+   "e": "No link to the device; you type the code."
+  },
+  {
+   "q": "In the case study, why did MFA fail?",
+   "o": [
+    "The app was broken",
+    "The manager read her code out to a fake IT caller",
+    "The password was too long",
+    "Kerberos failed"
+   ],
+   "a": 1,
+   "e": "Social engineering beat the human, not the system."
+  },
+  {
+   "q": "What is the main benefit of Kerberos?",
+   "o": [
+    "It stores passwords in plain text",
+    "Single sign-on without sending passwords across the network",
+    "It replaces firewalls",
+    "It tracks devices"
+   ],
+   "a": 1,
+   "e": "It uses encrypted tickets from the KDC."
+  },
+  {
+   "q": "In a basic key exchange, what does the server send with its chosen cipher suite?",
+   "o": [
+    "Its password",
+    "Its digital certificate",
+    "A USB key",
+    "The user's PIN"
+   ],
+   "a": 1,
+   "e": "So the client can check it's genuine."
+  },
+  {
+   "q": "Why do browsers warn about self-signed certificates?",
+   "o": [
+    "They are expired",
+    "They aren't signed by a trusted CA",
+    "They use TLS",
+    "They are too long"
+   ],
+   "a": 1,
+   "e": "Anyone can sign their own certificate."
+  },
+  {
+   "q": "Which has replaced SSL?",
+   "o": [
+    "TLS",
+    "PKI",
+    "CA",
+    "MFA"
+   ],
+   "a": 0,
+   "e": "SSL is now insecure."
+  }
+ ],
+ "apply": {
+  "title": "Which factor or token?",
+  "intro": "Read each example and pick the best answer.",
+  "items": [
+   {
+    "task": "Holding a contactless smartcard to a door reader",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 1,
+    "e": "Something you have."
+   },
+   {
+    "task": "Scanning a fingerprint to unlock a phone",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 2,
+    "e": "Something you are."
+   },
+   {
+    "task": "Entering the answer to a security question",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 0,
+    "e": "Something you know."
+   },
+   {
+    "task": "A system recognising a user's face on a video call",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 2,
+    "e": "Something you are."
+   },
+   {
+    "task": "Login only allowed from the office's IP address",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 3,
+    "e": "Where you are."
+   },
+   {
+    "task": "The system checks the rhythm of how a user types",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 4,
+    "e": "How you do things."
+   },
+   {
+    "task": "Inserting a USB security key into a laptop",
+    "o": [
+     "Knowledge",
+     "Possession",
+     "Inherence",
+     "Location",
+     "Behaviour"
+    ],
+    "a": 1,
+    "e": "Something you have."
+   },
+   {
+    "task": "A smartphone authenticator app showing a fresh six-digit code",
+    "o": [
+     "Connected",
+     "Contactless",
+     "Disconnected"
+    ],
+    "a": 2,
+    "e": "You type the code; no link to the device."
+   },
+   {
+    "task": "A Bluetooth dongle that logs the user in when nearby",
+    "o": [
+     "Connected",
+     "Contactless",
+     "Disconnected"
+    ],
+    "a": 1,
+    "e": "Wireless over a short range."
+   },
+   {
+    "task": "A smartcard used with a card reader attached to a computer",
+    "o": [
+     "Connected",
+     "Contactless",
+     "Disconnected"
+    ],
+    "a": 0,
+    "e": "Read by the device."
+   },
+   {
+    "task": "A handheld bank device that shows a one-time code",
+    "o": [
+     "Connected",
+     "Contactless",
+     "Disconnected"
+    ],
+    "a": 2,
+    "e": "No link; makes a code."
+   },
+   {
+    "task": "A USB security key plugged into a laptop's port",
+    "o": [
+     "Connected",
+     "Contactless",
+     "Disconnected"
+    ],
+    "a": 0,
+    "e": "Plugs in."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Brightline Travel is an online travel agency with around 60 staff. Every employee logs in to the booking system with only a username and a password. There is no password policy, so many staff have picked short, memorable words. Recently, attackers have got into several staff accounts; the IT manager believes they guessed or cracked the weak passwords.",
+   "q": "1(a). Explain what is meant by the term authentication.",
+   "m": 2,
+   "pts": [
+    "Checking that a user (or device) really is who they claim to be",
+    "before they are given access to a system, e.g. by a username and password"
+   ],
+   "tip": "Definition + when/how it happens."
+  },
+  {
+   "sc": "Brightline Travel is an online travel agency with around 60 staff. Every employee logs in to the booking system with only a username and a password. There is no password policy, so many staff have picked short, memorable words. Recently, attackers have got into several staff accounts; the IT manager believes they guessed or cracked the weak passwords.",
+   "q": "1(b). Explain why relying on single-factor authentication leaves Brightline Travel at risk.",
+   "m": 3,
+   "pts": [
+    "Only one piece of evidence (the password) is needed to log in",
+    "so if it's guessed, cracked or phished the attacker gets straight in",
+    "and Brightline's short, memorable passwords are easy to crack, as has already happened"
+   ],
+   "tip": "Point, linked effect, then link to the scenario."
+  },
+  {
+   "sc": "Brightline Travel is an online travel agency with around 60 staff. Every employee logs in to the booking system with only a username and a password. There is no password policy, so many staff have picked short, memorable words. Recently, attackers have got into several staff accounts; the IT manager believes they guessed or cracked the weak passwords.",
+   "q": "1(c). Identify four rules that an effective password policy should include.",
+   "m": 4,
+   "pts": [
+    "A minimum length, e.g. at least 12 characters",
+    "A mix of character types (upper/lower case, numbers, symbols)",
+    "No reusing old passwords or using personal details",
+    "Lock the account after too many failed attempts / never share your password"
+   ],
+   "tip": "Four different rules."
+  },
+  {
+   "sc": "Priya works for a UK bank. To log in from home, she enters her password and then a six-digit code generated by a security token. When her browser connects to the banking website, it also checks the site's digital certificate before the login page loads.",
+   "q": "2(a). State what is meant by a possession factor.",
+   "m": 1,
+   "pts": [
+    "Something the user has, e.g. a security token or phone"
+   ],
+   "tip": "One sentence."
+  },
+  {
+   "sc": "Priya works for a UK bank. To log in from home, she enters her password and then a six-digit code generated by a security token. When her browser connects to the banking website, it also checks the site's digital certificate before the login page loads.",
+   "q": "2(b). Explain how requiring both a password and a security token makes Priya's account more secure than a password alone.",
+   "m": 3,
+   "pts": [
+    "It's MFA: two factors from different categories (knowledge + possession)",
+    "so an attacker who steals or guesses the password still can't log in",
+    "without also having Priya's physical token, which makes a new code each time"
+   ],
+   "tip": "Two factors → one stolen isn't enough → why."
+  },
+  {
+   "sc": "Priya works for a UK bank. To log in from home, she enters her password and then a six-digit code generated by a security token. When her browser connects to the banking website, it also checks the site's digital certificate before the login page loads.",
+   "q": "2(c). Explain one benefit of the bank using certificate-based authentication for its website.",
+   "m": 2,
+   "pts": [
+    "The browser checks the certificate proves the site is the genuine bank (signed by a trusted CA)",
+    "so Priya won't enter her details on a fake site, and the connection is encrypted with TLS"
+   ],
+   "tip": "Point + linked effect."
+  },
+  {
+   "sc": "BrightSmile Dental stores patient records on a server. Staff log in with a username and password only. The practice manager wants to improve security.",
+   "q": "3. Identify two authentication factors, other than knowledge, that BrightSmile Dental could add.",
+   "m": 2,
+   "pts": [
+    "Possession, e.g. a code from an authenticator app or a smartcard",
+    "Inherence, e.g. a fingerprint scan (or location, e.g. only from the practice's network)"
+   ],
+   "tip": "Name two different factors."
+  },
+  {
+   "sc": "BrightSmile Dental stores patient records on a server. Staff log in with a username and password only. The practice manager wants to improve security.",
+   "q": "4. Explain one reason why MFA would make BrightSmile's patient records more secure.",
+   "m": 2,
+   "pts": [
+    "A stolen or guessed password alone would no longer be enough to log in",
+    "so attackers can't reach confidential patient records without the second factor too"
+   ],
+   "tip": "Point + linked effect on the records."
+  },
+  {
+   "sc": "Meridian Care runs a group of care homes with around 200 staff across six sites. Every member of staff logs in to the patient records system with only a username and a password, and there is no password policy: several staff use \"password1\". The managers all share a single login for the payroll system. Care workers usually use the records system on a shared tablet left on the front desk, which any visitor could pick up. When staff log in from home, the browser warns that the website's security certificate isn't trusted, but everyone has been told to \"just click past it\".",
+   "q": "5. Identify three weaknesses in Meridian Care's approach to authentication.",
+   "m": 3,
+   "pts": [
+    "Single-factor logins with no password policy, so weak passwords like 'password1' are used",
+    "Managers share one payroll login, so actions can't be traced",
+    "Staff click past untrusted certificate warnings (and the shared tablet is left where visitors can pick it up)"
+   ],
+   "tip": "Quote three different weaknesses from the scenario."
+  }
+ ],
+ "long": [
+  {
+   "sc": "BrightSmile Dental stores patient records on a server. Staff log in with a username and password only. The practice manager wants to improve security.",
+   "q": "Discuss whether BrightSmile Dental should use biometric authentication for staff logins.",
+   "m": 6,
+   "pts": [
+    "For: biometrics can't be forgotten or shared, so staff can't lend logins to colleagues",
+    "For: very hard to guess or fake, and quick to use between patients",
+    "Against: can't be changed if copied, so should not be the only factor",
+    "Against: scanners cost more than passwords for a small practice",
+    "Against: can fail, e.g. wet hands or gloves in a clinic, slowing staff",
+    "Patient records are sensitive health data, so stronger security is justified",
+    "Conclusion: use biometrics as one factor in MFA (e.g. with a PIN), not on its own"
+   ],
+   "tip": "Give both sides linked to a dental practice, then a clear conclusion."
+  }
+ ]
+}

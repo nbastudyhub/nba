@@ -1,0 +1,703 @@
+{
+ "id": "lesson-23-a4-1-6-a4-1-7-access-control-and-trusted-computing",
+ "title": "Lesson 23 - A4.1.6-A4.1.7 Access Control and Trusted Computing",
+ "code": "IT · Unit 2 · A4.1.6–A4.1.7",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How do access controls decide who can reach what, and how does trusted computing help?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think. Try each one before reading the answer.",
+   "points": [
+    "1. The three types of MFA factor: something you know (password/PIN), something you have (phone, card, token) and something you are (biometrics)",
+    "2. Two types of card entry: e.g. NFC/RFID cards, magnetic stripe, chip cards, barcode/QR passes",
+    "3. Even after logging in, the system should limit what a user can open, because authentication only proves who they are, not what they're allowed to do. Limiting access protects data if the account is misused or hacked",
+    "Today: access controls and the resources they protect, how DAC, RBAC and RuBAC decide who can access what, and trusted computing. Next: finding lost or stolen devices"
+   ]
+  },
+  {
+   "heading": "What is access control?",
+   "text": "Access control is a set of rules that decides which users can reach which resources, and what they can do with them (e.g. read, edit, delete).",
+   "points": [
+    "Authentication = who are you? Access control = what are you allowed to do?",
+    "Example: at school you can open your own folder and the shared resources drive, but not staff folders or the exam results database",
+    "Hospitals, banks and schools use access control so staff only see the data their job needs, keeping confidential data safe"
+   ]
+  },
+  {
+   "heading": "The principle of least privilege",
+   "text": "Users get only the access they need to do their job, and nothing more. Access is removed when it's no longer needed, e.g. when staff change role or leave.",
+   "points": [
+    "If an account is hacked, the attacker can only reach what that account could reach",
+    "Mistakes or misuse by staff are limited to a small area",
+    "Without least privilege: a receptionist's account is hacked by phishing → the attacker opens every patient record",
+    "With least privilege: the same hacked account → the attacker only reaches the appointments system"
+   ]
+  },
+  {
+   "heading": "Resources protected by access controls",
+   "table": {
+    "head": [
+     "Resource",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Applications",
+      "Only finance staff can run the payroll program"
+     ],
+     [
+      "Folders",
+      "Sales staff can open the Sales folder, but not HR"
+     ],
+     [
+      "Files",
+      "Everyone can read the fire policy; only managers can edit it"
+     ],
+     [
+      "Data sets",
+      "Teachers can only see marks for their own classes"
+     ],
+     [
+      "Physical / devices",
+      "Only technicians' badges open the server room"
+     ]
+    ]
+   },
+   "points": [
+    "Access controls also set the level of access: read, edit, delete or run (execute)",
+    "Check-in: USB ports switched off in the exam hall → physical/devices; only IT can install programs → applications; a receptionist can view but not change customer records → data sets"
+   ]
+  },
+  {
+   "heading": "Discretionary Access Control (DAC)",
+   "text": "The owner of a file or resource decides who else can access it, and at what level (read only, or read and edit).",
+   "points": [
+    "Example: sharing a document on OneDrive with chosen colleagues",
+    "Linux example: Priya owns sales_plan.txt. 'chmod 600' blocks everyone else; 'chmod 644' lets others read it but not edit it",
+    "Benefit: flexible and quick, with no need to wait for IT",
+    "Drawback: relies on every user making sensible choices, e.g. a new member of staff sharing the customer list with 'anyone with the link'"
+   ]
+  },
+  {
+   "heading": "Role-Based Access Control (RBAC)",
+   "text": "An administrator sets permissions for each role (job), not each person. Users are put into a group for their role and get that group's access.",
+   "points": [
+    "Example: a hospital with nurse, doctor and receptionist roles. New nurse Tom is added to the 'nurses' group and can read the ward notes straight away; a receptionist can't",
+    "Benefit: scales well, as a new starter joins a group and gets the right access at once",
+    "Drawback: roles must be planned and kept up to date, or people keep old access. If a nurse moves to finance, the admin must remove them from the nurses group"
+   ]
+  },
+  {
+   "heading": "Rule-Based Access Control (RuBAC)",
+   "text": "An administrator sets rules for individual users, and every access attempt is checked against the rules before it's allowed.",
+   "table": {
+    "head": [
+     "Rule based on",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Time",
+      "Sam can only log in Mon–Fri, 08:00–18:00"
+     ],
+     [
+      "Location",
+      "Payroll can only be reached from head office"
+     ],
+     [
+      "Device",
+      "Only company laptops can open finance files"
+     ]
+    ]
+   },
+   "points": [
+    "Linux example: on Friday at 13:50, Sam (allowed 08:00–18:00 weekdays) is let in, but Ravi (allowed only 00:00–06:00) is refused",
+    "A bank might add time and location rules on top of RBAC for payroll, for extra protection on a sensitive system"
+   ]
+  },
+  {
+   "heading": "Choosing an access control model",
+   "table": {
+    "head": [
+     "",
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "rows": [
+     [
+      "Who sets access?",
+      "The owner of the resource",
+      "An administrator",
+      "An administrator"
+     ],
+     [
+      "Access based on",
+      "The owner's choice",
+      "The user's role (group)",
+      "Rules: time, location, device"
+     ],
+     [
+      "Best for",
+      "Small teams sharing work",
+      "Large organisations with clear job roles",
+      "Sensitive systems needing extra conditions"
+     ],
+     [
+      "Main weakness",
+      "Depends on users' judgement",
+      "Roles must be kept up to date",
+      "Complex rules can block genuine users"
+     ]
+    ]
+   },
+   "points": [
+    "Case study, Northgate Logistics: warehouse (clear roles, regular new starters) → RBAC; design office (designers decide who edits) → DAC; finance (office hours, head office only) → RuBAC; everyone accessing everything breaks least privilege",
+    "Two models can work together, e.g. RBAC for who can use finance plus RuBAC rules for when and where"
+   ]
+  },
+  {
+   "heading": "Trusted computing",
+   "text": "In trusted computing, the hardware itself helps enforce security, not just software. Most modern PCs contain a Trusted Platform Module (TPM), a security chip on the motherboard; Windows 11 requires TPM 2.0.",
+   "points": [
+    "Measure: as the PC starts, the start-up code and OS are checked as they load",
+    "Record: results are stored in the TPM; tampered code gives different results",
+    "Protect keys: encryption keys stay inside the chip, out of reach of normal software",
+    "Unlock: keys are only released if the checks match, e.g. BitLocker drive encryption",
+    "Hardware checks are harder for malware to fool than software checks, because malware running in software can't change the chip"
+   ],
+   "diagram": {
+    "src": "diagrams/trusted-computing.svg",
+    "alt": "Four steps of trusted computing with a TPM chip: measure, where the start-up code and operating system are checked as they load; record, where the results are stored in the TPM; protect keys, where encryption keys stay inside the chip; unlock, where keys are only released if the checks match.",
+    "caption": "Keys are only released if the start-up checks match."
+   }
+  },
+  {
+   "heading": "Trusted computing: benefits and drawbacks",
+   "table": {
+    "head": [
+     "Benefits: increased security",
+     "Drawbacks: loss of user control, privacy and anonymity"
+    ],
+    "rows": [
+     [
+      "Tampering with start-up code or the OS is detected before it runs",
+      "Users may be blocked from installing software the manufacturer hasn't approved"
+     ],
+     [
+      "Data on a stolen device won't unlock on other hardware",
+      "Repairs, upgrades and changing the OS become harder"
+     ],
+     [
+      "Keys and passwords are stored where malware can't reach them",
+      "Each device can be uniquely identified, so anonymous use is harder"
+     ],
+     [
+      "Organisations can check a device is healthy before it joins the network",
+      "The manufacturer, not the owner, decides what is 'trusted'"
+     ]
+    ]
+   },
+   "points": [
+    "Evaluate: worth it for a hospital's laptops (sensitive data), less so for a gamer building their own PC who wants control",
+    "Exam technique: Identify/State/Name = short answer; Describe = linked points in order; Explain = point + 'because/so'. Write 'Role-Based' and 'Rule-Based' in full, as both shorten to RBAC. About 1.5 minutes per mark"
+   ]
+  }
+ ],
+ "keyIdea": "Authentication proves who you are; access control decides what you can do. Give users the least privilege they need. DAC lets the owner decide, RBAC gives access by job role, and RuBAC checks rules like time, location and device. Trusted computing uses a TPM chip to check start-up code and protect keys, which boosts security but reduces user control and privacy.",
+ "flashcards": [
+  [
+   "Access control",
+   "Rules deciding which users can reach which resources, and what they can do with them"
+  ],
+  [
+   "Authentication vs access control",
+   "Authentication = who are you? Access control = what are you allowed to do?"
+  ],
+  [
+   "Principle of least privilege",
+   "Users get only the access they need for their job, removed when no longer needed"
+  ],
+  [
+   "Levels of access",
+   "Read, edit, delete or run (execute)"
+  ],
+  [
+   "Resources protected",
+   "Applications, folders, files, data sets, and physical areas/devices"
+  ],
+  [
+   "Discretionary Access Control (DAC)",
+   "The owner of a resource decides who can access it and at what level"
+  ],
+  [
+   "DAC drawback",
+   "Relies on every user making sensible choices, e.g. not sharing with 'anyone with the link'"
+  ],
+  [
+   "Role-Based Access Control (RBAC)",
+   "An administrator sets permissions per role; users get access by joining their role's group"
+  ],
+  [
+   "RBAC benefit",
+   "Scales well: a new starter joins a group and gets the right access at once"
+  ],
+  [
+   "RBAC drawback",
+   "Roles must be kept up to date, or people keep old access after changing job"
+  ],
+  [
+   "Rule-Based Access Control (RuBAC)",
+   "An administrator sets rules (time, location, device) checked on every access attempt"
+  ],
+  [
+   "RuBAC drawback",
+   "Complex rules can block genuine users"
+  ],
+  [
+   "chmod",
+   "A Linux command a file's owner uses to set who can read or edit it (an example of DAC)"
+  ],
+  [
+   "Shared login",
+   "One login used by many staff; can't trace who did what and gives everyone the same access"
+  ],
+  [
+   "Trusted computing",
+   "Hardware helps enforce security, not just software"
+  ],
+  [
+   "Trusted Platform Module (TPM)",
+   "A security chip on the motherboard that checks start-up code and protects encryption keys"
+  ],
+  [
+   "BitLocker",
+   "Windows drive encryption that uses the TPM to release keys only if start-up checks match"
+  ],
+  [
+   "Trusted computing benefit",
+   "Tampering is detected before it runs, and data on a stolen device won't unlock on other hardware"
+  ],
+  [
+   "Trusted computing drawback",
+   "Less user control: unapproved software can be blocked, and repairs and OS changes are harder"
+  ],
+  [
+   "Privacy and anonymity drawback",
+   "Each device can be uniquely identified, so anonymous use is harder"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What's the difference between authentication and access control?",
+   "o": [
+    "They're the same",
+    "Authentication = who you are; access control = what you can do",
+    "Access control = your password",
+    "Authentication decides file permissions"
+   ],
+   "a": 1,
+   "e": "You log in first, then access control limits what you can reach."
+  },
+  {
+   "q": "What is the principle of least privilege?",
+   "o": [
+    "Give everyone admin access",
+    "Give users only the access they need for their job",
+    "Remove all access at night",
+    "Let users choose their own access"
+   ],
+   "a": 1,
+   "e": "It limits damage if an account is hacked or misused."
+  },
+  {
+   "q": "A receptionist's account is hacked. With least privilege, what can the attacker reach?",
+   "o": [
+    "Every patient record",
+    "Only what the receptionist's job needs, e.g. appointments",
+    "The whole network",
+    "Nothing at all"
+   ],
+   "a": 1,
+   "e": "The attacker gets only that account's access."
+  },
+  {
+   "q": "USB ports are switched off on every exam hall computer. Which resource is protected?",
+   "o": [
+    "Folders",
+    "Physical / devices",
+    "Data sets",
+    "Files"
+   ],
+   "a": 1,
+   "e": "It controls a device's physical ports."
+  },
+  {
+   "q": "Who decides access in DAC?",
+   "o": [
+    "The administrator",
+    "The owner of the resource",
+    "The government",
+    "The firewall"
+   ],
+   "a": 1,
+   "e": "E.g. sharing a OneDrive document with chosen colleagues."
+  },
+  {
+   "q": "What is the main weakness of DAC?",
+   "o": [
+    "It's slow",
+    "It depends on users making sensible choices",
+    "It needs a TPM",
+    "It blocks genuine users"
+   ],
+   "a": 1,
+   "e": "A careless owner could share sensitive data widely."
+  },
+  {
+   "q": "A new starter is added to the 'Marketing' group and gets the team's access straight away. Which model?",
+   "o": [
+    "DAC",
+    "RBAC",
+    "RuBAC",
+    "TPM"
+   ],
+   "a": 1,
+   "e": "Access by role (group) = Role-Based."
+  },
+  {
+   "q": "Logins to payroll are refused between 11pm and 7am. Which model?",
+   "o": [
+    "RuBAC",
+    "DAC",
+    "RBAC",
+    "Least privilege"
+   ],
+   "a": 0,
+   "e": "A time rule = Rule-Based."
+  },
+  {
+   "q": "An employee shares a spreadsheet read-only with one colleague and read-and-edit with another. Which model?",
+   "o": [
+    "RBAC",
+    "RuBAC",
+    "DAC",
+    "TPM"
+   ],
+   "a": 2,
+   "e": "The owner decides = Discretionary."
+  },
+  {
+   "q": "A nurse moves to the finance office. What must the RBAC administrator do?",
+   "o": [
+    "Nothing",
+    "Remove them from the nurses group (and add them to finance)",
+    "Delete their account",
+    "Give them admin rights"
+   ],
+   "a": 1,
+   "e": "Otherwise they keep old access they no longer need."
+  },
+  {
+   "q": "Which model is best for a large organisation with clear job roles?",
+   "o": [
+    "DAC",
+    "RBAC",
+    "RuBAC",
+    "None"
+   ],
+   "a": 1,
+   "e": "It scales well as staff join roles."
+  },
+  {
+   "q": "What is a TPM?",
+   "o": [
+    "A type of firewall",
+    "A security chip on the motherboard",
+    "An antivirus program",
+    "A backup drive"
+   ],
+   "a": 1,
+   "e": "Trusted Platform Module."
+  },
+  {
+   "q": "In trusted computing, when are encryption keys released?",
+   "o": [
+    "Always",
+    "Only if the start-up checks match",
+    "When the user asks",
+    "Never"
+   ],
+   "a": 1,
+   "e": "E.g. BitLocker only unlocks a clean system."
+  },
+  {
+   "q": "Which is a benefit of trusted computing?",
+   "o": [
+    "Users can install anything",
+    "Data on a stolen device won't unlock on other hardware",
+    "Devices can't be identified",
+    "Repairs are easier"
+   ],
+   "a": 1,
+   "e": "The keys stay in that device's chip."
+  },
+  {
+   "q": "Which is a drawback of trusted computing?",
+   "o": [
+    "Tampering is detected",
+    "Users may be blocked from installing unapproved software",
+    "Keys are protected",
+    "Devices are checked before joining the network"
+   ],
+   "a": 1,
+   "e": "It reduces user control."
+  },
+  {
+   "q": "Why are hardware checks harder for malware to fool than software checks?",
+   "o": [
+    "Hardware is faster",
+    "Malware running in software can't change the chip",
+    "Hardware is cheaper",
+    "They aren't harder"
+   ],
+   "a": 1,
+   "e": "The checks happen in the chip, out of reach of normal software."
+  }
+ ],
+ "apply": {
+  "title": "Which model or resource?",
+  "intro": "Read each scenario and pick the best answer.",
+  "items": [
+   {
+    "task": "An administrator gives every 'Teacher' account access to the markbook.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 1,
+    "e": "Access by role = RBAC."
+   },
+   {
+    "task": "The person who created a file decides who can edit it.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 0,
+    "e": "The owner decides = DAC."
+   },
+   {
+    "task": "Logins to the finance system are blocked after 6pm.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 2,
+    "e": "A time rule = RuBAC."
+   },
+   {
+    "task": "Payroll can only be reached from computers in head office.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 2,
+    "e": "A location rule = RuBAC."
+   },
+   {
+    "task": "Warehouse pickers, drivers and supervisors each get their own group's access; new staff join regularly.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 1,
+    "e": "Clear roles = RBAC."
+   },
+   {
+    "task": "Designers share working files and decide between themselves who can edit what.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 0,
+    "e": "Owners decide = DAC."
+   },
+   {
+    "task": "Only company laptops can open the finance files.",
+    "o": [
+     "DAC",
+     "RBAC",
+     "RuBAC"
+    ],
+    "a": 2,
+    "e": "A device rule = RuBAC."
+   },
+   {
+    "task": "Only IT staff can install new programs onto staff laptops.",
+    "o": [
+     "Applications",
+     "Folders",
+     "Files",
+     "Data sets",
+     "Physical / devices"
+    ],
+    "a": 0,
+    "e": "Controls running/installing software = applications."
+   },
+   {
+    "task": "A receptionist can view records in the customer database but can't change them.",
+    "o": [
+     "Applications",
+     "Folders",
+     "Files",
+     "Data sets",
+     "Physical / devices"
+    ],
+    "a": 3,
+    "e": "A database = data sets."
+   },
+   {
+    "task": "Sales staff can open the Sales folder, but not HR.",
+    "o": [
+     "Applications",
+     "Folders",
+     "Files",
+     "Data sets",
+     "Physical / devices"
+    ],
+    "a": 1,
+    "e": "Folders."
+   },
+   {
+    "task": "Only technicians' badges open the server room.",
+    "o": [
+     "Applications",
+     "Folders",
+     "Files",
+     "Data sets",
+     "Physical / devices"
+    ],
+    "a": 4,
+    "e": "Physical areas."
+   },
+   {
+    "task": "Everyone can read the fire policy; only managers can edit it.",
+    "o": [
+     "Applications",
+     "Folders",
+     "Files",
+     "Data sets",
+     "Physical / devices"
+    ],
+    "a": 2,
+    "e": "A single document = files."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Cedarwood Care is a group of three residential care homes, with nurses, care assistants, kitchen staff and administrators. Every member of staff uses the same shared login, which opens all of the group's systems, including resident medical records, payroll and supplier ordering. Last week a care assistant used the shared login to open the medical records of a resident who wasn't in their care.",
+   "q": "1(a). Identify two problems with Cedarwood Care giving all staff the same shared login.",
+   "m": 2,
+   "pts": [
+    "Everyone can access every system, e.g. kitchen staff can see medical records (no least privilege)",
+    "Actions can't be traced to an individual, so misuse like the care assistant's can't be identified"
+   ],
+   "tip": "'Identify' = two short, different problems."
+  },
+  {
+   "sc": "Cedarwood Care is a group of three residential care homes, with nurses, care assistants, kitchen staff and administrators. Every member of staff uses the same shared login, which opens all of the group's systems, including resident medical records, payroll and supplier ordering. Last week a care assistant used the shared login to open the medical records of a resident who wasn't in their care.",
+   "q": "1(b). Explain how RBAC works, and how it would improve security at Cedarwood Care.",
+   "m": 4,
+   "pts": [
+    "An administrator sets permissions for each role (nurse, care assistant, kitchen, admin)",
+    "and each member of staff is put in their role's group with their own login",
+    "so care assistants could only open records they need, and kitchen staff couldn't reach medical records or payroll",
+    "which protects residents' confidential medical data and makes access traceable"
+   ],
+   "tip": "Two marks for how it works, two for how it helps Cedarwood."
+  },
+  {
+   "sc": "Cedarwood Care is a group of three residential care homes, with nurses, care assistants, kitchen staff and administrators. Every member of staff uses the same shared login, which opens all of the group's systems, including resident medical records, payroll and supplier ordering. Last week a care assistant used the shared login to open the medical records of a resident who wasn't in their care.",
+   "q": "1(c). Name the access control model that would limit payroll to main office computers during working hours, and explain how it works.",
+   "m": 4,
+   "pts": [
+    "Rule-Based Access Control (RuBAC)",
+    "An administrator sets rules for location (main office computers) and time (working hours)",
+    "Every access attempt is checked against these rules before it's allowed",
+    "so payroll logins from elsewhere or outside working hours are refused"
+   ],
+   "tip": "Write 'Rule-Based' in full."
+  },
+  {
+   "sc": "Hartley & Vance is a law firm that gives every solicitor a laptop. The laptops use trusted computing: the hardware checks the software hasn't been tampered with before the laptop will start, and the data on it is encrypted.",
+   "q": "2(a). State one benefit of issuing laptops that use trusted computing.",
+   "m": 1,
+   "pts": [
+    "Tampered software is detected before it runs / data on a stolen laptop can't be unlocked on other hardware / keys are kept out of malware's reach"
+   ],
+   "tip": "One clear benefit."
+  },
+  {
+   "sc": "Hartley & Vance is a law firm that gives every solicitor a laptop. The laptops use trusted computing: the hardware checks the software hasn't been tampered with before the laptop will start, and the data on it is encrypted.",
+   "q": "2(b). Explain two drawbacks of trusted computing, using the solicitor's complaint as one example.",
+   "m": 4,
+   "pts": [
+    "Loss of user control: only approved software can be installed",
+    "so the solicitor can't install their own choice of software",
+    "Repairs, upgrades or changing the OS become harder / devices can be uniquely identified",
+    "so the firm depends on the manufacturer deciding what is trusted, and anonymous use is harder"
+   ],
+   "tip": "Two drawbacks, each with a linked effect; one must be the solicitor's."
+  },
+  {
+   "sc": "Northgate Logistics is a growing distribution company. Its warehouse has clear job roles (drivers, pickers, shift supervisors) and new staff join these roles regularly. A small design office shares working files and decides between themselves who can edit what. The finance system holds sensitive payroll and supplier data. At present, every employee can access every system.",
+   "q": "3(a). Explain two risks that giving every employee access to every system creates for Northgate Logistics.",
+   "m": 4,
+   "pts": [
+    "If any account is hacked (e.g. by phishing), the attacker can reach every system",
+    "including sensitive payroll and supplier data in finance",
+    "Staff could see or change data they shouldn't, by mistake or deliberately",
+    "leading to errors, data leaks or fraud, and a possible GDPR breach"
+   ],
+   "tip": "Two risks, each with a consequence."
+  },
+  {
+   "sc": "Northgate Logistics is a growing distribution company. Its warehouse has clear job roles (drivers, pickers, shift supervisors) and new staff join these roles regularly. A small design office shares working files and decides between themselves who can edit what. The finance system holds sensitive payroll and supplier data. At present, every employee can access every system.",
+   "q": "3(b). Explain how applying the principle of least privilege would reduce one of these risks.",
+   "m": 2,
+   "pts": [
+    "Each employee would only get the access their job needs (e.g. drivers wouldn't reach finance)",
+    "so if an account were hacked, the attacker could only reach that small area"
+   ],
+   "tip": "Point + linked effect on the risk."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Northgate Logistics is a growing distribution company. Its warehouse has clear job roles (drivers, pickers, shift supervisors) and new staff join these roles regularly. A small design office shares working files and decides between themselves who can edit what. The finance system holds sensitive payroll and supplier data. At present, every employee can access every system.",
+   "q": "Evaluate which access control models Northgate Logistics should use for its warehouse, design office and finance system.",
+   "m": 8,
+   "pts": [
+    "Warehouse: RBAC, because there are clear roles and new staff join regularly, so they get the right access at once",
+    "RBAC drawback: roles must be kept up to date when staff change job",
+    "Design office: DAC, because designers share files and decide who edits, which is flexible and quick",
+    "DAC drawback: relies on designers making sensible sharing choices",
+    "Finance: RuBAC rules (office hours, head office, company devices) because the data is sensitive",
+    "Combining RBAC (who) with RuBAC (when/where) gives the strongest protection for finance",
+    "Apply least privilege throughout: the current 'everyone accesses everything' must stop",
+    "Justified conclusion on the overall approach"
+   ],
+   "tip": "Choose and justify a model for each area, give a drawback, then conclude."
+  }
+ ]
+}

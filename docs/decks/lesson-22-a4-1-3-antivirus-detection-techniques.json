@@ -1,0 +1,686 @@
+{
+ "id": "lesson-22-a4-1-3-antivirus-detection-techniques",
+ "title": "Lesson 22 - A4.1.3 Antivirus Detection Techniques",
+ "code": "IT · Unit 2 · A4.1.3",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How does antivirus software find malware, and what does it do when it finds a threat?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap of malware from A1.2.1. Try each one before reading the answer.",
+   "points": [
+    "1. Malware: software designed to harm, disrupt, steal data or gain unauthorised access",
+    "2. A virus needs a host file and someone to open or run it; a worm spreads by itself across a network",
+    "3. A trojan pretends to be useful or legitimate software",
+    "4. Spyware secretly collects information, e.g. a keylogger recording passwords",
+    "5. Ransomware encrypts the victim's files and demands payment to unlock them",
+    "Think ahead: brand-new (zero-day) or code-changing (polymorphic) malware is hardest, because there's no signature for it yet",
+    "Today: what antivirus is, detection techniques (A4.1.3) and responding to threats. Next: firewalls (A4.1.4)"
+   ]
+  },
+  {
+   "heading": "What is antivirus software?",
+   "text": "Antivirus (AV) software detects, prevents and responds to malware on a device.",
+   "points": [
+    "Despite the name, it tackles far more than viruses: spyware, ransomware, trojans and more",
+    "It runs in the background, checking files as they are opened, downloaded or run",
+    "It is only one layer of defence: it works alongside firewalls, access controls and user training",
+    "No single method catches every threat, because attackers keep creating and changing malware, so AV combines techniques: signatures and scanning, heuristic analysis and file integrity checks"
+   ]
+  },
+  {
+   "heading": "Virus signatures",
+   "text": "A virus signature is a unique pattern of code that identifies one specific piece of malware, like a digital fingerprint.",
+   "points": [
+    "Vendors keep a large signature database, and regular updates send new signatures to devices",
+    "A scan compares each file with the database; a match means the file is flagged as malware",
+    "Example: a college downloads a file whose code matches a ransomware signature, so it's flagged",
+    "Strength: fast and accurate for known malware",
+    "Weakness: can't catch malware not yet in the database, e.g. a brand-new virus released today",
+    "Weakness: polymorphic malware changes its own code to slip past",
+    "Key point: signatures only work if they are kept up to date"
+   ]
+  },
+  {
+   "heading": "Scanning",
+   "text": "Scans check files, memory and storage. Different scans balance speed and detail.",
+   "table": {
+    "head": [
+     "Scan",
+     "When it happens"
+    ],
+    "rows": [
+     [
+      "On-access",
+      "Automatically when a file is opened, saved or downloaded"
+     ],
+     [
+      "On-demand",
+      "The user chooses a file, folder or drive to scan"
+     ],
+     [
+      "Scheduled",
+      "A full system scan at set times, e.g. overnight"
+     ]
+    ]
+   },
+   "points": [
+    "Mix them: on-access never stops, and scheduled scans catch what it misses"
+   ]
+  },
+  {
+   "heading": "Heuristic detection",
+   "text": "Heuristics look for signs of malware rather than an exact match, so they can catch zero-day threats that have no signature yet.",
+   "points": [
+    "Suspicious file content: looks inside the code for malware-like patterns, e.g. instructions to change system files or hide from the user",
+    "Suspicious behaviour: watches what a program does, e.g. rapidly encrypting files, contacting unusual servers or changing startup settings",
+    "Weakness: it can't be 100% sure, so it can give false positives (flagging a safe program)"
+   ]
+  },
+  {
+   "heading": "File integrity checks and checksums",
+   "text": "A checksum is a short value calculated from a file's contents. Change just one byte and the checksum is completely different.",
+   "points": [
+    "Checksums are stored while the system is known to be clean. Later they are recalculated and compared, and a mismatch means the file has changed",
+    "If a trusted file's checksum no longer matches, it may have been tampered with, e.g. infected by malware"
+   ],
+   "diagram": {
+    "src": "diagrams/integrity-check.svg",
+    "alt": "A file integrity check in five steps: start with a clean file while the system is known to be safe; calculate a checksum from its contents; store it for later; recalculate the checksum later from the file as it is now; compare the two, and a mismatch means the file has changed.",
+    "caption": "A mismatched checksum means the file has been changed."
+   }
+  },
+  {
+   "heading": "Case study: a threat with no signature",
+   "text": "A staff member at a design firm downloads a free font tool from an unverified website. Once opened, it quietly starts encrypting documents and contacting an unfamiliar server. There's no signature for it, as the file is brand new, but the heuristic engine flags its behaviour as highly suspicious.",
+   "points": [
+    "The antivirus can't be 100% sure it's malware, so the best response is to quarantine it: if it's a false positive, it can be restored"
+   ]
+  },
+  {
+   "heading": "Responding to identified threats",
+   "text": "Detecting is only half the job. A good response protects the system without disrupting the user more than needed.",
+   "table": {
+    "head": [
+     "Action",
+     "What it does",
+     "Why use it"
+    ],
+    "rows": [
+     [
+      "Warning",
+      "Alerts the user: what was found and where",
+      "A person can decide; useful if it may be a false positive"
+     ],
+     [
+      "Logging",
+      "Records file name, location, time and threat type",
+      "Helps investigations, spots repeat attacks, gives evidence"
+     ],
+     [
+      "Prevent execution",
+      "Blocks the file from running, even if opened",
+      "Stops harm but leaves the file to examine"
+     ],
+     [
+      "Quarantine",
+      "Moves the file to a secure, isolated area",
+      "It can't run, but can be restored if needed"
+     ],
+     [
+      "Deletion",
+      "Permanently removes the file",
+      "Safest for confirmed malware, but can't be undone"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Quarantine or delete?",
+   "text": "Both deal with a threat; the big difference is whether the action can be undone.",
+   "table": {
+    "head": [
+     "Quarantine",
+     "Deletion"
+    ],
+    "rows": [
+     [
+      "File moved to a secure, isolated area",
+      "File permanently removed from the device"
+     ],
+     [
+      "It can't run or affect other files",
+      "Can't be undone"
+     ],
+     [
+      "Can be restored if it was a false positive",
+      "Used for clearly malicious files, or when the user says so"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Key knowledge (plenary)",
+   "points": [
+    "The three detection techniques: signatures and scanning, heuristic analysis, file integrity checks",
+    "A weakness of signatures: they can't catch new malware not yet in the database",
+    "Heuristics are most likely to catch a zero-day threat, because they look for suspicious code and behaviour rather than an exact match",
+    "A checksum is used to detect whether a file has been changed",
+    "Quarantine isolates a file so it can be restored; deletion removes it permanently",
+    "Command words: Identify = name or pick out; Explain = point + linked reason; Describe = give an account, step by step"
+   ]
+  }
+ ],
+ "keyIdea": "Antivirus detects, prevents and responds to malware, as one layer of defence. Signatures catch known malware fast but need updates; heuristics spot suspicious code or behaviour, so they can catch zero-day threats; file integrity checks use checksums to spot changed files. Responses range from warning and logging to prevent execution, quarantine (can be undone) and deletion (can't).",
+ "flashcards": [
+  [
+   "Antivirus software",
+   "Software that detects, prevents and responds to malware on a device"
+  ],
+  [
+   "Malware",
+   "Software designed to harm, disrupt, steal data or gain unauthorised access"
+  ],
+  [
+   "Virus signature",
+   "A unique pattern of code that identifies one specific piece of malware, like a digital fingerprint"
+  ],
+  [
+   "Signature database",
+   "The vendor's list of known malware signatures, kept up to date by regular updates"
+  ],
+  [
+   "Signature-based detection",
+   "Comparing files against the signature database; fast and accurate for known malware"
+  ],
+  [
+   "Polymorphic malware",
+   "Malware that changes its own code to slip past signature detection"
+  ],
+  [
+   "Zero-day threat",
+   "New malware or a flaw with no signature or fix yet"
+  ],
+  [
+   "On-access scan",
+   "Checks a file automatically when it's opened, saved or downloaded"
+  ],
+  [
+   "On-demand scan",
+   "A scan the user starts on a chosen file, folder or drive"
+  ],
+  [
+   "Scheduled scan",
+   "A full system scan that runs at set times, e.g. overnight"
+  ],
+  [
+   "Heuristic detection",
+   "Spotting suspicious code or behaviour rather than an exact match, so it can catch new malware"
+  ],
+  [
+   "Suspicious behaviour",
+   "E.g. rapidly encrypting files, contacting unusual servers or changing startup settings"
+  ],
+  [
+   "False positive",
+   "A safe file wrongly flagged as malware"
+  ],
+  [
+   "Checksum",
+   "A short value calculated from a file's contents; changing one byte changes it completely"
+  ],
+  [
+   "File integrity check",
+   "Recalculating stored checksums and comparing them; a mismatch means the file changed"
+  ],
+  [
+   "Warning (AV response)",
+   "Alerts the user to what was found and where"
+  ],
+  [
+   "Logging (AV response)",
+   "Records file name, location, time and threat type for investigations and evidence"
+  ],
+  [
+   "Prevent execution",
+   "Blocks a file from running, even if opened, but leaves it to examine"
+  ],
+  [
+   "Quarantine",
+   "Moves a file to a secure, isolated area where it can't run, but can be restored"
+  ],
+  [
+   "Deletion (AV response)",
+   "Permanently removes a file; safest for confirmed malware but can't be undone"
+  ],
+  [
+   "Layered defence",
+   "Antivirus works alongside firewalls, access controls and user training"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What does antivirus software do?",
+   "o": [
+    "Speeds up the computer",
+    "Detects, prevents and responds to malware",
+    "Backs up files",
+    "Blocks all internet traffic"
+   ],
+   "a": 1,
+   "e": "It tackles viruses, spyware, ransomware, trojans and more."
+  },
+  {
+   "q": "What is a virus signature?",
+   "o": [
+    "The name of the virus writer",
+    "A unique pattern of code identifying specific malware",
+    "A type of firewall",
+    "A password"
+   ],
+   "a": 1,
+   "e": "Like a digital fingerprint."
+  },
+  {
+   "q": "Why can't a signature catch a brand-new virus?",
+   "o": [
+    "It's too small",
+    "Its signature isn't in the database yet",
+    "Signatures only work offline",
+    "It's encrypted"
+   ],
+   "a": 1,
+   "e": "Signatures only cover known malware."
+  },
+  {
+   "q": "Why must antivirus signatures be updated regularly?",
+   "o": [
+    "To change the colour scheme",
+    "New malware is created all the time",
+    "Old signatures expire after a week",
+    "Updates delete viruses"
+   ],
+   "a": 1,
+   "e": "AV can only detect malware whose signature it has."
+  },
+  {
+   "q": "What does polymorphic malware do?",
+   "o": [
+    "Changes its own code to slip past signatures",
+    "Encrypts files",
+    "Spreads by Bluetooth only",
+    "Deletes the antivirus"
+   ],
+   "a": 0,
+   "e": "So its pattern no longer matches."
+  },
+  {
+   "q": "A full check of the whole hard drive runs every night at 2am. Which scan?",
+   "o": [
+    "On-access",
+    "On-demand",
+    "Scheduled",
+    "Heuristic"
+   ],
+   "a": 2,
+   "e": "It runs at set times."
+  },
+  {
+   "q": "A user right-clicks a file and chooses 'Scan with antivirus'. Which scan?",
+   "o": [
+    "On-demand",
+    "On-access",
+    "Scheduled",
+    "Integrity check"
+   ],
+   "a": 0,
+   "e": "The user chose what to scan."
+  },
+  {
+   "q": "Which technique is most likely to catch a zero-day threat?",
+   "o": [
+    "Signature detection",
+    "Heuristic detection",
+    "Deletion",
+    "Logging"
+   ],
+   "a": 1,
+   "e": "It looks for suspicious code and behaviour, not an exact match."
+  },
+  {
+   "q": "A program starts rapidly encrypting files. Which technique would flag this?",
+   "o": [
+    "File integrity check",
+    "Heuristic detection (behaviour)",
+    "Signature detection",
+    "On-demand scan"
+   ],
+   "a": 1,
+   "e": "Watching suspicious behaviour is heuristic."
+  },
+  {
+   "q": "What is a checksum?",
+   "o": [
+    "A password for a file",
+    "A short value calculated from a file's contents",
+    "A type of malware",
+    "A backup"
+   ],
+   "a": 1,
+   "e": "Change one byte and it's completely different."
+  },
+  {
+   "q": "A trusted file's checksum no longer matches its stored value. What does that show?",
+   "o": [
+    "The file is safe",
+    "The file has been changed",
+    "The antivirus is out of date",
+    "The file was quarantined"
+   ],
+   "a": 1,
+   "e": "It may have been tampered with."
+  },
+  {
+   "q": "What is a false positive?",
+   "o": [
+    "Malware the AV missed",
+    "A safe file wrongly flagged as malware",
+    "A virus signature",
+    "A successful scan"
+   ],
+   "a": 1,
+   "e": "Heuristics can sometimes cause these."
+  },
+  {
+   "q": "Which response moves a file to a secure, isolated area where it can be restored?",
+   "o": [
+    "Deletion",
+    "Quarantine",
+    "Warning",
+    "Logging"
+   ],
+   "a": 1,
+   "e": "It can't run, but can be brought back if safe."
+  },
+  {
+   "q": "Which response can't be undone?",
+   "o": [
+    "Quarantine",
+    "Warning",
+    "Deletion",
+    "Prevent execution"
+   ],
+   "a": 2,
+   "e": "Deletion permanently removes the file."
+  },
+  {
+   "q": "Which response records the file name, location, time and threat type?",
+   "o": [
+    "Logging",
+    "Warning",
+    "Quarantine",
+    "Deletion"
+   ],
+   "a": 0,
+   "e": "Useful for investigations and evidence."
+  },
+  {
+   "q": "Why does an organisation still need a firewall and staff training if it has antivirus?",
+   "o": [
+    "It doesn't",
+    "Antivirus is only one layer and can't catch everything",
+    "Firewalls make antivirus faster",
+    "Training is a legal requirement only"
+   ],
+   "a": 1,
+   "e": "Layered defence covers the gaps."
+  }
+ ],
+ "apply": {
+  "title": "Scan, technique or response?",
+  "intro": "Read each scenario and pick the best answer. Look for the clue words.",
+  "items": [
+   {
+    "task": "A full check of the entire hard drive runs every night at 2am, while the office is empty.",
+    "o": [
+     "On-access",
+     "On-demand",
+     "Scheduled"
+    ],
+    "a": 2,
+    "e": "Set times = scheduled."
+   },
+   {
+    "task": "As a document downloads from a website, the antivirus inspects it before it finishes saving.",
+    "o": [
+     "On-access",
+     "On-demand",
+     "Scheduled"
+    ],
+    "a": 0,
+    "e": "Automatic on download = on-access."
+   },
+   {
+    "task": "Worried about a USB stick, an employee manually starts a scan of that drive only.",
+    "o": [
+     "On-access",
+     "On-demand",
+     "Scheduled"
+    ],
+    "a": 1,
+    "e": "The user chooses = on-demand."
+   },
+   {
+    "task": "The IT team sets a complete system scan to run automatically every Sunday.",
+    "o": [
+     "On-access",
+     "On-demand",
+     "Scheduled"
+    ],
+    "a": 2,
+    "e": "Set times = scheduled."
+   },
+   {
+    "task": "Recalculates a stored value for a file and compares it against the original.",
+    "o": [
+     "Heuristic detection",
+     "File integrity check",
+     "Signature detection"
+    ],
+    "a": 1,
+    "e": "Checksums = file integrity check."
+   },
+   {
+    "task": "Examines a file's code for instructions commonly associated with malware.",
+    "o": [
+     "Heuristic detection",
+     "File integrity check",
+     "Signature detection"
+    ],
+    "a": 0,
+    "e": "Suspicious content = heuristic."
+   },
+   {
+    "task": "Detects that a single byte of a trusted system file has been changed.",
+    "o": [
+     "Heuristic detection",
+     "File integrity check",
+     "Signature detection"
+    ],
+    "a": 1,
+    "e": "A changed file = integrity check."
+   },
+   {
+    "task": "Flags a program that contacts an unfamiliar server and alters startup settings.",
+    "o": [
+     "Heuristic detection",
+     "File integrity check",
+     "Signature detection"
+    ],
+    "a": 0,
+    "e": "Suspicious behaviour = heuristic."
+   },
+   {
+    "task": "A file in a student's downloads matches a known ransomware signature and has never been opened.",
+    "o": [
+     "Warning",
+     "Logging",
+     "Prevent execution",
+     "Quarantine",
+     "Deletion"
+    ],
+    "a": 4,
+    "e": "Confirmed malware = delete it (or quarantine)."
+   },
+   {
+    "task": "A teacher's new tool is flagged for suspicious behaviour, but IT thinks it may be harmless.",
+    "o": [
+     "Warning",
+     "Logging",
+     "Prevent execution",
+     "Quarantine",
+     "Deletion"
+    ],
+    "a": 3,
+    "e": "Possible false positive = quarantine, so it can be restored."
+   },
+   {
+    "task": "The antivirus needs to keep a record of each detection for an investigation.",
+    "o": [
+     "Warning",
+     "Logging",
+     "Prevent execution",
+     "Quarantine",
+     "Deletion"
+    ],
+    "a": 1,
+    "e": "Recording details = logging."
+   },
+   {
+    "task": "A member of staff keeps trying to open an attachment identified as malware.",
+    "o": [
+     "Warning",
+     "Logging",
+     "Prevent execution",
+     "Quarantine",
+     "Deletion"
+    ],
+    "a": 2,
+    "e": "Block it from running = prevent execution."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Kestrel Accountancy has 25 staff. Every computer runs antivirus software. Last week it warned a member of staff about an email attachment that matched a known virus signature.",
+   "q": "1. Identify two response actions antivirus software can take when it finds a threat.",
+   "m": 2,
+   "pts": [
+    "Any one of: warning, logging, prevent execution, quarantine, deletion",
+    "A second, different action"
+   ],
+   "tip": "1 mark each, any two."
+  },
+  {
+   "sc": "Kestrel Accountancy has 25 staff. Every computer runs antivirus software. Last week it warned a member of staff about an email attachment that matched a known virus signature.",
+   "q": "2. Explain why Kestrel's antivirus software needs regular signature updates.",
+   "m": 2,
+   "pts": [
+    "New malware is created all the time",
+    "and AV can only detect malware whose signature is in its database"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "Kestrel Accountancy has 25 staff. Every computer runs antivirus software. Last week it warned a member of staff about an email attachment that matched a known virus signature.",
+   "q": "3. Describe how a file integrity check detects that a file has been changed.",
+   "m": 3,
+   "pts": [
+    "A checksum is calculated from the file when it's known to be clean",
+    "and stored for later",
+    "Later it's recalculated and compared / a mismatch shows the file has been changed"
+   ],
+   "tip": "Describe the steps in order."
+  },
+  {
+   "sc": "",
+   "q": "4. Explain how heuristic detection can catch malware that has no virus signature.",
+   "m": 2,
+   "pts": [
+    "It looks for signs of malware (suspicious code or behaviour, e.g. rapidly encrypting files) rather than an exact match",
+    "so it can flag new or zero-day malware before a signature exists"
+   ],
+   "tip": "Contrast with signature matching."
+  },
+  {
+   "sc": "",
+   "q": "5. Give one limitation of signature-based detection.",
+   "m": 1,
+   "pts": [
+    "It can't detect new malware not yet in the database / polymorphic malware can change its code to avoid it"
+   ],
+   "tip": "One clear limitation."
+  },
+  {
+   "sc": "Brightwater College runs antivirus on every computer. In one week it reports three detections. Incident 1: a file in a student's downloads folder matches a known ransomware signature; it has never been opened. Incident 2: a teacher's newly installed lesson-planning tool is flagged for suspicious behaviour, but the IT technician thinks it may be a harmless program wrongly flagged. Incident 3: a member of staff repeatedly tries to open an email attachment identified as malware.",
+   "q": "6(a). For Incident 1, state the most appropriate response action and justify your choice.",
+   "m": 2,
+   "pts": [
+    "Deletion (or quarantine)",
+    "because it matches a known ransomware signature, so it's confirmed malware and should be removed before anyone opens it"
+   ],
+   "tip": "Choose, then justify with the evidence."
+  },
+  {
+   "sc": "Brightwater College runs antivirus on every computer. In one week it reports three detections. Incident 1: a file in a student's downloads folder matches a known ransomware signature; it has never been opened. Incident 2: a teacher's newly installed lesson-planning tool is flagged for suspicious behaviour, but the IT technician thinks it may be a harmless program wrongly flagged. Incident 3: a member of staff repeatedly tries to open an email attachment identified as malware.",
+   "q": "6(b). For Incident 2, explain why quarantining the file would be better than deleting it.",
+   "m": 2,
+   "pts": [
+    "It may be a false positive (a harmless program wrongly flagged)",
+    "quarantine stops it running but means it can be restored if it's safe, whereas deletion can't be undone"
+   ],
+   "tip": "Focus on whether it can be undone."
+  },
+  {
+   "sc": "Brightwater College runs antivirus on every computer. In one week it reports three detections. Incident 1: a file in a student's downloads folder matches a known ransomware signature; it has never been opened. Incident 2: a teacher's newly installed lesson-planning tool is flagged for suspicious behaviour, but the IT technician thinks it may be a harmless program wrongly flagged. Incident 3: a member of staff repeatedly tries to open an email attachment identified as malware.",
+   "q": "6(c). For Incident 3, the antivirus uses prevent execution and logging together. Explain how each helps.",
+   "m": 4,
+   "pts": [
+    "Prevent execution blocks the attachment from running even when it's opened",
+    "so the malware can't harm the computer despite repeated attempts",
+    "Logging records the file, time and repeated attempts",
+    "so IT can investigate and give the member of staff training"
+   ],
+   "tip": "Explain each action separately."
+  },
+  {
+   "sc": "Brightwater College runs antivirus on every computer. In one week it reports three detections. Incident 1: a file in a student's downloads folder matches a known ransomware signature; it has never been opened. Incident 2: a teacher's newly installed lesson-planning tool is flagged for suspicious behaviour, but the IT technician thinks it may be a harmless program wrongly flagged. Incident 3: a member of staff repeatedly tries to open an email attachment identified as malware.",
+   "q": "6(d). Explain why antivirus offers a range of response actions rather than always deleting every file it detects.",
+   "m": 2,
+   "pts": [
+    "Detection isn't always certain, so a safe file could be wrongly deleted (false positive) and that can't be undone",
+    "A range lets the response fit the threat, protecting the system without disrupting users more than needed"
+   ],
+   "tip": "Link to false positives and proportionate responses."
+  }
+ ],
+ "long": [
+  {
+   "sc": "A design firm runs antivirus on all its computers. A member of staff downloads a free font tool from an unverified website. It has no known signature, but it starts encrypting documents and contacting an unfamiliar server.",
+   "q": "Evaluate how effective antivirus software is at protecting the design firm, and whether it is enough on its own.",
+   "m": 8,
+   "pts": [
+    "Signature detection wouldn't catch the tool, because it's brand new and not in the database",
+    "Heuristic detection could flag its suspicious behaviour (encrypting files, contacting an unfamiliar server)",
+    "But heuristics can give false positives, so quarantine is better than deletion",
+    "On-access scans check files as they're downloaded; scheduled scans catch what was missed",
+    "File integrity checks could show which documents were changed",
+    "Antivirus is only one layer: firewalls could block the unfamiliar server, and training could stop downloads from unverified sites",
+    "Signatures must be kept updated to stay effective",
+    "Justified conclusion, e.g. antivirus is valuable but not enough on its own; combine it with other layers"
+   ],
+   "tip": "Judge each technique against this scenario, then decide whether AV alone is enough."
+  }
+ ]
+}
