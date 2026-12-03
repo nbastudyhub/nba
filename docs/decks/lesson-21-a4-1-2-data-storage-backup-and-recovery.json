@@ -1,0 +1,747 @@
+{
+ "id": "lesson-21-a4-1-2-data-storage-backup-and-recovery",
+ "title": "Lesson 21 - A4.1.2 Data Storage, Backup and Recovery",
+ "code": "IT · Unit 2 · A4.1.2",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How can an organisation make sure it never permanently loses its data?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap, then think ahead. Try each one before reading the answer.",
+   "points": [
+    "1. Two physical security measures for a server room: e.g. an electronic or card-entry lock and CCTV (also alarms, biometrics, security staff)",
+    "2. Two types of external storage device: e.g. external hard drive, USB flash drive, optical disk, magnetic tape",
+    "3. Ransomware encrypts an organisation's files so they can't be used, and demands payment to unlock them",
+    "4. False: a file deleted from a server can't always be got back from the Recycle Bin (it may be bypassed or emptied). That's why backups matter",
+    "5. Think ahead: a backup would get your deleted coursework back. If your laptop is stolen too, it only works if the backup was kept somewhere else, e.g. the cloud or another drive",
+    "Prior knowledge: external storage including optical disk and magnetic tape (A2.1); physical security (A4.1.1). Next: writing a backup policy (C1)"
+   ]
+  },
+  {
+   "heading": "What is a backup?",
+   "text": "A backup is a copy of data, stored separately from the original, so the data can be restored after something goes wrong.",
+   "points": [
+    "Example: a school copies its student records to a cloud provider every night. If the server fails, the records can be restored",
+    "Protects against hardware failure, accidental deletion, ransomware, corrupted files, fire, flood and theft",
+    "A backup that has never been tested can't be relied on"
+   ]
+  },
+  {
+   "heading": "Three types of backup",
+   "text": "Each type balances the time to create it, the storage it uses and the time to restore.",
+   "table": {
+    "head": [
+     "Type",
+     "Copies",
+     "To restore",
+     "Strength / weakness"
+    ],
+    "rows": [
+     [
+      "Full",
+      "Every selected file, every time",
+      "Just 1 backup",
+      "Simplest and quickest to restore / slowest to create and uses the most storage"
+     ],
+     [
+      "Differential",
+      "Files changed since the last FULL backup",
+      "Last full + latest differential",
+      "Quicker restore than incremental / gets bigger every day"
+     ],
+     [
+      "Incremental",
+      "Files changed since the last backup of ANY type",
+      "Last full + every incremental, in order",
+      "Fastest and smallest / one missing backup breaks the chain"
+     ]
+    ]
+   },
+   "diagram": {
+    "src": "diagrams/backup-types.svg",
+    "alt": "Both start with a full backup of everything on Sunday. A differential backup copies everything changed since Sunday, so it grows each night: Monday, then Monday to Tuesday, then Monday to Wednesday; restoring on Thursday needs Sunday plus Wednesday, 2 backups. An incremental backup copies only what changed since the night before, so each one is small: Monday only, Tuesday only, Wednesday only; restoring on Thursday needs Sunday, Monday, Tuesday and Wednesday in order, 4 backups.",
+    "caption": "Server fails Thursday: differential needs 2 backups, incremental needs 4."
+   }
+  },
+  {
+   "heading": "Where should backups be stored?",
+   "table": {
+    "head": [
+     "Location",
+     "What it is",
+     "Strength / weakness"
+    ],
+    "rows": [
+     [
+      "Onsite",
+      "Kept at the same site as the live data",
+      "Fast to access and restore / the same fire, flood or theft can destroy it"
+     ],
+     [
+      "Offsite",
+      "Moved to a different location",
+      "Safe from local disasters / slower to get back"
+     ],
+     [
+      "Cloud",
+      "Stored by a third-party provider over the internet",
+      "Offsite and reachable from anywhere / needs internet and relies on the provider"
+     ]
+    ]
+   },
+   "points": [
+    "Check yourself: a company's only backup is on a drive next to the server. Unsafe, because a fire, flood or theft that hits the server destroys the backup too, and if the drive is connected, ransomware could encrypt it"
+   ]
+  },
+  {
+   "heading": "Backup strategies and recovery sites",
+   "table": {
+    "head": [
+     "",
+     "Automated",
+     "Manual"
+    ],
+    "rows": [
+     [
+      "How",
+      "Runs on a schedule",
+      "A person starts it"
+     ],
+     [
+      "Strength",
+      "Can't be forgotten",
+      "Good before a big change"
+     ],
+     [
+      "Weakness",
+      "You must check it worked",
+      "People forget"
+     ]
+    ]
+   },
+   "points": [
+    "A recovery site is a second location that can take over if the main site fails",
+    "Hot site: fully working with live data; back in minutes; very expensive",
+    "Warm site: hardware ready but no data; back in hours; cheaper",
+    "If a business can't be offline for more than a few minutes, it needs a hot site"
+   ]
+  },
+  {
+   "heading": "RAID vs backup vs archiving",
+   "table": {
+    "head": [
+     "",
+     "What it is",
+     "What it's for"
+    ],
+    "rows": [
+     [
+      "RAID",
+      "Data spread or copied across several disks",
+      "Keeps the system running if one disk fails. But a deletion or ransomware is written to every disk at once"
+     ],
+     [
+      "Backup",
+      "A separate copy kept apart from the live data",
+      "Gets data back after deletion, ransomware, corruption, fire or theft"
+     ],
+     [
+      "Archive",
+      "Old data no longer in use, moved to cheap long-term storage",
+      "Kept for legal reasons, e.g. records for 6 years. Not a backup: it doesn't hold the latest data"
+     ]
+    ]
+   },
+   "points": [
+    "Remember: RAID keeps it running. A backup gets it back. An archive keeps old data"
+   ]
+  },
+  {
+   "heading": "Data resilience",
+   "text": "Data resilience means keeping data available even when something goes wrong. A backup recovers after a problem; a resilient system keeps running through it.",
+   "points": [
+    "Real-time replication: data is copied to another system as it changes, so a second copy is always up to date",
+    "Separate data centres: if one site fails, another keeps the service running",
+    "RAID: one disk can fail without the system stopping",
+    "Spare power and network: e.g. backup power and a second internet connection so an outage doesn't take systems down"
+   ]
+  },
+  {
+   "heading": "Three types of recovery",
+   "table": {
+    "head": [
+     "Type",
+     "What it does",
+     "Example"
+    ],
+    "rows": [
+     [
+      "File / data restore",
+      "Gets back individual files or folders; the rest of the system is fine",
+      "A user deletes one spreadsheet"
+     ],
+     [
+      "Image restore",
+      "Restores a whole disk, device or system from a stored image (exact copy)",
+      "An update corrupts the OS; the hardware is fine"
+     ],
+     [
+      "Full / bare-metal restore",
+      "Rebuilds everything (OS, apps and data) onto new or empty hardware",
+      "A server is destroyed in a fire and replaced"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Worked example: a bad week at Sunrise Logistics",
+   "text": "Ransomware encrypts every file on Sunrise's servers. The servers use RAID. The latest full backup is in the same server room and is encrypted too. With no recovery site, systems are down for two days. Method: Evidence → Weakness → Fix.",
+   "table": {
+    "head": [
+     "Evidence",
+     "Weakness",
+     "Fix"
+    ],
+    "rows": [
+     [
+      "\"the servers use RAID\"",
+      "RAID treated as a backup",
+      "Take real backups, kept apart from live data"
+     ],
+     [
+      "\"backup in the same server room\"",
+      "Backup onsite and exposed",
+      "Keep a copy offsite or in the cloud"
+     ],
+     [
+      "\"no recovery site\"",
+      "No way to keep trading",
+      "Arrange a warm (or hot) site"
+     ]
+    ]
+   },
+   "points": [
+    "Which first? E.g. an offsite or cloud copy, because without a safe, untouched backup nothing can be recovered at all"
+   ]
+  },
+  {
+   "heading": "Check what you have learned",
+   "points": [
+    "Copies only files changed since the last backup of any type → incremental",
+    "To restore: last full + the latest one only → differential",
+    "Kept for legal reasons; not in daily use → archive",
+    "Why RAID isn't a backup: a deletion or ransomware hits every disk at once",
+    "Exam tip: 'Explain' = point + because… linked to the scenario"
+   ]
+  }
+ ],
+ "keyIdea": "A backup is a separate copy that lets you restore data. Full backups are simplest to restore, differentials grow daily, incrementals are smallest but form a chain. Keep a copy offsite or in the cloud, automate and test it, and use hot or warm sites to keep running. RAID keeps a system running but is not a backup, and an archive only keeps old data.",
+ "flashcards": [
+  [
+   "Backup",
+   "A copy of data stored separately from the original, so it can be restored after something goes wrong"
+  ],
+  [
+   "Full backup",
+   "Copies every selected file every time; 1 backup to restore, but slow and uses the most storage"
+  ],
+  [
+   "Differential backup",
+   "Copies files changed since the last full backup; restore = last full + latest differential; grows daily"
+  ],
+  [
+   "Incremental backup",
+   "Copies files changed since the last backup of any type; restore = last full + every incremental in order"
+  ],
+  [
+   "Backup chain",
+   "The run of incrementals needed to restore; one missing backup breaks it"
+  ],
+  [
+   "Onsite backup",
+   "Kept at the same site as the live data; fast, but lost in the same fire, flood or theft"
+  ],
+  [
+   "Offsite backup",
+   "Kept at a different location; safe from local disasters but slower to get back"
+  ],
+  [
+   "Cloud backup",
+   "Stored by a third-party provider over the internet; offsite and reachable anywhere, but needs internet"
+  ],
+  [
+   "Automated backup",
+   "Runs on a schedule so it can't be forgotten, but you must check it worked"
+  ],
+  [
+   "Manual backup",
+   "Started by a person; useful before a big change, but people forget"
+  ],
+  [
+   "Recovery site",
+   "A second location that can take over if the main site fails"
+  ],
+  [
+   "Hot site",
+   "A fully working recovery site with live data; back in minutes but very expensive"
+  ],
+  [
+   "Warm site",
+   "A recovery site with hardware ready but no data; back in hours and cheaper"
+  ],
+  [
+   "RAID",
+   "Data spread or copied across several disks so the system keeps running if one disk fails; not a backup"
+  ],
+  [
+   "Archive",
+   "Old data no longer in use, moved to cheap long-term storage, often for legal reasons"
+  ],
+  [
+   "Data resilience",
+   "Keeping data available even when something goes wrong"
+  ],
+  [
+   "Real-time replication",
+   "Copying data to another system as it changes, so a second copy is always current"
+  ],
+  [
+   "File / data restore",
+   "Getting back individual files or folders"
+  ],
+  [
+   "Image restore",
+   "Restoring a whole disk or system from an exact copy (image)"
+  ],
+  [
+   "Bare-metal restore",
+   "Rebuilding the OS, apps and data onto new or empty hardware"
+  ],
+  [
+   "Testing backups",
+   "Checking a backup can actually be restored; an untested backup can't be relied on"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is a backup?",
+   "o": [
+    "The live copy of data",
+    "A copy of data stored separately so it can be restored",
+    "Old data kept for legal reasons",
+    "Data spread across several disks"
+   ],
+   "a": 1,
+   "e": "It must be kept apart from the original."
+  },
+  {
+   "q": "Which backup copies every selected file every time?",
+   "o": [
+    "Incremental",
+    "Differential",
+    "Full",
+    "Archive"
+   ],
+   "a": 2,
+   "e": "Simplest to restore but uses the most storage."
+  },
+  {
+   "q": "Which copies files changed since the last FULL backup?",
+   "o": [
+    "Differential",
+    "Incremental",
+    "Full",
+    "RAID"
+   ],
+   "a": 0,
+   "e": "So it grows bigger every day until the next full backup."
+  },
+  {
+   "q": "Which copies files changed since the last backup of ANY type?",
+   "o": [
+    "Full",
+    "Differential",
+    "Incremental",
+    "Image"
+   ],
+   "a": 2,
+   "e": "Fastest and smallest, but forms a chain."
+  },
+  {
+   "q": "Full on Sunday, server fails Thursday morning. How many backups does a differential restore need?",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "5"
+   ],
+   "a": 1,
+   "e": "Sunday's full + Wednesday's differential."
+  },
+  {
+   "q": "Same week with incremental backups. How many does the restore need?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "a": 2,
+   "e": "Sunday, Monday, Tuesday and Wednesday, in order."
+  },
+  {
+   "q": "What is the main weakness of incremental backups?",
+   "o": [
+    "They use the most storage",
+    "One missing backup breaks the chain",
+    "They take longest to create",
+    "They can't be automated"
+   ],
+   "a": 1,
+   "e": "Every incremental is needed to restore."
+  },
+  {
+   "q": "Why is keeping the only backup on a drive next to the server unsafe?",
+   "o": [
+    "It's too slow",
+    "A fire, flood, theft or ransomware could destroy both",
+    "Drives can't store backups",
+    "It's illegal"
+   ],
+   "a": 1,
+   "e": "Keep a copy offsite or in the cloud."
+  },
+  {
+   "q": "Which backup location needs an internet connection?",
+   "o": [
+    "Onsite",
+    "Offsite tapes",
+    "Cloud",
+    "RAID"
+   ],
+   "a": 2,
+   "e": "It's stored by a third-party provider over the internet."
+  },
+  {
+   "q": "Why is an automated backup more reliable than a manual one?",
+   "o": [
+    "It's cheaper",
+    "It runs on a schedule so it can't be forgotten",
+    "It never fails",
+    "It uses less storage"
+   ],
+   "a": 1,
+   "e": "People forget to run manual backups. You still need to check it worked."
+  },
+  {
+   "q": "A business can't be offline for more than a few minutes. Which recovery site?",
+   "o": [
+    "Warm site",
+    "Hot site",
+    "Cold storage",
+    "Archive"
+   ],
+   "a": 1,
+   "e": "A hot site is fully working with live data, though very expensive."
+  },
+  {
+   "q": "Why is RAID not a backup?",
+   "o": [
+    "It's too expensive",
+    "A deletion or ransomware is written to every disk at once",
+    "It only works offsite",
+    "It deletes old data"
+   ],
+   "a": 1,
+   "e": "RAID keeps it running; a backup gets it back."
+  },
+  {
+   "q": "Records kept for 6 years for legal reasons in cheap long-term storage are:",
+   "o": [
+    "A backup",
+    "RAID",
+    "An archive",
+    "A hot site"
+   ],
+   "a": 2,
+   "e": "Not a backup, as it doesn't hold the latest data."
+  },
+  {
+   "q": "A server is destroyed in a fire and replaced. Which recovery type?",
+   "o": [
+    "File restore",
+    "Image restore",
+    "Full / bare-metal restore",
+    "Archive restore"
+   ],
+   "a": 2,
+   "e": "Everything is rebuilt onto new hardware."
+  },
+  {
+   "q": "An update corrupts the OS but the hardware is fine. Which recovery type?",
+   "o": [
+    "Image restore",
+    "File restore",
+    "Bare-metal restore",
+    "Differential"
+   ],
+   "a": 0,
+   "e": "Restore the whole system from a stored image."
+  },
+  {
+   "q": "What does data resilience mean?",
+   "o": [
+    "Deleting old data",
+    "Keeping data available even when something goes wrong",
+    "Encrypting data",
+    "Archiving data"
+   ],
+   "a": 1,
+   "e": "A resilient system keeps running through a problem."
+  }
+ ],
+ "apply": {
+  "title": "Which backup, location or recovery?",
+  "intro": "Read each scenario and pick the best answer. Look for the clue words.",
+  "items": [
+   {
+    "task": "Each weeknight a backup copies only the files changed since the previous night's backup, whatever type it was. Each job is small and quick.",
+    "o": [
+     "Full",
+     "Differential",
+     "Incremental"
+    ],
+    "a": 2,
+    "e": "Since the last backup of any type = incremental."
+   },
+   {
+    "task": "A design studio's evening backup copies every file changed since the weekend's full backup. By Friday it's much bigger than on Monday.",
+    "o": [
+     "Full",
+     "Differential",
+     "Incremental"
+    ],
+    "a": 1,
+    "e": "Since the last full, growing daily = differential."
+   },
+   {
+    "task": "A firm backs up its whole 200 GB database in one job. Restoring needs only this backup, but it uses lots of storage.",
+    "o": [
+     "Full",
+     "Differential",
+     "Incremental"
+    ],
+    "a": 0,
+    "e": "Everything, one backup to restore = full."
+   },
+   {
+    "task": "To restore, the team must apply the weekend full backup and then every nightly backup since, in order. A gap would make it fail.",
+    "o": [
+     "Full",
+     "Differential",
+     "Incremental"
+    ],
+    "a": 2,
+    "e": "A chain of every backup = incremental."
+   },
+   {
+    "task": "Backup tapes are couriered each week to a secure facility twenty miles away.",
+    "o": [
+     "Onsite",
+     "Offsite",
+     "Cloud"
+    ],
+    "a": 1,
+    "e": "A different location = offsite."
+   },
+   {
+    "task": "Backups are uploaded over the internet to a provider's data centre and can be downloaded anywhere.",
+    "o": [
+     "Onsite",
+     "Offsite",
+     "Cloud"
+    ],
+    "a": 2,
+    "e": "Third-party provider over the internet = cloud."
+   },
+   {
+    "task": "An external drive with the weekly backup is locked in a drawer beside the computer it backs up.",
+    "o": [
+     "Onsite",
+     "Offsite",
+     "Cloud"
+    ],
+    "a": 0,
+    "e": "Same place as the live data = onsite."
+   },
+   {
+    "task": "Closed customer accounts are moved into cheap, read-only storage and must be kept for six years by law.",
+    "o": [
+     "Backup",
+     "RAID",
+     "Archiving"
+    ],
+    "a": 2,
+    "e": "Old data kept for legal reasons = archiving."
+   },
+   {
+    "task": "Data is spread across four disks so the system keeps running if one fails.",
+    "o": [
+     "Backup",
+     "RAID",
+     "Archiving"
+    ],
+    "a": 1,
+    "e": "Keeps running through a disk failure = RAID."
+   },
+   {
+    "task": "Working files are copied each evening to a separate off-site system, so they can be restored after ransomware or deletion.",
+    "o": [
+     "Backup",
+     "RAID",
+     "Archiving"
+    ],
+    "a": 0,
+    "e": "A separate copy for restoring = backup."
+   },
+   {
+    "task": "A user deletes one spreadsheet by mistake.",
+    "o": [
+     "File / data restore",
+     "Image restore",
+     "Full / bare-metal restore"
+    ],
+    "a": 0,
+    "e": "Only one file needs getting back."
+   },
+   {
+    "task": "A server is destroyed in a flood and a new one is bought.",
+    "o": [
+     "File / data restore",
+     "Image restore",
+     "Full / bare-metal restore"
+    ],
+    "a": 2,
+    "e": "Rebuild everything onto new hardware."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Norswick Community College keeps all its student records, coursework and finance data on one central server. Every Friday evening the IT technician runs a full backup onto an external hard drive. The drive is left connected to the server over the weekend, and during the week it's kept in a drawer in the server room. No other backups are taken. The college's insurer has warned it about the growing risk of ransomware.",
+   "q": "1(a). Identify two weaknesses in the way Norswick Community College backs up its data.",
+   "m": 2,
+   "pts": [
+    "Only one full backup a week, so up to a week of work could be lost",
+    "The backup is onsite in the server room / left connected to the server (so ransomware could encrypt it)"
+   ],
+   "tip": "Pick two different weaknesses from the scenario."
+  },
+  {
+   "sc": "Norswick Community College keeps all its student records, coursework and finance data on one central server. Every Friday evening the IT technician runs a full backup onto an external hard drive. The drive is left connected to the server over the weekend, and during the week it's kept in a drawer in the server room. No other backups are taken. The college's insurer has warned it about the growing risk of ransomware.",
+   "q": "1(b). Explain how the current backup arrangement would leave the college exposed if the server room was badly damaged by a fire.",
+   "m": 4,
+   "pts": [
+    "The only backup is kept in a drawer in the same server room as the server",
+    "so the fire would destroy the server and the backup at the same time",
+    "There's no offsite or cloud copy",
+    "so student records, coursework and finance data could be permanently lost"
+   ],
+   "tip": "Point + because, twice, linked to the college's data."
+  },
+  {
+   "sc": "Norswick Community College keeps all its student records, coursework and finance data on one central server. Every Friday evening the IT technician runs a full backup onto an external hard drive. The drive is left connected to the server over the weekend, and during the week it's kept in a drawer in the server room. No other backups are taken. The college's insurer has warned it about the growing risk of ransomware.",
+   "q": "1(c). Recommend two improvements to the college's backup strategy, and explain how each would reduce the risk of data loss.",
+   "m": 4,
+   "pts": [
+    "Keep a copy offsite or in the cloud",
+    "so a fire, flood or theft in the server room can't destroy every copy",
+    "Run automated daily (incremental or differential) backups and disconnect the drive after each one / test restores",
+    "so less data is lost between backups and ransomware can't reach the backup"
+   ],
+   "tip": "Each improvement: what to do + how it reduces risk."
+  },
+  {
+   "sc": "Brightford Architects keeps all its current project files on an office server that uses RAID. The office manager tells staff: 'Our files are copied across multiple disks, so they are already fully backed up. We don't need to do anything else.'",
+   "q": "2(a). State what RAID protects against.",
+   "m": 1,
+   "pts": [
+    "A single disk failing (the system keeps running)"
+   ],
+   "tip": "One clear point."
+  },
+  {
+   "sc": "Brightford Architects keeps all its current project files on an office server that uses RAID. The office manager tells staff: 'Our files are copied across multiple disks, so they are already fully backed up. We don't need to do anything else.'",
+   "q": "2(b). Explain why the office manager is wrong to treat RAID as a backup, referring to two types of data loss RAID wouldn't protect against.",
+   "m": 4,
+   "pts": [
+    "Accidental deletion: a deleted file is removed from every disk at once",
+    "so it can't be recovered from RAID",
+    "Ransomware (or corruption): the encryption is written across all disks too",
+    "so every copy is unusable. Only a separate backup kept apart can restore the files"
+   ],
+   "tip": "Name two types of loss and explain why RAID fails for each."
+  },
+  {
+   "sc": "",
+   "q": "3. Explain one reason an automated backup is more reliable than a manual backup for a nightly routine.",
+   "m": 2,
+   "pts": [
+    "It runs on a schedule by itself",
+    "so it can't be forgotten, unlike a manual backup that relies on a person remembering"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "A vet practice can't afford to be offline for more than a few minutes if its main systems fail.",
+   "q": "4. Recommend either a hot site or a warm site, and give one reason for your choice.",
+   "m": 2,
+   "pts": [
+    "A hot site",
+    "because it's fully working with live data, so systems are back in minutes (a warm site takes hours)"
+   ],
+   "tip": "Choose, then justify against the 'few minutes' requirement."
+  },
+  {
+   "sc": "Harborline Travel is a busy booking agency with about 50 staff. All bookings and payment records are on one office server that uses RAID, which the owner thinks means the data is 'fully backed up'. A full backup is taken onto an external drive once a month and kept on a shelf in the same server room, with nothing in between, and it has never been test-restored. Last year a member of staff deleted a folder of booking records by mistake, and because the deletion was written across all the RAID disks it couldn't be recovered. There's no second site, and a hot site was turned down as too expensive.",
+   "q": "5(a). Identify three weaknesses in the way Harborline protects its data.",
+   "m": 3,
+   "pts": [
+    "RAID is treated as a backup",
+    "Only a monthly full backup, kept onsite in the same server room",
+    "The backup has never been tested / there's no recovery site"
+   ],
+   "tip": "Use the Sunrise method: find the evidence for each."
+  },
+  {
+   "sc": "Harborline Travel is a busy booking agency with about 50 staff. All bookings and payment records are on one office server that uses RAID, which the owner thinks means the data is 'fully backed up'. A full backup is taken onto an external drive once a month and kept on a shelf in the same server room, with nothing in between, and it has never been test-restored. Last year a member of staff deleted a folder of booking records by mistake, and because the deletion was written across all the RAID disks it couldn't be recovered. There's no second site, and a hot site was turned down as too expensive.",
+   "q": "5(b). Harborline can only act on one improvement straight away. Which would you choose, and why?",
+   "m": 3,
+   "pts": [
+    "A clear choice, e.g. automated daily backups kept offsite or in the cloud",
+    "because currently a month of bookings could be lost and the only copy is in the server room",
+    "so a deletion, ransomware or fire wouldn't permanently lose customer bookings and payment records"
+   ],
+   "tip": "Justify with the biggest risk in the scenario."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Harborline Travel is a busy booking agency with about 50 staff. All bookings and payment records are on one office server that uses RAID, which the owner thinks means the data is 'fully backed up'. A full backup is taken onto an external drive once a month and kept on a shelf in the same server room, with nothing in between, and it has never been test-restored. Last year a member of staff deleted a folder of booking records by mistake, and because the deletion was written across all the RAID disks it couldn't be recovered. There's no second site, and a hot site was turned down as too expensive.",
+   "q": "Evaluate how Harborline Travel should improve the way it protects its data, covering backup, recovery and resilience.",
+   "m": 8,
+   "pts": [
+    "Backup: take real backups kept apart from the live data, as RAID didn't save the deleted folder",
+    "Backup frequency/type: daily automated incremental or differential backups instead of one a month, so far less data is lost",
+    "Storage: keep a copy offsite or in the cloud, so the same fire, theft or ransomware can't destroy it",
+    "Testing: test-restore backups regularly, because an untested backup can't be relied on",
+    "Recovery: a warm site is cheaper than the rejected hot site and gets them back in hours",
+    "Resilience: keep RAID for disk failures, and consider replication or spare power",
+    "Weigh cost and time against the risk of losing bookings and payment records",
+    "Justified conclusion, e.g. offsite automated backups first, then a warm site"
+   ],
+   "tip": "Cover all three areas, weigh cost against risk, then give a clear priority."
+  }
+ ]
+}

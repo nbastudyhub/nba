@@ -239,11 +239,24 @@
    "apply": 12,
    "marks": 27,
    "long": 8
+  },
+  {
+   "id": "lesson-21-a4-1-2-data-storage-backup-and-recovery",
+   "title": "Lesson 21 - A4.1.2 Data Storage, Backup and Recovery",
+   "code": "IT · Unit 2 · A4.1.2",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 21,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 25,
+   "long": 8
   }
  ],
  "diagrams": [
   "diagrams/assurance-journey.svg",
   "diagrams/attack-vectors.svg",
+  "diagrams/backup-types.svg",
   "diagrams/cloud-transit.svg",
   "diagrams/data-laws.svg",
   "diagrams/dns-spoofing.svg",

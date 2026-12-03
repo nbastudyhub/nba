@@ -479,6 +479,24 @@ def build():
         "and that computer's software firewall blocks it, which the edge firewall could not see. The edge firewall checks traffic in and out; "
         "each device's software firewall catches threats from inside.", b)
 
+    # ---------- Lesson 21: differential vs incremental over a week ----------
+    b = T(24, 32, "ONE WEEK OF BACKUPS: WHAT EACH NIGHT COPIES", "h", "start")
+    days = ["Sun", "Mon", "Tue", "Wed"]
+    for k, dname in enumerate(days):
+        b += T(250 + k * 120, 62, dname, "t")
+    for r, (name, sizes, restore) in enumerate([("Differential", [4, 1, 2, 3], "Restore Thu: Sun + Wed = 2 backups"),
+                                                 ("Incremental", [4, 1, 1, 1], "Restore Thu: Sun + Mon + Tue + Wed = 4 backups")]):
+        y = 84 + r * 104
+        b += T(24, y + 34, name, "tb", "start")
+        for k, n in enumerate(sizes):
+            x = 200 + k * 120
+            cls = "acc" if k == 0 else ("amb" if r == 0 else "good")
+            b += R(x, y + 46 - n * 11, 100, n * 11, cls, 4)
+            b += T(x + 50, y + 62, "everything" if k == 0 else ("Mon" if k == 1 else (f"Mon–{days[k]}" if r == 0 else f"{days[k]} only")), "s")
+        b += T(680, y + 34, "", "s") + T(24, y + 86, restore, "s", "start")
+    svg("backup-types", 760, 300, "Differential vs incremental backups over a week",
+        "Both start with a full backup of everything on Sunday. A differential backup copies everything changed since Sunday, so it grows each night: Monday, then Monday to Tuesday, then Monday to Wednesday; restoring on Thursday needs Sunday plus Wednesday, 2 backups. An incremental backup copies only what changed since the night before, so each one is small: Monday only, Tuesday only, Wednesday only; restoring on Thursday needs Sunday, Monday, Tuesday and Wednesday in order, 4 backups.", b)
+
 
 if __name__ == "__main__":
     build()
