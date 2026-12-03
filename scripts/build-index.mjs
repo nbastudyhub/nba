@@ -54,7 +54,9 @@ for (const file of readdirSync(dir).filter(f => f.endsWith('.json') && !GENERATE
   // Totals for the progress tracker.
   const counts = { cards: (d.flashcards || []).length, quiz: (d.quiz || []).length, apply: ((d.apply && d.apply.items) || []).length, marks: (d.exam || []).reduce((t, q) => t + (q.m || 0), 0), long: (d.long || []).reduce((t, q) => t + (q.m || 0), 0) };
   // A lesson video (the Watch tab) needs its timings and scenes in docs/videos/
-  const video = ['json', 'js', 'mp3'].every((ext) => existsSync(join(dir, '..', 'videos', `${id}.${ext}`)));
+  const vj = join(dir, '..', 'videos', `${id}.json`);
+  const video = existsSync(vj) && existsSync(join(dir, '..', 'videos', `${id}.mp3`))
+    && (existsSync(join(dir, '..', 'videos', `${id}.js`)) || !!JSON.parse(readFileSync(vj, 'utf8')).scenes);
   decks.push({ id, title: d.title, code: d.code || '', subject: d.subject, added: d.added, ...counts, ...(video ? { video: true } : {}) });
   for (const [term, def] of d.flashcards || []) glossary.push({ term, def, id });
   search.push({ id, title: d.title, s: [

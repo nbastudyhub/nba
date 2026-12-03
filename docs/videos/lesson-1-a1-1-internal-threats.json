@@ -1,0 +1,614 @@
+{
+ "title": "Lesson 1 - Internal Threats",
+ "audio": "videos/lesson-1-a1-1-internal-threats.mp3?v=2a602b4e",
+ "duration": 171.17,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.43,
+   "title": "What is an internal threat?"
+  },
+  {
+   "t": 38.05,
+   "title": "Deliberate or accidental?"
+  },
+  {
+   "t": 68.05,
+   "title": "Unauthorised software"
+  },
+  {
+   "t": 87.44,
+   "title": "Other internal threats"
+  },
+  {
+   "t": 108.54,
+   "title": "Human factors"
+  },
+  {
+   "t": 134.32,
+   "title": "Reducing internal threats"
+  },
+  {
+   "t": 158.32,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.3,
+   "cap": "I remember everything. It's literally my job!"
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.65,
+   "t1": 10.53,
+   "cap": "Today's big question: why are people the biggest cyber security risk?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.43,
+   "t1": 14.9,
+   "cap": "An internal threat is a risk that comes from inside an organisation."
+  },
+  {
+   "id": "c1l1",
+   "t0": 15.25,
+   "t1": 20.71,
+   "cap": "It's caused by employees, or other insiders, through error, poor practice, theft, or deliberate sabotage.",
+   "ram": "worried"
+  },
+  {
+   "id": "c1l2",
+   "t0": 21.06,
+   "t1": 22.52,
+   "cap": "Unlike a hacker on the outside..."
+  },
+  {
+   "id": "c1l3",
+   "t0": 22.87,
+   "t1": 26.17,
+   "cap": "...insiders already have a way in. They're past the locks!",
+   "ram": "point"
+  },
+  {
+   "id": "c1l4",
+   "t0": 26.52,
+   "t1": 31.35,
+   "cap": "For example, someone installs unauthorised software, and brings malware onto the network."
+  },
+  {
+   "id": "c1l5",
+   "t0": 31.7,
+   "t1": 34.05,
+   "cap": "Or sends confidential data to the wrong person."
+  },
+  {
+   "id": "c1l6",
+   "t0": 34.4,
+   "t1": 37.15,
+   "cap": "Or a lost or stolen device exposes sensitive data.",
+   "ram": "happy"
+  },
+  {
+   "id": "c2l0",
+   "t0": 38.05,
+   "t1": 40.47,
+   "cap": "Internal threats can be deliberate, or accidental."
+  },
+  {
+   "id": "c2l1",
+   "t0": 40.82,
+   "t1": 44.66,
+   "cap": "Deliberate: a worker who's being made redundant damages a server in revenge.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l2",
+   "t0": 45.01,
+   "t1": 48.46,
+   "cap": "Accidental: a laptop gets left on the car roof, and driven off."
+  },
+  {
+   "id": "c2l3",
+   "t0": 48.81,
+   "t1": 53.1,
+   "cap": "Industrial espionage is when a rival bribes an employee to steal something, like a client list."
+  },
+  {
+   "id": "c2l4",
+   "t0": 53.45,
+   "t1": 56.21,
+   "cap": "Compare that with someone deleting key data by mistake.",
+   "ram": "happy"
+  },
+  {
+   "id": "c2l5",
+   "t0": 56.56,
+   "t1": 60.09,
+   "cap": "And with software licences: selling a licence key online is deliberate..."
+  },
+  {
+   "id": "c2l6",
+   "t0": 60.44,
+   "t1": 65.69,
+   "cap": "...but installing work software on a home computer, when the licence doesn't allow it, is usually an accident."
+  },
+  {
+   "id": "c2l7",
+   "t0": 66.04,
+   "t1": 67.15,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 68.05,
+   "t1": 72.74,
+   "cap": "Organisations should only use authorised software, and follow the terms of each licence."
+  },
+  {
+   "id": "c3l1",
+   "t0": 73.09,
+   "t1": 76.49,
+   "cap": "So they need the correct licence, or they could be prosecuted and fined."
+  },
+  {
+   "id": "c3l2",
+   "t0": 76.84,
+   "t1": 79.18,
+   "cap": "The software must work with what they already use."
+  },
+  {
+   "id": "c3l3",
+   "t0": 79.53,
+   "t1": 82.89,
+   "cap": "It mustn't harm the network, or be used to get around monitoring tools."
+  },
+  {
+   "id": "c3l4",
+   "t0": 83.24,
+   "t1": 86.54,
+   "cap": "And it must be checked for security weaknesses, like pre-installed spyware.",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 87.44,
+   "t1": 89.79,
+   "cap": "Some internal threats aren't caused by people at all."
+  },
+  {
+   "id": "c4l1",
+   "t0": 90.14,
+   "t1": 93.3,
+   "cap": "Fire, from an electrical fault, arson, or a nearby building."
+  },
+  {
+   "id": "c4l2",
+   "t0": 93.65,
+   "t1": 96.99,
+   "cap": "Flood water, which can destroy computers and their electrics."
+  },
+  {
+   "id": "c4l3",
+   "t0": 97.34,
+   "t1": 100.05,
+   "cap": "Power loss, which can damage systems and corrupt data."
+  },
+  {
+   "id": "c4l4",
+   "t0": 100.4,
+   "t1": 103.69,
+   "cap": "Natural disasters, like storms, earthquakes, or extreme heat."
+  },
+  {
+   "id": "c4l5",
+   "t0": 104.04,
+   "t1": 107.64,
+   "cap": "And terrorism, which can target computer systems, not just buildings.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l0",
+   "t0": 108.54,
+   "t1": 111.88,
+   "cap": "Now, human factors. This is why people are the biggest risk."
+  },
+  {
+   "id": "c5l1",
+   "t0": 112.23,
+   "t1": 115.19,
+   "cap": "Negligence, like leaving a device unlocked, or sharing a password.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l2",
+   "t0": 115.54,
+   "t1": 118.0,
+   "cap": "Poor training, so staff don't spot a phishing email."
+  },
+  {
+   "id": "c5l3",
+   "t0": 118.35,
+   "t1": 120.82,
+   "cap": "Not following procedures, which lets malware in."
+  },
+  {
+   "id": "c5l4",
+   "t0": 121.17,
+   "t1": 124.11,
+   "cap": "And weak passwords, or passwords written on a sticky note."
+  },
+  {
+   "id": "c5l5",
+   "t0": 124.46,
+   "t1": 130.46,
+   "cap": "The fix: train every member of staff, report every possible breach, and lock ex-employees' accounts as soon as they leave.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c5l6",
+   "t0": 130.81,
+   "t1": 133.42,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 134.32,
+   "t1": 138.77,
+   "cap": "So how do organisations reduce internal threats? With a mix of measures."
+  },
+  {
+   "id": "c6l1",
+   "t0": 139.12,
+   "t1": 141.01,
+   "cap": "Physical measures, like door locks."
+  },
+  {
+   "id": "c6l2",
+   "t0": 141.36,
+   "t1": 143.28,
+   "cap": "Software measures, like passwords."
+  },
+  {
+   "id": "c6l3",
+   "t0": 143.63,
+   "t1": 145.75,
+   "cap": "Security vetting, checking who visitors are."
+  },
+  {
+   "id": "c6l4",
+   "t0": 146.1,
+   "t1": 149.26,
+   "cap": "Encrypting USB drives, because they're easily lost."
+  },
+  {
+   "id": "c6l5",
+   "t0": 149.61,
+   "t1": 153.42,
+   "cap": "Disposing of old storage devices securely, so data can't be recovered."
+  },
+  {
+   "id": "c6l6",
+   "t0": 153.77,
+   "t1": 157.42,
+   "cap": "And monitoring, so suspicious behaviour is spotted and reported quickly.",
+   "ram": "hop"
+  },
+  {
+   "id": "c7l0",
+   "t0": 158.32,
+   "t1": 161.87,
+   "cap": "Top tip for the exam. Always relate your answers to the scenario in the question."
+  },
+  {
+   "id": "c7l1",
+   "t0": 162.22,
+   "t1": 165.29,
+   "cap": "Name the staff, the data, and the damage the threat could cause."
+  },
+  {
+   "id": "c7l2",
+   "t0": 165.64,
+   "t1": 169.62,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 67.3,
+   "q": "A worker who's being made redundant damages a server in revenge. What type of threat is this?",
+   "o": [
+    "Accidental disclosure",
+    "Deliberate sabotage",
+    "Natural disaster"
+   ],
+   "a": 1,
+   "e": "It's deliberate, from inside: sabotage by an employee who wants to cause damage."
+  },
+  {
+   "at": 133.57,
+   "q": "Which of these is an internal threat?",
+   "o": [
+    "A hacker abroad attacks the website",
+    "A virus spreads across the internet",
+    "An employee emails confidential data to the wrong person"
+   ],
+   "a": 2,
+   "e": "It comes from inside the organisation: an employee's mistake."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998431114785135543334444226422220353011000000000001679999994699404520132210000000000000029454289912397967752299600000000000000000000000002009972039101071110121100000046666001540033311962932322787631423201156777023324111000000000000000000000000000132442124742220000374001012212761200130011432241021121132599851321132021222022112210000000000000000522311398630025333003654321100564524970023242655522422000345114755420005774000572012211100086100000024301447406502439322014522112200000000000046689811962550025334345640225543320000000000013234399986674110005667973443033354321222110000000000000034200851212323310001110000000000000058611338651022101115555431210655410023468820134432111100012264000576641001321554444310347799766442453123334400011000000000000000443659987211174045664223750399713412435269652125331222210000000000015898992320321206777854241487322001005542121339853330131001532000100000000000000000000000000451269696211383020035662176594056520000465452022226320021000000000000697599105653010001433896015641057521067555554125417775394006764421341224379841333233035221011000000000000550334199641114210000014469200012003650131672100444111265532368610000033133133432000000000000004526933027541572105534332121100222258895130049987311232100543310122300554312333022211320010049753111001000000000000012402894596121121645951166981022220000443046640131068533111054221000000000000064445522319910002433334431101012211222685533334444221231100133114433433222100224301110000000000008123686421999565545730033751005865444422696620132013430112100000124443565542222121039824510248887641010002234784224554760132202110000000000139995316701176000228610000000000000000000000000000999365664226541212223321567554413553210333200233331101434610003543210000110009868502021653211111111011332110100011000000000000115995498986121223771039961214321110034142132120019222101521122000001210005422111000000000000025549810058644412104885101100341144530134445312122211000000000000003116983355102442332344200243100022022123421010165122122122222120001110112211100000000000000028567267942040359200023101278840123126621354325311345200146532204641331065222211000000000000000000000000003477764229965501499046696101488520584005820044122002322000000000000000998820042212336300110033000652010034122224100000004554455420655420143212100000000000001795124999702242000002401015322330055520142014420122111000332224443351001010001000000000000137998789613310131211134137443022223102233320110116750000032100100000000000004750035477414437712013311452044017644432106882101364201430067881110565420221000000000000000442039999943353211000000100012112773150011200541223242300454220258410163205754202211101000000000000000000000000035899857999851016100145212100000000000000755951188011540034652320383373203201210000000000000279429624332103430024513121540675111011123300001011113254321004511112100000000000000999212998654321216521106620006972220271200352234333433211100000000000137400098776620112541231221000014121366032048896565542234320000000000003654369610000441303432022002300017322025301059201244332220220133354200000000000000130027101100148430241155675434531231098300012000178200440230065210330033001110000122242000100122301333342110000000332100210000002123255332103532121000000000000000690269753000000286001679820000000000000017571999725431899520000000000000000000000000045898469971654103520223431555221331102101231102111056333000333100111000000000000000372496893122304543212324300000000000000796862497894365341036830009998636860001221000000000000366910019954656324311103541001763220121100121000000000000224019999113317501122102298006778716833224322121000000000000026214930011654235542221110006551148655421000301663303543223332354443334112100000000000004340199953455159751120354431210220653111322230012544433211000111562035421110135323333011101000000000000066568966010654312268511321097337203434341034330132442009510166133343000895132101031001221000000000000000000000000021920026900053696121753310000000017999933123862145674223222010277336555543220162111111000000000002799832342095100010086400321000000013433018855421101101158100010003421001100000000000179982999654214621123004321210000000000000009986599997531003775224444555414431000000354133200554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 1 · INTERNAL THREATS",
+   "big": "Why are people the biggest cyber security risk?"
+  },
+  {
+   "title": "What is an internal threat?",
+   "layout": "stage",
+   "heading": "Internal threat = a risk from INSIDE",
+   "items": [
+    {
+     "icon": "building",
+     "x": 620,
+     "y": 610,
+     "s": 1.1,
+     "label": "Your company",
+     "at": 0
+    },
+    {
+     "icon": "staff",
+     "x": 520,
+     "y": 560,
+     "at": 0,
+     "d": 1.2,
+     "id": "a"
+    },
+    {
+     "icon": "person",
+     "x": 620,
+     "y": 560,
+     "at": 0,
+     "d": 1.4
+    },
+    {
+     "icon": "insider",
+     "x": 720,
+     "y": 560,
+     "at": 1,
+     "id": "ins"
+    },
+    {
+     "icon": "hacker",
+     "x": 1130,
+     "y": 600,
+     "s": 0.85,
+     "label": "outsider",
+     "labelColor": "#a3bbd0",
+     "at": 2
+    },
+    {
+     "chip": "Insiders are already past the locks",
+     "kind": "bad",
+     "x": 805,
+     "y": 160,
+     "at": 3
+    },
+    {
+     "icon": "badusb",
+     "x": 1080,
+     "y": 340,
+     "at": 4,
+     "label": "unauthorised software",
+     "hide": 5
+    },
+    {
+     "icon": "email",
+     "x": 1080,
+     "y": 340,
+     "at": 5,
+     "d": 0.2,
+     "label": "sent to the wrong person",
+     "hide": 6
+    },
+    {
+     "icon": "laptop",
+     "x": 1080,
+     "y": 380,
+     "at": 6,
+     "label": "lost device"
+    }
+   ]
+  },
+  {
+   "title": "Deliberate or accidental?",
+   "layout": "compare",
+   "heading": "Two kinds of internal threat",
+   "left": {
+    "title": "Deliberate",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Accidental",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Sabotage: a worker being made redundant damages a server in revenge",
+     "r": "A laptop is left on the car roof and driven off",
+     "at": 1
+    },
+    {
+     "l": "Industrial espionage: a rival bribes staff to steal a client list",
+     "r": "Someone reformats a disk or deletes key data by mistake",
+     "at": 3
+    },
+    {
+     "l": "A licence key is shared online for profit",
+     "r": "Work software installed on a home PC the licence doesn't cover",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Unauthorised software",
+   "layout": "list",
+   "heading": "Only use authorised software",
+   "items": [
+    {
+     "text": "You have the correct licence, so you're not prosecuted or fined",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "It's compatible with the software you already use",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "It won't harm the network or be used to bypass monitoring tools",
+     "icon": "tick",
+     "at": 3
+    },
+    {
+     "text": "It has no hidden spyware or other malware",
+     "icon": "tick",
+     "at": 4
+    }
+   ],
+   "head": "Before using new software, check:"
+  },
+  {
+   "title": "Other internal threats",
+   "layout": "grid",
+   "heading": "Not all threats are people",
+   "tiles": [
+    {
+     "icon": "bomb",
+     "label": "Fire",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "wifi",
+     "label": "Flood",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Power loss",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Natural disasters",
+     "at": 4
+    },
+    {
+     "icon": "warn",
+     "label": "Terrorism",
+     "kind": "bad",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Human factors",
+   "layout": "list",
+   "heading": "Human factors",
+   "items": [
+    {
+     "text": "Negligence: leaving devices unlocked, sharing passwords",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Poor training: not spotting phishing emails",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Not following procedures",
+     "icon": "cross",
+     "at": 3
+    },
+    {
+     "text": "Weak passwords, or passwords written down",
+     "icon": "cross",
+     "at": 4
+    },
+    {
+     "text": "Fix: train staff, report breaches, lock leavers' accounts",
+     "icon": "tick",
+     "at": 5
+    }
+   ],
+   "head": "How people cause breaches by accident"
+  },
+  {
+   "title": "Reducing internal threats",
+   "layout": "grid",
+   "heading": "Reduce internal threats",
+   "tiles": [
+    {
+     "icon": "door",
+     "label": "Door locks",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "padlock",
+     "label": "Passwords",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "person",
+     "label": "Security vetting",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "usb",
+     "label": "Encrypt USB drives",
+     "kind": "good",
+     "at": 4
+    },
+    {
+     "icon": "trash",
+     "label": "Secure disposal",
+     "kind": "good",
+     "at": 5
+    },
+    {
+     "icon": "eye",
+     "label": "Monitoring & logs",
+     "kind": "good",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Relate every answer to the scenario in the question",
+   "sub": "e.g. say WHICH staff, WHICH data and WHAT the threat could cause"
+  }
+ ]
+}

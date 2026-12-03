@@ -1,0 +1,380 @@
+{
+ "title": "Lesson 1 - Internal Threats",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 1 · INTERNAL THREATS",
+   "big": "Why are people the biggest cyber security risk?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "I remember everything. It's literally my job!",
+    "Today's big question: why are people the biggest cyber security risk?"
+   ]
+  },
+  {
+   "title": "What is an internal threat?",
+   "layout": "stage",
+   "heading": "Internal threat = a risk from INSIDE",
+   "items": [
+    {
+     "icon": "building",
+     "x": 620,
+     "y": 610,
+     "s": 1.1,
+     "label": "Your company",
+     "at": 0
+    },
+    {
+     "icon": "staff",
+     "x": 520,
+     "y": 560,
+     "at": 0,
+     "d": 1.2,
+     "id": "a"
+    },
+    {
+     "icon": "person",
+     "x": 620,
+     "y": 560,
+     "at": 0,
+     "d": 1.4
+    },
+    {
+     "icon": "insider",
+     "x": 720,
+     "y": 560,
+     "at": 1,
+     "id": "ins"
+    },
+    {
+     "icon": "hacker",
+     "x": 1130,
+     "y": 600,
+     "s": 0.85,
+     "label": "outsider",
+     "labelColor": "#a3bbd0",
+     "at": 2
+    },
+    {
+     "chip": "Insiders are already past the locks",
+     "kind": "bad",
+     "x": 805,
+     "y": 160,
+     "at": 3
+    },
+    {
+     "icon": "badusb",
+     "x": 1080,
+     "y": 340,
+     "at": 4,
+     "label": "unauthorised software",
+     "hide": 5
+    },
+    {
+     "icon": "email",
+     "x": 1080,
+     "y": 340,
+     "at": 5,
+     "d": 0.2,
+     "label": "sent to the wrong person",
+     "hide": 6
+    },
+    {
+     "icon": "laptop",
+     "x": 1080,
+     "y": 380,
+     "at": 6,
+     "label": "lost device"
+    }
+   ],
+   "lines": [
+    "An internal threat is a risk that comes from inside an organisation.",
+    {
+     "cap": "It's caused by employees, or other insiders, through error, poor practice, theft, or deliberate sabotage.",
+     "ram": "worried"
+    },
+    "Unlike a hacker on the outside...",
+    {
+     "cap": "...insiders already have a way in. They're past the locks!",
+     "ram": "point"
+    },
+    "For example, someone installs unauthorised software, and brings malware onto the network.",
+    "Or sends confidential data to the wrong person.",
+    {
+     "cap": "Or a lost or stolen device exposes sensitive data.",
+     "ram": "happy"
+    }
+   ]
+  },
+  {
+   "title": "Deliberate or accidental?",
+   "layout": "compare",
+   "heading": "Two kinds of internal threat",
+   "left": {
+    "title": "Deliberate",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Accidental",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Sabotage: a worker being made redundant damages a server in revenge",
+     "r": "A laptop is left on the car roof and driven off",
+     "at": 1
+    },
+    {
+     "l": "Industrial espionage: a rival bribes staff to steal a client list",
+     "r": "Someone reformats a disk or deletes key data by mistake",
+     "at": 3
+    },
+    {
+     "l": "A licence key is shared online for profit",
+     "r": "Work software installed on a home PC the licence doesn't cover",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "Internal threats can be deliberate, or accidental.",
+    {
+     "cap": "Deliberate: a worker who's being made redundant damages a server in revenge.",
+     "ram": "worried"
+    },
+    "Accidental: a laptop gets left on the car roof, and driven off.",
+    "Industrial espionage is when a rival bribes an employee to steal something, like a client list.",
+    {
+     "cap": "Compare that with someone deleting key data by mistake.",
+     "ram": "happy"
+    },
+    "And with software licences: selling a licence key online is deliberate...",
+    "...but installing work software on a home computer, when the licence doesn't allow it, is usually an accident."
+   ]
+  },
+  {
+   "title": "Unauthorised software",
+   "layout": "list",
+   "heading": "Only use authorised software",
+   "items": [
+    {
+     "text": "You have the correct licence, so you're not prosecuted or fined",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "It's compatible with the software you already use",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "It won't harm the network or be used to bypass monitoring tools",
+     "icon": "tick",
+     "at": 3
+    },
+    {
+     "text": "It has no hidden spyware or other malware",
+     "icon": "tick",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Organisations should only use authorised software, and follow the terms of each licence.",
+    "So they need the correct licence, or they could be prosecuted and fined.",
+    "The software must work with what they already use.",
+    "It mustn't harm the network, or be used to get around monitoring tools.",
+    {
+     "cap": "And it must be checked for security weaknesses, like pre-installed spyware.",
+     "ram": "point"
+    }
+   ],
+   "head": "Before using new software, check:"
+  },
+  {
+   "title": "Other internal threats",
+   "layout": "grid",
+   "heading": "Not all threats are people",
+   "tiles": [
+    {
+     "icon": "bomb",
+     "label": "Fire",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "wifi",
+     "label": "Flood",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Power loss",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Natural disasters",
+     "at": 4
+    },
+    {
+     "icon": "warn",
+     "label": "Terrorism",
+     "kind": "bad",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "Some internal threats aren't caused by people at all.",
+    "Fire, from an electrical fault, arson, or a nearby building.",
+    "Flood water, which can destroy computers and their electrics.",
+    "Power loss, which can damage systems and corrupt data.",
+    "Natural disasters, like storms, earthquakes, or extreme heat.",
+    {
+     "cap": "And terrorism, which can target computer systems, not just buildings.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Human factors",
+   "layout": "list",
+   "heading": "Human factors",
+   "items": [
+    {
+     "text": "Negligence: leaving devices unlocked, sharing passwords",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Poor training: not spotting phishing emails",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Not following procedures",
+     "icon": "cross",
+     "at": 3
+    },
+    {
+     "text": "Weak passwords, or passwords written down",
+     "icon": "cross",
+     "at": 4
+    },
+    {
+     "text": "Fix: train staff, report breaches, lock leavers' accounts",
+     "icon": "tick",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "Now, human factors. This is why people are the biggest risk.",
+    {
+     "cap": "Negligence, like leaving a device unlocked, or sharing a password.",
+     "ram": "worried"
+    },
+    "Poor training, so staff don't spot a phishing email.",
+    "Not following procedures, which lets malware in.",
+    "And weak passwords, or passwords written on a sticky note.",
+    {
+     "cap": "The fix: train every member of staff, report every possible breach, and lock ex-employees' accounts as soon as they leave.",
+     "ram": "happy point"
+    }
+   ],
+   "head": "How people cause breaches by accident"
+  },
+  {
+   "title": "Reducing internal threats",
+   "layout": "grid",
+   "heading": "Reduce internal threats",
+   "tiles": [
+    {
+     "icon": "door",
+     "label": "Door locks",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "padlock",
+     "label": "Passwords",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "person",
+     "label": "Security vetting",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "usb",
+     "label": "Encrypt USB drives",
+     "kind": "good",
+     "at": 4
+    },
+    {
+     "icon": "trash",
+     "label": "Secure disposal",
+     "kind": "good",
+     "at": 5
+    },
+    {
+     "icon": "eye",
+     "label": "Monitoring & logs",
+     "kind": "good",
+     "at": 6
+    }
+   ],
+   "lines": [
+    "So how do organisations reduce internal threats? With a mix of measures.",
+    "Physical measures, like door locks.",
+    "Software measures, like passwords.",
+    "Security vetting, checking who visitors are.",
+    "Encrypting USB drives, because they're easily lost.",
+    "Disposing of old storage devices securely, so data can't be recovered.",
+    {
+     "cap": "And monitoring, so suspicious behaviour is spotted and reported quickly.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Relate every answer to the scenario in the question",
+   "sub": "e.g. say WHICH staff, WHICH data and WHAT the threat could cause",
+   "lines": [
+    "Top tip for the exam. Always relate your answers to the scenario in the question.",
+    "Name the staff, the data, and the damage the threat could cause.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "A worker who's being made redundant damages a server in revenge. What type of threat is this?",
+   "o": [
+    "Accidental disclosure",
+    "Deliberate sabotage",
+    "Natural disaster"
+   ],
+   "a": 1,
+   "e": "It's deliberate, from inside: sabotage by an employee who wants to cause damage."
+  },
+  {
+   "after": "c5",
+   "q": "Which of these is an internal threat?",
+   "o": [
+    "A hacker abroad attacks the website",
+    "A virus spreads across the internet",
+    "An employee emails confidential data to the wrong person"
+   ],
+   "a": 2,
+   "e": "It comes from inside the organisation: an employee's mistake."
+  }
+ ]
+}

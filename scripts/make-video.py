@@ -15,6 +15,7 @@ The voice model named in the script (Ram-sey: en_GB-northern_english_male-medium
 """
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,30 @@ GAP, CHAPTER_GAP, LEAD_IN, TAIL = 0.35, 0.9, 0.5, 1.2  # seconds of silence
 ENV_STEP = 0.04  # the lip-sync track has one value every 40 ms
 # A calm, steady delivery at the voice's natural pace (the owner picked this from samples).
 STYLE = SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.75)
+
+
+# How Ram-sey's voice should say things that it mispronounces when read as written. Scripts are written like the
+# captions (proper spellings: WPA2, VPN, SSID) and turned into speech with these. Checked by transcribing the audio.
+# Acronyms read letter by letter work best as "W, P, A". A line can still give its own "say" to override.
+SAY = [
+    (r"\bRam-sey\b", "Ramsey"), (r"\bWPA3\b", "W, P, A, three"), (r"\bWPA2\b", "W, P, A, two"), (r"\bE2EE\b", "end to end encryption"),
+    (r"\bDDR5\b", "D, D, R, five"), (r"\b2FA\b", "two factor"), (r"\bWLANs?\b", "double-you lan"), (r"\bDDoS\b", "dee doss"), (r"\bDoS\b", "doss"),
+    (r"\bIoT\b", "I, O, T"), (r"\bIaaS\b", "I, A, A, S"), (r"\bPaaS\b", "pass"), (r"\bSaaS\b", "sass"), (r"\bRuBAC\b", "roo back"), (r"\bRBAC\b", "R, back"),
+    (r"\bDAC\b", "dack"), (r"\bSQL\b", "sequel"), (r"\bOWASP\b", "oh wasp"), (r"\bNIST\b", "nist"), (r"\bTOR\b", "tor"), (r"\bPIN\b", "pin"),
+    (r"\bMAC\b", "mac"), (r"\bRAID\b", "raid"), (r"\bNAS\b", "nas"), (r"\bISO\b", "eye so"), (r"\bVMs\b", "V, Ms"), (r"\bPCs\b", "P, Cs"), (r"\bIDs\b", "I, Ds"),
+    (r"\be\.g\.", "for example"), (r"\bi\.e\.", "that is"), (r"\bvs\.?\b", "versus"), (r"&", "and"),
+    (r"£([0-9][0-9,.]*)\s*(million|billion|m|bn)?", lambda m: m.group(1) + " " + {"m": "million", "bn": "billion"}.get(m.group(2) or "", m.group(2) or "") + " pounds"),
+    (r"([0-9]+)%", r"\1 percent"),
+]
+_ACRONYM = re.compile(r"\b([A-Z]{2,6})(s?)\b")
+
+
+def spoken(text):
+    for pat, rep in SAY:
+        text = re.sub(pat, rep, text)
+    # any other ALL-CAPS acronym (GDPR, ICO, VPN, USB, CCTV...) is read letter by letter
+    text = _ACRONYM.sub(lambda m: ", ".join(m.group(1)) + (", s" if m.group(2) else "") + ",", text)
+    return re.sub(r",\s*([,.?!:;)])", r"\1", text)
 
 
 def voice_path(name):
@@ -84,7 +109,22 @@ except ImportError:
     clarity = None
 
 
-def best_take(voice, ln):
+TAKES = Path.home() / ".cache" / "studyhub-voices" / "takes"
+
+
+def best_take(voice, ln, voice_name=""):
+    key = hashlib.sha1(f"{voice_name}|{STYLE.length_scale}|{ln['say']}|{ln['cap']}".encode()).hexdigest()[:16]
+    cached = TAKES / f"{key}.npz"
+    if cached.exists():
+        z = np.load(cached)
+        return int(z["rate"]), z["pcm"], (None if float(z["score"]) < 0 else float(z["score"]))
+    take = _best_take(voice, ln)
+    TAKES.mkdir(parents=True, exist_ok=True)
+    np.savez(cached, rate=take[0], pcm=take[1], score=-1 if take[2] is None else take[2])
+    return take
+
+
+def _best_take(voice, ln):
     if clarity is None:
         return speak(voice, ln["say"]) + (None,)
     best = None
@@ -100,24 +140,53 @@ def best_take(voice, ln):
 
 def main(lesson):
     src = json.loads((ROOT / "scripts" / "videos" / f"{lesson}.json").read_text())
+    scenes = None
+    if "chapters" in src:  # the newer format: chapters with a scene layout and the lines said during it
+        flat, scenes = [], []
+        for ci, ch in enumerate(src["chapters"]):
+            for li, ln in enumerate(ch["lines"]):
+                ln = {"cap": ln} if isinstance(ln, str) else dict(ln)
+                ln.setdefault("cap", ln.get("say", ""))
+                ln.setdefault("say", spoken(ln["cap"]))
+                ln["id"] = f"c{ci}l{li}"
+                if li == 0:
+                    ln["chapter"] = ch["title"]
+                flat.append(ln)
+            scenes.append({k: v for k, v in ch.items() if k != "lines"})
+        # Ram-sey announces each quick check at the end of the chapter it follows
+        cues = ["Time for a quick check!", "Okay, quick check! Have a go at this one.", "Quick check time!"]
+        for qi, q in enumerate(src.get("questions", [])):
+            if re.fullmatch(r"c\d+", q["after"]):
+                ci = int(q["after"][1:])
+                ids = [ln for ln in flat if ln["id"].startswith(f"c{ci}l")]
+                if "quick check" not in ids[-1]["cap"].lower():
+                    cue = cues[qi % len(cues)]
+                    flat.insert(flat.index(ids[-1]) + 1, {"id": f"c{ci}l{len(ids)}", "cap": cue, "say": cue, "ram": "point"})
+        src["lines"] = flat
+        last = {}
+        for ln in flat:
+            last[ln["id"].split("l")[0]] = ln["id"]
+        for q in src.get("questions", []):
+            if re.fullmatch(r"c\d+", q["after"]):
+                q["after"] = last[q["after"]]
     voice = PiperVoice.load(str(voice_path(src["voice"])))
     parts, lines, chapters, t, rate = [], [], [], LEAD_IN, None
     for i, ln in enumerate(src["lines"]):
         if i and ln.get("chapter"):
             parts.append(np.zeros(int(rate * (CHAPTER_GAP - GAP)), np.int16))
             t += CHAPTER_GAP - GAP
-        r, pcm, score = best_take(voice, ln)
+        r, pcm, score = best_take(voice, ln, src["voice"])
         if rate is None:
             rate = r
             parts.insert(0, np.zeros(int(rate * LEAD_IN), np.int16))
         if ln.get("chapter"):
             chapters.append({"t": round(t, 2), "title": ln["chapter"]})
         d = len(pcm) / rate
-        lines.append({"id": ln["id"], "t0": round(t, 2), "t1": round(t + d, 2), "cap": ln["cap"]})
+        lines.append({"id": ln["id"], "t0": round(t, 2), "t1": round(t + d, 2), "cap": ln["cap"], **({"ram": ln["ram"]} if ln.get("ram") else {})})
         parts += [pcm, np.zeros(int(rate * GAP), np.int16)]
         t += d + GAP
         flag = "" if score is None else f"  clarity {score:.2f}" + ("  <- check this line" if score < 0.85 else "")
-        print(f"{ln['id']:>3}  {d:5.1f}s  {ln['say'][:50]}{flag}")
+        print(f"{ln['id']:>5}  {d:5.1f}s  {ln['say'][:50]}{flag}")
     parts.append(np.zeros(int(rate * TAIL), np.int16))
     audio = np.concatenate(parts)
     duration = len(audio) / rate
@@ -141,10 +210,12 @@ def main(lesson):
     ends = {l["id"]: l["t1"] for l in lines}
     questions = [{"at": round(ends[q["after"]] + 0.15, 2), **{k: q[k] for k in ("q", "o", "a", "e")}} for q in src.get("questions", [])]
     data = {"title": src["title"], "audio": f"videos/{lesson}.mp3?v={ver}", "duration": round(duration, 2),
-            "chapters": chapters, "lines": lines, "questions": questions, "envStep": ENV_STEP, "env": env}
+            "chapters": chapters, "lines": lines, "questions": questions, "envStep": ENV_STEP, "env": env,
+            **({"scenes": scenes} if scenes else {})}
     (out / f"{lesson}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print(f"Wrote {mp3.relative_to(ROOT)} ({duration:.0f}s, {mp3.stat().st_size // 1024} KB) and its timings")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    for name in sys.argv[1:]:
+        main(name)

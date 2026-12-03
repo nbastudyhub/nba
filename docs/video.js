@@ -104,6 +104,284 @@
     bits() { return ['1', '0', '1', '1', '0'].map((b, i) => `<text class="bit" x="${i * 26 - 52}" y="0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="26" fill="${STONE}">${b}</text>`).join(''); }
   };
 
+  // ---------- Text helpers ----------
+  // Split text into lines of at most n characters (SVG text doesn't wrap by itself).
+  function wrap(text, n) {
+    const out = [];
+    let cur = '';
+    for (const w of String(text).split(/\s+/)) {
+      if (cur && (cur + ' ' + w).length > n) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  // Several lines of text, centred on (0, 0) unless anchor is 'start'.
+  function lines(arr, size, fill = PAPER, weight = 700, lh = 1.3, anchor = 'middle', family = 'IBM Plex Sans, sans-serif') {
+    const top = -((arr.length - 1) * size * lh) / 2 + size * 0.36;
+    return arr.map((t, i) => `<text x="0" y="${top + i * size * lh}" text-anchor="${anchor}" font-family="${family}" font-weight="${weight}" font-size="${size}" fill="${fill}">${esc(t)}</text>`).join('');
+  }
+
+  // ---------- More props for the scene layouts ----------
+  // Each: markup drawn round (0, 0), cy = where its middle is (for arrows), lb = where its label goes.
+  const o = (s) => `stroke="${INK}" stroke-width="${s || 5}"`;
+  function person(body, face = 'smile', bad = false) {
+    const line = bad ? RED : INK;
+    return `<rect x="-34" y="-82" width="68" height="82" rx="26" fill="${body}" stroke="${line}" stroke-width="5"/>`
+      + `<circle cy="-108" r="27" fill="#f4d3b5" stroke="${line}" stroke-width="5"/>`
+      + `<circle cx="-9" cy="-111" r="3.5" fill="${INK}"/><circle cx="9" cy="-111" r="3.5" fill="${INK}"/>`
+      + (face === 'smile' ? `<path d="M-9 -98 q9 8 18 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+        : face === 'sly' ? `<path d="M-10 -97 q12 4 20 -4" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-16 -120 l12 4 M16 -120 l-12 4" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`
+          : `<path d="M-9 -94 q9 -7 18 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`);
+  }
+  const ICONS = {
+    laptop: { m: K.laptop(), cy: -50, lb: 30 },
+    router: { m: K.router(), cy: -40, lb: 28 },
+    hacker: { m: K.hacker(), cy: -80, lb: 28 },
+    building: { m: K.building(''), cy: -120, lb: 28 },
+    house: { m: K.house(''), cy: -110, lb: 28 },
+    tv: { m: K.tv(), cy: -60, lb: 26 },
+    phone: { m: K.smallPhone(), cy: 0, lb: 72 },
+    padlock: { m: K.padlock(), cy: 0, lb: 70 },
+    unlocked: { m: K.padlock(true, RED), cy: 0, lb: 70 },
+    shield: { m: K.shield(), cy: 0, lb: 96 },
+    magnifier: { m: K.magnifier(), cy: 0, lb: 100 },
+    warn: { m: K.warn(44), cy: 0, lb: 70 },
+    tick: { m: K.tick(30), cy: 0, lb: 56 },
+    cross: { m: K.cross(30), cy: 0, lb: 56 },
+    person: { m: person(STONE), cy: -68, lb: 28 },
+    staff: { m: person('#4cc38a'), cy: -68, lb: 28 },
+    boss: { m: person(GOLD), cy: -68, lb: 28 },
+    worried: { m: person(STONE, 'sad'), cy: -68, lb: 28 },
+    insider: { m: person('#3d1a2c', 'sly', true), cy: -68, lb: 28 },
+    server: { m: `<rect x="-62" y="-160" width="124" height="160" rx="10" fill="#1e5f8e" ${o()}/>` + [0, 1, 2].map((i) => `<rect x="-48" y="${-146 + i * 48}" width="96" height="36" rx="6" fill="#0c3052"/><circle cx="-30" cy="${-128 + i * 48}" r="5" fill="${GOOD}"/><rect x="-14" y="${-131 + i * 48}" width="50" height="7" rx="3" fill="#2c5a80"/>`).join(''), cy: -80, lb: 28 },
+    cloud: { m: `<path d="M-80 30 h150 a40 40 0 0 0 0 -80 a56 56 0 0 0 -104 -18 a44 44 0 0 0 -46 98 z" fill="#cfe3f2" ${o()}/>`, cy: 0, lb: 64 },
+    usb: { m: `<rect x="-26" y="-50" width="52" height="80" rx="10" fill="#1e5f8e" ${o()}/><rect x="-16" y="-78" width="32" height="30" rx="3" fill="#a3bbd0" ${o(4)}/><rect x="-9" y="-70" width="6" height="8" fill="${INK}"/><rect x="3" y="-70" width="6" height="8" fill="${INK}"/>`, cy: -20, lb: 60 },
+    badusb: { m: `<rect x="-26" y="-50" width="52" height="80" rx="10" fill="#3d1a2c" stroke="${RED}" stroke-width="5"/><rect x="-16" y="-78" width="32" height="30" rx="3" fill="#a3bbd0" ${o(4)}/><path d="M-10 -20 l20 20 M10 -20 l-20 20" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`, cy: -20, lb: 60 },
+    email: { m: `<rect x="-64" y="-44" width="128" height="88" rx="10" fill="${PAPER}" ${o()}/><path d="M-60 -38 L0 8 L60 -38" stroke="${INK}" stroke-width="5" fill="none" stroke-linejoin="round"/>`, cy: 0, lb: 70 },
+    phish: { m: `<rect x="-64" y="-44" width="128" height="88" rx="10" fill="${PAPER}" stroke="${RED}" stroke-width="5"/><path d="M-60 -38 L0 8 L60 -38" stroke="${INK}" stroke-width="5" fill="none"/><path d="M40 -90 v60 a18 18 0 1 1 -30 -8" stroke="${RED}" stroke-width="7" fill="none" stroke-linecap="round"/>`, cy: 0, lb: 70 },
+    file: { m: `<path d="M-46 -60 h62 l30 30 v90 h-92 z" fill="${PAPER}" ${o()} stroke-linejoin="round"/><path d="M16 -60 v30 h30" fill="none" ${o(4)}/>` + [0, 1, 2].map((i) => `<rect x="-30" y="${-10 + i * 20}" width="${56 - i * 10}" height="7" rx="3" fill="#a3bbd0"/>`).join(''), cy: 0, lb: 80 },
+    database: { m: `<path d="M-60 -50 v100 a60 18 0 0 0 120 0 v-100" fill="#1e5f8e" ${o()}/><ellipse cy="-50" rx="60" ry="18" fill="#629cc3" ${o()}/><path d="M-60 0 a60 18 0 0 0 120 0" fill="none" ${o(4)}/>`, cy: 0, lb: 86 },
+    camera: { m: `<path d="M-60 -40 h20 v50" fill="none" ${o(8)} stroke-linecap="round"/><g transform="rotate(14)"><rect x="-44" y="-62" width="100" height="44" rx="10" fill="${PAPER}" ${o()}/><rect x="52" y="-52" width="22" height="24" rx="4" fill="#1e5f8e" ${o(4)}/><circle cx="-24" cy="-40" r="6" fill="${RED}"/></g>`, cy: -20, lb: 60 },
+    keycard: { m: `<rect x="-60" y="-38" width="120" height="76" rx="10" fill="${STONE}" ${o()}/><rect x="-44" y="-20" width="30" height="24" rx="4" fill="${GOLD}" ${o(3)}/><rect x="-44" y="16" width="88" height="8" rx="4" fill="#03203C"/><circle cx="34" cy="-12" r="14" fill="none" stroke="#03203C" stroke-width="4"/>`, cy: 0, lb: 64 },
+    door: { m: `<rect x="-60" y="-190" width="120" height="190" rx="6" fill="#0c3052" ${o()}/><rect x="-46" y="-176" width="92" height="176" rx="4" fill="#1e5f8e" ${o(4)}/><circle cx="30" cy="-92" r="7" fill="${GOLD}"/><rect x="70" y="-120" width="34" height="50" rx="6" fill="${PAPER}" ${o(4)}/><circle cx="87" cy="-95" r="7" fill="${GOOD}"/>`, cy: -95, lb: 28 },
+    fingerprint: { m: [14, 26, 38, 50].map((r) => `<path d="M${-r} 10 a${r} ${r + 6} 0 0 1 ${r * 2} 0" stroke="${STONE}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('') + `<path d="M0 10 v30" stroke="${STONE}" stroke-width="7" stroke-linecap="round"/>`, cy: 0, lb: 70 },
+    bug: { m: `<path d="M-46 -26 l-20 -14 M-50 0 h-24 M-46 26 l-20 14 M46 -26 l20 -14 M50 0 h24 M46 26 l20 14" stroke="${RED}" stroke-width="7" stroke-linecap="round"/><ellipse rx="48" ry="40" fill="#3d1a2c" stroke="${RED}" stroke-width="5"/><path d="M0 -40 v80" stroke="${RED}" stroke-width="4"/><circle cx="-16" cy="-52" r="16" fill="#3d1a2c" stroke="${RED}" stroke-width="5"/><circle cx="16" cy="-52" r="16" fill="#3d1a2c" stroke="${RED}" stroke-width="5"/><circle cx="-16" cy="-52" r="5" fill="${RED}"/><circle cx="16" cy="-52" r="5" fill="${RED}"/>`, cy: 0, lb: 66 },
+    wall: { m: [0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => `<rect x="${-75 + c * 50 + (r % 2 ? 25 : 0) - (r % 2 && c === 2 ? 25 : 0)}" y="${-120 + r * 30}" width="${r % 2 && c === 2 ? 25 : 48}" height="28" rx="3" fill="#a5533a" stroke="${INK}" stroke-width="3"/>`).join('')).join('') + `<path d="M-12 -126 q-14 -30 6 -50 q-2 20 14 26 q6 -14 2 -26 q22 20 6 50 z" fill="${GOLD}" ${o(3)}/>`, cy: -60, lb: 28 },
+    coin: { m: `<circle r="46" fill="${GOLD}" ${o()}/><circle r="34" fill="none" stroke="#9a6a12" stroke-width="4"/><text y="16" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="44" fill="${INK}">£</text>`, cy: 0, lb: 70 },
+    clock: { m: `<circle r="48" fill="${PAPER}" ${o()}/><path d="M0 0 V-30 M0 0 L22 12" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle r="5" fill="${INK}"/>`, cy: 0, lb: 72 },
+    eye: { m: `<path d="M-64 0 q64 -60 128 0 q-64 60 -128 0 z" fill="${PAPER}" ${o()}/><circle r="22" fill="${RED}"/><circle r="9" fill="${INK}"/>`, cy: 0, lb: 56 },
+    mask: { m: `<path d="M-60 -30 q60 -40 120 0 q-4 60 -60 64 q-56 -4 -60 -64 z" fill="#1a2433" stroke="${RED}" stroke-width="5"/><ellipse cx="-24" cy="-8" rx="14" ry="9" fill="${RED}"/><ellipse cx="24" cy="-8" rx="14" ry="9" fill="${RED}"/>`, cy: 0, lb: 60 },
+    globe: { m: `<circle r="50" fill="#1e5f8e" ${o()}/><ellipse rx="22" ry="50" fill="none" ${o(4)}/><path d="M-50 0 h100 M-44 -24 h88 M-44 24 h88" stroke="${INK}" stroke-width="4"/>`, cy: 0, lb: 74 },
+    gear: { m: `<g fill="#a3bbd0" stroke="${INK}" stroke-width="4">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<rect x="-10" y="-58" width="20" height="24" rx="4" transform="rotate(${a})"/>`).join('')}<circle r="42"/></g><circle r="14" fill="#03203C"/>`, cy: 0, lb: 76 },
+    chart: { m: `<rect x="-64" y="-50" width="128" height="100" rx="10" fill="${PAPER}" ${o()}/><path d="M-46 -26 L-14 -6 L10 -22 L44 28" stroke="${RED}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 28 l-4 -20 M44 28 l-20 -2" stroke="${RED}" stroke-width="7" stroke-linecap="round"/>`, cy: 0, lb: 72 },
+    law: { m: `<path d="M0 -60 V50 M-50 50 h100 M-60 -40 h120" stroke="${PAPER}" stroke-width="8" stroke-linecap="round"/><path d="M-60 -40 l-22 44 h44 z M60 -40 l-22 44 h44 z" fill="${GOLD}" ${o(4)} stroke-linejoin="round"/>`, cy: 0, lb: 74 },
+    bot: { m: `<rect x="-46" y="-40" width="92" height="76" rx="16" fill="#3d1a2c" stroke="${RED}" stroke-width="5"/><circle cx="-18" cy="-4" r="10" fill="${RED}"/><circle cx="18" cy="-4" r="10" fill="${RED}"/><path d="M0 -40 v-22" stroke="${RED}" stroke-width="5"/><circle cy="-66" r="7" fill="${RED}"/><rect x="-20" y="18" width="40" height="6" rx="3" fill="${RED}"/>`, cy: 0, lb: 60 },
+    key: { m: `<circle cx="-34" r="26" fill="none" stroke="${GOLD}" stroke-width="12"/><path d="M-8 0 H60 M40 0 v18 M54 0 v14" stroke="${GOLD}" stroke-width="12" stroke-linecap="round"/>`, cy: 0, lb: 50 },
+    disk: { m: `<rect x="-60" y="-44" width="120" height="88" rx="10" fill="#1e5f8e" ${o()}/><circle cx="-6" r="28" fill="#a3bbd0" ${o(4)}/><circle cx="-6" r="6" fill="${INK}"/><circle cx="42" cy="30" r="5" fill="${GOOD}"/>`, cy: 0, lb: 66 },
+    certificate: { m: `<rect x="-70" y="-50" width="140" height="100" rx="8" fill="${PAPER}" ${o()}/><rect x="-50" y="-30" width="80" height="8" rx="4" fill="#a3bbd0"/><rect x="-50" y="-12" width="60" height="8" rx="4" fill="#a3bbd0"/><circle cx="40" cy="22" r="18" fill="${GOLD}" ${o(4)}/><path d="M32 38 l-6 22 l14 -8 l14 8 l-6 -22" fill="${GOLD}" ${o(3)}/>`, cy: 0, lb: 76 },
+    ram: { m: `<rect x="-90" y="-36" width="180" height="72" rx="8" fill="#1f7a55" ${o()}/><rect x="-74" y="-28" width="148" height="40" rx="6" fill="${STONE}" ${o(3)}/>` + Array.from({ length: 12 }, (_, i) => `<rect x="${-82 + i * 14}" y="16" width="8" height="16" rx="1" fill="${GOLD}"/>`).join(''), cy: 0, lb: 56 },
+    wifi: { m: [24, 48, 72].map((r) => `<path d="M${-r * 0.8} ${-r * 0.6 + 20} a${r} ${r} 0 0 1 ${r * 1.6} 0" stroke="${STONE}" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('') + `<circle cy="28" r="10" fill="${STONE}"/>`, cy: 0, lb: 60 },
+    bomb: { m: `<circle cy="10" r="44" fill="#1a2433" stroke="${RED}" stroke-width="5"/><path d="M24 -26 q18 -20 34 -14" stroke="${GOLD}" stroke-width="6" fill="none"/><circle cx="60" cy="-42" r="8" fill="${GOLD}"/>`, cy: 0, lb: 70 },
+    trash: { m: `<path d="M-44 -40 h88 l-10 96 h-68 z" fill="#a3bbd0" ${o()} stroke-linejoin="round"/><rect x="-54" y="-56" width="108" height="18" rx="6" fill="#a3bbd0" ${o()}/><path d="M-16 -20 v56 M16 -20 v56" stroke="${INK}" stroke-width="5"/>`, cy: 0, lb: 76 },
+    news: { m: `<rect x="-70" y="-50" width="140" height="100" rx="8" fill="${PAPER}" ${o()}/><rect x="-56" y="-38" width="112" height="16" rx="3" fill="${RED}"/><rect x="-56" y="-12" width="50" height="40" rx="3" fill="#a3bbd0"/>` + [0, 1, 2].map((i) => `<rect x="2" y="${-12 + i * 15}" width="54" height="7" rx="3" fill="#a3bbd0"/>`).join(''), cy: 0, lb: 76 }
+  };
+  const icon = (name) => ICONS[name] || ICONS.warn;
+
+  // ---------- Scene layouts, written as data in scripts/videos/<lesson id>.json ----------
+  // Each chapter has a "title" (its name in the chapter menu), a "layout" and the lines Ram-sey says during it.
+  // "heading" is the chip at the top of the scene; "head" is a big title inside list, flow and grid layouts. "at" in a layout = the line number
+  // in that chapter when something appears (0 = the chapter's first line), with "d" seconds of delay.
+  function auto(v, data) {
+    const { K, tl } = v;
+    const CORNER = [165, 655, 0.52];
+    const byChapter = {};
+    data.lines.forEach((l) => { const [, c, i] = /^c(\d+)l(\d+)$/.exec(l.id) || []; if (c != null) (byChapter[c] = byChapter[c] || [])[+i] = l; });
+    const firstT = (ci) => byChapter[ci] && byChapter[ci][0].t0;
+    data.scenes.forEach((sp, ci) => {
+      const L = byChapter[ci] || [];
+      const at = (i = 0, d = 0.3) => L[Math.max(0, Math.min(i, L.length - 1))].t0 + d;
+      const start = firstT(ci), next = firstT(ci + 1);
+      const endT = next != null ? next : data.duration;
+      const g = v.scene(start, next != null ? next : null);
+      const T = (x) => at(x && x.at != null ? x.at : 0, x && x.d != null ? x.d : 0.3);
+      // Ram-sey's reactions, written on lines as "ram": "wave" | "point" | "worried" | "happy" | "hop"
+      if (sp.layout !== 'intro') v.mood(start - 0.2, 'happy');
+      L.forEach((l) => {
+        if (!l.ram) return;
+        for (const r of l.ram.split(/[ ,]+/)) {
+          const t = l.t0 + 0.2;
+          if (r === 'wave') v.wave(t, 3); else if (r === 'point') v.point(t, 2.2); else if (r === 'hop') v.hop(t);
+          else if (r === 'worried' || r === 'happy') v.mood(t, r); else if (r === 'look') { v.look(t, 0.8); v.look(l.t1, 0); }
+        }
+      });
+      if (sp.heading) v.pop(v.put(g, K.chip(sp.heading, sp.headingKind || 'acc', 24), 805, 66), start + 0.3);
+      const layout = LAYOUTS[sp.layout] || LAYOUTS.stage;
+      layout(v, g, sp, { at, T, start, endT, L, ci, data, CORNER });
+    });
+  }
+
+  const ram = (v, x, y, s, t, d = 0.9) => v.move(t, x, y, s, d);
+  const LAYOUTS = {
+    intro(v, g, sp, c) {
+      const { K, tl } = v;
+      v.ram.x = 640; v.ram.y = 640; v.ram.s = 1.05;
+      v.pop(v.put(g, K.chip(sp.chip || c.data.title.toUpperCase(), 'acc', 24), 640, 70), c.start);
+      v.wave(c.at(0, 0.2), 3); v.hop(c.at(0, 0.1));
+      if (c.L.length > 2) {
+        const bits = v.put(g, K.bits(), 640, 330);
+        tl.fromTo(bits, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: -10, duration: 0.6 }, c.at(1, 0.3));
+        tl.to(bits, { y: -70, autoAlpha: 0, duration: 1.4 }, c.at(1, 1.4));
+      }
+      if (sp.big) {
+        const w = wrap(sp.big, 46);
+        const h = 70 + w.length * 40;
+        const card = v.put(g, K.card(1000, h, '') + `<g transform="translate(0 ${-h / 2 + 30})">${K.label('BIG QUESTION', 18, STONE, 700)}</g>` + `<g transform="translate(0 16)">${lines(w, 30)}</g>`, 640, 120 + h / 2);
+        v.show(card, c.at(sp.bigAt != null ? sp.bigAt : c.L.length - 1, 0.2));
+        v.arms(c.at(c.L.length - 1, 0.2), 20, -60);
+      }
+      const end = c.L[c.L.length - 1].t1;
+      v.arms(end, 20, -20);
+      ram(v, ...c.CORNER, end - 0.2);
+    },
+    tip(v, g, sp, c) {
+      const { K } = v;
+      ram(v, 640, 650, 1, c.start - 0.3);
+      v.pop(v.put(g, K.chip(sp.chip || 'TOP EXAM TIP', 'gold', 30), 640, 66), c.start + 0.2);
+      const w = wrap(sp.tip, 54), s2 = sp.sub ? wrap(sp.sub, 64) : [];
+      const h = 60 + w.length * 38 + s2.length * 32;
+      v.pop(v.put(g, K.card(1000, h, '') + `<g transform="translate(0 ${-h / 2 + 30 + (w.length * 38) / 2})">${lines(w, 28)}</g>`
+        + (s2.length ? `<g transform="translate(0 ${h / 2 - 22 - (s2.length * 32) / 2})">${lines(s2, 23, '#a3bbd0', 600)}</g>` : ''), 640, 120 + h / 2), c.T(sp));
+      v.wave(c.at(c.L.length - 1, 0.3), 3);
+      v.hop(c.at(c.L.length - 1, 2.2));
+    },
+    stage(v, g, sp, c) {
+      const { K, tl } = v;
+      const ids = {};
+      for (const it of sp.items || []) {
+        const t = c.T(it);
+        let el = null;
+        if (it.icon) {
+          const ic = icon(it.icon), s = it.s || 1;
+          el = v.put(g, ic.m, it.x, it.y, s);
+          v.pop(el, t);
+          ids[it.id || it.icon] = { x: it.x, y: it.y + ic.cy * s, el };
+          if (it.label) {
+            const lab = v.show(v.put(g, K.label(it.label, 20, it.labelColor || PAPER, 700), it.x, it.y + ic.lb * s), t + 0.1, 10);
+            if (it.hide != null) v.hide(lab, c.at(it.hide, it.hd != null ? it.hd : 0.2));
+          }
+        } else if (it.chip) {
+          el = v.pop(v.put(g, K.chip(it.chip, it.kind || 'acc', it.size || 24), it.x, it.y), t);
+          if (it.id) ids[it.id] = { x: it.x, y: it.y, el };
+        } else if (it.text) {
+          el = v.show(v.put(g, lines(wrap(it.text, it.wrap || 40), it.size || 24, it.color || PAPER, 700), it.x, it.y), t, 12);
+        } else if (it.link) {
+          const a = ids[it.link[0]], b = ids[it.link[1]];
+          if (!a || !b) continue;
+          const col = it.kind === 'bad' ? RED : it.kind === 'good' ? GOOD : STONE;
+          const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, pad = it.pad || 70;
+          const x1 = a.x + ux * pad, y1 = a.y + uy * pad, x2 = b.x - ux * pad, y2 = b.y - uy * pad;
+          el = v.put(g, `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${col}" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>`
+            + `<path d="M${x2} ${y2} l${-ux * 16 - uy * 10} ${-uy * 16 + ux * 10} M${x2} ${y2} l${-ux * 16 + uy * 10} ${-uy * 16 - ux * 10}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`, 0, 0);
+          tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, t);
+          if (it.packet) {
+            const until = it.until != null ? c.at(it.until, 0) : c.endT - 0.5;
+            v.stream(g, it.packet, it.kind === 'good' ? 'good' : it.kind === 'bad' ? 'bad' : 'plain', x1, y1 - 30, x2, y2 - 30, t + 0.4, until, it.every || 1.5);
+          }
+        }
+        if (el && it.hide != null) v.hide(el, c.at(it.hide, it.hd != null ? it.hd : 0.2));
+        if (el && it.pulse != null) tl.to(el, { scale: 1.15, transformOrigin: '50% 50%', duration: 0.2, yoyo: true, repeat: 3 }, c.at(it.pulse, 0.3));
+      }
+    },
+    flow(v, g, sp, c) {
+      const { K } = v;
+      const steps = sp.steps.slice(0, 5), n = steps.length, gap = 12, x0 = 360, W2 = 890;
+      const cw = (W2 - gap * (n - 1)) / n, y = sp.head ? 230 : 190, h = 190, tip = 18;
+      if (sp.head) v.pop(v.put(g, K.title(sp.head.toUpperCase(), 32), 805, 160), c.start + 0.3);
+      steps.forEach((st, i) => {
+        const x = x0 + i * (cw + gap);
+        const col = { acc: ['#123c60', STONE], bad: ['#3d1a2c', RED], good: ['#0f3b3a', GOOD], amb: ['#33301f', GOLD] }[st.kind || 'acc'];
+        const pts = `0,0 ${cw - tip},0 ${cw},${h / 2} ${cw - tip},${h} 0,${h}` + (i ? ` ${tip},${h / 2}` : '');
+        const cx = cw / 2 + (i ? tip / 2 : 0) - tip / 2;
+        const sub = wrap(st.sub || '', Math.max(10, Math.floor((cw - 40) / 8.6))).slice(0, 4);
+        const head = wrap(st.head, Math.max(8, Math.floor((cw - 30) / 11.5))).slice(0, 2);
+        const el = v.put(g, `<polygon points="${pts}" fill="${col[0]}" stroke="${col[1]}" stroke-width="3" stroke-linejoin="round"/>`
+          + `<g transform="translate(${cx} ${42 + (head.length - 1) * 12})">${lines(head, 21, PAPER, 800, 1.15)}</g>`
+          + `<g transform="translate(${cx} ${110 + (head.length - 1) * 10})">${lines(sub, 15, '#c4d6e4', 600, 1.3)}</g>`, x, y);
+        v.show(el, c.T(st), 16);
+      });
+      if (sp.note) v.pop(v.put(g, K.chip(sp.note, sp.noteKind || 'plain', 22), 805, y + h + 70), c.T({ at: sp.noteAt != null ? sp.noteAt : c.L.length - 1 }));
+    },
+    list(v, g, sp, c) {
+      const { K } = v;
+      const items = sp.items.slice(0, 7);
+      const rows = items.map((it) => wrap(it.text, 50));
+      const heights = rows.map((r) => 26 + r.length * 32);
+      const titleH = sp.head ? 66 : 20;
+      const H2 = titleH + heights.reduce((a, b) => a + b, 0) + 20;
+      const top = sp.heading ? 112 : 70, cx = 805;
+      v.pop(v.put(g, K.card(880, H2, sp.head ? sp.head.toUpperCase() : ''), cx, top + H2 / 2), c.start + 0.2);
+      let y = top + titleH;
+      items.forEach((it, i) => {
+        const yy = y + heights[i] / 2;
+        const ic = it.icon || 'dot';
+        const mark = ic === 'tick' ? K.tick(18) : ic === 'cross' ? K.cross(18) : ic === 'warn' ? K.warn(18) : ic === 'num' ? `<circle r="18" fill="#123c60" stroke="${STONE}" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" fill="${PAPER}">${i + 1}</text>` : `<circle r="9" fill="${STONE}"/>`;
+        const el = v.put(g, `<g transform="translate(-390 0)">${mark}</g><g transform="translate(-355 0)">${lines(rows[i], 25, PAPER, 700, 1.28, 'start')}</g>`, cx, yy);
+        v.show(el, c.T(it), 14);
+        y += heights[i];
+      });
+    },
+    compare(v, g, sp, c) {
+      const { K } = v;
+      const cols = [[sp.left, 600], [sp.right, 1010]];
+      const rows = sp.rows.slice(0, 5).map((r) => [wrap(r.l, 26), wrap(r.r, 26)]);
+      const hs = rows.map((r) => 22 + Math.max(r[0].length, r[1].length) * 28);
+      const top = sp.heading ? 120 : 80, H2 = 80 + hs.reduce((a, b) => a + b, 0) + 16;
+      cols.forEach(([col, x]) => {
+        v.pop(v.put(g, K.card(390, H2, ''), x, top + H2 / 2), c.start + 0.2);
+        v.pop(v.put(g, K.chip(col.title, col.kind || 'acc', 26), x, top + 38), c.start + 0.4);
+      });
+      let y = top + 82;
+      sp.rows.slice(0, 5).forEach((r, i) => {
+        const yy = y + hs[i] / 2;
+        const el = v.put(g, `<g transform="translate(420 ${yy})">${lines(rows[i][0], 21, PAPER, 600, 1.3, 'start')}</g><g transform="translate(830 ${yy})">${lines(rows[i][1], 21, PAPER, 600, 1.3, 'start')}</g>`
+          + (i ? `<path d="M425 ${y} h340 M835 ${y} h340" stroke="#2c5a80" stroke-width="2"/>` : ''), 0, 0);
+        v.show(el, c.T(r), 12);
+        y += hs[i];
+      });
+    },
+    term(v, g, sp, c) {
+      const { K } = v;
+      v.pop(v.put(g, K.chip(sp.term, sp.kind || 'acc', 40), 805, sp.heading ? 170 : 130), c.T({ at: sp.at || 0 }));
+      const w = wrap(sp.def, 46), h = 60 + w.length * 40;
+      const y = (sp.heading ? 230 : 190) + h / 2;
+      v.show(v.put(g, K.card(880, h, '') + lines(w, 29), 805, y), c.T({ at: sp.defAt != null ? sp.defAt : (sp.at || 0), d: 1 }));
+      if (sp.icon) v.pop(v.put(g, icon(sp.icon).m, 805, y + h / 2 + 110, 0.9), c.T({ at: sp.iconAt != null ? sp.iconAt : 0, d: 1.5 }));
+      if (sp.example) {
+        const e = wrap('e.g. ' + sp.example, 56);
+        v.show(v.put(g, lines(e, 23, '#a3bbd0', 600), 805, y + h / 2 + (sp.icon ? 220 : 50) + e.length * 14), c.T({ at: sp.exampleAt != null ? sp.exampleAt : c.L.length - 1 }), 10);
+      }
+    },
+    grid(v, g, sp, c) {
+      const { K } = v;
+      const tiles = sp.tiles.slice(0, 6), n = tiles.length;
+      const cols = n <= 3 ? n : n === 4 ? 2 : 3, rws = Math.ceil(n / cols);
+      const tw = cols === 2 ? 330 : 270, th = rws === 1 ? 250 : 200, gx = 20, gy = 20;
+      const top = sp.head ? 200 : (sp.heading ? 130 : 100);
+      if (sp.head) v.pop(v.put(g, K.title(sp.head.toUpperCase(), 32), 805, 150), c.start + 0.3);
+      const left = 805 - (cols * tw + (cols - 1) * gx) / 2;
+      tiles.forEach((tile, i) => {
+        const x = left + (i % cols) * (tw + gx) + tw / 2, y = top + Math.floor(i / cols) * (th + gy) + th / 2;
+        const ic = icon(tile.icon);
+        const lab = wrap(tile.label, cols === 2 ? 24 : 18).slice(0, 2);
+        const col = tile.kind === 'bad' ? RED : tile.kind === 'good' ? GOOD : tile.kind === 'gold' ? GOLD : STONE;
+        const el = v.put(g, `<rect x="${-tw / 2}" y="${-th / 2}" width="${tw}" height="${th}" rx="18" fill="#0f3557" stroke="${col}" stroke-width="3"/>`
+          + `<g transform="translate(0 ${-th / 2 + (th - 60) / 2 - ic.cy * 0.62}) scale(.62)">${ic.m}</g>`
+          + `<g transform="translate(0 ${th / 2 - 34 - (lab.length - 1) * 10})">${lines(lab, 21, PAPER, 800, 1.2)}</g>`, x, y);
+        v.pop(el, c.T(tile));
+      });
+    }
+  };
+
   // ---------- Ram-sey: the DDR5 RAM stick host ----------
   function ramMarkup() {
     const limb = (d) => `<path d="${d}" stroke="${INK}" stroke-width="15" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${PAPER}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
@@ -182,9 +460,9 @@
     let data;
     try {
       data = await (await fetch(`videos/${id}.json`, { cache: 'no-cache' })).json();
-      await loadScript(`videos/${id}.js?v=${encodeURIComponent(data.audio.split('v=')[1] || '1')}`);
+      if (!data.scenes) await loadScript(`videos/${id}.js?v=${encodeURIComponent(data.audio.split('v=')[1] || '1')}`);
     } catch (e) { box.innerHTML = '<p class="muted">The video couldn\'t load. Check your connection and try again.</p>'; return null; }
-    if (!scenes[id] || !window.gsap) { box.innerHTML = '<p class="muted">The video couldn\'t load.</p>'; return null; }
+    if ((!data.scenes && !scenes[id]) || !window.gsap) { box.innerHTML = '<p class="muted">The video couldn\'t load.</p>'; return null; }
     const p = build(box, id, data, opts);
     active = p;
     return p;
@@ -282,9 +560,18 @@
       point(at, d = 2) { tl.to(ram.st, { armR: -95, duration: 0.3, ease: 'back.out(2)' }, at).to(ram.st, { armR: -20, duration: 0.35 }, at + d); },
       mood(at, m) { tl.set(ram.st, { mood: m === 'worried' ? 1 : 0 }, at); },
       look(at, x) { tl.to(ram.st, { look: x, duration: 0.3 }, at); },
-      hop(at) { tl.to(ram.st, { hop: 26, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }, at); }
+      hop(at) { tl.to(ram.st, { hop: 26, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }, at); },
+      // A packet that slides from (x1,y1) to (x2,y2) again and again between two times.
+      stream(parent, text, kind, x1, y1, x2, y2, from, to, every = 1.4) {
+        for (let t = from; t < to - 1; t += every) {
+          const p = v.put(parent, K.packet(text, kind), 0, 0);
+          tl.fromTo(p, { x: x1, y: y1, autoAlpha: 0 }, { x: x2, y: y2, autoAlpha: 1, duration: 1.3, ease: 'power1.inOut' }, t);
+          tl.to(p, { autoAlpha: 0, duration: 0.2 }, t + 1.3);
+        }
+      }
     };
-    scenes[id](v);
+    // Lessons with a "scenes" plan in their data use the shared layouts; Lesson 27 has hand-made scenes.
+    if (data.scenes) auto(v, data); else scenes[id](v);
     if (tl.duration() < data.duration) tl.to({}, { duration: data.duration - tl.duration() });
 
     // ----- chapter marks on the scrubber -----
