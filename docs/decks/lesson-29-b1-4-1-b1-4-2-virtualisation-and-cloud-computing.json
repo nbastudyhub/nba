@@ -27,7 +27,8 @@
    "points": [
     "A program called the hypervisor creates and runs the VMs, sharing the processor, memory and storage between them",
     "Example: a school runs its email server, file server and learning platform as three VMs on one server, instead of buying three machines",
-    "Risk: if the one physical server breaks, all the VMs on it stop too"
+    "Risk: if the one physical server breaks, all the VMs on it stop too",
+    "Common mistake in exams: 'a separate computer with its own OS' isn't enough to define a VM. Always say it's created by software on one physical computer"
    ]
   },
   {
@@ -636,7 +637,7 @@
    "pts": [
     "A computer created by software, with its own OS and apps, running on a physical computer (alongside other VMs)"
    ],
-   "tip": "Say it's created by software on a physical computer."
+   "tip": "Common mistake: writing only 'a separate computer with its own operating system' could describe any normal computer, so it may not get the mark. Say it's created by software (the hypervisor) on one physical computer."
   },
   {
    "sc": "Greenway Medical Practice is a doctors' surgery with 25 staff. It runs three systems as virtual machines (VMs) on one physical server: appointments, patient records and staff email. All three VMs are on the same virtual network. Each VM was built from the same template, so they all still have office apps, remote-desktop tools and a print service, even where these aren't needed. Staff often get email attachments from unknown senders.",
