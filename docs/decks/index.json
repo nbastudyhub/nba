@@ -215,14 +215,40 @@
    "apply": 12,
    "marks": 30,
    "long": 8
+  },
+  {
+   "id": "lesson-19-a2-5-a2-7-independent-review-and-pen-testing",
+   "title": "Lesson 19 - A2.5-A2.7 Independent Review and Pen Testing",
+   "code": "IT · Unit 2 · A2.5–A2.7",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 26,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 26,
+   "long": 8
+  },
+  {
+   "id": "lesson-20-a4-1-4-software-and-hardware-firewalls",
+   "title": "Lesson 20 - A4.1.4 Software and Hardware Firewalls",
+   "code": "IT · Unit 2 · A4.1.4",
+   "subject": "Information Technology",
+   "added": "2026-12-03",
+   "cards": 22,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 27,
+   "long": 8
   }
  ],
  "diagrams": [
+  "diagrams/assurance-journey.svg",
   "diagrams/attack-vectors.svg",
   "diagrams/cloud-transit.svg",
   "diagrams/data-laws.svg",
   "diagrams/dns-spoofing.svg",
   "diagrams/dos-vs-ddos.svg",
+  "diagrams/firewall-layers.svg",
   "diagrams/firewall-ports.svg",
   "diagrams/four-areas.svg",
   "diagrams/four-losses.svg",

@@ -1,0 +1,654 @@
+{
+ "id": "lesson-20-a4-1-4-software-and-hardware-firewalls",
+ "title": "Lesson 20 - A4.1.4 Software and Hardware Firewalls",
+ "code": "IT · Unit 2 · A4.1.4",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How do firewalls decide which network traffic to allow or block?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "A new office has just connected to the internet, and a firewall will sit between the office network and the internet. How many types of unwanted traffic or threats can you list? Think about things trying to get in AND things trying to get out.",
+   "points": [
+    "Coming in: hackers trying to connect to open ports, malware, DoS floods, spoofed packets, unsafe websites",
+    "Going out: infected devices 'phoning home' to a hacker's server, sensitive data being sent out, unauthorised apps connecting",
+    "Prior knowledge (A2.1): open ports, spoofing and Denial of Service (DoS)",
+    "Today: software and hardware firewalls and the filtering techniques they use. Next (B): where firewalls sit in a network design"
+   ]
+  },
+  {
+   "heading": "What is a firewall?",
+   "text": "A firewall is a security system that checks network traffic using a set of rules. It sits between a trusted network (e.g. the school network) and an untrusted one (the internet).",
+   "points": [
+    "Every packet (small piece of data) is checked against the rules: if it matches an allow rule it goes through; if it matches a block rule it is stopped",
+    "Example: a school firewall stops hackers on the internet getting into the school network, and stops students' devices reaching unsafe websites",
+    "Without a firewall, every device is open to traffic from the internet"
+   ]
+  },
+  {
+   "heading": "Software vs hardware firewalls",
+   "table": {
+    "head": [
+     "Software firewall",
+     "Hardware firewall"
+    ],
+    "rows": [
+     [
+      "A program installed on one device (laptop, PC or server)",
+      "A separate physical device"
+     ],
+     [
+      "Protects only that device",
+      "Protects every device behind it, the whole network"
+     ],
+     [
+      "Controls which apps and connections are allowed; set up per app (allow the browser, block an unknown program)",
+      "Sits at the edge (perimeter), between the internal network and the internet connection"
+     ],
+     [
+      "e.g. Windows Defender Firewall, which comes with Windows",
+      "Handles lots of traffic at one checkpoint; common in organisations such as schools"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Layered defence: using both together",
+   "text": "Most organisations use both types together.",
+   "points": [
+    "The hardware firewall checks traffic at the edge and stops most unwanted traffic",
+    "Software firewalls add a second layer on each device",
+    "A threat that starts inside the network, or gets past the edge, can still be blocked",
+    "Using only one layer leaves big gaps",
+    "We do: Sam's laptop blocks an unknown game from connecting → software. A dental surgery installs one box between its internet connection and six PCs → hardware. A virus on a USB stick attacks other PCs inside the office → software firewalls on each PC can stop it"
+   ],
+   "diagram": {
+    "src": "diagrams/firewall-layers.svg",
+    "alt": "Traffic from the untrusted internet passes through a hardware firewall at the edge of the network before reaching the trusted internal network. Inside, every computer also runs its own software firewall. An infected laptop inside the network tries to attack another computer, and that computer's software firewall blocks it, which the edge firewall could not see.",
+    "caption": "The edge firewall guards the perimeter; software firewalls catch threats from inside."
+   }
+  },
+  {
+   "heading": "Packet filtering",
+   "text": "The most basic firewall technique. It looks at the header of each packet (like the address label on a parcel) and checks it against the rules.",
+   "points": [
+    "Checks the source and destination IP address, port number and protocol",
+    "Fast and uses few resources, so it suits busy networks",
+    "Stateless: it checks each packet on its own and doesn't remember the connection",
+    "Limitation: it can't tell if a packet is faking being part of a real connection, and doesn't look at the content"
+   ]
+  },
+  {
+   "heading": "Packet inspection (stateful inspection)",
+   "text": "Stateful inspection keeps a record of each active connection (session) and checks whether an incoming packet belongs to a real connection that is already happening.",
+   "points": [
+    "It can spot a packet that is only pretending to be part of a connection",
+    "It needs more resources but gives much stronger protection",
+    "Examples: a busy streaming service needs something fast with few resources → packet filtering. A packet claims to be a reply from a website the laptop never visited, so it's blocked → packet inspection. Only checks IP and port, one packet at a time → packet filtering"
+   ]
+  },
+  {
+   "heading": "Application layer awareness",
+   "text": "The firewall understands protocols such as HTTP (web), DNS and SMTP (email), and checks the actual content and behaviour of the traffic, not just the header.",
+   "points": [
+    "This is the technique used by next-generation firewalls",
+    "It can spot harmful content hidden inside normal-looking web traffic, e.g. a virus inside an email",
+    "It can block a disguised app, even when it uses a normal port"
+   ]
+  },
+  {
+   "heading": "Inbound and outbound rules",
+   "text": "Firewalls have separate rules for traffic in each direction.",
+   "points": [
+    "Inbound rules control what can come into the network, e.g. block incoming SSH (port 22) from untrusted addresses",
+    "Outbound rules control what can leave the network, e.g. block outgoing plain HTTP (port 80) so staff only use HTTPS (443)",
+    "Outbound rules can stop an infected device 'phoning home' to a command-and-control server (the hacker's computer)",
+    "They also help stop sensitive data being sent out, which is why they're just as important as inbound rules"
+   ]
+  },
+  {
+   "heading": "Network address filtering",
+   "text": "Allows or blocks traffic based on network addresses, such as IP or MAC addresses.",
+   "table": {
+    "head": [
+     "",
+     "How it works",
+     "Strength / drawback"
+    ],
+    "rows": [
+     [
+      "Allow-list",
+      "Only lets in traffic from trusted addresses on the list; everything else is denied by default",
+      "Strongest, as unknown or new threats are blocked automatically / lots of admin: every legitimate address must be added, and new devices can be blocked by mistake"
+     ],
+     [
+      "Block-list",
+      "Stops traffic from addresses known to be harmful",
+      "More flexible / only works if you already know the threats, and must be kept up to date"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "A gap in the defences, and the plenary",
+   "text": "An organisation only used a hardware firewall at the edge. A laptop with malware was connected to the internal network. With no software firewalls on devices and no outbound rules, the malware sent data out without anyone noticing. The hardware firewall couldn't see a threat that started inside the network.",
+   "points": [
+    "Where it went wrong: one layer only, no software firewalls, no outbound rules. Adding outbound rules (or software firewalls) would have made the biggest difference",
+    "Checks only packet headers, with no memory of connections → packet filtering",
+    "Tracks active connections to spot fake packets → packet inspection",
+    "Understands HTTP, DNS and SMTP, and checks the content → application layer awareness",
+    "Uses allow-lists and block-lists to allow or block addresses → network address filtering"
+   ]
+  }
+ ],
+ "keyIdea": "A firewall checks traffic against rules between a trusted and an untrusted network. Software firewalls protect one device; hardware firewalls protect the whole network at the edge, and using both gives layered defence. Techniques: packet filtering (headers only, fast, stateless), stateful inspection (tracks connections), application layer awareness (checks content), inbound and outbound rules, and network address filtering with allow-lists or block-lists.",
+ "flashcards": [
+  [
+   "Firewall",
+   "A security system that checks network traffic against rules, between a trusted network and an untrusted one"
+  ],
+  [
+   "Packet",
+   "A small piece of data sent across a network"
+  ],
+  [
+   "Software firewall",
+   "A program on one device that protects only that device and controls which apps can connect, e.g. Windows Defender Firewall"
+  ],
+  [
+   "Hardware firewall",
+   "A separate physical device at the network edge that protects every device behind it"
+  ],
+  [
+   "Perimeter",
+   "The edge of a network, between the internal network and the internet connection"
+  ],
+  [
+   "Layered defence",
+   "Using hardware and software firewalls together so a threat that gets past one layer can still be stopped"
+  ],
+  [
+   "Packet filtering",
+   "Checks each packet's header (IP addresses, port, protocol) against rules; fast, low resources, stateless"
+  ],
+  [
+   "Stateless",
+   "Checks each packet on its own with no memory of the connection"
+  ],
+  [
+   "Packet header",
+   "The 'address label' of a packet: source and destination IP, port and protocol"
+  ],
+  [
+   "Stateful packet inspection",
+   "Keeps a record of active connections and checks each packet belongs to a real one; stronger but needs more resources"
+  ],
+  [
+   "Session",
+   "An active connection between two devices"
+  ],
+  [
+   "Application layer awareness",
+   "Understands protocols like HTTP, DNS and SMTP and checks the content of traffic, not just the header"
+  ],
+  [
+   "Next-generation firewall",
+   "A firewall that uses application layer awareness to spot hidden threats and disguised apps"
+  ],
+  [
+   "HTTP / DNS / SMTP",
+   "Protocols for web pages, looking up website addresses, and sending email"
+  ],
+  [
+   "Inbound rule",
+   "A rule controlling traffic coming into the network"
+  ],
+  [
+   "Outbound rule",
+   "A rule controlling traffic leaving the network, e.g. stopping data being sent out"
+  ],
+  [
+   "Command-and-control (C&C) server",
+   "The hacker's computer that infected devices 'phone home' to"
+  ],
+  [
+   "Phoning home",
+   "When malware on an infected device contacts the attacker's server"
+  ],
+  [
+   "Network address filtering",
+   "Allowing or blocking traffic based on IP or MAC addresses"
+  ],
+  [
+   "Allow-list",
+   "Only traffic from trusted addresses on the list is allowed; strongest but high maintenance"
+  ],
+  [
+   "Block-list",
+   "Traffic from known harmful addresses is blocked; flexible but only stops known threats"
+  ],
+  [
+   "IP / MAC address",
+   "Identifiers for devices on a network that address filtering uses"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Where does a firewall sit?",
+   "o": [
+    "Inside the printer",
+    "Between a trusted network and an untrusted one",
+    "Only on the internet",
+    "On the monitor"
+   ],
+   "a": 1,
+   "e": "E.g. between the school network and the internet."
+  },
+  {
+   "q": "Which firewall protects only the device it is installed on?",
+   "o": [
+    "Hardware firewall",
+    "Software firewall",
+    "Router",
+    "Switch"
+   ],
+   "a": 1,
+   "e": "A software firewall is a program on one device."
+  },
+  {
+   "q": "Which firewall protects every device behind it at the network edge?",
+   "o": [
+    "Software firewall",
+    "Antivirus",
+    "Hardware firewall",
+    "Windows Defender"
+   ],
+   "a": 2,
+   "e": "It's a separate physical device at the perimeter."
+  },
+  {
+   "q": "Windows Defender Firewall is an example of a:",
+   "o": [
+    "Hardware firewall",
+    "Software firewall",
+    "Block-list",
+    "Next-generation firewall"
+   ],
+   "a": 1,
+   "e": "It's a program that comes with Windows."
+  },
+  {
+   "q": "Why isn't a hardware firewall at the edge enough on its own?",
+   "o": [
+    "It's too slow",
+    "It can't see threats that start inside the network",
+    "It only works at night",
+    "It can't block anything"
+   ],
+   "a": 1,
+   "e": "Software firewalls on each device add a second layer."
+  },
+  {
+   "q": "What does packet filtering check?",
+   "o": [
+    "The full content of emails",
+    "The packet header: IP addresses, port and protocol",
+    "Whether the user is happy",
+    "The device's screen"
+   ],
+   "a": 1,
+   "e": "It's like checking the address label on a parcel."
+  },
+  {
+   "q": "Packet filtering is described as stateless because it:",
+   "o": [
+    "Has no rules",
+    "Checks each packet on its own with no memory of connections",
+    "Only works in one country",
+    "Blocks everything"
+   ],
+   "a": 1,
+   "e": "Stateful inspection is the one that remembers connections."
+  },
+  {
+   "q": "A packet claims to be a reply from a website the laptop never visited, so it's blocked. Which technique?",
+   "o": [
+    "Packet filtering",
+    "Stateful packet inspection",
+    "Block-list",
+    "Inbound rule"
+   ],
+   "a": 1,
+   "e": "It tracks real connections, so it spots the fake reply."
+  },
+  {
+   "q": "What is a downside of stateful inspection?",
+   "o": [
+    "It needs more resources",
+    "It gives weaker protection",
+    "It can't see IP addresses",
+    "It's illegal"
+   ],
+   "a": 0,
+   "e": "It uses more processing power but is much stronger."
+  },
+  {
+   "q": "The firewall finds a virus hidden inside an email (SMTP) message. Which technique?",
+   "o": [
+    "Packet filtering",
+    "Application layer awareness",
+    "Allow-list",
+    "Outbound rule"
+   ],
+   "a": 1,
+   "e": "It understands SMTP and checks the content."
+  },
+  {
+   "q": "A rule stops an infected PC sending data to the hacker's server. Which kind of rule?",
+   "o": [
+    "Inbound rule",
+    "Outbound rule",
+    "Allow-list",
+    "Packet filter"
+   ],
+   "a": 1,
+   "e": "It controls traffic leaving the network."
+  },
+  {
+   "q": "What is a command-and-control server?",
+   "o": [
+    "The school's main server",
+    "The hacker's computer that malware 'phones home' to",
+    "A firewall",
+    "A type of port"
+   ],
+   "a": 1,
+   "e": "Outbound rules can stop devices contacting it."
+  },
+  {
+   "q": "Traffic is only accepted from five trusted IP addresses. Which technique?",
+   "o": [
+    "Block-list",
+    "Network address filtering with an allow-list",
+    "Application layer awareness",
+    "Stateful inspection"
+   ],
+   "a": 1,
+   "e": "Only listed, trusted addresses get through."
+  },
+  {
+   "q": "Which is stronger, an allow-list or a block-list?",
+   "o": [
+    "Block-list",
+    "Allow-list",
+    "They're the same",
+    "Neither filters anything"
+   ],
+   "a": 1,
+   "e": "It denies everything not approved, though it needs more admin."
+  },
+  {
+   "q": "What is the main weakness of a block-list?",
+   "o": [
+    "It blocks everything",
+    "It only works if you already know the threats",
+    "It's a hardware device",
+    "It needs no updates"
+   ],
+   "a": 1,
+   "e": "New, unknown threats aren't on the list."
+  },
+  {
+   "q": "A next-generation firewall blocks a file-sharing app disguised on a normal port. Which technique?",
+   "o": [
+    "Packet filtering",
+    "Application layer awareness",
+    "Inbound rule",
+    "Block-list"
+   ],
+   "a": 1,
+   "e": "It looks at the traffic's behaviour, not just the port."
+  }
+ ],
+ "apply": {
+  "title": "Which firewall or technique?",
+  "intro": "Read each scenario and pick the firewall type or technique. Look for the clue words.",
+  "items": [
+   {
+    "task": "A school installs a single dedicated device where its internet connection enters the building, so traffic to every classroom computer is checked in one place.",
+    "o": [
+     "Software firewall",
+     "Hardware firewall"
+    ],
+    "a": 1,
+    "e": "One device protecting the whole network = hardware."
+   },
+   {
+    "task": "A network manager configures a program on a server to block an unknown application connecting out, while still allowing the web browser.",
+    "o": [
+     "Software firewall",
+     "Hardware firewall"
+    ],
+    "a": 0,
+    "e": "A program on one device, set per app = software."
+   },
+   {
+    "task": "A home user's operating system can allow or block individual apps, with no extra equipment.",
+    "o": [
+     "Software firewall",
+     "Hardware firewall"
+    ],
+    "a": 0,
+    "e": "Built into the OS on one device = software."
+   },
+   {
+    "task": "A company needs to handle very high traffic at a single checkpoint and defend the whole network at the perimeter.",
+    "o": [
+     "Software firewall",
+     "Hardware firewall"
+    ],
+    "a": 1,
+    "e": "Perimeter, whole network = hardware."
+   },
+   {
+    "task": "The firewall keeps a record of active sessions and checks whether an arriving packet belongs to a connection already underway.",
+    "o": [
+     "Packet filtering",
+     "Packet inspection (stateful)"
+    ],
+    "a": 1,
+    "e": "Tracking sessions = stateful inspection."
+   },
+   {
+    "task": "A firewall for a high-traffic network is chosen because it is fast and uses very few resources.",
+    "o": [
+     "Packet filtering",
+     "Packet inspection (stateful)"
+    ],
+    "a": 0,
+    "e": "Fast and low-resource = packet filtering."
+   },
+   {
+    "task": "Each packet is checked against simple rules based on address and port only, with no awareness of any ongoing conversation.",
+    "o": [
+     "Packet filtering",
+     "Packet inspection (stateful)"
+    ],
+    "a": 0,
+    "e": "Header-only, stateless = packet filtering."
+   },
+   {
+    "task": "A packet crafted to look like part of an existing connection is spotted and blocked.",
+    "o": [
+     "Packet filtering",
+     "Packet inspection (stateful)"
+    ],
+    "a": 1,
+    "e": "Only stateful inspection knows the real connections."
+   },
+   {
+    "task": "A rule blocks unwanted connection attempts arriving from the internet before they reach any device.",
+    "o": [
+     "Application layer awareness",
+     "Inbound rule",
+     "Outbound rule",
+     "Network address filtering"
+    ],
+    "a": 1,
+    "e": "Traffic coming in = inbound rule."
+   },
+   {
+    "task": "A rule stops an infected device sending data out to a command-and-control server.",
+    "o": [
+     "Application layer awareness",
+     "Inbound rule",
+     "Outbound rule",
+     "Network address filtering"
+    ],
+    "a": 2,
+    "e": "Traffic leaving = outbound rule."
+   },
+   {
+    "task": "Traffic from a set of IP addresses known to be malicious is denied.",
+    "o": [
+     "Application layer awareness",
+     "Inbound rule",
+     "Outbound rule",
+     "Network address filtering"
+    ],
+    "a": 3,
+    "e": "Filtering by address with a block-list."
+   },
+   {
+    "task": "The firewall understands HTTP, DNS and SMTP and spots a malicious payload hidden inside a normal-looking web request.",
+    "o": [
+     "Application layer awareness",
+     "Inbound rule",
+     "Outbound rule",
+     "Network address filtering"
+    ],
+    "a": 0,
+    "e": "Checking content = application layer awareness."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Brackenhill College is a large further education college with several hundred staff and students. All campus internet traffic passes through a single hardware firewall where the internet connection enters the main building, and every college laptop has its software firewall switched on. The network manager, Priya, is worried about traffic leaving the network: a student reported that a college laptop seemed to be sending data on its own after a suspicious file was opened.",
+   "q": "1(a). Identify one advantage of a hardware firewall and one advantage of a software firewall.",
+   "m": 2,
+   "pts": [
+    "Hardware: protects every device on the network from one checkpoint / handles lots of traffic at the edge",
+    "Software: protects the individual device, including from threats inside the network / can be set per app"
+   ],
+   "tip": "'Identify' needs one clear point for each type."
+  },
+  {
+   "sc": "Brackenhill College is a large further education college with several hundred staff and students. All campus internet traffic passes through a single hardware firewall where the internet connection enters the main building, and every college laptop has its software firewall switched on. The network manager, Priya, is worried about traffic leaving the network: a student reported that a college laptop seemed to be sending data on its own after a suspicious file was opened.",
+   "q": "1(b). Explain how using both a hardware firewall and software firewalls provides Brackenhill College with layered defence.",
+   "m": 4,
+   "pts": [
+    "The hardware firewall checks all traffic at the edge where the internet enters the building",
+    "so it stops most unwanted traffic before it reaches any college device",
+    "Software firewalls on each laptop add a second layer",
+    "so a threat that gets past the edge or starts inside the network (e.g. an infected laptop) can still be blocked"
+   ],
+   "tip": "Explain what each layer does, then why two layers beat one, using the college."
+  },
+  {
+   "sc": "Brackenhill College is a large further education college with several hundred staff and students. All campus internet traffic passes through a single hardware firewall where the internet connection enters the main building, and every college laptop has its software firewall switched on. The network manager, Priya, is worried about traffic leaving the network: a student reported that a college laptop seemed to be sending data on its own after a suspicious file was opened.",
+   "q": "1(c). Explain how outbound firewall rules could help protect the college from the problem the student reported.",
+   "m": 4,
+   "pts": [
+    "Outbound rules control traffic leaving the network",
+    "so the infected laptop could be stopped 'phoning home' to a command-and-control server",
+    "They can block unknown destinations or unapproved apps sending data out",
+    "which stops sensitive college data being leaked even though the malware got in"
+   ],
+   "tip": "Link directly to the laptop sending data on its own."
+  },
+  {
+   "sc": "Datawave Ltd is a small online retailer. Its firewall uses packet filtering only. The directors have read that stateful packet inspection offers stronger protection and are considering an upgrade.",
+   "q": "2(a). Explain what is meant by the term packet filtering.",
+   "m": 2,
+   "pts": [
+    "A firewall technique that checks each packet's header (source/destination IP, port and protocol) against rules",
+    "and allows or blocks it, checking each packet on its own with no memory of the connection (stateless)"
+   ],
+   "tip": "Mention the header and the allow/block decision."
+  },
+  {
+   "sc": "Datawave Ltd is a small online retailer. Its firewall uses packet filtering only. The directors have read that stateful packet inspection offers stronger protection and are considering an upgrade.",
+   "q": "2(b). Explain how stateful packet inspection would provide Datawave Ltd with stronger protection than packet filtering alone.",
+   "m": 3,
+   "pts": [
+    "It keeps a record of active connections (sessions)",
+    "and checks each incoming packet belongs to a real, existing connection",
+    "so fake packets pretending to be part of a connection are spotted and blocked, which packet filtering would let through"
+   ],
+   "tip": "Compare directly with packet filtering's weakness."
+  },
+  {
+   "sc": "",
+   "q": "3. State one strength and one limitation of packet filtering.",
+   "m": 2,
+   "pts": [
+    "Strength: fast and uses few resources, so it suits busy networks",
+    "Limitation: stateless / only checks headers, so it can't spot fake packets or harmful content"
+   ],
+   "tip": "One of each."
+  },
+  {
+   "sc": "",
+   "q": "4. Explain which offers stronger protection, an allow-list or a block-list, and give one drawback of it.",
+   "m": 3,
+   "pts": [
+    "An allow-list is stronger",
+    "because it denies everything by default and only lets in approved addresses, so unknown or new threats are blocked",
+    "Drawback: high admin, as every legitimate address must be added and new devices may be blocked by mistake"
+   ],
+   "tip": "Choose, justify, then give the drawback."
+  },
+  {
+   "sc": "Meridian Travel has about 60 staff. All internet traffic passes through one hardware firewall that hasn't been reviewed for years and only uses basic packet filtering. The IT technician switched off the software firewall on every staff laptop because they 'kept blocking things'. There are inbound rules but no outbound rules. Last month a member of staff opened a malicious attachment, and malware on her laptop has been quietly sending customer booking data to an unknown server ever since. Network address filtering uses a block-list that is hardly ever updated.",
+   "q": "5(a). Identify four weaknesses in Meridian Travel's firewall setup.",
+   "m": 4,
+   "pts": [
+    "Software firewalls switched off on every laptop, so only one layer of defence",
+    "No outbound rules, so the malware can send booking data out",
+    "Only basic packet filtering, and the firewall hasn't been reviewed in years",
+    "The block-list is hardly ever updated, so new threats aren't blocked"
+   ],
+   "tip": "Pick four different weaknesses from the scenario."
+  },
+  {
+   "sc": "Meridian Travel has about 60 staff. All internet traffic passes through one hardware firewall that hasn't been reviewed for years and only uses basic packet filtering. The IT technician switched off the software firewall on every staff laptop because they 'kept blocking things'. There are inbound rules but no outbound rules. Last month a member of staff opened a malicious attachment, and malware on her laptop has been quietly sending customer booking data to an unknown server ever since. Network address filtering uses a block-list that is hardly ever updated.",
+   "q": "5(b). Which single improvement would you make first, and why?",
+   "m": 3,
+   "pts": [
+    "Names an improvement, e.g. add outbound rules (or turn the software firewalls back on)",
+    "because customer booking data is being sent out right now",
+    "so it stops the ongoing data leak / protects customers and the business from a GDPR breach"
+   ],
+   "tip": "Justify with the most urgent risk in the scenario."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Meridian Travel has about 60 staff. All internet traffic passes through one hardware firewall that hasn't been reviewed for years and only uses basic packet filtering. The IT technician switched off the software firewall on every staff laptop because they 'kept blocking things'. There are inbound rules but no outbound rules. Last month a member of staff opened a malicious attachment, and malware on her laptop has been quietly sending customer booking data to an unknown server ever since. Network address filtering uses a block-list that is hardly ever updated.",
+   "q": "Evaluate the changes Meridian Travel should make to its firewall setup, and decide which matters most.",
+   "m": 8,
+   "pts": [
+    "Turn software firewalls back on and configure them properly (per app) for layered defence, rather than switching them off",
+    "Add outbound rules so infected devices can't phone home or send booking data out",
+    "Upgrade from basic packet filtering to stateful inspection or a next-generation firewall with application layer awareness",
+    "Switch to an allow-list for sensitive systems, or keep the block-list updated",
+    "Review the firewall regularly; it hasn't been reviewed in years",
+    "Weigh up cost, staff disruption ('kept blocking things') and the risk each change removes",
+    "The ongoing leak of customer data could bring GDPR fines and lost trust",
+    "Justified conclusion, e.g. outbound rules first to stop the current leak, then software firewalls"
+   ],
+   "tip": "Cover several improvements, compare cost and risk removed, then make a clear, justified priority."
+  }
+ ]
+}

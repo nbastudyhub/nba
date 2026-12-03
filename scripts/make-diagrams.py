@@ -456,6 +456,29 @@ def build():
     svg("product-life-cycle", 760, 290, "The product life cycle",
         "Sales against time: low at introduction, rising in growth, levelling at maturity, falling in decline. An extension strategy pushes sales back up.", b)
 
+    # ---------- Lesson 19: the assurance journey ----------
+    chain("assurance-journey", "The assurance journey",
+          "Design, independent review, build, pen test, launch, certify and retest.",
+          [("Design", "plan the", "system", "box"), ("Review", "outside expert", "checks design", "acc"), ("Build", "fix issues", "before build", "box"),
+           ("Pen test", "authorised", "fake attack", "amb"), ("Launch", "go live", "", "good"), ("Certify", "and retest", "regularly", "acc")], w=760)
+
+    # ---------- Lesson 20: layered firewall defence ----------
+    b = T(24, 32, "LAYERED DEFENCE: HARDWARE + SOFTWARE FIREWALLS", "h", "start")
+    b += cloud(80, 140, "ic", 1.4) + T(80, 196, "Internet", "t") + T(80, 214, "(untrusted)", "s")
+    b += R(170, 90, 110, 110, "amb") + T(225, 128, "Hardware", "t") + T(225, 148, "firewall", "t") + T(225, 172, "at the edge", "s")
+    b += A(132, 140, 166, 140, "bad") + A(282, 140, 318, 140, "acc")
+    b += R(320, 50, 420, 210, "dim", 14) + T(334, 72, "Trusted internal network", "s", "start")
+    for k, (x, y) in enumerate([(380, 120), (500, 120), (620, 120), (380, 210), (500, 210)]):
+        b += computer(x, y - 6) + R(x - 46, y + 14, 92, 20, "good", 6) + T(x, y + 28, "software FW", "s")
+    b += R(586, 188, 68, 44, "bad") + computer(620, 206, "ic-bad") + T(620, 246, "infected laptop", "s")
+    b += A(586, 206, 538, 206, "bad", dash=True) + cross(560, 206)
+    b += T(380, 286, "The edge firewall checks traffic in and out; each device's software firewall catches threats from inside.", "s")
+    svg("firewall-layers", 760, 300, "Layered defence with hardware and software firewalls",
+        "Traffic from the untrusted internet passes through a hardware firewall at the edge of the network before reaching the trusted internal network. "
+        "Inside, every computer also runs its own software firewall. An infected laptop inside the network tries to attack another computer, "
+        "and that computer's software firewall blocks it, which the edge firewall could not see. The edge firewall checks traffic in and out; "
+        "each device's software firewall catches threats from inside.", b)
+
 
 if __name__ == "__main__":
     build()

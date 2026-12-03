@@ -1,0 +1,818 @@
+{
+ "id": "lesson-19-a2-5-a2-7-independent-review-and-pen-testing",
+ "title": "Lesson 19 - A2.5-A2.7 Independent Review and Pen Testing",
+ "code": "IT · Unit 2 · A2.5–A2.7",
+ "subject": "Information Technology",
+ "added": "2026-12-03",
+ "bigQuestion": "How do independent reviews, penetration tests and passive risk measures keep systems secure?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap from A2.4, then think ahead. Try each one before reading the answer.",
+   "points": [
+    "1. The three states a port scanner can report: open, closed and filtered",
+    "2. Which tool finds an unauthorised device plugged into a network? A network mapper (system discovery)",
+    "3. What does a registry checker look for? Risky or changed settings in the Windows registry, e.g. ones left by malware",
+    "4. A zero-day vulnerability: a flaw attackers know about before the maker has released a fix",
+    "5. Vulnerability assessment finds and lists weaknesses; a penetration test actually tries to break in, with permission, to prove the impact",
+    "Badges such as certification logos show customers the business has been independently checked against a security standard",
+    "Think ahead: you wouldn't want a builder to be the only one inspecting their own work, because they might miss or overlook their own mistakes. The same applies to IT systems",
+    "Today: independent third-party review, due diligence and certification (A2.5), penetration testing (A2.6) and passive risk management (A2.7)"
+   ]
+  },
+  {
+   "heading": "Due diligence",
+   "text": "Due diligence means taking reasonable steps to check that something is secure and suitable before relying on it, e.g. before buying a product, choosing a supplier or launching a system.",
+   "points": [
+    "Example: before a new patient portal is built, a clinic pays an independent security firm to review the design and checks its software supplier is certified",
+    "If a breach happens, records of due diligence show the organisation took reasonable steps to protect data, which can help its legal position (links to GDPR, A3)",
+    "A2.5.1: check third-party hardware and software before using it, and keep evidence"
+   ]
+  },
+  {
+   "heading": "Independent third-party review (A2.5)",
+   "text": "An independent third-party review is when an outside expert, who did not build the system, checks the system and network designs before they are implemented.",
+   "points": [
+    "Why independent? Fresh eyes with no assumptions, no bias (it isn't their own work) and specialist knowledge of threats",
+    "Why before? It is cheaper to fix a problem on paper than after the system is built",
+    "A design review checks the plans; a penetration test attacks the real system"
+   ],
+   "diagram": {
+    "src": "diagrams/assurance-journey.svg",
+    "alt": "The assurance journey as six steps in order: design the system; an independent review where an outside expert checks the design; build, fixing issues found in the review; a penetration test, an authorised simulated attack; launch; then certify and retest regularly.",
+    "caption": "Review the design before building, test before launch, then certify and retest."
+   }
+  },
+  {
+   "heading": "Third-party certification (A2.5.2)",
+   "text": "Certification shows a product or organisation has been independently reviewed, tested and has passed security and functionality tests.",
+   "table": {
+    "head": [
+     "Certification",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "ISO/IEC 27001",
+      "International standard for managing security across a whole organisation"
+     ],
+     [
+      "Cyber Essentials",
+      "UK government-backed (NCSC) scheme for basic protections such as firewalls and malware defences. Often needed for public sector contracts"
+     ],
+     [
+      "PCI DSS",
+      "Required for organisations that store, process or send payment card data"
+     ]
+    ]
+   },
+   "points": [
+    "Certification builds trust with customers and partners, and can be a requirement for winning contracts"
+   ]
+  },
+  {
+   "heading": "Penetration testing (A2.6)",
+   "text": "Penetration testing is an authorised, simulated attack. Ethical hackers use known vulnerabilities to try to force their way in.",
+   "table": {
+    "head": [
+     "Technique",
+     "What it does"
+    ],
+    "rows": [
+     [
+      "Port & network scanning",
+      "Lists open ports and running services"
+     ],
+     [
+      "Vulnerability scanning",
+      "Compares software versions with databases of known weaknesses"
+     ],
+     [
+      "Manual exploitation",
+      "Actually breaks in to prove the impact"
+     ],
+     [
+      "Social engineering",
+      "Tricks staff, e.g. phishing emails or fake phone calls"
+     ],
+     [
+      "Physical testing",
+      "Tries to get into buildings, e.g. tailgating"
+     ]
+    ]
+   },
+   "points": [
+    "Testers combine techniques because real attackers use whatever works, so it gives a more realistic picture",
+    "It must always be authorised, or it is unauthorised access"
+   ]
+  },
+  {
+   "heading": "Worked example: Kingsway College pen test",
+   "table": {
+    "head": [
+     "Finding",
+     "Technique",
+     "Fix"
+    ],
+    "rows": [
+     [
+      "Remote Desktop port open to the internet",
+      "Port & network scanning",
+      "Close the port / use a VPN"
+     ],
+     [
+      "Server software 3 versions out of date",
+      "Vulnerability scanning",
+      "Install the security update"
+     ],
+     [
+      "Tester read student records",
+      "Manual exploitation",
+      "Patch; limit access"
+     ],
+     [
+      "9 of 40 staff used a fake login page",
+      "Social engineering",
+      "Phishing training"
+     ],
+     [
+      "Tester followed a visitor into the server room",
+      "Physical testing",
+      "Door access control"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "OWASP Top 10: known vulnerabilities (A2.6.2)",
+   "text": "Pen testers check against lists of known vulnerabilities. For web apps the baseline is the OWASP Top 10.",
+   "table": {
+    "head": [
+     "#",
+     "Risk",
+     "What it means"
+    ],
+    "rows": [
+     [
+      "1",
+      "Broken access control",
+      "Users reach data or pages they shouldn't"
+     ],
+     [
+      "2",
+      "Security misconfiguration",
+      "Default or unsafe settings left in place"
+     ],
+     [
+      "3",
+      "Software supply chain failures",
+      "Compromised third-party code or components"
+     ],
+     [
+      "4",
+      "Cryptographic failures",
+      "Weak or missing encryption of data"
+     ],
+     [
+      "5",
+      "Injection",
+      "User input runs as a command, e.g. SQL injection"
+     ],
+     [
+      "6",
+      "Insecure design",
+      "Security not considered when designing"
+     ],
+     [
+      "7",
+      "Authentication failures",
+      "Weak login checks, e.g. no account lockout"
+     ],
+     [
+      "8",
+      "Software or data integrity failures",
+      "Updates or data trusted without checking"
+     ],
+     [
+      "9",
+      "Security logging & alerting failures",
+      "Attacks aren't recorded or noticed"
+     ],
+     [
+      "10",
+      "Mishandling of exceptional conditions",
+      "Errors reveal details or behave unpredictably"
+     ]
+    ]
+   },
+   "points": [
+    "Testers use it as a baseline checklist because it lists the most common and critical web risks, so nothing important is missed"
+   ]
+  },
+  {
+   "heading": "Pen test reports (A2.6.3)",
+   "text": "The report lists how far the testers got, what information a criminal could access, and advice on how to close or reduce each vulnerability. It must suit different readers.",
+   "table": {
+    "head": [
+     "Executive summary (directors and managers)",
+     "Technical findings (IT team)"
+    ],
+    "rows": [
+     [
+      "Plain English, no jargon",
+      "Each vulnerability with evidence and severity"
+     ],
+     [
+      "Overall risk level and business impact (money, reputation, legal)",
+      "How it was found and exploited"
+     ],
+     [
+      "Priorities and the cost of fixing them",
+      "Step-by-step fixes, then a retest"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Passive risk management (A2.7)",
+   "text": "Organisations can't prevent and manage every risk themselves, so they can use passive measures.",
+   "table": {
+    "head": [
+     "Measure",
+     "What it means",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Risk transfer (A2.7.1)",
+      "Pay a third-party provider to maintain, monitor and update",
+      "A company hosts the school website"
+     ],
+     [
+      "Risk avoidance (A2.7.2)",
+      "Stop the activity, so the risk no longer exists",
+      "Stop storing card details"
+     ],
+     [
+      "Risk acceptance (A2.7.3)",
+      "Accept the risk because the likely loss is less than the cost of preventing it",
+      "A low-value test server"
+     ]
+    ]
+   },
+   "points": [
+    "Show-me boards: a firm bans personal USB drives = avoidance; a charity pays an IT firm to run its email = transfer; fixing an old till costs more than any loss = acceptance",
+    "Before transferring a risk, check the provider (due diligence), e.g. that it is certified, so you know it will keep the service secure"
+   ]
+  },
+  {
+   "heading": "Plenary and exam tips",
+   "points": [
+    "Review a design before it's built because problems are cheaper and easier to fix on paper",
+    "PCI DSS is mandatory for organisations that store card data",
+    "Two pen test techniques that test people: social engineering and physical testing",
+    "The executive summary is written for directors and managers",
+    "Stopping an online service to remove a risk is risk avoidance",
+    "An organisation may accept a risk when fixing it would cost more than the likely loss",
+    "Command words: State = recall facts; Explain = point + linked reason; Describe = give an account"
+   ]
+  }
+ ],
+ "keyIdea": "Get an outside expert to review the design before it's built (due diligence), test the real system with an authorised penetration test using several techniques and the OWASP Top 10, report findings for both managers and technical staff, and certify (ISO 27001, Cyber Essentials, PCI DSS). Risks you can't manage yourself can be transferred, avoided or accepted.",
+ "flashcards": [
+  [
+   "Due diligence",
+   "Taking reasonable steps to check something is secure and suitable before relying on it, and keeping evidence"
+  ],
+  [
+   "Independent third-party review",
+   "An outside expert who didn't build the system checks its designs before they are implemented"
+  ],
+  [
+   "Why review before building",
+   "Problems are cheaper and easier to fix on paper"
+  ],
+  [
+   "Why independent",
+   "Fresh eyes, no bias, and specialist knowledge of threats"
+  ],
+  [
+   "Third-party certification",
+   "Proof a product or organisation has been independently reviewed and passed security tests"
+  ],
+  [
+   "ISO/IEC 27001",
+   "International standard for managing security across a whole organisation"
+  ],
+  [
+   "Cyber Essentials",
+   "UK government-backed scheme for basic protections, often needed for public sector contracts"
+  ],
+  [
+   "PCI DSS",
+   "Mandatory standard for organisations that store, process or send payment card data"
+  ],
+  [
+   "Penetration testing",
+   "An authorised, simulated attack where ethical hackers try to break in using known vulnerabilities"
+  ],
+  [
+   "Port & network scanning",
+   "Pen test technique that lists open ports and running services"
+  ],
+  [
+   "Vulnerability scanning",
+   "Compares software with databases of known weaknesses"
+  ],
+  [
+   "Manual exploitation",
+   "Actually breaking in to prove the impact of a weakness"
+  ],
+  [
+   "Social engineering (pen test)",
+   "Tricking staff, e.g. phishing emails or fake calls, to test the human side"
+  ],
+  [
+   "Physical testing",
+   "Trying to get into buildings, e.g. tailgating, to test physical security"
+  ],
+  [
+   "OWASP Top 10",
+   "The list of the most critical web application security risks, used as a pen test baseline"
+  ],
+  [
+   "Broken access control",
+   "Users can reach data or pages they shouldn't"
+  ],
+  [
+   "Security misconfiguration",
+   "Default or unsafe settings left in place"
+  ],
+  [
+   "Cryptographic failures",
+   "Weak or missing encryption of data"
+  ],
+  [
+   "Injection",
+   "User input runs as a command, e.g. SQL injection"
+  ],
+  [
+   "Authentication failures",
+   "Weak login checks, e.g. no account lockout"
+  ],
+  [
+   "Security logging & alerting failures",
+   "Attacks aren't recorded or noticed"
+  ],
+  [
+   "Executive summary",
+   "Plain-English part of a pen test report for directors: risk, business impact, priorities, costs"
+  ],
+  [
+   "Technical findings",
+   "Part of a pen test report for the IT team: evidence, severity, how it was exploited, step-by-step fixes"
+  ],
+  [
+   "Risk transfer",
+   "Paying a third party to maintain, monitor and update, e.g. a hosting company"
+  ],
+  [
+   "Risk avoidance",
+   "Stopping the activity so the risk no longer exists"
+  ],
+  [
+   "Risk acceptance",
+   "Accepting a risk because the likely loss is less than the cost of prevention"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is an independent third-party review?",
+   "o": [
+    "The build team testing its own code",
+    "An outside expert checking the system design before it's built",
+    "A government inspection after a breach",
+    "A penetration test of the live system"
+   ],
+   "a": 1,
+   "e": "The reviewer didn't build it, so they bring fresh eyes and no bias."
+  },
+  {
+   "q": "Why is it better to review a design before it is built?",
+   "o": [
+    "It's cheaper to fix problems on paper",
+    "It's required by GDPR",
+    "It makes the system faster",
+    "Reviewers can't review live systems"
+   ],
+   "a": 0,
+   "e": "Changing a plan costs far less than rebuilding a finished system."
+  },
+  {
+   "q": "Which certification is mandatory for organisations that store card data?",
+   "o": [
+    "Cyber Essentials",
+    "ISO 27001",
+    "PCI DSS",
+    "OWASP"
+   ],
+   "a": 2,
+   "e": "PCI DSS covers storing, processing or sending payment card data."
+  },
+  {
+   "q": "A UK government-backed scheme for basic protections, often needed for public sector contracts:",
+   "o": [
+    "PCI DSS",
+    "Cyber Essentials",
+    "ISO 27001",
+    "NIST"
+   ],
+   "a": 1,
+   "e": "Cyber Essentials is backed by the NCSC."
+  },
+  {
+   "q": "Which standard covers security management across a whole organisation internationally?",
+   "o": [
+    "ISO/IEC 27001",
+    "PCI DSS",
+    "Cyber Essentials",
+    "OWASP Top 10"
+   ],
+   "a": 0,
+   "e": "ISO 27001 is the international information security management standard."
+  },
+  {
+   "q": "What makes a penetration test legal?",
+   "o": [
+    "Using free tools",
+    "It is authorised by the organisation",
+    "Not changing any data",
+    "Testing at night"
+   ],
+   "a": 1,
+   "e": "Without permission it would be unauthorised access."
+  },
+  {
+   "q": "A tester follows a visitor into the server room. Which technique?",
+   "o": [
+    "Manual exploitation",
+    "Physical testing",
+    "Port scanning",
+    "Vulnerability scanning"
+   ],
+   "a": 1,
+   "e": "Tailgating into a building tests physical security."
+  },
+  {
+   "q": "A tool compares software versions with a database of known weaknesses. Which technique?",
+   "o": [
+    "Vulnerability scanning",
+    "Social engineering",
+    "Port & network scanning",
+    "Physical testing"
+   ],
+   "a": 0,
+   "e": "It checks for known, published flaws."
+  },
+  {
+   "q": "Which two techniques test people rather than technology?",
+   "o": [
+    "Port scanning and vulnerability scanning",
+    "Social engineering and physical testing",
+    "Manual exploitation and port scanning",
+    "Vulnerability scanning and manual exploitation"
+   ],
+   "a": 1,
+   "e": "Both rely on staff being tricked or not challenging strangers."
+  },
+  {
+   "q": "Passwords stored in plain text is which OWASP risk?",
+   "o": [
+    "Injection",
+    "Cryptographic failures",
+    "Insecure design",
+    "Broken access control"
+   ],
+   "a": 1,
+   "e": "Data isn't properly encrypted."
+  },
+  {
+   "q": "A user changes a number in a web address and sees another customer's order. Which OWASP risk?",
+   "o": [
+    "Broken access control",
+    "Security misconfiguration",
+    "Authentication failures",
+    "Injection"
+   ],
+   "a": 0,
+   "e": "They reached data they shouldn't be able to see."
+  },
+  {
+   "q": "An attack runs for weeks unnoticed because nobody reviews logs. Which OWASP risk?",
+   "o": [
+    "Insecure design",
+    "Software supply chain failures",
+    "Security logging & alerting failures",
+    "Cryptographic failures"
+   ],
+   "a": 2,
+   "e": "Attacks aren't recorded or noticed."
+  },
+  {
+   "q": "Who is the executive summary of a pen test report written for?",
+   "o": [
+    "The IT team",
+    "Directors and managers",
+    "Customers",
+    "The pen testers"
+   ],
+   "a": 1,
+   "e": "It's plain English: risk, business impact, priorities and costs."
+  },
+  {
+   "q": "A company stops offering an online service to remove a risk. Which passive measure?",
+   "o": [
+    "Risk transfer",
+    "Risk acceptance",
+    "Risk avoidance",
+    "Risk reduction"
+   ],
+   "a": 2,
+   "e": "Stopping the activity means the risk no longer exists."
+  },
+  {
+   "q": "A charity pays an IT firm to run and secure its email. Which passive measure?",
+   "o": [
+    "Risk transfer",
+    "Risk avoidance",
+    "Risk acceptance",
+    "Due diligence"
+   ],
+   "a": 0,
+   "e": "A third party maintains, monitors and updates it."
+  },
+  {
+   "q": "Why might an organisation accept a risk?",
+   "o": [
+    "It's illegal to fix it",
+    "The likely loss is less than the cost of preventing it",
+    "Certification requires it",
+    "The risk is high"
+   ],
+   "a": 1,
+   "e": "E.g. a low-value test server."
+  }
+ ],
+ "apply": {
+  "title": "Certification, technique or measure?",
+  "intro": "Read each scenario and pick the best answer. Look for the clue words.",
+  "items": [
+   {
+    "task": "A small UK marketing agency wants a government-backed certificate showing it has basic protections such as firewalls and malware defences.",
+    "o": [
+     "ISO/IEC 27001",
+     "Cyber Essentials",
+     "PCI DSS"
+    ],
+    "a": 1,
+    "e": "Government-backed, basic protections = Cyber Essentials."
+   },
+   {
+    "task": "A multinational software firm wants a recognised international standard covering its whole information security management system.",
+    "o": [
+     "ISO/IEC 27001",
+     "Cyber Essentials",
+     "PCI DSS"
+    ],
+    "a": 0,
+    "e": "International, whole organisation = ISO/IEC 27001."
+   },
+   {
+    "task": "A payment processor handling thousands of card transactions a day must meet the mandatory standard for storing cardholder data.",
+    "o": [
+     "ISO/IEC 27001",
+     "Cyber Essentials",
+     "PCI DSS"
+    ],
+    "a": 2,
+    "e": "Card data = PCI DSS."
+   },
+   {
+    "task": "A college bidding for a UK public sector IT contract must hold the NCSC-backed scheme as a minimum.",
+    "o": [
+     "ISO/IEC 27001",
+     "Cyber Essentials",
+     "PCI DSS"
+    ],
+    "a": 1,
+    "e": "NCSC-backed, public sector = Cyber Essentials."
+   },
+   {
+    "task": "A tester phones the help desk pretending to be a senior manager and asks for a password reset.",
+    "o": [
+     "Port & network scanning",
+     "Vulnerability scanning",
+     "Manual exploitation",
+     "Social engineering",
+     "Physical testing"
+    ],
+    "a": 3,
+    "e": "Tricking staff = social engineering."
+   },
+   {
+    "task": "A tester takes a flagged weakness and writes a script that actually breaks in to prove what an attacker could do.",
+    "o": [
+     "Port & network scanning",
+     "Vulnerability scanning",
+     "Manual exploitation",
+     "Social engineering",
+     "Physical testing"
+    ],
+    "a": 2,
+    "e": "Actually breaking in = manual exploitation."
+   },
+   {
+    "task": "A tester uses an automated tool to list every open port and service on the web server.",
+    "o": [
+     "Port & network scanning",
+     "Vulnerability scanning",
+     "Manual exploitation",
+     "Social engineering",
+     "Physical testing"
+    ],
+    "a": 0,
+    "e": "Listing open ports = port & network scanning."
+   },
+   {
+    "task": "A tester follows an employee through a secure door without a pass.",
+    "o": [
+     "Port & network scanning",
+     "Vulnerability scanning",
+     "Manual exploitation",
+     "Social engineering",
+     "Physical testing"
+    ],
+    "a": 4,
+    "e": "Getting into the building = physical testing."
+   },
+   {
+    "task": "A dental practice pays a managed IT company to monitor, maintain and update its network security.",
+    "o": [
+     "Risk transfer",
+     "Risk avoidance",
+     "Risk acceptance"
+    ],
+    "a": 0,
+    "e": "Paying a third party = transfer."
+   },
+   {
+    "task": "An online shop closes its discussion forum because it keeps being used to post malware links.",
+    "o": [
+     "Risk transfer",
+     "Risk avoidance",
+     "Risk acceptance"
+    ],
+    "a": 1,
+    "e": "Stopping the activity = avoidance."
+   },
+   {
+    "task": "A charity knows its reception display runs old software but decides the risk is low and takes no action.",
+    "o": [
+     "Risk transfer",
+     "Risk avoidance",
+     "Risk acceptance"
+    ],
+    "a": 2,
+    "e": "Low risk, no action = acceptance."
+   },
+   {
+    "task": "A design firm stops staff connecting personal laptops to the office network.",
+    "o": [
+     "Risk transfer",
+     "Risk avoidance",
+     "Risk acceptance"
+    ],
+    "a": 1,
+    "e": "Removing the activity = avoidance."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Brookfield Veterinary Group has an online pet pharmacy that takes card payments. Its records are on an old server.",
+   "q": "1. State the three passive risk management measures.",
+   "m": 3,
+   "pts": [
+    "Risk transfer",
+    "Risk avoidance",
+    "Risk acceptance"
+   ],
+   "tip": "One mark each. Clear descriptions are also accepted."
+  },
+  {
+   "sc": "Brookfield Veterinary Group has an online pet pharmacy that takes card payments. Its records are on an old server.",
+   "q": "2. Explain how Brookfield could use risk transfer to reduce the risk to its online pharmacy.",
+   "m": 2,
+   "pts": [
+    "How: pay a specialist provider to host and secure the online pharmacy",
+    "Linked why: the provider's experts maintain, monitor and update its security"
+   ],
+   "tip": "Point (who takes the risk on) + linked reason (why that's safer)."
+  },
+  {
+   "sc": "Brookfield Veterinary Group has an online pet pharmacy that takes card payments. Its records are on an old server.",
+   "q": "3. Describe how a pen tester could use social engineering to test Brookfield's reception staff.",
+   "m": 3,
+   "pts": [
+    "A fake call, e.g. posing as IT support",
+    "to try to get passwords or client data",
+    "A phishing email, recording who clicks / results show where training is needed"
+   ],
+   "tip": "Describe what the tester does and what it reveals."
+  },
+  {
+   "sc": "Harbourpoint Logistics is a freight company about to commission a new customer-tracking system from an external software developer. The system will hold customer details, delivery records and contract information. The board has been advised to arrange an independent third-party review of the design before the build begins. Harbourpoint also plans to bid for a UK public sector contract next year and has been told it will need a recognised security certification to qualify.",
+   "q": "4(a). Explain what is meant by an independent third-party review.",
+   "m": 2,
+   "pts": [
+    "An outside expert who did not build the system checks it",
+    "checking the system and network designs before they are built/implemented"
+   ],
+   "tip": "Stress both 'independent' (didn't build it) and 'before' it is built."
+  },
+  {
+   "sc": "Harbourpoint Logistics is a freight company about to commission a new customer-tracking system from an external software developer. The system will hold customer details, delivery records and contract information. The board has been advised to arrange an independent third-party review of the design before the build begins. Harbourpoint also plans to bid for a UK public sector contract next year and has been told it will need a recognised security certification to qualify.",
+   "q": "4(b). Explain two benefits to Harbourpoint of having the system design reviewed before the build begins.",
+   "m": 4,
+   "pts": [
+    "Weaknesses are found early",
+    "so they are cheaper and easier to fix on paper than after the tracking system is built",
+    "It shows due diligence",
+    "which helps Harbourpoint's legal position (e.g. GDPR) if customer data is breached"
+   ],
+   "tip": "Two benefits, each with a linked reason applied to Harbourpoint's customer data."
+  },
+  {
+   "sc": "Harbourpoint Logistics is a freight company about to commission a new customer-tracking system from an external software developer. The system will hold customer details, delivery records and contract information. The board has been advised to arrange an independent third-party review of the design before the build begins. Harbourpoint also plans to bid for a UK public sector contract next year and has been told it will need a recognised security certification to qualify.",
+   "q": "4(c). Explain how holding a recognised security certification would support Harbourpoint's public sector bid, and what it demonstrates to customers and partners.",
+   "m": 4,
+   "pts": [
+    "Public sector contracts often require a certification such as Cyber Essentials",
+    "so without it Harbourpoint couldn't qualify for the bid",
+    "It shows the business has been independently reviewed and passed security tests",
+    "which builds trust that customer and contract data will be protected"
+   ],
+   "tip": "Cover both parts of the question: the bid AND what it demonstrates."
+  },
+  {
+   "sc": "Verda Online runs a busy e-commerce website that takes thousands of card payments a week. After a competitor suffered a serious data breach, Verda's directors have authorised a penetration test before the busy sales season. The testers will check the site against the OWASP Top 10, then write a report for both the senior directors and the technical support team.",
+   "q": "5(a). Explain what is meant by penetration testing.",
+   "m": 2,
+   "pts": [
+    "An authorised, simulated attack on a system",
+    "where ethical hackers use known vulnerabilities to try to break in"
+   ],
+   "tip": "'Authorised' is the key word."
+  },
+  {
+   "sc": "Verda Online runs a busy e-commerce website that takes thousands of card payments a week. After a competitor suffered a serious data breach, Verda's directors have authorised a penetration test before the busy sales season. The testers will check the site against the OWASP Top 10, then write a report for both the senior directors and the technical support team.",
+   "q": "5(b). Explain why the report needs to be structured for both the senior directors and the technical support team.",
+   "m": 3,
+   "pts": [
+    "Directors need an executive summary in plain English with no jargon",
+    "showing the overall risk, business impact (money, reputation, legal), priorities and costs, so they can make decisions",
+    "The technical team needs detailed findings: evidence, severity, how it was exploited and step-by-step fixes"
+   ],
+   "tip": "Link each section to what that audience needs to do."
+  },
+  {
+   "sc": "Meridian Health is a private healthcare provider. Its in-house team has built a new web portal for patients to view test results and book appointments, storing sensitive personal and medical data. The IT manager wants to launch next month after 'just a quick check'. Meridian has never had an independent review or a pen test, holds no certifications, and an NHS partner it wants to work with has asked whether it is certified.",
+   "q": "6. Describe, in order, three assurance steps Meridian Health should take before and after launching the portal, and what each achieves.",
+   "m": 3,
+   "pts": [
+    "Independent third-party review of the portal design, to spot weaknesses the in-house team missed",
+    "Penetration test before launch, to prove whether attackers could reach patient data",
+    "Gain certification (e.g. ISO 27001) and retest regularly, to show the NHS partner it is secure"
+   ],
+   "tip": "Follow the assurance journey: review → test → certify and retest."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Brookfield Veterinary Group has an online pet pharmacy that takes card payments. Its records are on an old server. The server is out of date, but replacing it would be expensive.",
+   "q": "Evaluate whether Brookfield Veterinary Group should accept the risk of keeping its old server.",
+   "m": 8,
+   "pts": [
+    "Risk acceptance means living with a risk because the likely loss is less than the cost of prevention",
+    "For: replacing the server is expensive, so accepting may save money if the server holds little of value",
+    "Against: the server holds customer records, and the pharmacy takes card payments, so a breach could be serious",
+    "An old server may be missing security updates, making it easier to attack (known vulnerabilities)",
+    "A breach could bring fines, legal action (GDPR) and loss of trust; card data must meet PCI DSS",
+    "Alternatives: transfer the risk to a hosting provider, or avoid it by moving records off the server",
+    "A pen test or independent review could show how serious the risk really is before deciding",
+    "Justified conclusion, e.g. acceptance isn't suitable because of the sensitive data; transfer is better"
+   ],
+   "tip": "Weigh the cost of fixing against the likely loss, use the scenario's card payments and records, compare with transfer/avoidance, then decide."
+  }
+ ]
+}
