@@ -296,7 +296,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 21,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-24-a4-1-8-a4-1-9-securing-your-device",
@@ -308,7 +309,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 21,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-25-a4-1-5-user-authentication",

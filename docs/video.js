@@ -16,6 +16,7 @@
   // ---------- The drawing kit: little cartoon parts, as SVG markup centred on (0, 0) ----------
   const K = {
     chip(text, kind = 'acc', size = 24) {
+      if (kind === 'amb') kind = 'gold';
       const fill = { acc: '#123c60', bad: '#3d1a2c', good: '#0f3b3a', gold: '#3a3216', plain: '#0f3557' }[kind];
       const line = { acc: STONE, bad: RED, good: GOOD, gold: GOLD, plain: '#2c5a80' }[kind];
       const w = textW(text, size) + 40, h = size + 24;

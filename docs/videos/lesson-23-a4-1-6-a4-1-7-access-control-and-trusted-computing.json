@@ -1,0 +1,490 @@
+{
+ "title": "Lesson 23 - Access Control and Trusted Computing",
+ "audio": "videos/lesson-23-a4-1-6-a4-1-7-access-control-and-trusted-computing.mp3?v=0337b1a1",
+ "duration": 160.82,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 13.16,
+   "title": "Access control"
+  },
+  {
+   "t": 28.66,
+   "title": "Least privilege"
+  },
+  {
+   "t": 49.42,
+   "title": "Three access control models"
+  },
+  {
+   "t": 80.37,
+   "title": "Choosing a model"
+  },
+  {
+   "t": 102.39,
+   "title": "Trusted computing"
+  },
+  {
+   "t": 126.66,
+   "title": "Trusted computing: pros and cons"
+  },
+  {
+   "t": 147.82,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.84,
+   "cap": "Today: who's allowed in where. And a chip that guards your computer."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.19,
+   "t1": 12.26,
+   "cap": "Big question: how do access controls decide who can reach what, and how does trusted computing help?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 13.16,
+   "t1": 17.96,
+   "cap": "Authentication asks: who are you? Access control asks: what are you allowed to do?"
+  },
+  {
+   "id": "c1l1",
+   "t0": 18.31,
+   "t1": 23.13,
+   "cap": "Access control decides which resources you can reach, and whether you can read, edit, delete, or run them."
+  },
+  {
+   "id": "c1l2",
+   "t0": 23.48,
+   "t1": 27.76,
+   "cap": "At school, you can open your own folder, but not the staff folders, or the exam results.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 28.66,
+   "t1": 32.78,
+   "cap": "Least privilege means people get only the access their job needs. Nothing more."
+  },
+  {
+   "id": "c2l1",
+   "t0": 33.13,
+   "t1": 37.87,
+   "cap": "Without it: a receptionist's account is phished, and the attacker opens every patient record.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l2",
+   "t0": 38.22,
+   "t1": 41.09,
+   "cap": "With it: the same hacked account only reaches the appointments system."
+  },
+  {
+   "id": "c2l3",
+   "t0": 41.44,
+   "t1": 47.07,
+   "cap": "So mistakes and attacks are limited to a small area. And access is removed when people change role or leave.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c2l4",
+   "t0": 47.42,
+   "t1": 48.52,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 49.42,
+   "t1": 51.05,
+   "cap": "There are three access control models."
+  },
+  {
+   "id": "c3l1",
+   "t0": 51.4,
+   "t1": 60.01,
+   "cap": "Discretionary Access Control: the owner decides who can see their file, like sharing a OneDrive document. Flexible, but it depends on people making sensible choices."
+  },
+  {
+   "id": "c3l2",
+   "t0": 60.36,
+   "t1": 68.29,
+   "cap": "Role-Based Access Control: an admin sets access for each job role. A new nurse joins the nurses group, and gets the right access straight away."
+  },
+  {
+   "id": "c3l3",
+   "t0": 68.64,
+   "t1": 72.12,
+   "cap": "But roles must be kept up to date, or people keep access they shouldn't have.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l4",
+   "t0": 72.47,
+   "t1": 79.47,
+   "cap": "Rule-Based Access Control: rules check every attempt, like only between eight and six, only from head office, only on company laptops.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 80.37,
+   "t1": 82.99,
+   "cap": "Let's choose. At Northgate Logistics..."
+  },
+  {
+   "id": "c4l1",
+   "t0": 83.34,
+   "t1": 87.4,
+   "cap": "The warehouse has clear job roles, and lots of new starters. Role-Based."
+  },
+  {
+   "id": "c4l2",
+   "t0": 87.75,
+   "t1": 92.2,
+   "cap": "In the design office, designers decide who edits their own files. Discretionary."
+  },
+  {
+   "id": "c4l3",
+   "t0": 92.55,
+   "t1": 98.53,
+   "cap": "And finance should only be reached in office hours, from head office. Rule-Based. You can even combine them!",
+   "ram": "hop"
+  },
+  {
+   "id": "c4l4",
+   "t0": 98.88,
+   "t1": 101.49,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 102.39,
+   "t1": 109.55,
+   "cap": "In trusted computing, the hardware itself enforces security. Most modern PCs have a Trusted Platform Module, or TPM, chip."
+  },
+  {
+   "id": "c5l1",
+   "t0": 109.9,
+   "t1": 113.77,
+   "cap": "As the PC starts, it measures the start-up code and the operating system."
+  },
+  {
+   "id": "c5l2",
+   "t0": 114.12,
+   "t1": 118.55,
+   "cap": "It records the results in the TPM. Tampered code gives different results."
+  },
+  {
+   "id": "c5l3",
+   "t0": 118.9,
+   "t1": 120.86,
+   "cap": "Encryption keys stay locked inside the chip."
+  },
+  {
+   "id": "c5l4",
+   "t0": 121.21,
+   "t1": 125.76,
+   "cap": "And they're only released if the checks match, like with BitLocker. Malware can't fool the chip!",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 126.66,
+   "t1": 133.09,
+   "cap": "The benefits: tampering is caught before it runs. The drawback: you might be blocked from installing software the maker hasn't approved."
+  },
+  {
+   "id": "c6l1",
+   "t0": 133.44,
+   "t1": 138.07,
+   "cap": "Data on a stolen device won't unlock on other hardware. But repairs and upgrades get harder."
+  },
+  {
+   "id": "c6l2",
+   "t0": 138.42,
+   "t1": 146.92,
+   "cap": "And keys are safe from malware. But every device can be identified, so anonymity is harder. Great for a hospital, less so for a gamer who wants control.",
+   "ram": "look"
+  },
+  {
+   "id": "c7l0",
+   "t0": 147.82,
+   "t1": 154.94,
+   "cap": "Top tip for the exam. Write Role-Based and Rule-Based in full. They can both shorten to the same letters, so spell them out."
+  },
+  {
+   "id": "c7l1",
+   "t0": 155.29,
+   "t1": 159.27,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 48.67,
+   "q": "A hacked receptionist account can only reach the appointments system. Which principle is working?",
+   "o": [
+    "Least privilege",
+    "Data minimisation",
+    "Risk transfer"
+   ],
+   "a": 0,
+   "e": "Least privilege limits each account to what the job needs, so damage stays small."
+  },
+  {
+   "at": 101.64,
+   "q": "Payroll can only be opened from head office during office hours. Which model?",
+   "o": [
+    "Discretionary",
+    "Role-Based",
+    "Rule-Based"
+   ],
+   "a": 2,
+   "e": "Rules about time, location or device are Rule-Based Access Control."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999996200000000000002333399843111478513454333444422642222035301100000000000121899952137277899714323333200000000000000465004960007302799971245111211430233100000000000392009712101222000016974004554002132100221156422101233786301310254451010046500000000021354169310126221310002013620121013320000000000000000000000000001931576237011985554577972311200299999765542200000000000000065005471100121125553135201100221000002322222346883121143221000000000002851235422016522497420223249986412100200342277221211200344530011001337832220044456510263520014446630110000013133211100000000000000253089972201455530034334445420079972643100003333441122320772005975313322100000132332138856663265320001210000000000000000000000000289963029936994121024545320017812972683467675586204493406602996134432022000000000000000471055669998400000000000023169970016301000123312670032355222200001254410332004222000000015552022400341278201333110065033013552234003100222100000000000002419211044657864313300200167412179666268401210450039532221233211001100000000000004399685416730230122021730022447563114021366259997223311111000000000000000658930244411421154566500165301441045013674431287753000353244320000000000000036996513830148300136830000000000000000000000000000499811599730133511036119864454215420110000000000003431992304442251001131101121113432100000321566761323345454110220003122553640049985235400215543333134431199810064000111000000000000000069501222543100000003210044017987539750017600554552033336632216710269641101110000000000000069995097521361023432100452114765420000002322541443232521213300133422000301210101472013332100000000000000146999889932014432113458963244220017984000000000000020481010221465213201242342148502024432100000000000077149854213530121377101420110686520003100125410242011430038102274204653124424311210000000000000399816986321340022311100031113443200000000004531112650000471364011852000233310036677613012443122110000022124540120356761023113821374034213665554101220023113333441000020001100000000000000000000000000993010014543211000000000000000197465788500454102101311021000110000000000004349995474111422021665404661047533211100023354001113444120142100001100000000000000699984996411121000000000000026786275598744510351100123876543102345865124324714113006656865300454332110000000000000000005476188423366666410000000000025300089764321123341432221122222200200123300212344432220001101882410010011000000000000000499947976211000000000000000003722699983652236519632212223200000000000000068026974200000019500258972000000000000001776299961642189842000000000000000000000000025513274173002301650224432213899401898652022664000221002763223331012533100121000000000000001699320686232004420232662215141219313810067100243332137421001021653100035323420216200000000000000473204600165310232221013310864010110398425411012210999112000024332011234600064101121211220010000000000000271240229992110466422597301155520345541000444432111000000000000136743034001265500026210063119842442253200011000000000000487229800244312653541776469101644388400104551000000000000057330799489844233354242371031357960223585001100247640023002733681003300000000000000249986830132100144213022420000000000000000000000000002108977104301002396302532221202399610210025432101111100100000000000000033259991331000000004578502300274000133322166555522381005762455888314315623433200154310000000000000199623754313218975543622652109620334550002334747227981122100000000000001990185003665310124294004874140493244423410000000000004884019996222553886111444578864443320000000000000151057326221365310112345540562102003643101224320000000774645442013221103221011000000000000001399410023100752003201221028513328763002420066332100895741102211332110000000000000000000000000129700019400041584123332210000000008983025678501764311100003227863044421012210033311000000000000005501671997212279932153022011334644469400131342000000000013621200687243422110000000000000059993699755212631103012421110000000000000007996589997532001775324444555524431000000254133200454310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 23 · ACCESS CONTROL & TRUSTED COMPUTING",
+   "big": "How do access controls decide who can reach what, and how does trusted computing help?"
+  },
+  {
+   "title": "Access control",
+   "layout": "compare",
+   "heading": "Two different questions",
+   "left": {
+    "title": "Authentication",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Access control",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Who are you?",
+     "r": "What are you allowed to do?",
+     "at": 0
+    },
+    {
+     "l": "Password, card, fingerprint",
+     "r": "Read, edit, delete, run",
+     "at": 1
+    },
+    {
+     "l": "Logging in to the school network",
+     "r": "Your folder: yes. Staff folders: no",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Least privilege",
+   "layout": "stage",
+   "heading": "Least privilege: only what you need",
+   "items": [
+    {
+     "icon": "phish",
+     "x": 450,
+     "y": 300,
+     "s": 0.8,
+     "at": 0
+    },
+    {
+     "icon": "person",
+     "x": 450,
+     "y": 620,
+     "id": "r",
+     "label": "receptionist (hacked)",
+     "labelColor": "#ff5a5c",
+     "at": 0,
+     "d": 0.5
+    },
+    {
+     "icon": "database",
+     "x": 1110,
+     "y": 260,
+     "id": "all",
+     "label": "ALL patient records",
+     "at": 1
+    },
+    {
+     "link": [
+      "r",
+      "all"
+     ],
+     "kind": "bad",
+     "at": 1,
+     "d": 0.8,
+     "hide": 2
+    },
+    {
+     "icon": "file",
+     "x": 1110,
+     "y": 560,
+     "s": 0.8,
+     "id": "appt",
+     "label": "appointments only",
+     "at": 2
+    },
+    {
+     "link": [
+      "r",
+      "appt"
+     ],
+     "kind": "good",
+     "at": 2,
+     "d": 0.6
+    },
+    {
+     "chip": "Hacked account = small damage",
+     "kind": "good",
+     "x": 805,
+     "y": 140,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Three access control models",
+   "layout": "compare",
+   "heading": "DAC · RBAC · RuBAC",
+   "left": {
+    "title": "Model",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Who decides, and how",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Discretionary (DAC)",
+     "r": "The OWNER shares, e.g. OneDrive",
+     "at": 1
+    },
+    {
+     "l": "Role-Based (RBAC)",
+     "r": "Admin sets access per JOB ROLE",
+     "at": 2
+    },
+    {
+     "l": "Rule-Based (RuBAC)",
+     "r": "Admin sets RULES: time, place, device",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Choosing a model",
+   "layout": "grid",
+   "heading": "Northgate Logistics: which model where?",
+   "tiles": [
+    {
+     "icon": "building",
+     "label": "Warehouse roles → RBAC",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "file",
+     "label": "Design office → DAC",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "coin",
+     "label": "Finance, office hours → RuBAC",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Trusted computing",
+   "layout": "flow",
+   "heading": "Trusted computing: a TPM chip on the motherboard",
+   "steps": [
+    {
+     "head": "Measure",
+     "sub": "start-up code and OS checked as they load",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Record",
+     "sub": "results stored in the TPM",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Protect keys",
+     "sub": "encryption keys stay in the chip",
+     "kind": "amb",
+     "at": 3
+    },
+    {
+     "head": "Unlock",
+     "sub": "only if the checks match",
+     "kind": "good",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Trusted computing: pros and cons",
+   "layout": "compare",
+   "heading": "Worth it?",
+   "left": {
+    "title": "Benefits: security",
+    "kind": "good"
+   },
+   "right": {
+    "title": "Drawbacks: control & privacy",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Tampering detected before it runs",
+     "r": "Unapproved software can be blocked",
+     "at": 0
+    },
+    {
+     "l": "Stolen drives won't unlock elsewhere",
+     "r": "Repairs and OS changes get harder",
+     "at": 1
+    },
+    {
+     "l": "Keys safe from malware",
+     "r": "Each device can be identified",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Write 'Role-Based' and 'Rule-Based' in full",
+   "sub": "both shorten to RBAC, so spell them out to get the mark"
+  }
+ ]
+}

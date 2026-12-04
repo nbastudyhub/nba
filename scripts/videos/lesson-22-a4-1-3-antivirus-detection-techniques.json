@@ -2,97 +2,324 @@
  "title": "Lesson 22 - Antivirus Detection Techniques",
  "voice": "en_GB-northern_english_male-medium",
  "chapters": [
-  {"title": "Intro", "layout": "intro", "chip": "LESSON 22 · ANTIVIRUS DETECTION TECHNIQUES", "big": "How does antivirus find malware, and what does it do when it finds a threat?",
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 22 · ANTIVIRUS DETECTION TECHNIQUES",
+   "big": "How does antivirus find malware, and what does it do when it finds a threat?",
    "lines": [
-    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
-    "Today: antivirus. Basically, a bug detective.",
-    "Big question: how does antivirus find malware, and what does it do when it finds a threat?"]},
-
-  {"title": "What is antivirus?", "layout": "term", "term": "Antivirus software", "kind": "good", "icon": "shield", "iconAt": 1,
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    {
+     "cap": "Today's topic is antivirus software. Basically, a bug detective."
+    },
+    "Big question: how does antivirus find malware, and what does it do when it finds a threat?"
+   ]
+  },
+  {
+   "title": "What is antivirus?",
+   "layout": "term",
+   "term": "Antivirus software",
+   "kind": "good",
+   "icon": "shield",
+   "iconAt": 1,
    "def": "Software that detects, prevents and responds to malware on a device.",
-   "example": "it tackles spyware, ransomware and trojans too, not just viruses", "exampleAt": 1,
+   "example": "it tackles spyware, ransomware and trojans too, not just viruses",
+   "exampleAt": 1,
    "lines": [
     "Antivirus software detects, prevents, and responds to malware.",
     "Despite the name, it tackles far more than viruses. It runs in the background, checking files as they're opened, downloaded, or run.",
-    {"cap": "But it's just one layer of defence, alongside firewalls, access controls, and training. No single method catches everything.", "ram": "point"}]},
-
-  {"title": "Virus signatures", "layout": "stage", "heading": "Signatures: a digital fingerprint for malware",
+    {
+     "cap": "But it's just one layer of defence, alongside firewalls, access controls, and training. No single method catches everything.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Virus signatures",
+   "layout": "stage",
+   "heading": "Signatures: a digital fingerprint for malware",
    "items": [
-    {"icon": "file", "x": 470, "y": 420, "id": "f", "label": "downloaded file", "at": 0},
-    {"icon": "database", "x": 1110, "y": 420, "id": "db", "label": "signature database", "at": 0, "d": 0.8},
-    {"link": ["f", "db"], "packet": "compare", "at": 1},
-    {"chip": "MATCH: ransomware!", "kind": "bad", "x": 805, "y": 180, "at": 1, "d": 2},
-    {"chip": "+ fast and accurate for KNOWN malware", "kind": "good", "x": 805, "y": 580, "at": 2},
-    {"chip": "− misses brand-new and polymorphic malware", "kind": "bad", "x": 805, "y": 650, "at": 3}],
+    {
+     "icon": "file",
+     "x": 470,
+     "y": 420,
+     "id": "f",
+     "label": "downloaded file",
+     "at": 0
+    },
+    {
+     "icon": "database",
+     "x": 1110,
+     "y": 420,
+     "id": "db",
+     "label": "signature database",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "link": [
+      "f",
+      "db"
+     ],
+     "packet": "compare",
+     "at": 1
+    },
+    {
+     "chip": "MATCH: ransomware!",
+     "kind": "bad",
+     "x": 805,
+     "y": 180,
+     "at": 1,
+     "d": 2
+    },
+    {
+     "chip": "+ fast and accurate for KNOWN malware",
+     "kind": "good",
+     "x": 805,
+     "y": 580,
+     "at": 2
+    },
+    {
+     "chip": "− misses brand-new and polymorphic malware",
+     "kind": "bad",
+     "x": 805,
+     "y": 650,
+     "at": 3
+    }
+   ],
    "lines": [
     "A virus signature is a unique pattern of code, like a fingerprint for one piece of malware.",
     "Antivirus compares each file with a huge database of signatures. A match means it's flagged.",
-    "It's fast, and accurate, for known malware.",
-    {"cap": "But it can't catch malware that isn't in the database yet, or polymorphic malware that changes its code. So keep signatures updated!", "ram": "worried"}]},
-
-  {"title": "Scanning", "layout": "grid", "heading": "Three kinds of scan",
+    {
+     "cap": "It's fast, and accurate, at catching malware it already knows about."
+    },
+    {
+     "cap": "But it can't catch malware that isn't in the database yet, or polymorphic malware that changes its code. So keep signatures updated!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Scanning",
+   "layout": "grid",
+   "heading": "Three kinds of scan",
    "tiles": [
-    {"icon": "file", "label": "On-access: when a file opens", "at": 0},
-    {"icon": "magnifier", "label": "On-demand: you choose", "at": 1},
-    {"icon": "clock", "label": "Scheduled: e.g. overnight", "at": 2}],
+    {
+     "icon": "file",
+     "label": "On-access: when a file opens",
+     "at": 0
+    },
+    {
+     "icon": "magnifier",
+     "label": "On-demand: you choose",
+     "at": 1
+    },
+    {
+     "icon": "clock",
+     "label": "Scheduled: e.g. overnight",
+     "at": 2
+    }
+   ],
    "lines": [
     "On-access scans run automatically whenever a file is opened, saved, or downloaded.",
     "On-demand scans are when you choose a file, folder, or drive.",
-    {"cap": "And scheduled scans check everything at set times, like overnight. Mix them: on-access never stops, and scheduled scans catch what it missed.", "ram": "point"}]},
-
-  {"title": "Heuristic detection", "layout": "compare", "heading": "Heuristics: looking for SIGNS of malware",
-   "left": {"title": "Suspicious content", "kind": "amb"}, "right": {"title": "Suspicious behaviour", "kind": "amb"},
+    {
+     "cap": "And scheduled scans check everything at set times, like overnight. Mix them: on-access never stops, and scheduled scans catch what it missed.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Heuristic detection",
+   "layout": "compare",
+   "heading": "Heuristics: looking for SIGNS of malware",
+   "left": {
+    "title": "Suspicious content",
+    "kind": "amb"
+   },
+   "right": {
+    "title": "Suspicious behaviour",
+    "kind": "amb"
+   },
    "rows": [
-    {"l": "Code that changes system files", "r": "Rapidly encrypting files", "at": 1},
-    {"l": "Code that hides from the user", "r": "Contacting unusual servers", "at": 2}],
+    {
+     "l": "Code that changes system files",
+     "r": "Rapidly encrypting files",
+     "at": 1
+    },
+    {
+     "l": "Code that hides from the user",
+     "r": "Contacting unusual servers",
+     "at": 2
+    }
+   ],
    "lines": [
     "Heuristic detection looks for signs of malware, rather than an exact match. So it can catch zero-day threats with no signature yet.",
     "It checks for suspicious content, like code that changes system files. And suspicious behaviour, like rapidly encrypting files.",
     "Or code that tries to hide, or a program contacting unusual servers.",
-    {"cap": "The catch: it can't be a hundred percent sure, so it can give false positives, flagging safe programs.", "ram": "worried"}]},
-
-  {"title": "Checksums", "layout": "flow", "heading": "File integrity checks",
+    {
+     "cap": "The catch: it can't be a hundred percent sure, so it can give false positives, flagging safe programs.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Checksums",
+   "layout": "flow",
+   "heading": "File integrity checks",
    "steps": [
-    {"head": "Clean system", "sub": "store each file's checksum", "kind": "good", "at": 1},
-    {"head": "Later", "sub": "recalculate the checksums", "kind": "acc", "at": 2},
-    {"head": "Compare", "sub": "a mismatch = the file changed", "kind": "bad", "at": 2, "d": 2}],
+    {
+     "head": "Clean system",
+     "sub": "store each file's checksum",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "head": "Later",
+     "sub": "recalculate the checksums",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Compare",
+     "sub": "a mismatch = the file changed",
+     "kind": "bad",
+     "at": 2,
+     "d": 2
+    }
+   ],
    "lines": [
     "A checksum is a short value calculated from a file. Change one byte, and it's completely different.",
     "Checksums are stored while the system is clean.",
-    {"cap": "Later, they're recalculated. If a trusted file's checksum doesn't match, it may have been infected.", "ram": "point"}]},
-
-  {"title": "Responding to threats", "layout": "list", "heading": "Detecting is only half the job", "head": "Responses, gentlest to strongest",
+    {
+     "cap": "Later, they're recalculated. If a trusted file's checksum doesn't match, it may have been infected.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Responding to threats",
+   "layout": "list",
+   "heading": "Detecting is only half the job",
+   "head": "Responses, gentlest to strongest",
    "items": [
-    {"text": "Warning: tell the user what was found", "icon": "warn", "at": 1},
-    {"text": "Logging: record it, as evidence", "icon": "file", "at": 1, "d": 1.5},
-    {"text": "Prevent execution: block it from running", "icon": "cross", "at": 2},
-    {"text": "Quarantine: isolate it, can be restored", "icon": "padlock", "at": 3},
-    {"text": "Deletion: removed forever", "icon": "trash", "at": 4}],
+    {
+     "text": "Warning: tell the user what was found",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Logging: record it, as evidence",
+     "icon": "file",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Prevent execution: block it from running",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Quarantine: isolate it, can be restored",
+     "icon": "padlock",
+     "at": 3
+    },
+    {
+     "text": "Deletion: removed forever",
+     "icon": "trash",
+     "at": 4
+    }
+   ],
    "lines": [
     "Once it finds a threat, antivirus has to respond.",
     "It can warn the user, and log the details as evidence.",
     "It can stop the file from running.",
-    {"cap": "It can quarantine it: move it to a safe, isolated area, where it can't run, but can be restored.", "ram": "point"},
-    {"cap": "Or delete it permanently. That's safest for confirmed malware, but it can't be undone.", "ram": "worried"}]},
-
-  {"title": "Case study", "layout": "flow", "heading": "A threat with no signature",
+    {
+     "cap": "It can quarantine it: move it to a safe, isolated area, where it can't run, but can be restored.",
+     "ram": "point"
+    },
+    {
+     "cap": "Or delete it permanently. That's safest for confirmed malware, but it can't be undone.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Case study",
+   "layout": "flow",
+   "heading": "A threat with no signature",
    "steps": [
-    {"head": "Free font tool", "sub": "downloaded from an unverified website", "kind": "bad", "at": 0},
-    {"head": "No signature", "sub": "the file is brand new", "kind": "amb", "at": 1},
-    {"head": "Heuristics", "sub": "flag it: encrypting files, odd server", "kind": "acc", "at": 1, "d": 2},
-    {"head": "Quarantine", "sub": "safe, and restorable if wrong", "kind": "good", "at": 2}],
+    {
+     "head": "Free font tool",
+     "sub": "downloaded from an unverified website",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "head": "No signature",
+     "sub": "the file is brand new",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "Heuristics",
+     "sub": "flag it: encrypting files, odd server",
+     "kind": "acc",
+     "at": 1,
+     "d": 2
+    },
+    {
+     "head": "Quarantine",
+     "sub": "safe, and restorable if wrong",
+     "kind": "good",
+     "at": 2
+    }
+   ],
    "lines": [
     "A designer downloads a free font tool from an unverified website. It starts encrypting files, and contacting a strange server.",
     "There's no signature, because it's brand new. But the heuristic engine flags its behaviour.",
-    {"cap": "Best response? Quarantine. If it turns out to be a false positive, it can be restored.", "ram": "hop"}]},
-
-  {"title": "Exam tip", "layout": "tip", "tip": "Zero-day? Heuristics. Changed file? Checksum. Unsure? Quarantine.", "sub": "signatures only catch KNOWN malware, and only if they're kept up to date",
+    {
+     "cap": "Best response? Quarantine. If it turns out to be a false positive, it can be restored.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Zero-day? Heuristics. Changed file? Checksum. Unsure? Quarantine.",
+   "sub": "signatures only catch KNOWN malware, and only if they're kept up to date",
    "lines": [
     "Top tip for the exam. Zero-day threat? Heuristics. Changed file? Checksum. Not sure it's malware? Quarantine, don't delete.",
-    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
  ],
  "questions": [
-  {"after": "c2", "q": "What is the main weakness of signature-based detection?", "o": ["It's too slow", "It can't catch malware that isn't in the database yet", "It deletes safe files"], "a": 1, "e": "Signatures only catch known malware, so brand-new or polymorphic malware slips past."},
-  {"after": "c6", "q": "Antivirus isn't sure a file is malware. What's the best response?", "o": ["Delete it", "Quarantine it", "Ignore it"], "a": 1, "e": "Quarantine isolates it but can be undone if it was a false positive."}
+  {
+   "after": "c2",
+   "q": "What is the main weakness of signature-based detection?",
+   "o": [
+    "It's too slow",
+    "It can't catch malware that isn't in the database yet",
+    "It deletes safe files"
+   ],
+   "a": 1,
+   "e": "Signatures only catch known malware, so brand-new or polymorphic malware slips past."
+  },
+  {
+   "after": "c6",
+   "q": "Antivirus isn't sure a file is malware. What's the best response?",
+   "o": [
+    "Delete it",
+    "Quarantine it",
+    "Ignore it"
+   ],
+   "a": 1,
+   "e": "Quarantine isolates it but can be undone if it was a false positive."
+  }
  ]
 }

@@ -1,0 +1,398 @@
+{
+ "title": "Lesson 24 - Securing Your Device",
+ "audio": "videos/lesson-24-a4-1-8-a4-1-9-securing-your-device.mp3?v=4bdbce6d",
+ "duration": 159.64,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.87,
+   "title": "When a device goes missing"
+  },
+  {
+   "t": 34.78,
+   "title": "Locating a device"
+  },
+  {
+   "t": 68.5,
+   "title": "Lockouts"
+  },
+  {
+   "t": 92.15,
+   "title": "Memory wipe & remote commands"
+  },
+  {
+   "t": 123.85,
+   "title": "The laptop in the taxi"
+  },
+  {
+   "t": 144.53,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.69,
+   "cap": "Ever left your phone somewhere? Today, we find it. Or at least, protect it."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.04,
+   "t1": 11.97,
+   "cap": "Big question: how can a lost or stolen device be found, and its data kept safe?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.87,
+   "t1": 19.97,
+   "cap": "A lost device isn't just lost hardware. If it's unlocked, a stranger could reach saved passwords, email, cloud storage, and banking apps."
+  },
+  {
+   "id": "c1l1",
+   "t0": 20.32,
+   "t1": 23.32,
+   "cap": "So there are two jobs: recover the device, and protect the data."
+  },
+  {
+   "id": "c1l2",
+   "t0": 23.67,
+   "t1": 33.88,
+   "cap": "Which matters more to a company? Usually the data. Laptops can be replaced. A breach brings fines, and must be reported to the ICO within 72 hours.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 34.78,
+   "t1": 39.79,
+   "cap": "To be found, a device has to report where it is. And it needs a connection to send that back."
+  },
+  {
+   "id": "c2l1",
+   "t0": 40.14,
+   "t1": 46.71,
+   "cap": "GPS uses satellite signals to work out its position. Phone home contacts a known server as soon as it connects to the internet."
+  },
+  {
+   "id": "c2l2",
+   "t0": 47.06,
+   "t1": 53.32,
+   "cap": "GPS is often accurate to a few metres. Phone home reports the IP address, and network name."
+  },
+  {
+   "id": "c2l3",
+   "t0": 53.67,
+   "t1": 59.59,
+   "cap": "But GPS struggles indoors, and both need the device switched on. A thief can just turn it off!",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l4",
+   "t0": 59.94,
+   "t1": 66.15,
+   "cap": "Tracking software, like Apple Find My, or Google Find Hub, combines signals, and can play a sound, lock, or wipe the device.",
+   "ram": "happy"
+  },
+  {
+   "id": "c2l5",
+   "t0": 66.5,
+   "t1": 67.6,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 68.5,
+   "t1": 75.2,
+   "cap": "A timed screen lockout locks the screen after a period with no activity. A failed-login lockout locks it after too many wrong passwords."
+  },
+  {
+   "id": "c3l1",
+   "t0": 75.55,
+   "t1": 83.48,
+   "cap": "Phones lock after about thirty seconds, because they're easily lost. The failed-login lockout defeats brute-force attacks, which try thousands of guesses."
+  },
+  {
+   "id": "c3l2",
+   "t0": 83.83,
+   "t1": 91.25,
+   "cap": "A four-digit PIN has ten thousand combinations. Lock after five wrong tries, and the attacker gets just five guesses. Good luck with that!",
+   "ram": "hop"
+  },
+  {
+   "id": "c4l0",
+   "t0": 92.15,
+   "t1": 97.99,
+   "cap": "Some devices wipe themselves after repeated wrong passcodes. An iPhone can erase everything after ten."
+  },
+  {
+   "id": "c4l1",
+   "t0": 98.34,
+   "t1": 104.38,
+   "cap": "It's drastic, and can't be undone, so you need a backup. Imagine a toddler tapping random codes into your phone!",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l2",
+   "t0": 104.73,
+   "t1": 107.6,
+   "cap": "IT can also lock a device remotely, over the internet.",
+   "ram": "happy"
+  },
+  {
+   "id": "c4l3",
+   "t0": 107.95,
+   "t1": 113.38,
+   "cap": "Or wipe it, or reset it to factory settings. But it must be switched on, and connected, to get the command."
+  },
+  {
+   "id": "c4l4",
+   "t0": 113.73,
+   "t1": 119.99,
+   "cap": "The usual order: report it, locate it, lock it, and only wipe it as a last resort. After a wipe, you can't track it any more.",
+   "ram": "point"
+  },
+  {
+   "id": "c4l5",
+   "t0": 120.34,
+   "t1": 122.95,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 123.85,
+   "t1": 130.9,
+   "cap": "A sales manager leaves a work laptop in a taxi. It's signed in to email and cloud storage, with customer records."
+  },
+  {
+   "id": "c5l1",
+   "t0": 131.25,
+   "t1": 136.95,
+   "cap": "First: lock it remotely, straight away, and locate it. Every minute of delay risks a breach.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l2",
+   "t0": 137.3,
+   "t1": 139.02,
+   "cap": "Then change the manager's passwords."
+  },
+  {
+   "id": "c5l3",
+   "t0": 139.37,
+   "t1": 143.63,
+   "cap": "And wipe it only if it can't be recovered. You'll lose any data that wasn't backed up."
+  },
+  {
+   "id": "c6l0",
+   "t0": 144.53,
+   "t1": 153.76,
+   "cap": "Top tip for the exam. GPS and phone home locate the device. Lockouts and wipes protect the data. And if the thief switches it off, only the lockouts still help."
+  },
+  {
+   "id": "c6l1",
+   "t0": 154.11,
+   "t1": 158.09,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 67.75,
+   "q": "A stolen laptop with no satellite receiver contacts a company server when the thief connects it to broadband. Which method?",
+   "o": [
+    "GPS",
+    "Phone home",
+    "Memory wipe"
+   ],
+   "a": 1,
+   "e": "It reports in as soon as it connects: phone home."
+  },
+  {
+   "at": 123.1,
+   "q": "What should IT usually do first when a signed-in laptop is lost?",
+   "o": [
+    "Wipe it straight away",
+    "Lock it remotely and locate it",
+    "Wait and see"
+   ],
+   "a": 1,
+   "e": "Lock first; wipe only as a last resort, because it can't be undone."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998431114785135543334444226422220353011000000000000944769200265002964244432210000000000000015179996462005421211100000000000000008985499852024239300254100000000000981010961201211013440155546511002111069654442521553110110044444321121021055301311152002315321000000000000000000000000000245943102216874212211100173123211013420021110000000000001523723376798200000022178555221116134101232753000045210320110022234555301188640240476654302100000000230333201122200011100000000000023799913443211335113651011000220119323042240398521012102011200212542013000000000000393414871034214568401530123102221000000000000001699944768924049740232000000000000001950027811210135457554004985123200000000000000002511897511200453311100987677310000245685300676610089602100211678666552343385442147653100001313422338915311412346632100011100000000000000000000000001235710487754230140165421102111011344000045401444332001211000000000000000003997872578433024454013234201223585415620275200100000000000013997200199544121034134449611234311222711452101349602772010003412412111100000000000000699766654200222110331001234344311144412111113433212000344200002123332101000000000000000199980018985331232000043595104693003664033510159998982023212100000000000000099973354443003875201033134442000076643200020189711221000004676442035400122111000000000000273000264310002321133123305950244312245524433321100002310999400057762020120599841111026201202310000000000000003100996100245154302375422201896211000000000000001930132122520003332134016400230026331001344310003200221120002432100590000232143211112253012221110000010111002642121422210122420100022039710010101210010000000000000369975138301483001368300000000000000000000000000002123797633126766570003314600211232027656400046300079985640120344231012011012000000000000000430039999961799616545710152053013320240002111443443332344320295220243201000000000000004986336400032000121000010032100002210001112001220002002621024322014432423321320000000000000000006511398885169514554671012210013002211200266100264222111640012210002211106530059842343220021110101100000000000004001899938415400033222111153310356422201153432222121000000000000000000000076022830040079970176442116999971100012222011510304830102711005651024111010000000000000000199269920032024210000000000000000000000000000459663926998532421299610333455998523610012110045126312543410551220132111100110000000000000001248851009765113334444311001652041034323000201133100000000000034254039972231353000000101145300343321432100122556667723102200010000000000000000002368502545302095252000200232398432122101344330101110100231002321000000000000008861116501144368224644980003001254310034667631332001554011122341102100000000000059759997300032000142212329111730113006500112211222011210001100000000000000997822563104343395031276320020136620132200210771021134332200000000000004668958720145615410000150056211413540145404201591002300000003448766625996022033258689224039422432100000000000000481016796899620002111652116501414445454321000000000000001912498541000001681005598500000000000000073929998346215996310000000000000000000000000847699998147767412331016662253345400135200133000001332011420222320000000000000000221345488776544111002333354455200000001432148651144216433332121032011423202333341001222100110000000000000018999320100037510001022224444122211000000110375300435432100000000333440125320000000000000000029829965656401100345778488321012102432100011000000000000696540248753103454321341001522203322001100000000000007655699970322643334302101253101110013101100000000000000005986997366551397611111000026333220098100147100000000000000000000000000011970001198001257731255421000000002994017533422321000131008753488554301196012010222100110000000000000000691135610220265687502002026202008640114110000000000000296760001000653123422740234232069100066655414459501350233017531032100000000000000289972998554205522031004311210000000000000039976599996421005764235345545424420000000453233102554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 24 · SECURING YOUR DEVICE",
+   "big": "How can a lost or stolen device be found, and its data kept safe?"
+  },
+  {
+   "title": "When a device goes missing",
+   "layout": "compare",
+   "heading": "A missing device = a data risk",
+   "left": {
+    "title": "1 Recover the device",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "2 Protect the data",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Find where it is",
+     "r": "Keep data safe even if never found",
+     "at": 1
+    },
+    {
+     "l": "GPS, phone home, tracking",
+     "r": "Lockouts, wipes, remote lock",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Locating a device",
+   "layout": "compare",
+   "heading": "Locating a device",
+   "left": {
+    "title": "GPS",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Phone home",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Satellites work out its position",
+     "r": "Contacts a server when it goes online",
+     "at": 1
+    },
+    {
+     "l": "Often within a few metres",
+     "r": "Reports IP address and network name",
+     "at": 2
+    },
+    {
+     "l": "Struggles indoors and underground",
+     "r": "Shows the network, not exact position",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Lockouts",
+   "layout": "compare",
+   "heading": "Lockouts protect the data",
+   "left": {
+    "title": "Timed screen lockout",
+    "kind": "good"
+   },
+   "right": {
+    "title": "Failed-login lockout",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Locks after no activity",
+     "r": "Locks after too many wrong PINs",
+     "at": 0
+    },
+    {
+     "l": "~30 seconds on a phone",
+     "r": "Defeats brute-force guessing",
+     "at": 1
+    },
+    {
+     "l": "5–10 minutes on a laptop",
+     "r": "10,000 PINs, but only 5 guesses",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Memory wipe & remote commands",
+   "layout": "list",
+   "heading": "The drastic options",
+   "head": "Wipe it, lock it, reset it",
+   "items": [
+    {
+     "text": "Memory wipe: erase all data after e.g. 10 wrong tries",
+     "icon": "trash",
+     "at": 0
+    },
+    {
+     "text": "Needs a backup: it can't be undone",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Remote lock: lock the screen over the internet",
+     "icon": "padlock",
+     "at": 2
+    },
+    {
+     "text": "Remote wipe / reset: erase it, or factory settings",
+     "icon": "trash",
+     "at": 3
+    },
+    {
+     "text": "Report → locate → lock → wipe as a last resort",
+     "icon": "tick",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "The laptop in the taxi",
+   "layout": "flow",
+   "heading": "Case study: a laptop left in a taxi",
+   "steps": [
+    {
+     "head": "Signed in",
+     "sub": "email, cloud storage, customer records",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "head": "Lock it NOW",
+     "sub": "remote lock, and locate it",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "head": "Passwords",
+     "sub": "change the manager's passwords",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "head": "Wipe?",
+     "sub": "only if it can't be recovered",
+     "kind": "amb",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Locate it, or protect the data? Know which is which",
+   "sub": "GPS and phone home LOCATE · lockouts and wipes PROTECT · switched off? only lockouts still work"
+  }
+ ]
+}

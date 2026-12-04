@@ -47,6 +47,7 @@ SAY = [
     (r"\bDDR5\b", "D, D, R, five"), (r"\b2FA\b", "two factor"), (r"\bWLANs?\b", "double-you lan"), (r"\bDDoS\b", "dee doss"), (r"\bDoS\b", "doss"),
     (r"\bIoT\b", "I, O, T"), (r"\bIaaS\b", "I, A, A, S"), (r"\bPaaS\b", "pass"), (r"\bSaaS\b", "sass"), (r"\bRuBAC\b", "roo back"), (r"\bRBAC\b", "R, back"),
     (r"\bDAC\b", "dack"), (r"\bSQL\b", "sequel"), (r"\bOWASP\b", "oh wasp"), (r"\bNIST\b", "nist"), (r"\bTOR\b", "tor"), (r"\bPIN\b", "pin"),
+    (r"\b[Cc]hecksums?\b", lambda m: m.group(0)[0] + "heck sum" + ("s" if m.group(0).endswith("s") else "")), (r"\b([Zz])ero-day\b", r"\1ero day"),
     (r"\bMAC\b", "mac"), (r"\bOR\b", "or"), (r"\bAND\b", "and"), (r"\bNOT\b", "not"), (r"\bINSIDE\b", "inside"), (r"\bBEFORE\b", "before"), (r"\bRAID\b", "raid"), (r"\bNAS\b", "nas"), (r"\bISO\b", "eye so"), (r"\bVMs\b", "V, Ms"), (r"\bPCs\b", "P, Cs"), (r"\bIDs\b", "I, Ds"),
     (r"\be\.g\.", "for example"), (r"\bi\.e\.", "that is"), (r"\bvs\.?\b", "versus"), (r"&", "and"),
     (r"£([0-9][0-9,.]*)\s*(million|billion|m|bn)?", lambda m: m.group(1) + " " + {"m": "million", "bn": "billion"}.get(m.group(2) or "", m.group(2) or "") + " pounds"),
