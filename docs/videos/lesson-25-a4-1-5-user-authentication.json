@@ -462,5 +462,6 @@
    "tip": "MFA = factors from DIFFERENT categories",
    "sub": "bank card + PIN = MFA · password + security question = NOT MFA"
   }
- ]
+ ],
+ "custom": "0f8dd9c9"
 }
