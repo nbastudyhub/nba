@@ -459,5 +459,6 @@
    "tip": "Match the encryption to the need in the scenario",
    "sub": "stolen laptop → full disk · paying online → HTTPS · home working → VPN · private messages → E2EE"
   }
- ]
+ ],
+ "custom": "61bfba4a"
 }
