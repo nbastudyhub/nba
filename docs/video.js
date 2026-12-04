@@ -122,6 +122,8 @@
     return arr.map((t, i) => `<text x="0" y="${top + i * size * lh}" text-anchor="${anchor}" font-family="${family}" font-weight="${weight}" font-size="${size}" fill="${fill}">${esc(t)}</text>`).join('');
   }
 
+  const textLines = lines; // the player's own `lines` means the narration, so hand-made scenes use this name
+
   // ---------- More props for the scene layouts ----------
   // Each: markup drawn round (0, 0), cy = where its middle is (for arrows), lb = where its label goes.
   const o = (s) => `stroke="${INK}" stroke-width="${s || 5}"`;
@@ -192,22 +194,28 @@
   // Each chapter has a "title" (its name in the chapter menu), a "layout" and the lines Ram-sey says during it.
   // "heading" is the chip at the top of the scene; "head" is a big title inside list, flow and grid layouts. "at" in a layout = the line number
   // in that chapter when something appears (0 = the chapter's first line), with "d" seconds of delay.
-  function auto(v, data) {
-    const { K, tl } = v;
+  // Chapter helpers shared by the data layouts and the hand-made scene files.
+  // chapter(ci, spec) makes the chapter's layer (fading in and out with it), applies the "ram" reactions written on
+  // its lines, adds its heading chip, and draws a shared layout if spec.layout is given. It returns the chapter's
+  // context: c.g (the layer), c.at(line, delay), c.start, c.endT, c.L (its lines).
+  function kit(v, data) {
     const CORNER = [165, 655, 0.52];
     const byChapter = {};
     data.lines.forEach((l) => { const [, c, i] = /^c(\d+)l(\d+)$/.exec(l.id) || []; if (c != null) (byChapter[c] = byChapter[c] || [])[+i] = l; });
     const firstT = (ci) => byChapter[ci] && byChapter[ci][0].t0;
-    data.scenes.forEach((sp, ci) => {
+    function ctx(ci) {
       const L = byChapter[ci] || [];
       const at = (i = 0, d = 0.3) => L[Math.max(0, Math.min(i, L.length - 1))].t0 + d;
       const start = firstT(ci), next = firstT(ci + 1);
       const endT = next != null ? next : data.duration;
-      const g = v.scene(start, next != null ? next : null);
       const T = (x) => at(x && x.at != null ? x.at : 0, x && x.d != null ? x.d : 0.3);
-      // Ram-sey's reactions, written on lines as "ram": "wave" | "point" | "worried" | "happy" | "hop"
-      if (sp.layout !== 'intro') v.mood(start - 0.2, 'happy');
-      L.forEach((l) => {
+      return { at, T, start, next, endT, L, ci, data, CORNER, end: (i) => L[Math.max(0, Math.min(i, L.length - 1))].t1 };
+    }
+    function chapter(ci, sp = {}) {
+      const c = ctx(ci);
+      c.g = v.scene(c.start, c.next != null ? c.next : null);
+      if (sp.layout !== 'intro') v.mood(c.start - 0.2, 'happy');
+      c.L.forEach((l) => {
         if (!l.ram) return;
         for (const r of l.ram.split(/[ ,]+/)) {
           const t = l.t0 + 0.2;
@@ -215,10 +223,16 @@
           else if (r === 'worried' || r === 'happy') v.mood(t, r); else if (r === 'look') { v.look(t, 0.8); v.look(l.t1, 0); }
         }
       });
-      if (sp.heading) v.pop(v.put(g, K.chip(sp.heading, sp.headingKind || 'acc', 24), 805, 66), start + 0.3);
-      const layout = LAYOUTS[sp.layout] || LAYOUTS.stage;
-      layout(v, g, sp, { at, T, start, endT, L, ci, data, CORNER });
-    });
+      if (sp.heading) v.pop(v.put(c.g, v.K.chip(sp.heading, sp.headingKind || 'acc', 24), 805, 66), c.start + 0.3);
+      if (sp.layout) (LAYOUTS[sp.layout] || LAYOUTS.stage)(v, c.g, sp, c);
+      return c;
+    }
+    return { ctx, chapter, count: Object.keys(byChapter).length, CORNER };
+  }
+
+  function auto(v, data) {
+    const k = kit(v, data);
+    data.scenes.forEach((sp, ci) => k.chapter(ci, sp));
   }
 
   const ram = (v, x, y, s, t, d = 0.9) => v.move(t, x, y, s, d);
@@ -462,7 +476,7 @@
     let data;
     try {
       data = await (await fetch(`videos/${id}.json`, { cache: 'no-cache' })).json();
-      if (!data.scenes) await loadScript(`videos/${id}.js?v=${encodeURIComponent(data.audio.split('v=')[1] || '1')}`);
+      if (data.custom || !data.scenes) await loadScript(`videos/${id}.js?v=${encodeURIComponent(data.custom || data.audio.split('v=')[1] || '1')}`);
     } catch (e) { box.innerHTML = '<p class="muted">The video couldn\'t load. Check your connection and try again.</p>'; return null; }
     if ((!data.scenes && !scenes[id]) || !window.gsap) { box.innerHTML = '<p class="muted">The video couldn\'t load.</p>'; return null; }
     const p = build(box, id, data, opts);
@@ -563,6 +577,50 @@
       mood(at, m) { tl.set(ram.st, { mood: m === 'worried' ? 1 : 0 }, at); },
       look(at, x) { tl.to(ram.st, { look: x, duration: 0.3 }, at); },
       hop(at) { tl.to(ram.st, { hop: 26, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }, at); },
+      // ---- animation helpers for hand-made scenes ----
+      // move a drawing (made with put) by an offset, over d seconds
+      slide(el, at, x, y, d = 0.8, ease = 'power2.inOut') { tl.to(el, { x, y, duration: d, ease }, at); return el; },
+      // walk: slide with a little bounce in each step
+      walk(el, at, x, y, d = 1.6) {
+        tl.to(el, { x, duration: d, ease: 'none' }, at);
+        if (y != null) tl.to(el, { y, duration: d, ease: 'none' }, at);
+        tl.to(el, { rotation: 4, duration: d / 8, yoyo: true, repeat: 7, ease: 'sine.inOut', transformOrigin: '50% 100%' }, at);
+        return el;
+      },
+      shake(el, at, n = 5) { tl.to(el, { x: '+=8', duration: 0.05, yoyo: true, repeat: n * 2 - 1, ease: 'none' }, at); return el; },
+      spin(el, at, deg = 360, d = 0.8) { tl.to(el, { rotation: '+=' + deg, duration: d, transformOrigin: '50% 50%', ease: 'power2.inOut' }, at); return el; },
+      blink(el, at, n = 3) { tl.to(el, { autoAlpha: 0.2, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, at); return el; },
+      grow(el, at, s = 1.25, d = 0.4) { tl.to(el, { scale: s, transformOrigin: '50% 50%', duration: d, ease: 'back.out(2)' }, at); return el; },
+      // draw a line or path as if a pen is drawing it
+      draw(parent, d, at, color = STONE, width = 5, dur = 0.8, dash = '') {
+        const el = v.put(parent, `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`, 0, 0);
+        const path = el.firstChild, len = path.getTotalLength ? path.getTotalLength() : 500;
+        if (dash) { tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, at); path.setAttribute('stroke-dasharray', dash); return el; }
+        path.setAttribute('stroke-dasharray', len);
+        tl.fromTo(path, { attr: { 'stroke-dashoffset': len } }, { attr: { 'stroke-dashoffset': 0 }, duration: dur, ease: 'power1.inOut' }, at);
+        tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, at);
+        return el;
+      },
+      // a speech bubble for any character; tail points down to (x, y)
+      bubble(parent, text, x, y, at, until, kind = 'plain', size = 22) {
+        const w = wrap(text, 26), bw = Math.max(...w.map((t) => t.length)) * size * 0.56 + 36, bh = w.length * size * 1.3 + 26;
+        const fill = kind === 'bad' ? '#3d1a2c' : kind === 'good' ? '#0f3b3a' : '#f2f6fa', ink = kind === 'plain' ? INK : PAPER, line = kind === 'bad' ? RED : kind === 'good' ? GOOD : INK;
+        const el = v.put(parent, `<rect x="${-bw / 2}" y="${-bh - 18}" width="${bw}" height="${bh}" rx="16" fill="${fill}" stroke="${line}" stroke-width="3"/><path d="M-12 -20 L0 0 L12 -20" fill="${fill}" stroke="${line}" stroke-width="3" stroke-linejoin="round"/><rect x="-11" y="-23" width="22" height="6" fill="${fill}"/>`
+          + `<g transform="translate(0 ${-18 - bh / 2})">${textLines(w, size, ink, 700)}</g>`, x, y);
+        v.pop(el, at, 0.35);
+        if (until != null) v.hide(el, until);
+        return el;
+      },
+      // plain text anywhere
+      text(parent, str, x, y, at, size = 24, color = PAPER, n = 40, weight = 700) { return v.show(v.put(parent, textLines(wrap(str, n), size, color, weight), x, y), at, 12); },
+      // a number that counts from a to b between two times, e.g. lost orders
+      count(parent, x, y, from, to, t0, t1, fmt = (n) => Math.round(n).toLocaleString('en-GB'), size = 56, color = PAPER) {
+        const el = v.put(parent, `<text class="cnt" y="${size * 0.36}" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="${size}" fill="${color}"></text>`, x, y);
+        const tx = el.querySelector('.cnt');
+        hooks.push((t) => { const k = Math.max(0, Math.min(1, (t - t0) / (t1 - t0))); const s = fmt(from + (to - from) * k); if (tx.textContent !== s) tx.textContent = s; });
+        v.show(el, t0 - 0.3, 10);
+        return el;
+      },
       // A packet that slides from (x1,y1) to (x2,y2) again and again between two times.
       stream(parent, text, kind, x1, y1, x2, y2, from, to, every = 1.4) {
         for (let t = from; t < to - 1; t += every) {
@@ -572,8 +630,10 @@
         }
       }
     };
-    // Lessons with a "scenes" plan in their data use the shared layouts; Lesson 27 has hand-made scenes.
-    if (data.scenes) auto(v, data); else scenes[id](v);
+    v.data = data;
+    v.chapters = kit(v, data);
+    // Lessons with a hand-made scene file (docs/videos/<id>.js) use it; otherwise the shared layouts in data.scenes.
+    if (scenes[id]) scenes[id](v); else auto(v, data);
     if (tl.duration() < data.duration) tl.to({}, { duration: data.duration - tl.duration() });
 
     // ----- chapter marks on the scrubber -----
@@ -695,5 +755,5 @@
     };
   }
 
-  window.StudyVideo = { scenes, mount, unmount, pause: () => active && active.pause(), K, get active() { return active; } };
+  window.StudyVideo = { scenes, mount, unmount, pause: () => active && active.pause(), K, ICONS, wrap, lines, get active() { return active; } };
 })();

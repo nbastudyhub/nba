@@ -213,6 +213,9 @@ def main(lesson):
     data = {"title": src["title"], "audio": f"videos/{lesson}.mp3?v={ver}", "duration": round(duration, 2),
             "chapters": chapters, "lines": lines, "questions": questions, "envStep": ENV_STEP, "env": env,
             **({"scenes": scenes} if scenes else {})}
+    js = out / f"{lesson}.js"
+    if scenes and js.exists():  # a hand-made scene file replaces the shared layouts; its hash busts the cache
+        data["custom"] = hashlib.sha1(js.read_bytes()).hexdigest()[:8]
     (out / f"{lesson}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print(f"Wrote {mp3.relative_to(ROOT)} ({duration:.0f}s, {mp3.stat().st_size // 1024} KB) and its timings")
 
