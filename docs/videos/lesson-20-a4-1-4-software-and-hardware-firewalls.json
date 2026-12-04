@@ -582,5 +582,6 @@
    "tip": "Name the technique from its clue",
    "sub": "headers only → packet filtering · tracks connections → stateful · checks content → application layer"
   }
- ]
+ ],
+ "custom": "02f964cb"
 }
