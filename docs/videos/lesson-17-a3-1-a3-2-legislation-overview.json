@@ -1,0 +1,503 @@
+{
+ "title": "Lesson 17 - Legislation Overview",
+ "audio": "videos/lesson-17-a3-1-a3-2-legislation-overview.mp3?v=f0a21bb6",
+ "duration": 157.48,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.37,
+   "title": "Why we need these laws"
+  },
+  {
+   "t": 30.07,
+   "title": "PII"
+  },
+  {
+   "t": 45.07,
+   "title": "UK GDPR"
+  },
+  {
+   "t": 72.8,
+   "title": "Computer Misuse Act"
+  },
+  {
+   "t": 94.42,
+   "title": "The four areas"
+  },
+  {
+   "t": 121.28,
+   "title": "Both laws together"
+  },
+  {
+   "t": 142.31,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.2,
+   "cap": "Today we zoom out, and see how the two big laws fit together."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.55,
+   "t1": 10.47,
+   "cap": "Big question: how does the law protect our data and computer systems?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.37,
+   "t1": 14.57,
+   "cap": "Computers and data now run banking, healthcare, shopping, and government."
+  },
+  {
+   "id": "c1l1",
+   "t0": 14.92,
+   "t1": 18.51,
+   "cap": "Without rules, little would stop organisations misusing our personal data."
+  },
+  {
+   "id": "c1l2",
+   "t0": 18.86,
+   "t1": 22.25,
+   "cap": "Laws set duties for organisations, and rights for individuals."
+  },
+  {
+   "id": "c1l3",
+   "t0": 22.6,
+   "t1": 29.17,
+   "cap": "And courts can act, so every organisation meets the same standard. Even if a small shop finds that harder than a tech giant!",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 30.07,
+   "t1": 36.74,
+   "cap": "PII, personally identifying information, is anything that can identify a living person, on its own, or combined with other information."
+  },
+  {
+   "id": "c2l1",
+   "t0": 37.09,
+   "t1": 39.19,
+   "cap": "A name, a date of birth, and a postcode."
+  },
+  {
+   "id": "c2l2",
+   "t0": 39.54,
+   "t1": 44.17,
+   "cap": "On their own, not much. But together, they can be used to steal someone's identity.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l0",
+   "t0": 45.07,
+   "t1": 51.94,
+   "cap": "UK GDPR is the main law on collecting, storing, using, and sharing personal data, on paper, on a server, or in the cloud."
+  },
+  {
+   "id": "c3l1",
+   "t0": 52.29,
+   "t1": 58.47,
+   "cap": "A duty is what the organisation must do, like keep data secure. A right is what the person can ask for, like seeing their data."
+  },
+  {
+   "id": "c3l2",
+   "t0": 58.82,
+   "t1": 63.14,
+   "cap": "Organisations should only collect what's needed. People can have wrong data corrected."
+  },
+  {
+   "id": "c3l3",
+   "t0": 63.49,
+   "t1": 71.9,
+   "cap": "And data shouldn't be kept longer than needed, so people can ask for it to be deleted. Fines go up to £17.5 million, or 4% of global turnover.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l0",
+   "t0": 72.8,
+   "t1": 78.89,
+   "cap": "The Computer Misuse Act is the main law on unauthorised access. A crime can happen even if nothing's stolen or damaged."
+  },
+  {
+   "id": "c4l1",
+   "t0": 79.24,
+   "t1": 82.36,
+   "cap": "One: unauthorised access. Getting in without permission."
+  },
+  {
+   "id": "c4l2",
+   "t0": 82.71,
+   "t1": 85.52,
+   "cap": "Two: access with intent, to commit another crime, like fraud."
+  },
+  {
+   "id": "c4l3",
+   "t0": 85.87,
+   "t1": 89.27,
+   "cap": "Three: modification. Changing, deleting, or corrupting data."
+  },
+  {
+   "id": "c4l4",
+   "t0": 89.62,
+   "t1": 92.06,
+   "cap": "Four: making, supplying, or getting hacking tools.",
+   "ram": "point"
+  },
+  {
+   "id": "c4l5",
+   "t0": 92.41,
+   "t1": 93.52,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 94.42,
+   "t1": 96.13,
+   "cap": "The laws apply to four areas."
+  },
+  {
+   "id": "c5l1",
+   "t0": 96.48,
+   "t1": 103.71,
+   "cap": "Area one: protecting data when it's stored, and sent. So encrypt databases, and use HTTPS or a VPN."
+  },
+  {
+   "id": "c5l2",
+   "t0": 104.06,
+   "t1": 108.54,
+   "cap": "Area two: privacy and PII. Organisations must justify every use of it."
+  },
+  {
+   "id": "c5l3",
+   "t0": 108.89,
+   "t1": 114.36,
+   "cap": "Area three: unauthorised access to computers. Having your own login doesn't mean you can go everywhere!"
+  },
+  {
+   "id": "c5l4",
+   "t0": 114.71,
+   "t1": 120.38,
+   "cap": "And area four: changing or deleting data without permission, like altering exam results, or installing ransomware.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l0",
+   "t0": 121.28,
+   "t1": 127.64,
+   "cap": "A hacker breaks into a hospital's patient database, and copies thousands of records. The database was never encrypted."
+  },
+  {
+   "id": "c6l1",
+   "t0": 127.99,
+   "t1": 130.48,
+   "cap": "The hacker has broken the Computer Misuse Act."
+  },
+  {
+   "id": "c6l2",
+   "t0": 130.83,
+   "t1": 138.45,
+   "cap": "But the hospital may be investigated by the ICO, for breaching UK GDPR, because it didn't encrypt the data. Two parties, two laws!",
+   "ram": "point"
+  },
+  {
+   "id": "c6l3",
+   "t0": 138.8,
+   "t1": 141.41,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 142.31,
+   "t1": 151.6,
+   "cap": "Top tip for the exam. GDPR is about the organisation's duties. The CMA is about the individual's crime. And one incident can involve both."
+  },
+  {
+   "id": "c7l1",
+   "t0": 151.95,
+   "t1": 155.93,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 93.67,
+   "q": "A student downloads a password-cracking tool. Which law does this break?",
+   "o": [
+    "UK GDPR",
+    "The Computer Misuse Act",
+    "Neither"
+   ],
+   "a": 1,
+   "e": "Obtaining hacking tools is a CMA offence."
+  },
+  {
+   "at": 141.56,
+   "q": "A website keeps customers' passport numbers for years with no reason. Which law?",
+   "o": [
+    "UK GDPR",
+    "The Computer Misuse Act",
+    "Both"
+   ],
+   "a": 0,
+   "e": "Keeping personal data longer than needed breaks UK GDPR (storage limitation)."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999996200000000000002333399843111478513444333443422642222035301100000000000123799745326757740000324374564230367179125677742200950012055221000000000001620014612100121001587303421133344430011010410025761000444111321000011123101420112221310112101000000000000000000000000000152038712253110132049740133456545530744301432126710043101134018542001113101110000000000003499601475311394013323013315610003300233312321111110221221331122220038711232004322012100000000000001899454397100277113231003466145664258641212332211012225994011014343330411222100000000000000007741014993010224310010132321365034300254142543134311232321001111235632111032211012100000000000000003894585600323176753459600005322100621156445148542013510014322200000000000000000000000001199930399852004444100178433668665177521008765543201575442210210001100887610443200033477278631009778664242014532215302431100333220044111442332222255187673034321110000000000000098999874332028511200199863010000143002522300321100000000000000676387667779994245400211000000000000008702552998774210000001650126356786412344217875234675686531067336431120122100000000000000000000000003999501498740336530048641000433113311104567687865444322011567101231231499765136423444332337775441017421397306864011432101342004973006775123213469995555002333330105533210000000000000511288221541163122422555532474121333551101666578201143000864012232000431000000000000028689862010041143130147522211013567231001223420122544433300220011100000000000049956655336752212213332676650236860002011322022000000000000000019830068411657614997551099802401565000111000000000000077740786211411243421302470047965321235663550122431015401401156623100121010221311101110000000000000000099775108754000123358453223310011000079413454443200454332110003100038810252144213100377500430110432222101100000000000000000000000000202811680224542228532641002204699987899988666877202434441153201222001100000000000000100128653112421500121343122101473003332306998675420143065422200100000000000004997655899999510789742164012331121000000000000001992456787666730135431211000000000000023799977003241203145522169620111015861136792201577644357200004321000000000000000099985576230230199512111000000000000039995387413345402243212410023100033201320111000000000000000499813453002311100199864322320440121120003411134211000000000000000036996414730157200137730000000000000000000000000000263689972220054311100499841234332222101100000000000099999736530040162022554066502344422125303666511032344642100000000000000000123754301196100089941102544121210000000023444422265201102199721315974000654311110223200499730004644322110000000000039999971348650015132212111100056522122012111000000000000000079968699725861113211421035310308765501665412220110000000000006999996000179974000055566761024455410023101245111111342013201110110000000000000000860555545443463134416533413443320142242126204444321000000000000154238998740003431000021444422432112101312202143202432012122463000023523222211541044201174421277334411365300120133221214997743299321201222100000000000000000000000000332750020034200111200331167221011013200024311121006622210443202100011106301310036431121210121002110000000000000000007419990272665120121369714322212620002300000000000000322295038410431002899201333013301442123332432452201220000000000000000035141196210103767540221108722121344011002540244333133345444200100353111222344111354510226530034310014444543010015322100351211122021970002006430123100000000000001299106990243200583597654211000000000000000860278642000001294003599610000000000000036845998516321997410000000000000000000000000126700019400032442025642100000000003886304541015644665422223099610223311334321555221321023301111210000000000000004567768554345542003443200113118610132345462295225422111475322100000000000000444479999543327610156652176300006643310000000000000038995299755310551203100431121000000000000004996569999642100566423434554532442000000144323210344410000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 17 · LEGISLATION OVERVIEW",
+   "big": "How does the law protect our data and computer systems?"
+  },
+  {
+   "title": "Why we need these laws",
+   "layout": "list",
+   "heading": "Why do we need cyber security laws?",
+   "head": "Because...",
+   "items": [
+    {
+     "text": "Computers run banking, healthcare, shopping, government",
+     "icon": "globe",
+     "at": 0
+    },
+    {
+     "text": "Without rules, little stops data being misused",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Duties for organisations, rights for people",
+     "icon": "law",
+     "at": 2
+    },
+    {
+     "text": "Courts can act; everyone meets the same standard",
+     "icon": "tick",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "PII",
+   "layout": "stage",
+   "heading": "PII: information that identifies you",
+   "items": [
+    {
+     "chip": "Name",
+     "kind": "acc",
+     "x": 520,
+     "y": 260,
+     "at": 1
+    },
+    {
+     "chip": "Date of birth",
+     "kind": "acc",
+     "x": 760,
+     "y": 260,
+     "at": 1,
+     "d": 0.6
+    },
+    {
+     "chip": "Postcode",
+     "kind": "acc",
+     "x": 1020,
+     "y": 260,
+     "at": 1,
+     "d": 1.2
+    },
+    {
+     "icon": "person",
+     "x": 760,
+     "y": 560,
+     "at": 2
+    },
+    {
+     "icon": "hacker",
+     "x": 1080,
+     "y": 560,
+     "s": 0.8,
+     "at": 2,
+     "d": 0.6
+    },
+    {
+     "chip": "Together = identity theft",
+     "kind": "bad",
+     "x": 805,
+     "y": 370,
+     "at": 2,
+     "d": 1
+    }
+   ]
+  },
+  {
+   "title": "UK GDPR",
+   "layout": "compare",
+   "heading": "UK GDPR: enforced by the ICO",
+   "left": {
+    "title": "Duties: the organisation",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Rights: the person",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Keep personal data secure",
+     "r": "See the data held about them",
+     "at": 1
+    },
+    {
+     "l": "Only collect what's needed",
+     "r": "Have wrong data corrected",
+     "at": 2
+    },
+    {
+     "l": "Keep it no longer than needed",
+     "r": "Have it deleted when not needed",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Computer Misuse Act",
+   "layout": "grid",
+   "heading": "Computer Misuse Act 1990: four offences",
+   "tiles": [
+    {
+     "icon": "door",
+     "label": "1 Unauthorised access",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "coin",
+     "label": "2 Access with intent",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "file",
+     "label": "3 Modification",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "bug",
+     "label": "4 Hacking tools",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "The four areas",
+   "layout": "grid",
+   "heading": "The four areas the laws cover",
+   "tiles": [
+    {
+     "icon": "database",
+     "label": "1 Data stored & sent (GDPR)",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "person",
+     "label": "2 Privacy & PII (GDPR)",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "laptop",
+     "label": "3 Access to computers (CMA)",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "file",
+     "label": "4 Changing data (CMA)",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Both laws together",
+   "layout": "stage",
+   "heading": "Case study: the hospital hack",
+   "items": [
+    {
+     "icon": "hacker",
+     "x": 470,
+     "y": 560,
+     "id": "h",
+     "at": 0
+    },
+    {
+     "icon": "database",
+     "x": 805,
+     "y": 470,
+     "id": "db",
+     "label": "unencrypted patient records",
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "link": [
+      "db",
+      "h"
+     ],
+     "kind": "bad",
+     "packet": "records",
+     "at": 0,
+     "d": 1.2
+    },
+    {
+     "chip": "Hacker: CMA offences",
+     "kind": "bad",
+     "x": 470,
+     "y": 250,
+     "at": 1
+    },
+    {
+     "chip": "Hospital: GDPR breach (no encryption)",
+     "kind": "bad",
+     "x": 1000,
+     "y": 250,
+     "at": 2
+    },
+    {
+     "icon": "law",
+     "x": 1120,
+     "y": 540,
+     "s": 0.8,
+     "label": "ICO investigation",
+     "at": 2,
+     "d": 1
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "GDPR = the organisation's duties · CMA = the individual's crime",
+   "sub": "one incident can break both: the attacker breaks the CMA, the organisation may breach GDPR"
+  }
+ ]
+}

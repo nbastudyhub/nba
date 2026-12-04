@@ -179,7 +179,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 31,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-15-a2-4-tools-to-assess-vulnerabilities",
@@ -191,7 +192,8 @@
    "quiz": 15,
    "apply": 12,
    "marks": 24,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-16-a3-legal-responsibilities",
@@ -203,7 +205,8 @@
    "quiz": 17,
    "apply": 12,
    "marks": 25,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-17-a3-1-a3-2-legislation-overview",
@@ -215,7 +218,8 @@
    "quiz": 15,
    "apply": 10,
    "marks": 29,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-18-a4-1-1-physical-security-measures",

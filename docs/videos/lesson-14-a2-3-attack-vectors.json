@@ -1,0 +1,555 @@
+{
+ "title": "Lesson 14 - Attack Vectors",
+ "audio": "videos/lesson-14-a2-3-attack-vectors.mp3?v=78f9a294",
+ "duration": 131.45,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.53,
+   "title": "Threat, vulnerability, vector"
+  },
+  {
+   "t": 26.52,
+   "title": "Wireless attack vectors"
+  },
+  {
+   "t": 47.73,
+   "title": "The deauth attack"
+  },
+  {
+   "t": 64.47,
+   "title": "The internet connection"
+  },
+  {
+   "t": 83.59,
+   "title": "Connection devices"
+  },
+  {
+   "t": 102.66,
+   "title": "Internal network devices"
+  },
+  {
+   "t": 118.65,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.35,
+   "cap": "Today: the routes attackers use to get in. Think of it as a map of the doors."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.7,
+   "t1": 10.63,
+   "cap": "Big question: how can an attacker find a way into a network?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.53,
+   "t1": 17.02,
+   "cap": "An attack vector is the route, or method, an attacker uses to reach a weakness. Think of a burglar."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.37,
+   "t1": 18.73,
+   "cap": "The burglar is the threat."
+  },
+  {
+   "id": "c1l2",
+   "t0": 19.08,
+   "t1": 21.14,
+   "cap": "A broken window lock is the vulnerability."
+  },
+  {
+   "id": "c1l3",
+   "t0": 21.49,
+   "t1": 24.16,
+   "cap": "And the window itself is the attack vector: the way in.",
+   "ram": "point"
+  },
+  {
+   "id": "c1l4",
+   "t0": 24.51,
+   "t1": 25.62,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 26.52,
+   "t1": 29.82,
+   "cap": "Wireless signals travel through the air, so they're all possible routes in."
+  },
+  {
+   "id": "c2l1",
+   "t0": 30.17,
+   "t1": 33.03,
+   "cap": "Wi-Fi can be attacked with fake access points, or eavesdropping."
+  },
+  {
+   "id": "c2l2",
+   "t0": 33.38,
+   "t1": 37.78,
+   "cap": "Bluetooth through unprotected pairing. Mobile networks through rogue base stations."
+  },
+  {
+   "id": "c2l3",
+   "t0": 38.13,
+   "t1": 41.94,
+   "cap": "Satellite links can be intercepted, and infrared signals captured and replayed."
+  },
+  {
+   "id": "c2l4",
+   "t0": 42.29,
+   "t1": 46.83,
+   "cap": "And contactless NFC payments can be skimmed, while RFID door cards can be cloned!",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l0",
+   "t0": 47.73,
+   "t1": 50.91,
+   "cap": "Here's a sneaky Wi-Fi attack: the deauthentication, or deauth, attack."
+  },
+  {
+   "id": "c3l1",
+   "t0": 51.26,
+   "t1": 53.54,
+   "cap": "The attacker sends fake 'disconnect' messages."
+  },
+  {
+   "id": "c3l2",
+   "t0": 53.89,
+   "t1": 55.45,
+   "cap": "The device drops off the Wi-Fi..."
+  },
+  {
+   "id": "c3l3",
+   "t0": 55.8,
+   "t1": 57.17,
+   "cap": "...and reconnects automatically."
+  },
+  {
+   "id": "c3l4",
+   "t0": 57.52,
+   "t1": 60.36,
+   "cap": "And while it reconnects, the attacker captures the login details.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l5",
+   "t0": 60.71,
+   "t1": 63.57,
+   "cap": "So the attacker's going after the connection, not the device itself.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 64.47,
+   "t1": 69.74,
+   "cap": "The internet connection links the inside network to the outside world, so almost every outside attack has to cross it."
+  },
+  {
+   "id": "c4l1",
+   "t0": 70.09,
+   "t1": 73.69,
+   "cap": "Copper carries electrical signals. Fibre carries pulses of light."
+  },
+  {
+   "id": "c4l2",
+   "t0": 74.04,
+   "t1": 79.45,
+   "cap": "Copper can be tapped by someone with physical access. Fibre is harder, but it can still be spliced."
+  },
+  {
+   "id": "c4l3",
+   "t0": 79.8,
+   "t1": 82.69,
+   "cap": "Remember: harder to attack doesn't mean impossible.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 83.59,
+   "t1": 87.08,
+   "cap": "Modems and routers connect the organisation to its internet provider."
+  },
+  {
+   "id": "c5l1",
+   "t0": 87.43,
+   "t1": 90.8,
+   "cap": "A shop's 5G router still uses the password printed on its label.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l2",
+   "t0": 91.15,
+   "t1": 95.13,
+   "cap": "Anyone who sees it, or looks up the default online, can log in and change the settings."
+  },
+  {
+   "id": "c5l3",
+   "t0": 95.48,
+   "t1": 101.76,
+   "cap": "And an unpatched router is risky even with strong passwords. The attacker just exploits the firmware weakness instead."
+  },
+  {
+   "id": "c6l0",
+   "t0": 102.66,
+   "t1": 106.16,
+   "cap": "Routers, switches, and wireless access points sit in the middle of the network."
+  },
+  {
+   "id": "c6l1",
+   "t0": 106.51,
+   "t1": 108.17,
+   "cap": "So if an attacker takes one over...",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l2",
+   "t0": 108.52,
+   "t1": 114.79,
+   "cap": "...they can watch, or redirect, everyone's traffic. That's why it's worse than one hacked laptop. A much wider data breach!"
+  },
+  {
+   "id": "c6l3",
+   "t0": 115.14,
+   "t1": 117.75,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 118.65,
+   "t1": 125.57,
+   "cap": "Top tip for the exam. Keep them separate: the threat is who wants to harm you, the vulnerability is the weakness, and the attack vector is the route in."
+  },
+  {
+   "id": "c7l1",
+   "t0": 125.92,
+   "t1": 129.9,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 25.77,
+   "q": "Malware is sent through a college's weak Wi-Fi to steal student data. What is the attack vector?",
+   "o": [
+    "The attacker",
+    "The Wi-Fi network",
+    "The student data"
+   ],
+   "a": 1,
+   "e": "The Wi-Fi is the route in; the weak security is the vulnerability; the attacker is the threat."
+  },
+  {
+   "at": 117.9,
+   "q": "Why is a compromised switch worse than one compromised laptop?",
+   "o": [
+    "Switches cost more",
+    "It connects many devices, so everyone's traffic can be watched",
+    "Laptops can't be hacked"
+   ],
+   "a": 1,
+   "e": "Devices in the middle of the network affect every device connected through them."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000079999962000000000000023333998441114785135543334444226422220453011000000000000141997013267202320245100351103772212015101034320000000000001998294732536874312302016433112100000000000891012612212111013421355420256102400485424459975101233125434520012210000000000000000000000000001556312860000950001210021011124631011000011123210031013333101031002112342112100121242002142231012110010000000000000088532949614864111110000000000003109999515999873202300187532000000000000000510299911255488849988940022004148658825632101221000000000000997987998287666203348861022238402241004810023631000055676443322100000000000239986217601185000349510000000000000000000000000001599986943334024331101396134001444876654002224410254311675000752110231254031011100000000000026961048530144663011640000200057313410114100033210110321223110220111000000000000499913498510005998795066068005501464221100000000000000169991596534475024511210343487610085212213421010000000000000000001349303798113641120144355441122242001511210134420055661133442454430150012321333323210011111000000000000075202195314900024312103433300133356102654541201343323046432026644653520026640024430007970137661210133321043332100000000000000000000000001995654178213539940047520214100033355004532012764322310156125677610010224310000000000000267111950132343441211009920004122034440002632120011101100000000000383727983210045112300032343321023110000000000002888899115541021562123441210012100000000000077655544412430032510212310223001001361002310433540422014310101110011000000000000159626202830052206632420001221014431011022242032031066311101223110000000000000000000000000000499982315561002365510113444541020644233874135740023101113441032666113787321216500898665411159415664012865640235100231111144010100000000000000153030227865214571011114624450343101210000000000000006998540167554220029833324235542200000000000001193193013224034820004523448554443000773350052310011210011100000000000000039874033112111599922310000008421000312103430111200121110110000000000000779976557530000198992341000000011320111630000353352134334420162112011000000000000000000000000014999647652112223540111211012243002326720345421566321110022001103320122300011044302200000000000002343960031059874003654356022220144334542220200196221342004661242333320121221100100000000000039988767643312145234100003334400112301203104840012433343321003333320321111254432102121310122100000000000000008677786311430110024773022420022016222026554133322330299756201722310110001100000000000001510276002401363212032004654202330031004432345432651143213222013100000000000000000000000000016931232233307401354232001222888733211272022110006521134470022224315740234640012110000000000000004599992177640273134026520120554233310100000000000030166569501239878637767200158318899621116300110000000000000000860417998311089963204443653262000057200124100000000000000668992131566503105763033024431002100000000000000029124985410000016810056994000000000000000739299983462159963000000000000000000000000002297000239300044862124642110000000000166200877422400130100021111994111078872102237996553131154444301988502454214448810155412310001466510156200183000133221121042597012321100000000000179982999654214631123004321210000000000000009986599997531004775224444555414431000000454133200554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 14 · ATTACK VECTORS",
+   "big": "How can an attacker find a way into a network?"
+  },
+  {
+   "title": "Threat, vulnerability, vector",
+   "layout": "grid",
+   "heading": "Think of a burglar...",
+   "tiles": [
+    {
+     "icon": "hacker",
+     "label": "Threat: the burglar",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "unlocked",
+     "label": "Vulnerability: a broken lock",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "door",
+     "label": "Attack vector: the window",
+     "kind": "gold",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Wireless attack vectors",
+   "layout": "list",
+   "heading": "Wireless routes in",
+   "head": "Wireless attack vectors",
+   "items": [
+    {
+     "text": "Wi-Fi: fake access points, eavesdropping",
+     "icon": "wifi",
+     "at": 1
+    },
+    {
+     "text": "Bluetooth: unprotected pairing, bad files",
+     "icon": "phone",
+     "at": 2
+    },
+    {
+     "text": "Cellular 4G/5G: rogue base stations",
+     "icon": "router",
+     "at": 2,
+     "d": 1.5
+    },
+    {
+     "text": "Satellite: long-distance signals intercepted",
+     "icon": "globe",
+     "at": 3
+    },
+    {
+     "text": "Infrared: signals captured and replayed",
+     "icon": "tv",
+     "at": 3,
+     "d": 1.5
+    },
+    {
+     "text": "NFC and RFID: skimming and cloning cards",
+     "icon": "keycard",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "The deauth attack",
+   "layout": "flow",
+   "heading": "A Wi-Fi deauthentication attack",
+   "steps": [
+    {
+     "head": "Fake disconnect",
+     "sub": "attacker sends deauth frames",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "head": "Drops off",
+     "sub": "the device leaves the Wi-Fi",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Reconnects",
+     "sub": "it rejoins automatically",
+     "kind": "acc",
+     "at": 3
+    },
+    {
+     "head": "Captured!",
+     "sub": "attacker grabs the login details",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "note": "They attack the CONNECTION, not the device",
+   "noteAt": 5
+  },
+  {
+   "title": "The internet connection",
+   "layout": "compare",
+   "heading": "The internet connection",
+   "left": {
+    "title": "Copper cable",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Optical fibre",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Electrical signals",
+     "r": "Pulses of light",
+     "at": 1
+    },
+    {
+     "l": "Can be tapped with physical access",
+     "r": "Harder to tap, but can be spliced",
+     "at": 2
+    },
+    {
+     "l": "Cut it, the connection stops",
+     "r": "Cut it, the connection stops",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Connection devices",
+   "layout": "stage",
+   "heading": "Routers on default settings = an easy way in",
+   "items": [
+    {
+     "icon": "router",
+     "x": 640,
+     "y": 520,
+     "s": 1.6,
+     "id": "r",
+     "at": 0
+    },
+    {
+     "chip": "Password: admin123 (on the label!)",
+     "kind": "bad",
+     "x": 640,
+     "y": 300,
+     "at": 1
+    },
+    {
+     "icon": "hacker",
+     "x": 1100,
+     "y": 560,
+     "id": "h",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "link": [
+      "h",
+      "r"
+     ],
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "chip": "Old firmware: exploit the weakness",
+     "kind": "bad",
+     "x": 1000,
+     "y": 200,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Internal network devices",
+   "layout": "stage",
+   "heading": "Devices in the MIDDLE affect everyone",
+   "items": [
+    {
+     "icon": "router",
+     "x": 805,
+     "y": 300,
+     "id": "sw",
+     "label": "switch / router",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "x": 480,
+     "y": 600,
+     "id": "a",
+     "at": 0,
+     "d": 0.4
+    },
+    {
+     "icon": "laptop",
+     "x": 700,
+     "y": 640,
+     "id": "b",
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "icon": "laptop",
+     "x": 910,
+     "y": 640,
+     "id": "c",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "icon": "server",
+     "x": 1140,
+     "y": 620,
+     "s": 0.8,
+     "id": "d",
+     "at": 0,
+     "d": 1
+    },
+    {
+     "link": [
+      "sw",
+      "a"
+     ],
+     "at": 0,
+     "d": 1.2
+    },
+    {
+     "link": [
+      "sw",
+      "b"
+     ],
+     "at": 0,
+     "d": 1.3
+    },
+    {
+     "link": [
+      "sw",
+      "c"
+     ],
+     "at": 0,
+     "d": 1.4
+    },
+    {
+     "link": [
+      "sw",
+      "d"
+     ],
+     "at": 0,
+     "d": 1.5
+    },
+    {
+     "icon": "hacker",
+     "x": 1100,
+     "y": 300,
+     "s": 0.7,
+     "at": 1
+    },
+    {
+     "chip": "Watch or redirect EVERYONE's traffic",
+     "kind": "bad",
+     "x": 805,
+     "y": 150,
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Separate the threat, the vulnerability and the attack vector",
+   "sub": "burglar = threat · broken lock = vulnerability · window = attack vector"
+  }
+ ]
+}

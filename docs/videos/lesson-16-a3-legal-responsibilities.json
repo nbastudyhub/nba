@@ -1,0 +1,587 @@
+{
+ "title": "Lesson 16 - Legal Responsibilities",
+ "audio": "videos/lesson-16-a3-legal-responsibilities.mp3?v=bbafa6a7",
+ "duration": 227.73,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.83,
+   "title": "Personal data"
+  },
+  {
+   "t": 29.56,
+   "title": "Two key laws"
+  },
+  {
+   "t": 58.3,
+   "title": "The 7 GDPR principles"
+  },
+  {
+   "t": 90.52,
+   "title": "Spotting a breach"
+  },
+  {
+   "t": 116.7,
+   "title": "Lawful bases & rights"
+  },
+  {
+   "t": 154.94,
+   "title": "Computer Misuse Act"
+  },
+  {
+   "t": 194.65,
+   "title": "Due care"
+  },
+  {
+   "t": 216.0,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.32,
+   "cap": "Today: the law. Don't worry, no wigs required."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.67,
+   "t1": 10.93,
+   "cap": "Big question: what must organisations do by law to protect personal data?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.83,
+   "t1": 19.35,
+   "cap": "Personal data is any information that can identify a living person, on its own, or combined with other data. You'll also see it called PII."
+  },
+  {
+   "id": "c1l1",
+   "t0": 19.7,
+   "t1": 24.81,
+   "cap": "Your name, address, date of birth, bank details, photos, medical notes, even your IP address."
+  },
+  {
+   "id": "c1l2",
+   "t0": 25.16,
+   "t1": 28.66,
+   "cap": "The laws cover it when it's stored, when it's sent, and who can access or change it.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 29.56,
+   "t1": 36.61,
+   "cap": "There are two key laws. Remember: GDPR is the rules for handling data. The CMA is the crime of breaking in."
+  },
+  {
+   "id": "c2l1",
+   "t0": 36.96,
+   "t1": 43.99,
+   "cap": "UK GDPR, with the Data Protection Act 2018, controls how organisations collect, store, use, and share personal data."
+  },
+  {
+   "id": "c2l2",
+   "t0": 44.34,
+   "t1": 51.14,
+   "cap": "It gives people rights over their data. The Computer Misuse Act makes accessing or changing computer material without permission a crime."
+  },
+  {
+   "id": "c2l3",
+   "t0": 51.49,
+   "t1": 57.4,
+   "cap": "The ICO can fine organisations up to £17.5 million, or 4% of their turnover!",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l0",
+   "t0": 58.3,
+   "t1": 60.68,
+   "cap": "There are seven principles, and all seven are compulsory."
+  },
+  {
+   "id": "c3l1",
+   "t0": 61.03,
+   "t1": 64.1,
+   "cap": "Lawfulness: you need a valid legal reason to use the data."
+  },
+  {
+   "id": "c3l2",
+   "t0": 64.45,
+   "t1": 67.71,
+   "cap": "Fairness and transparency: be open about what you collect, and why."
+  },
+  {
+   "id": "c3l3",
+   "t0": 68.06,
+   "t1": 72.67,
+   "cap": "Purpose limitation: only use it for the purpose you told people. That's what you do with it."
+  },
+  {
+   "id": "c3l4",
+   "t0": 73.02,
+   "t1": 75.88,
+   "cap": "Accuracy: keep it correct, and fix mistakes quickly."
+  },
+  {
+   "id": "c3l5",
+   "t0": 76.23,
+   "t1": 80.41,
+   "cap": "Data minimisation: only collect what you actually need. That's how much you collect."
+  },
+  {
+   "id": "c3l6",
+   "t0": 80.76,
+   "t1": 83.47,
+   "cap": "Storage limitation: don't keep it longer than you need to."
+  },
+  {
+   "id": "c3l7",
+   "t0": 83.82,
+   "t1": 89.62,
+   "cap": "And integrity and confidentiality: keep it secure. Like not leaving unencrypted patient records on a train!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 90.52,
+   "t1": 97.28,
+   "cap": "Let's spot a breach. SnapPrint, a photo printer, keeps every customer's photos and details forever, even after delivery."
+  },
+  {
+   "id": "c4l1",
+   "t0": 97.63,
+   "t1": 101.77,
+   "cap": "Step one: find the evidence. 'Keeps details forever, even after delivery'."
+  },
+  {
+   "id": "c4l2",
+   "t0": 102.12,
+   "t1": 106.0,
+   "cap": "Step two: match it to a principle. Storage limitation."
+  },
+  {
+   "id": "c4l3",
+   "t0": 106.35,
+   "t1": 114.35,
+   "cap": "Step three: explain it, using the scenario. It keeps data longer than it needs it. And asking for a date of birth breaks data minimisation too!",
+   "ram": "hop"
+  },
+  {
+   "id": "c4l4",
+   "t0": 114.7,
+   "t1": 115.8,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 116.7,
+   "t1": 120.83,
+   "cap": "A lawful basis is the legal reason for using someone's data. There are six."
+  },
+  {
+   "id": "c5l1",
+   "t0": 121.18,
+   "t1": 126.56,
+   "cap": "Consent, where the person clearly agrees. And contract, like a gym taking your bank details for membership."
+  },
+  {
+   "id": "c5l2",
+   "t0": 126.91,
+   "t1": 132.57,
+   "cap": "Legitimate interest, like CCTV in a car park. Vital interest, to protect someone's life."
+  },
+  {
+   "id": "c5l3",
+   "t0": 132.92,
+   "t1": 138.94,
+   "cap": "Legal requirement, because the law says so. And public interest, like the DVLA issuing driving licences."
+  },
+  {
+   "id": "c5l4",
+   "t0": 139.29,
+   "t1": 146.1,
+   "cap": "Myth buster: organisations don't always need your consent. It's just one of six! And a pre-ticked box doesn't count.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l5",
+   "t0": 146.45,
+   "t1": 154.04,
+   "cap": "People also have six rights, like seeing their data, correcting it, or objecting to direct marketing. Organisations usually have a month to respond.",
+   "ram": "happy"
+  },
+  {
+   "id": "c6l0",
+   "t0": 154.94,
+   "t1": 164.61,
+   "cap": "Before 1990, hacking wasn't even a crime! Two men got into BT's Prestel system, and their conviction was overturned. So the CMA was created."
+  },
+  {
+   "id": "c6l1",
+   "t0": 164.96,
+   "t1": 171.61,
+   "cap": "Section one: unauthorised access. Like guessing a colleague's password to read their emails. Up to two years."
+  },
+  {
+   "id": "c6l2",
+   "t0": 171.96,
+   "t1": 176.34,
+   "cap": "Section two: access with intent to commit another crime. Up to five years."
+  },
+  {
+   "id": "c6l3",
+   "t0": 176.69,
+   "t1": 182.37,
+   "cap": "Section three: impairing a computer or data, like malware, or a DoS attack. Up to ten years."
+  },
+  {
+   "id": "c6l4",
+   "t0": 182.72,
+   "t1": 185.39,
+   "cap": "Section 3A: making or supplying hacking tools."
+  },
+  {
+   "id": "c6l5",
+   "t0": 185.74,
+   "t1": 190.79,
+   "cap": "And section 3ZA: serious damage, like to critical infrastructure. Up to life in prison!",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l6",
+   "t0": 191.14,
+   "t1": 193.75,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 194.65,
+   "t1": 201.75,
+   "cap": "The CMA makes the attacker a criminal. But organisations must take due care: reasonable steps to stop unauthorised access."
+  },
+  {
+   "id": "c7l1",
+   "t0": 202.1,
+   "t1": 204.71,
+   "cap": "Access controls, strong passwords with MFA."
+  },
+  {
+   "id": "c7l2",
+   "t0": 205.06,
+   "t1": 207.5,
+   "cap": "Disabling leavers' accounts, and patching systems."
+  },
+  {
+   "id": "c7l3",
+   "t0": 207.85,
+   "t1": 209.85,
+   "cap": "Monitoring access, and training staff."
+  },
+  {
+   "id": "c7l4",
+   "t0": 210.2,
+   "t1": 215.1,
+   "cap": "So even a hacked organisation can be fined, if it didn't take due care to keep data secure.",
+   "ram": "point"
+  },
+  {
+   "id": "c8l0",
+   "t0": 216.0,
+   "t1": 221.85,
+   "cap": "Top tip for the exam. Quote the evidence in the scenario, name the principle or law it breaks, then give the control that fixes it."
+  },
+  {
+   "id": "c8l1",
+   "t0": 222.2,
+   "t1": 226.19,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 115.95,
+   "q": "A takeaway app asks for your mother's maiden name to order a pizza. Which GDPR principle does this break?",
+   "o": [
+    "Accuracy",
+    "Data minimisation",
+    "Lawfulness"
+   ],
+   "a": 1,
+   "e": "It collects data it doesn't need: data minimisation."
+  },
+  {
+   "at": 193.9,
+   "q": "Someone guesses a colleague's password to read their emails. Which CMA section?",
+   "o": [
+    "Section 1: unauthorised access",
+    "Section 3A: hacking tools",
+    "Section 3ZA: serious damage"
+   ],
+   "a": 0,
+   "e": "Getting in without permission is section 1, unauthorised access."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "00000000000000699999620000000000000232339984311147751344433344342264222203430110000000000012399920998999743100000000099996499853112468893695110340103543321000000000000499001195121222111000005720366131136404334311222211111014400997333454310100020146200155221320053210012100000000000000000000000000019932486104430224001214444212210122321212122001212430553110057555333022100453111201333110134320022001342352211113413300211001200000000000000038999999962225244655102167520016675321232100000000000003766878655420211265110006741110000665200000532100221123655422000995111453223641300323542012000343034333445520000433311343001000000000000057699995134722663144542420277631100035431332435200000121352024420134511102213664311100000000000000000000000000699414998116998996422210000000000000003789985386300001354320024440015322355420001110311464432102227541222220432011200000000000000044449999898645433211102286553003973014433210000000000014786012872137630044200133113542022004106541122000121362011113100120395332023401032200321126431106554034444212321112221125410143207995114652331001212154200045231343014321011000000000000110018951100075007537987400105654123067300533010310000000000000013165027623554233362327501399901151014233543320257552352153137322663119987424357500045773214530125422210000000000003566664223233210133310022100197532034113343135521012112101122844412243220013222000049821443343310044333210011001760002124431110033000155322200221000000000000000000000000019995549746302984420032112342278433984443111640055323133000000000000299961156453121000000001345533207999513552033269832354212334520020164102200000000000000006997652431321101112007653211221001555400123215522412201557500001000332332120000000000000199015216654127522212100000000675666735220021006950322230247830132012100000000000000079643026102562167445024300100000000000780014432224210001451320124896100100000022104303322213850302592012221000000000002742355655444322442121110000375530136993010121111300212232211000000000000000052329766850213015554100010000000000002431999996010342303275231221087420236013016976282445434443011221000000000000466777533871351223222016420318974135997302321000237405403201576531000000000000000149923682003431444545420040012000541111002301243112221011332100000000000000000000000000780044100961135103531000100000000000000001029710004943002001651113000054201300114310010340200021002211049971113321100121142111465311004662220024112002100010022120111000000000000011099600486430004554447752413231001100000000000000158402404962279621047752310376365541011026652232110000000000001201990003599751238610114311660169652230002100000000000000000000023208999993021353421134111000000000000000221199300000697643102202987642111242155424445565543222000000000000002102699302109640356896645434331344201111000000000000005321554401331034004320100016667500000462001015310222322123312231221100111000000000000036996413830147300136730000000000000000000000000000256996107405642323322105578414423776222100022221221143633322203532012000000000000004998233362000133200000000000013542366420102320201796232411108995643012321112100000000000000044011452114520000132020167440266303432003853001551166530023454443222200000000000153038502465202330121211468503427633235501138740464433320169830054220000000000000000049970115642132110021111101201101371011164563211233211000000000000149983963820229975552000101184104389933353232332210000000000000678202914510243111111135430130564310055415975237741023222554118996146533321111011010000000000000049610089452262059522342245422122110376412899993234532551011122441000000000000000041240039541486624444100011100000000000006558201586223720000000038410230196344024532100000000000000196049996227542233600229973021355302257543441176520123200000000015630013564000146300274001430201686740104762000111100000000000000599285788426852212111114532244271332475530000232320242100000000000000000000000000003200798768975322454455535655775412355214400233222113204774431011332221100000000000000147999999627720354220077522315654311000842222324442134321022352013542730112322211443020112221100000000000000000133999253565986315452024432132211554202110000000000000046593033454579854210015789996116798741241012231112100000000000000168501552213332024965411012652214301243564014431022223221100100000000000000059102660499999998423200000000000002339920223431225554113510132511021033302243011014584026475140107633210000000000000005301211999954998654110000000000000353960021210000433211110155532200021014401111032015220131113310126776325653000156550004301110102100000000000000000252003402795445553211011000000000000034930324410199999752235541024321111110068753352005401246421100100000000000036536592023244110554236924976410001227987410196443021575011014311018775302111250021100000000000000068003489961044201442122100000000000000019123885310000015810054985000000000000000638299973362159953100000000000000000000000002344599976641023455212282023502630128653321000000000000000085138923334211321211111012543201662003520124534200000013442225122232475001011342199200000345410234431102100212000110000000000001661023762310142145433231029853038522024402012253311651000012100000000000029676992365568945412201675201101320145011442222223002110100000000000003897640135223003233132001320227433322412543100000000000000023399620354143325200127712344431354121110022210079865210001000010036434112899200001452014761210115410046530133320023221000000000000000000000000002293003991001469841274321000000001089811554142421223322324555555323675442003632200212344356555300376202128442163020055223533222000540112111110000000000000069982898654213521103003321210000000000000009975599996431003665224343545414431000000354133200444200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 16 · LEGAL RESPONSIBILITIES",
+   "big": "What must organisations do by law to protect personal data?"
+  },
+  {
+   "title": "Personal data",
+   "layout": "term",
+   "term": "Personal data (PII)",
+   "kind": "acc",
+   "icon": "file",
+   "iconAt": 1,
+   "def": "Any information that can identify a living person, on its own or combined with other data.",
+   "example": "name, address, date of birth, bank details, photo, medical notes, IP address",
+   "exampleAt": 1
+  },
+  {
+   "title": "Two key laws",
+   "layout": "compare",
+   "heading": "Two laws you need to know",
+   "left": {
+    "title": "UK GDPR + DPA 2018",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Computer Misuse Act 1990",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Rules for handling personal data",
+     "r": "Makes breaking in a crime",
+     "at": 1
+    },
+    {
+     "l": "Gives people rights over their data",
+     "r": "Protects data from access and changes",
+     "at": 2
+    },
+    {
+     "l": "ICO fines: up to £17.5m or 4% of turnover",
+     "r": "Organisations must take due care",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "The 7 GDPR principles",
+   "layout": "list",
+   "heading": "The 7 UK GDPR principles",
+   "head": "All seven are compulsory",
+   "items": [
+    {
+     "text": "Lawfulness: a valid legal reason",
+     "icon": "num",
+     "at": 1
+    },
+    {
+     "text": "Fairness and transparency: be open about it",
+     "icon": "num",
+     "at": 2
+    },
+    {
+     "text": "Purpose limitation: only use it as you said",
+     "icon": "num",
+     "at": 3
+    },
+    {
+     "text": "Accuracy: keep it correct",
+     "icon": "num",
+     "at": 4
+    },
+    {
+     "text": "Data minimisation: collect only what you need",
+     "icon": "num",
+     "at": 5
+    },
+    {
+     "text": "Storage limitation: don't keep it forever",
+     "icon": "num",
+     "at": 6
+    },
+    {
+     "text": "Integrity and confidentiality: keep it secure",
+     "icon": "num",
+     "at": 7
+    }
+   ]
+  },
+  {
+   "title": "Spotting a breach",
+   "layout": "flow",
+   "heading": "SnapPrint keeps every photo and address forever",
+   "steps": [
+    {
+     "head": "1 Evidence",
+     "sub": "'keeps details forever, even after delivery'",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "2 Principle",
+     "sub": "storage limitation",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "3 Explain",
+     "sub": "it keeps data longer than it needs it",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Lawful bases & rights",
+   "layout": "grid",
+   "heading": "6 lawful bases · 6 personal rights",
+   "tiles": [
+    {
+     "icon": "tick",
+     "label": "Consent",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "file",
+     "label": "Contract",
+     "kind": "good",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "icon": "building",
+     "label": "Legitimate interest",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "warn",
+     "label": "Vital interest",
+     "kind": "good",
+     "at": 2,
+     "d": 1.2
+    },
+    {
+     "icon": "law",
+     "label": "Legal requirement",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Public interest",
+     "kind": "good",
+     "at": 3,
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Computer Misuse Act",
+   "layout": "list",
+   "heading": "Computer Misuse Act 1990: the crimes",
+   "head": "Sections and maximum sentences",
+   "items": [
+    {
+     "text": "S1: unauthorised access (2 years)",
+     "icon": "num",
+     "at": 1
+    },
+    {
+     "text": "S2: access to commit a further crime (5 years)",
+     "icon": "num",
+     "at": 2
+    },
+    {
+     "text": "S3: impairing a computer, e.g. malware (10 years)",
+     "icon": "num",
+     "at": 3
+    },
+    {
+     "text": "S3A: making or supplying hacking tools (2 years)",
+     "icon": "num",
+     "at": 4
+    },
+    {
+     "text": "S3ZA: serious damage, e.g. infrastructure (14 years to life)",
+     "icon": "num",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Due care",
+   "layout": "grid",
+   "heading": "Due care: organisations must try to stop it",
+   "tiles": [
+    {
+     "icon": "keycard",
+     "label": "Access controls",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "icon": "padlock",
+     "label": "Strong passwords + MFA",
+     "kind": "good",
+     "at": 1,
+     "d": 1
+    },
+    {
+     "icon": "cross",
+     "label": "Disable leavers' accounts",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Patch and update",
+     "kind": "good",
+     "at": 2,
+     "d": 1
+    },
+    {
+     "icon": "eye",
+     "label": "Monitor and log",
+     "kind": "good",
+     "at": 3
+    },
+    {
+     "icon": "staff",
+     "label": "Train staff",
+     "kind": "good",
+     "at": 3,
+     "d": 1
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Evidence → responsibility → control",
+   "sub": "quote the scenario, name the principle or law it breaks, then the fix"
+  }
+ ]
+}

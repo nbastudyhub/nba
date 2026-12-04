@@ -1,0 +1,516 @@
+{
+ "title": "Lesson 15 - Tools to Assess Vulnerabilities",
+ "audio": "videos/lesson-15-a2-4-tools-to-assess-vulnerabilities.mp3?v=bf5b22f7",
+ "duration": 164.08,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.63,
+   "title": "Vulnerability assessment"
+  },
+  {
+   "t": 38.47,
+   "title": "Port scanner"
+  },
+  {
+   "t": 61.63,
+   "title": "Mapper & registry checker"
+  },
+  {
+   "t": 84.33,
+   "title": "Website scanner"
+  },
+  {
+   "t": 100.42,
+   "title": "Detection & management software"
+  },
+  {
+   "t": 116.28,
+   "title": "Assessing users"
+  },
+  {
+   "t": 133.08,
+   "title": "Limits of automated tools"
+  },
+  {
+   "t": 153.09,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.38,
+   "cap": "Today we're the good guys, finding weaknesses before the attackers do."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.73,
+   "t1": 10.73,
+   "cap": "Big question: how do organisations find their weaknesses before attackers do?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.63,
+   "t1": 19.88,
+   "cap": "A vulnerability assessment finds, lists, and ranks weaknesses, like open ports, missing patches, and wrong settings. It's like a car service."
+  },
+  {
+   "id": "c1l1",
+   "t0": 20.23,
+   "t1": 26.44,
+   "cap": "It finds and lists weaknesses. A penetration test is different: an ethical hacker actually tries to break in, with permission."
+  },
+  {
+   "id": "c1l2",
+   "t0": 26.79,
+   "t1": 33.04,
+   "cap": "An assessment is broad, and often automated, like weekly scans. A pen test is deep, and mostly manual."
+  },
+  {
+   "id": "c1l3",
+   "t0": 33.39,
+   "t1": 37.57,
+   "cap": "An assessment doesn't try to break in. A pen test proves what could really happen.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 38.47,
+   "t1": 42.62,
+   "cap": "Tool one: the port scanner. It knocks on every numbered port, and records the reply."
+  },
+  {
+   "id": "c2l1",
+   "t0": 42.97,
+   "t1": 44.77,
+   "cap": "Open means a service is listening."
+  },
+  {
+   "id": "c2l2",
+   "t0": 45.12,
+   "t1": 47.29,
+   "cap": "Closed means it replied, but nothing's listening."
+  },
+  {
+   "id": "c2l3",
+   "t0": 47.64,
+   "t1": 51.17,
+   "cap": "Filtered means no reply at all. A firewall is blocking it."
+  },
+  {
+   "id": "c2l4",
+   "t0": 51.52,
+   "t1": 59.28,
+   "cap": "An open port's only a problem if it isn't needed, or isn't protected. Remote Desktop open to the internet? That's a password-guessing target!",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l5",
+   "t0": 59.63,
+   "t1": 60.73,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 61.63,
+   "t1": 67.34,
+   "cap": "Tool two: the network mapper. It draws a map of every device: routers, switches, PCs, and servers."
+  },
+  {
+   "id": "c3l1",
+   "t0": 67.69,
+   "t1": 72.62,
+   "cap": "So it spots rogue devices, like an unknown wireless access point, and keeps the patch list up to date.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l2",
+   "t0": 72.97,
+   "t1": 83.43,
+   "cap": "Tool three: the registry checker. The Windows registry stores settings. Attackers change it to run malware at start-up, or switch off antivirus. The checker finds those changes."
+  },
+  {
+   "id": "c4l0",
+   "t0": 84.33,
+   "t1": 90.7,
+   "cap": "Tool four: the website scanner. It sends test requests to a site, and checks for the OWASP Top 10 risks."
+  },
+  {
+   "id": "c4l1",
+   "t0": 91.05,
+   "t1": 92.15,
+   "cap": "Like SQL injection."
+  },
+  {
+   "id": "c4l2",
+   "t0": 92.5,
+   "t1": 96.08,
+   "cap": "Cross-site scripting, where a harmful script runs in visitors' browsers."
+  },
+  {
+   "id": "c4l3",
+   "t0": 96.43,
+   "t1": 97.49,
+   "cap": "Weak, old encryption."
+  },
+  {
+   "id": "c4l4",
+   "t0": 97.84,
+   "t1": 99.52,
+   "cap": "Or an admin page anyone can reach!",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l0",
+   "t0": 100.42,
+   "t1": 106.13,
+   "cap": "Tool five: detection and management software. It scans devices against a database of known vulnerabilities."
+  },
+  {
+   "id": "c5l1",
+   "t0": 106.48,
+   "t1": 109.78,
+   "cap": "It scores each one, from zero to ten, using CVSS."
+  },
+  {
+   "id": "c5l2",
+   "t0": 110.13,
+   "t1": 113.13,
+   "cap": "It prioritises the most dangerous, and easiest to exploit."
+  },
+  {
+   "id": "c5l3",
+   "t0": 113.48,
+   "t1": 115.38,
+   "cap": "And it tracks every fix until it's done.",
+   "ram": "hop"
+  },
+  {
+   "id": "c6l0",
+   "t0": 116.28,
+   "t1": 119.83,
+   "cap": "Tool six: assessing users, because people are often the weakest link."
+  },
+  {
+   "id": "c6l1",
+   "t0": 120.18,
+   "t1": 122.37,
+   "cap": "Check their devices have updates installed."
+  },
+  {
+   "id": "c6l2",
+   "t0": 122.72,
+   "t1": 125.09,
+   "cap": "Send a fake phishing email, and see who clicks."
+  },
+  {
+   "id": "c6l3",
+   "t0": 125.44,
+   "t1": 127.53,
+   "cap": "Try following staff through a secure door."
+  },
+  {
+   "id": "c6l4",
+   "t0": 127.88,
+   "t1": 132.18,
+   "cap": "And audit passwords. Look for weak ones, sticky notes, and unlocked screens!",
+   "ram": "look"
+  },
+  {
+   "id": "c7l0",
+   "t0": 133.08,
+   "t1": 137.1,
+   "cap": "Automated tools have limits. They miss brand new zero-day flaws."
+  },
+  {
+   "id": "c7l1",
+   "t0": 137.45,
+   "t1": 140.4,
+   "cap": "They give false positives, wasting time on problems that aren't there."
+  },
+  {
+   "id": "c7l2",
+   "t0": 140.75,
+   "t1": 144.45,
+   "cap": "Worse, false negatives miss real problems, and give a false sense of security.",
+   "ram": "worried"
+  },
+  {
+   "id": "c7l3",
+   "t0": 144.8,
+   "t1": 149.23,
+   "cap": "And they can't judge how important a system is. So combine tools, with trained people.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c7l4",
+   "t0": 149.58,
+   "t1": 152.19,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c8l0",
+   "t0": 153.09,
+   "t1": 158.2,
+   "cap": "Top tip for the exam. Match the tool to what it checks: ports, devices, settings, websites, or people."
+  },
+  {
+   "id": "c8l1",
+   "t0": 158.55,
+   "t1": 162.53,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 60.88,
+   "q": "A port scanner gets no reply at all from a port. What state is it?",
+   "o": [
+    "Open",
+    "Closed",
+    "Filtered"
+   ],
+   "a": 2,
+   "e": "No reply means a firewall is blocking it: filtered."
+  },
+  {
+   "at": 152.34,
+   "q": "What is a false negative?",
+   "o": [
+    "A tool misses a real problem",
+    "A tool flags a problem that isn't there",
+    "A port that's closed"
+   ],
+   "a": 0,
+   "e": "False negatives are dangerous because they give a false sense of security."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999996200000000000002333399843111478513444333443422642222035301100000000000121399955321144016875310365554346413533541003005535402361033101332200000000000066000750101111100038740133224870334331165411122110029864123225300341111100120024430117200510002210000000000000000000000000251399999923652213233863323100057555421133512343100000244475510102530132424212000036530003840054004562021244342310166200314312100001332652312334000100000000000000000000000000041556997040179533575201102442000000000001211598667732644444222035300342321220000000000000240798751287511341216220133055003431010000355104027711440173253002453116755102103861017753133002453121110000000000036663489333142201221000578871120011142003343012543013120277200146200121320331100000000000000000002300199961289331033201752000000001344686220485547556532100000000000036734399330243219954302264112100897010531100000000000000240019753359430139983203400132138865412410022100000000000000000000000002398747543210199823323533100000000000000031347811133231133455652200009865000012348301284110110002322100000000000089112666654444111343565324212311332110100000000000000126999314565422123001789641100341256103541122121111000000000000000699602413566521467854510078653137753200000000000000210099999757752021100440022111000000000000016689700320003310104544432000790143321100010121213555145200023332112000021000110000000000000000899993007733200011000004310013311121222222111111000000000000582437002997220330045122321134310110000000000000239985117501184000358410000000000000000000000000002499804296156674004202761021000000000000001411179972357940030016720561301654211000036520123111210651025300045420331543101220000212225420100000000000000025997416500660020233200012029731133311366202121223322235656542134302330003422000001101153010301550120033221740010023200000000000000023995114996053682234302402350025300000000000007953998664199975421179302533037234217753332411211100100000000000000111374003112453413401122565546687554442220120276302352000000231322510238710002322113222111011000000000000000203579015003744442207642103684321111100000000000000000000000000559996101295420000645991033732402533210000000000000110477997520448221014012652222200144122897553000000000352144930110232787623644200136400011865322212200221000000000000697155950076544251012121100000000000119713277510210350012321033345311388520141220174000013333201100532100221000132110011000000000000000694115997296511600123220000000000006988863541018971255444342112444652001310000000000000000000000000339950007997100111131012233334665421231326200022111000000000000000253058542003089833221302421121200078712404442433146665414322104221011110110000000000004223202999962330101322002664279878511100215766435413422326641187655412102201221000000000000300189999860227422211334431000875541113211101210455313531023202000343100000000000000653970317711103512630043001123114231100422210000000000000000000000000149993459920320032439343333246543434200000412275200019810368789710155564970195403422100000000000000168100079558149986234312216940005754111322204432100000000000000239996640098300146121455655433431000022333665501364000100000000000001279992008998986423204992000454233210177750385432000000000000576448993400246322243201210000000000000003950006667200045431123005200210002576101203444336200220232111110000000000000000000000000089424875113202154441126412453220000110000000000000267999962006744432443227777874045530002321101110000000000004417400087220089533013110155220033111332102431015814532114101442001111000000000000169753019972155314112210464213876300680012221110003213223004951112533111112210023222001210000000000001774731186321892213433201797402122013442300322101100000000000000012993237529853311137443111310219544101330011000000000000001911498531000001581005498500000000000000064929997436215996310000000000000000000000000127910002950002255211332100000000379312061345970135350133410120000552001100413853112111232710133211048611215420000021000100110000000000048995299755310551203001431120000000000000005996569998642100566423434554532442000000145223210354310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 15 · TOOLS TO ASSESS VULNERABILITIES",
+   "big": "How do organisations find their weaknesses before attackers do?"
+  },
+  {
+   "title": "Vulnerability assessment",
+   "layout": "compare",
+   "heading": "Like a car service, before it breaks down",
+   "left": {
+    "title": "Vulnerability assessment",
+    "kind": "good"
+   },
+   "right": {
+    "title": "Penetration testing",
+    "kind": "amb"
+   },
+   "rows": [
+    {
+     "l": "Finds and lists weaknesses",
+     "r": "An ethical hacker tries to break in",
+     "at": 1
+    },
+    {
+     "l": "Broad, often automated",
+     "r": "Deep, targeted, mostly manual",
+     "at": 2
+    },
+    {
+     "l": "Doesn't try to break in",
+     "r": "Proves the real-world impact",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Port scanner",
+   "layout": "list",
+   "heading": "Tool 1: port scanner",
+   "head": "Each port replies...",
+   "items": [
+    {
+     "text": "Open: a service is listening",
+     "icon": "unlocked",
+     "at": 1
+    },
+    {
+     "text": "Closed: replies, but nothing's listening",
+     "icon": "padlock",
+     "at": 2
+    },
+    {
+     "text": "Filtered: no reply, a firewall blocks it",
+     "icon": "wall",
+     "at": 3
+    },
+    {
+     "text": "Remote Desktop 3389 open = high risk",
+     "icon": "warn",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Mapper & registry checker",
+   "layout": "grid",
+   "heading": "Tools 2 and 3",
+   "tiles": [
+    {
+     "icon": "globe",
+     "label": "Network mapper: maps every device",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "router",
+     "label": "Spots rogue access points",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "gear",
+     "label": "Registry checker: finds changed settings",
+     "kind": "good",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Website scanner",
+   "layout": "list",
+   "heading": "Tool 4: website vulnerability scanner",
+   "head": "Checks for OWASP Top 10 risks",
+   "items": [
+    {
+     "text": "SQL injection: database commands in a form",
+     "icon": "database",
+     "at": 1
+    },
+    {
+     "text": "XSS: a harmful script runs in visitors' browsers",
+     "icon": "bug",
+     "at": 2
+    },
+    {
+     "text": "Weak TLS: old encryption, data intercepted",
+     "icon": "unlocked",
+     "at": 3
+    },
+    {
+     "text": "Exposed /admin page with no protection",
+     "icon": "warn",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Detection & management software",
+   "layout": "flow",
+   "heading": "Tool 5: detection & management software",
+   "steps": [
+    {
+     "head": "Scan",
+     "sub": "check devices against known vulnerabilities",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Score",
+     "sub": "rate each with CVSS, 0 to 10",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "Prioritise",
+     "sub": "most dangerous and easiest first",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Track",
+     "sub": "follow each fix until it's done",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Assessing users",
+   "layout": "grid",
+   "heading": "Tool 6: people are the weakest link",
+   "tiles": [
+    {
+     "icon": "laptop",
+     "label": "Device update checks",
+     "at": 1
+    },
+    {
+     "icon": "phish",
+     "label": "Phishing simulations",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "door",
+     "label": "Physical social engineering",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "key",
+     "label": "Password audits",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Limits of automated tools",
+   "layout": "list",
+   "heading": "Why no single tool is enough",
+   "head": "Automated tools can...",
+   "items": [
+    {
+     "text": "Miss zero-days that aren't in the database",
+     "icon": "cross",
+     "at": 0
+    },
+    {
+     "text": "Give false positives: problems that aren't there",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Give false negatives: miss real problems",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Lack context about what matters to the business",
+     "icon": "cross",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Match the tool to what it checks",
+   "sub": "ports → port scanner · devices → network mapper · settings → registry checker · websites → scanner · people → user assessment"
+  }
+ ]
+}

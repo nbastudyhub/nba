@@ -2,104 +2,324 @@
  "title": "Lesson 15 - Tools to Assess Vulnerabilities",
  "voice": "en_GB-northern_english_male-medium",
  "chapters": [
-  {"title": "Intro", "layout": "intro", "chip": "LESSON 15 · TOOLS TO ASSESS VULNERABILITIES", "big": "How do organisations find their weaknesses before attackers do?",
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 15 · TOOLS TO ASSESS VULNERABILITIES",
+   "big": "How do organisations find their weaknesses before attackers do?",
    "lines": [
-    {"cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.", "say": "Hiya! I'm Ramsey, and I'm your revision buddy."},
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
     "Today we're the good guys, finding weaknesses before the attackers do.",
-    "Big question: how do organisations find their weaknesses before attackers do?"]},
-
-  {"title": "Vulnerability assessment", "layout": "compare", "heading": "Like a car service, before it breaks down",
-   "left": {"title": "Vulnerability assessment", "kind": "good"}, "right": {"title": "Penetration testing", "kind": "amb"},
+    "Big question: how do organisations find their weaknesses before attackers do?"
+   ]
+  },
+  {
+   "title": "Vulnerability assessment",
+   "layout": "compare",
+   "heading": "Like a car service, before it breaks down",
+   "left": {
+    "title": "Vulnerability assessment",
+    "kind": "good"
+   },
+   "right": {
+    "title": "Penetration testing",
+    "kind": "amb"
+   },
    "rows": [
-    {"l": "Finds and lists weaknesses", "r": "An ethical hacker tries to break in", "at": 1},
-    {"l": "Broad, often automated", "r": "Deep, targeted, mostly manual", "at": 2},
-    {"l": "Doesn't try to break in", "r": "Proves the real-world impact", "at": 3}],
+    {
+     "l": "Finds and lists weaknesses",
+     "r": "An ethical hacker tries to break in",
+     "at": 1
+    },
+    {
+     "l": "Broad, often automated",
+     "r": "Deep, targeted, mostly manual",
+     "at": 2
+    },
+    {
+     "l": "Doesn't try to break in",
+     "r": "Proves the real-world impact",
+     "at": 3
+    }
+   ],
    "lines": [
     "A vulnerability assessment finds, lists, and ranks weaknesses, like open ports, missing patches, and wrong settings. It's like a car service.",
     "It finds and lists weaknesses. A penetration test is different: an ethical hacker actually tries to break in, with permission.",
     "An assessment is broad, and often automated, like weekly scans. A pen test is deep, and mostly manual.",
-    {"cap": "An assessment doesn't try to break in. A pen test proves what could really happen.", "ram": "point"}]},
-
-  {"title": "Port scanner", "layout": "list", "heading": "Tool 1: port scanner", "head": "Each port replies...",
+    {
+     "cap": "An assessment doesn't try to break in. A pen test proves what could really happen.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Port scanner",
+   "layout": "list",
+   "heading": "Tool 1: port scanner",
+   "head": "Each port replies...",
    "items": [
-    {"text": "Open: a service is listening", "icon": "unlocked", "at": 1},
-    {"text": "Closed: replies, but nothing's listening", "icon": "padlock", "at": 2},
-    {"text": "Filtered: no reply, a firewall blocks it", "icon": "wall", "at": 3},
-    {"text": "Remote Desktop 3389 open = high risk", "icon": "warn", "at": 4}],
+    {
+     "text": "Open: a service is listening",
+     "icon": "unlocked",
+     "at": 1
+    },
+    {
+     "text": "Closed: replies, but nothing's listening",
+     "icon": "padlock",
+     "at": 2
+    },
+    {
+     "text": "Filtered: no reply, a firewall blocks it",
+     "icon": "wall",
+     "at": 3
+    },
+    {
+     "text": "Remote Desktop 3389 open = high risk",
+     "icon": "warn",
+     "at": 4
+    }
+   ],
    "lines": [
     "Tool one: the port scanner. It knocks on every numbered port, and records the reply.",
     "Open means a service is listening.",
     "Closed means it replied, but nothing's listening.",
     "Filtered means no reply at all. A firewall is blocking it.",
-    {"cap": "An open port's only a problem if it isn't needed, or isn't protected. Remote Desktop open to the internet? That's a password-guessing target!", "ram": "worried"}]},
-
-  {"title": "Mapper & registry checker", "layout": "grid", "heading": "Tools 2 and 3",
+    {
+     "cap": "An open port's only a problem if it isn't needed, or isn't protected. Remote Desktop open to the internet? That's a password-guessing target!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Mapper & registry checker",
+   "layout": "grid",
+   "heading": "Tools 2 and 3",
    "tiles": [
-    {"icon": "globe", "label": "Network mapper: maps every device", "kind": "good", "at": 0},
-    {"icon": "router", "label": "Spots rogue access points", "kind": "bad", "at": 1},
-    {"icon": "gear", "label": "Registry checker: finds changed settings", "kind": "good", "at": 2}],
+    {
+     "icon": "globe",
+     "label": "Network mapper: maps every device",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "router",
+     "label": "Spots rogue access points",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "gear",
+     "label": "Registry checker: finds changed settings",
+     "kind": "good",
+     "at": 2
+    }
+   ],
    "lines": [
     "Tool two: the network mapper. It draws a map of every device: routers, switches, PCs, and servers.",
-    {"cap": "So it spots rogue devices, like an unknown wireless access point, and keeps the patch list up to date.", "ram": "point"},
-    "Tool three: the registry checker. The Windows registry stores settings. Attackers change it to run malware at start-up, or switch off antivirus. The checker finds those changes."]},
-
-  {"title": "Website scanner", "layout": "list", "heading": "Tool 4: website vulnerability scanner", "head": "Checks for OWASP Top 10 risks",
+    {
+     "cap": "So it spots rogue devices, like an unknown wireless access point, and keeps the patch list up to date.",
+     "ram": "point"
+    },
+    "Tool three: the registry checker. The Windows registry stores settings. Attackers change it to run malware at start-up, or switch off antivirus. The checker finds those changes."
+   ]
+  },
+  {
+   "title": "Website scanner",
+   "layout": "list",
+   "heading": "Tool 4: website vulnerability scanner",
+   "head": "Checks for OWASP Top 10 risks",
    "items": [
-    {"text": "SQL injection: database commands in a form", "icon": "database", "at": 1},
-    {"text": "XSS: a harmful script runs in visitors' browsers", "icon": "bug", "at": 2},
-    {"text": "Weak TLS: old encryption, data intercepted", "icon": "unlocked", "at": 3},
-    {"text": "Exposed /admin page with no protection", "icon": "warn", "at": 4}],
+    {
+     "text": "SQL injection: database commands in a form",
+     "icon": "database",
+     "at": 1
+    },
+    {
+     "text": "XSS: a harmful script runs in visitors' browsers",
+     "icon": "bug",
+     "at": 2
+    },
+    {
+     "text": "Weak TLS: old encryption, data intercepted",
+     "icon": "unlocked",
+     "at": 3
+    },
+    {
+     "text": "Exposed /admin page with no protection",
+     "icon": "warn",
+     "at": 4
+    }
+   ],
    "lines": [
     "Tool four: the website scanner. It sends test requests to a site, and checks for the OWASP Top 10 risks.",
     "Like SQL injection.",
     "Cross-site scripting, where a harmful script runs in visitors' browsers.",
-    "Weak, old encryption.",
-    {"cap": "Or an admin page anyone can reach!", "ram": "worried"}]},
-
-  {"title": "Detection & management software", "layout": "flow", "heading": "Tool 5: detection & management software",
+    {
+     "cap": "Old encryption that's easy to break."
+    },
+    {
+     "cap": "Or an admin page anyone can reach!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Detection & management software",
+   "layout": "flow",
+   "heading": "Tool 5: detection & management software",
    "steps": [
-    {"head": "Scan", "sub": "check devices against known vulnerabilities", "kind": "acc", "at": 0},
-    {"head": "Score", "sub": "rate each with CVSS, 0 to 10", "kind": "amb", "at": 1},
-    {"head": "Prioritise", "sub": "most dangerous and easiest first", "kind": "bad", "at": 2},
-    {"head": "Track", "sub": "follow each fix until it's done", "kind": "good", "at": 3}],
+    {
+     "head": "Scan",
+     "sub": "check devices against known vulnerabilities",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Score",
+     "sub": "rate each with CVSS, 0 to 10",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "Prioritise",
+     "sub": "most dangerous and easiest first",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Track",
+     "sub": "follow each fix until it's done",
+     "kind": "good",
+     "at": 3
+    }
+   ],
    "lines": [
     "Tool five: detection and management software. It scans devices against a database of known vulnerabilities.",
     "It scores each one, from zero to ten, using CVSS.",
     "It prioritises the most dangerous, and easiest to exploit.",
-    {"cap": "And it tracks every fix until it's done.", "ram": "hop"}]},
-
-  {"title": "Assessing users", "layout": "grid", "heading": "Tool 6: people are the weakest link",
+    {
+     "cap": "And it tracks every fix until it's done.",
+     "ram": "hop"
+    }
+   ]
+  },
+  {
+   "title": "Assessing users",
+   "layout": "grid",
+   "heading": "Tool 6: people are the weakest link",
    "tiles": [
-    {"icon": "laptop", "label": "Device update checks", "at": 1},
-    {"icon": "phish", "label": "Phishing simulations", "kind": "bad", "at": 2},
-    {"icon": "door", "label": "Physical social engineering", "kind": "bad", "at": 3},
-    {"icon": "key", "label": "Password audits", "at": 4}],
+    {
+     "icon": "laptop",
+     "label": "Device update checks",
+     "at": 1
+    },
+    {
+     "icon": "phish",
+     "label": "Phishing simulations",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "door",
+     "label": "Physical social engineering",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "key",
+     "label": "Password audits",
+     "at": 4
+    }
+   ],
    "lines": [
     "Tool six: assessing users, because people are often the weakest link.",
-    "Check their devices have updates installed.",
+    {
+     "cap": "Check that their devices have all the latest updates installed."
+    },
     "Send a fake phishing email, and see who clicks.",
     "Try following staff through a secure door.",
-    {"cap": "And audit passwords. Look for weak ones, sticky notes, and unlocked screens!", "ram": "look"}]},
-
-  {"title": "Limits of automated tools", "layout": "list", "heading": "Why no single tool is enough", "head": "Automated tools can...",
+    {
+     "cap": "And audit passwords. Look for easy-to-guess ones, sticky notes, and unlocked screens!",
+     "ram": "look"
+    }
+   ]
+  },
+  {
+   "title": "Limits of automated tools",
+   "layout": "list",
+   "heading": "Why no single tool is enough",
+   "head": "Automated tools can...",
    "items": [
-    {"text": "Miss zero-days that aren't in the database", "icon": "cross", "at": 0},
-    {"text": "Give false positives: problems that aren't there", "icon": "cross", "at": 1},
-    {"text": "Give false negatives: miss real problems", "icon": "cross", "at": 2},
-    {"text": "Lack context about what matters to the business", "icon": "cross", "at": 3}],
+    {
+     "text": "Miss zero-days that aren't in the database",
+     "icon": "cross",
+     "at": 0
+    },
+    {
+     "text": "Give false positives: problems that aren't there",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "Give false negatives: miss real problems",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Lack context about what matters to the business",
+     "icon": "cross",
+     "at": 3
+    }
+   ],
    "lines": [
     "Automated tools have limits. They miss brand new zero-day flaws.",
     "They give false positives, wasting time on problems that aren't there.",
-    {"cap": "Worse, false negatives miss real problems, and give a false sense of security.", "ram": "worried"},
-    {"cap": "And they can't judge how important a system is. So combine tools, with trained people.", "ram": "happy point"}]},
-
-  {"title": "Exam tip", "layout": "tip", "tip": "Match the tool to what it checks", "sub": "ports → port scanner · devices → network mapper · settings → registry checker · websites → scanner · people → user assessment",
+    {
+     "cap": "Worse, false negatives miss real problems, and give a false sense of security.",
+     "ram": "worried"
+    },
+    {
+     "cap": "And they can't judge how important a system is. So combine tools, with trained people.",
+     "ram": "happy point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Match the tool to what it checks",
+   "sub": "ports → port scanner · devices → network mapper · settings → registry checker · websites → scanner · people → user assessment",
    "lines": [
     "Top tip for the exam. Match the tool to what it checks: ports, devices, settings, websites, or people.",
-    "Now go and smash the quiz. Don't worry, I'll remember your score!"]}
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
  ],
  "questions": [
-  {"after": "c2", "q": "A port scanner gets no reply at all from a port. What state is it?", "o": ["Open", "Closed", "Filtered"], "a": 2, "e": "No reply means a firewall is blocking it: filtered."},
-  {"after": "c7", "q": "What is a false negative?", "o": ["A tool misses a real problem", "A tool flags a problem that isn't there", "A port that's closed"], "a": 0, "e": "False negatives are dangerous because they give a false sense of security."}
+  {
+   "after": "c2",
+   "q": "A port scanner gets no reply at all from a port. What state is it?",
+   "o": [
+    "Open",
+    "Closed",
+    "Filtered"
+   ],
+   "a": 2,
+   "e": "No reply means a firewall is blocking it: filtered."
+  },
+  {
+   "after": "c7",
+   "q": "What is a false negative?",
+   "o": [
+    "A tool misses a real problem",
+    "A tool flags a problem that isn't there",
+    "A port that's closed"
+   ],
+   "a": 0,
+   "e": "False negatives are dangerous because they give a false sense of security."
+  }
  ]
 }

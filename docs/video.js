@@ -372,10 +372,11 @@
       tiles.forEach((tile, i) => {
         const x = left + (i % cols) * (tw + gx) + tw / 2, y = top + Math.floor(i / cols) * (th + gy) + th / 2;
         const ic = icon(tile.icon);
+        const gs = { building: 0.36, house: 0.42, door: 0.42, server: 0.45, hacker: 0.5, wall: 0.48, tv: 0.55 }[tile.icon] || 0.58;
         const lab = wrap(tile.label, cols === 2 ? 26 : 20).slice(0, 3);
         const col = tile.kind === 'bad' ? RED : tile.kind === 'good' ? GOOD : tile.kind === 'gold' ? GOLD : STONE;
         const el = v.put(g, `<rect x="${-tw / 2}" y="${-th / 2}" width="${tw}" height="${th}" rx="18" fill="#0f3557" stroke="${col}" stroke-width="3"/>`
-          + `<g transform="translate(0 ${-th / 2 + (th - 40 - lab.length * 22) / 2 - ic.cy * 0.58}) scale(.58)">${ic.m}</g>`
+          + `<g transform="translate(0 ${-th / 2 + (th - 40 - lab.length * 22) / 2 - ic.cy * gs}) scale(${gs})">${ic.m}</g>`
           + `<g transform="translate(0 ${th / 2 - 22 - lab.length * 12})">${lines(lab, 20, PAPER, 800, 1.2)}</g>`, x, y);
         v.pop(el, c.T(tile));
       });
