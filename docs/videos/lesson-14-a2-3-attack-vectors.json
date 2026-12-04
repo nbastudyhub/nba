@@ -551,5 +551,6 @@
    "tip": "Separate the threat, the vulnerability and the attack vector",
    "sub": "burglar = threat · broken lock = vulnerability · window = attack vector"
   }
- ]
+ ],
+ "custom": "5340993a"
 }
