@@ -436,5 +436,6 @@
    "tip": "A device can WORK fine but still be UNSAFE",
    "sub": "say why: no security updates → known vulnerabilities stay unpatched"
   }
- ]
+ ],
+ "custom": "3b7276b0"
 }
