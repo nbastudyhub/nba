@@ -526,5 +526,6 @@
    "tip": "Explain HOW the weakness is exploited, then the fix",
    "sub": "e.g. unprotected login form → SQL injection → validate input"
   }
- ]
+ ],
+ "custom": "242e724a"
 }
