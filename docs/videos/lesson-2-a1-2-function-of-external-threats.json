@@ -668,5 +668,6 @@
    "tip": "For each malware: what it is, how it works, how to prevent it and detect it",
    "sub": "e.g. worm: copies itself across the network → patch systems, use antivirus"
   }
- ]
+ ],
+ "custom": "2742186a"
 }
