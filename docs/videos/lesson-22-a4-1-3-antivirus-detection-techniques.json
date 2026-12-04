@@ -487,5 +487,6 @@
    "tip": "Zero-day? Heuristics. Changed file? Checksum. Unsure? Quarantine.",
    "sub": "signatures only catch KNOWN malware, and only if they're kept up to date"
   }
- ]
+ ],
+ "custom": "4d89c3ee"
 }
