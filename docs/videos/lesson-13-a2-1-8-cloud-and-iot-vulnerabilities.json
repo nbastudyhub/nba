@@ -395,5 +395,6 @@
    "tip": "Point → risk → impact → control",
    "sub": "e.g. default password → attacker logs in → cameras switched off → change it"
   }
- ]
+ ],
+ "custom": "42ac81a9"
 }
