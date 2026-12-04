@@ -642,6 +642,13 @@
     // ----- the clock -----
     const env = data.env, step = data.envStep;
     let last = -1, raf = 0, ccOn = true, asked = new Set(), qOpen = null, pos = 0;
+    // Watched parts, in 10-second pieces: a piece counts once at least 6 seconds of it have played
+    // (so skipping ahead doesn't count). opts.watched is the saved string of 0s and 1s, opts.onWatch saves it.
+    const SEG = 10, segs = Math.max(1, Math.ceil(data.duration / SEG));
+    const seen = Array.from({ length: segs }, (_, i) => (opts.watched || '')[i] === '1' ? SEG : 0);
+    const watchedStr = () => seen.map((x) => x >= 6 ? '1' : '0').join('');
+    const report = () => { if (opts.onWatch) opts.onWatch({ w: watchedStr(), pos: Math.round(pos), dur: Math.round(data.duration), pct: Math.round(seen.filter((x) => x >= 6).length / segs * 100) }); };
+    if (opts.start > 3 && opts.start < data.duration - 5) pos = opts.start;
     // The audio is the clock once it has loaded; until then (or if it can't load) we keep our own position.
     const now = () => (!audio.paused && audio.readyState > 0 ? audio.currentTime : pos);
     audio.addEventListener('loadedmetadata', () => { if (pos) audio.currentTime = pos; });
@@ -671,6 +678,11 @@
       if (!audio.paused) {
         const q = data.questions.find((qq) => !asked.has(qq) && last < qq.at && t >= qq.at && t - last < 1);
         if (q) { audio.pause(); audio.currentTime = pos = q.at; asked.add(q); ask(q); }
+      }
+      if (!audio.paused && last >= 0 && t > last && t - last < 1) {
+        const i = Math.min(segs - 1, Math.floor(last / SEG)), was = seen[i];
+        seen[i] += t - last;
+        if (was < 6 && seen[i] >= 6) report();
       }
       if (t !== last || !audio.paused) { pos = now(); frame(pos); last = pos; }
     }
@@ -713,7 +725,7 @@
     function toggle() { if (audio.paused) play(); else audio.pause(); }
     function jump(t) { closeQ(); pos = Math.max(0, Math.min(data.duration - 0.1, t)); try { audio.currentTime = pos; } catch (e) { /* not loaded yet */ } last = pos; frame(pos); }
     audio.addEventListener('play', setPlayIcon);
-    audio.addEventListener('pause', setPlayIcon);
+    audio.addEventListener('pause', () => { setPlayIcon(); if (!gone) report(); });
     audio.addEventListener('ended', () => {
       setPlayIcon();
       const end = $('.sv-end');
@@ -721,7 +733,7 @@
       end.classList.remove('hidden');
       end.querySelector('.sv-again').onclick = () => { audio.currentTime = pos = 0; asked = new Set(); play(); };
       end.querySelector('.sv-quiz').onclick = () => { if (typeof window.showTab === 'function') { window.showTab('quiz'); window.scrollTo(0, 0); } };
-      try { localStorage.setItem('sh-vid-' + id, '1'); } catch (e) { /* private mode */ }
+      pos = 0; report(); // finished: next time starts from the beginning
     });
     $('.sv-big').onclick = play;
     $('.sv-play').onclick = toggle;
@@ -745,13 +757,14 @@
       else if (e.key === 'f') $('.sv-full').click();
     });
 
-    frame(0.01);
+    if (pos) { $('.sv-big span').textContent = `Carry on from ${fmt(pos)} · ${fmt(data.duration)}`; $('.sv-big').setAttribute('aria-label', `Carry on from ${fmt(pos)}`); }
+    frame(pos || 0.01);
     raf = requestAnimationFrame(loop);
     return {
       id, root, audio, tl,
       seek: (t) => jump(t), // used by tests
       pause: () => audio.pause(),
-      destroy() { gone = true; cancelAnimationFrame(raf); audio.pause(); audio.removeAttribute('src'); audio.load(); if (blobUrl) URL.revokeObjectURL(blobUrl); tl.kill(); }
+      destroy() { if (!gone && audio.currentTime > 0) { pos = now(); report(); } gone = true; cancelAnimationFrame(raf); audio.pause(); audio.removeAttribute('src'); audio.load(); if (blobUrl) URL.revokeObjectURL(blobUrl); tl.kill(); }
     };
   }
 

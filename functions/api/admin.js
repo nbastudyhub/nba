@@ -31,7 +31,7 @@ export async function onRequestGet({ env, request }) {
   }
   const [users, sessions] = await db.batch([
     db.prepare(
-      `SELECT u.id, u.username, u.created_at, MAX(p.updated_at) AS last_studied, COUNT(p.deck_id) AS lessons
+      `SELECT u.id, u.username, u.created_at, MAX(p.updated_at) AS last_studied, COUNT(CASE WHEN p.deck_id <> 'daily' THEN 1 END) AS lessons
        FROM users u LEFT JOIN progress p ON p.user_id = u.id
        GROUP BY u.id ORDER BY u.created_at DESC LIMIT 1000`
     ),

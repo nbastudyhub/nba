@@ -1,21 +1,21 @@
 // Study Hub leaderboard: GET /api/leaderboard (signed-in users), POST /api/leaderboard { hide } (show or hide yourself).
 // Ranks students by how many lessons they have completed at 100% (every flashcard known and full marks on the
-// quiz, Apply it, exam practice and long answer, as on the Progress page), then by overall progress.
+// quiz, Apply it, exam practice and long answer, and the video watched, as on the Progress page), then by overall progress.
 // Progress is what students saved, so it's self-reported. Shows usernames only.
 import { json, allowedOrigin, readJson, rateLimited } from "../../lib/shared.js";
 import { ensureSchema, currentUser } from "../../lib/auth.js";
 
-const PARTS = [["fcBest", "cards"], ["qzBest", "quiz"], ["apBest", "apply"], ["examScore", "marks"], ["longScore", "long"]];
+const PARTS = [["fcBest", (d) => d.cards], ["qzBest", (d) => d.quiz], ["apBest", (d) => d.apply], ["examScore", (d) => d.marks], ["longScore", (d) => d.long], ["vidPct", (d) => (d.video ? 100 : 0)]];
 
 // How far one lesson is done: { pct: 0-100 average of its parts, complete: every part at full marks }.
 export function lessonDone(deck, data) {
-  const parts = PARTS.filter(([, t]) => deck[t] > 0);
+  const parts = PARTS.map(([k, t]) => [k, t(deck) || 0]).filter(([, t]) => t > 0);
   if (!parts.length || !data) return { pct: 0, complete: false };
   let sum = 0, complete = true;
   for (const [k, t] of parts) {
     const got = Number(data[k]) || 0;
-    sum += Math.min(100, (got / deck[t]) * 100);
-    if (got < deck[t]) complete = false;
+    sum += Math.min(100, (got / t) * 100);
+    if (got < t) complete = false;
   }
   return { pct: sum / parts.length, complete };
 }

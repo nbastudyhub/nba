@@ -1,7 +1,7 @@
 // Study Hub offline support. Network first, so you always get the newest lessons when online;
 // the saved copy is used only when there's no connection. The AI (/api/) always needs internet.
-const CACHE = 'study-hub-v45';
-const CORE = ['./', 'index.html', 'style.css?v=42', 'app.js?v=42', 'assistant.js?v=42', 'account.js?v=42', 'motion.js?v=42', 'video.js?v=47', 'vendor/lenis.min.js?v=42', 'vendor/gsap.min.js?v=42', 'vendor/ScrollTrigger.min.js?v=42', 'manifest.webmanifest',
+const CACHE = 'study-hub-v46';
+const CORE = ['./', 'index.html', 'style.css?v=43', 'app.js?v=43', 'assistant.js?v=43', 'account.js?v=43', 'today.js?v=43', 'motion.js?v=43', 'video.js?v=48', 'vendor/lenis.min.js?v=43', 'vendor/gsap.min.js?v=43', 'vendor/ScrollTrigger.min.js?v=43', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'decks/index.json', 'decks/topics.json', 'decks/glossary.json', 'decks/search.json'];
 
 self.addEventListener('install', (event) => {

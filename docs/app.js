@@ -99,7 +99,7 @@ function goToSection(id, sec) {
 }
 // Open the Learn tab at one section and outline it for a moment.
 function applyIntent() {
-  if (!intent || intent === 'mistakes') return;
+  if (!intent || typeof intent === 'string') return;
   const { sec } = intent; intent = null;
   showTab('learn');
   const el = $('learn').querySelectorAll('.sec, .callout')[sec];
@@ -138,6 +138,8 @@ async function openDeck(id) {
   catch (e) { $('d-title').textContent = 'That topic could not be loaded.'; return; }
   progress = ls.get('sh-prog-' + id, { answers: {} });
   if (!progress.answers) progress.answers = {};
+  // Videos finished before video progress was saved (older versions marked them in sh-vid-<id>).
+  if (!progress.vidPct && ls.get('sh-vid-' + id, null)) { progress.vidPct = 100; save(); }
   ls.set('sh-last', id);
   if (view === 'lessons') document.title = current.title + ' · Study Hub';
   renderShelf();
@@ -158,6 +160,7 @@ async function openDeck(id) {
   window.dispatchEvent(new CustomEvent('studyhub:deck', { detail: { id, title: current.title } }));
   applyIntent(); // arrived from a search result: open at that section
   // Arrived from "mistakes to fix" on the Progress page: go straight to them.
+  if (intent === 'watch') { intent = null; if (hasVideo) showTab('watch'); }
   if (intent === 'mistakes') {
     intent = null;
     const m = progress.miss || {};
@@ -172,7 +175,31 @@ function showTab(t) {
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('hidden', p.id !== t));
   stagger($(t).children, 10);
-  if (window.StudyVideo) { if (t === 'watch' && current) StudyVideo.mount($('sv-mount'), current.id); else StudyVideo.pause(); }
+  if (window.StudyVideo) { if (t === 'watch' && current) mountVideo(); else StudyVideo.pause(); }
+}
+
+// ---------- Video progress ----------
+// The player (video.js) reports which 10-second pieces have been watched (p.vid.w, a string of 0s and 1s),
+// where you got to (p.vid.pos) and the share watched (p.vidPct, 90%+ counts as the whole video).
+function mountVideo() {
+  const id = current.id, v = progress.vid || {};
+  StudyVideo.mount($('sv-mount'), id, { watched: v.w || '', start: v.pos || 0, onWatch: (info) => saveVideo(id, info) });
+}
+function saveVideo(id, info) {
+  const apply = p => {
+    const pct = info.pct >= 90 ? 100 : info.pct;
+    const old = p.vid || {};
+    if (old.w === info.w && old.pos === info.pos && (p.vidPct || 0) >= pct) return false;
+    p.vid = { w: info.w, pos: info.pos, at: Date.now() };
+    p.vidPct = Math.max(p.vidPct || 0, pct);
+    return true;
+  };
+  if (current && current.id === id) { if (apply(progress)) save(); return; }
+  const p = ls.get('sh-prog-' + id, { answers: {} });
+  if (!apply(p)) return;
+  p._t = Date.now(); ls.set('sh-prog-' + id, p);
+  if (window.onProgressSaved) window.onProgressSaved(id, p);
+  renderShelf();
 }
 
 // ---------- Learn ----------
@@ -528,6 +555,7 @@ function showView(v) {
   $('shelf-head').classList.toggle('hidden', v !== 'lessons');
   $('progressview').classList.toggle('hidden', v !== 'progress');
   $('glossaryview').classList.toggle('hidden', v !== 'glossary');
+  $('todayview').classList.toggle('hidden', v !== 'today');
   $('accountview').classList.toggle('hidden', v !== 'account');
   $('adminview').classList.toggle('hidden', v !== 'admin');
   document.querySelectorAll('.view-link').forEach(a => a.setAttribute('aria-current', a.dataset.view === v ? 'page' : 'false'));
@@ -535,6 +563,7 @@ function showView(v) {
   if (v === 'glossary') { renderGlossary(); document.title = 'Glossary · Study Hub'; }
   if (v === 'account') document.title = 'Account · Study Hub';
   if (v === 'admin') document.title = 'Admin · Study Hub';
+  if (v === 'today') document.title = 'Today\'s revision · Study Hub';
   if (v === 'lessons' && current) document.title = current.title + ' · Study Hub';
   window.dispatchEvent(new CustomEvent('studyhub:view', { detail: { view: v } }));
   if (v !== 'lessons') stagger($(v + 'view').children, 4);
@@ -566,7 +595,8 @@ function lessonStats(d) {
     ['Quiz', p.qzBest || 0, d.quiz],
     ['Apply it', p.apBest || 0, d.apply],
     ['Exam', p.examScore || 0, d.marks],
-    ['Long answer', p.longScore || 0, d.long]
+    ['Long answer', p.longScore || 0, d.long],
+    ['Video', p.vidPct || 0, d.video ? 100 : 0]
   ].filter(x => x[2]);
   const ps = parts.map(x => pct(x[1], x[2]));
   const overall = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : 0;
@@ -582,19 +612,27 @@ function renderProgress() {
   const pool = stats.filter(x => x.started && x.overall < 100);
   const next = pool.length ? pool.reduce((a, b) => b.overall < a.overall ? b : a) : stats.find(x => !x.started) || null;
   const weakest = next && next.parts.length ? next.parts.reduce((a, b) => pct(b[1], b[2]) < pct(a[1], a[2]) ? b : a) : null;
+  // Continue watching: the video you watched most recently and haven't finished.
+  const part = stats.map(x => ({ x, v: ls.get('sh-prog-' + x.d.id, {}) })).filter(o => o.x.d.video && o.v.vid && o.v.vid.at && (o.v.vidPct || 0) < 100 && o.v.vid.pos > 3)
+    .sort((a, b) => b.v.vid.at - a.v.vid.at)[0];
+  const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  const td = window.todayStatus ? window.todayStatus() : null;
+  const today = td ? `<a class="pv-watch" href="#today"><span class="code">TODAY'S REVISION${td.streak ? ` · 🔥 ${td.streak} DAY${td.streak === 1 ? '' : 'S'}` : ''}</span><strong>${td.done ? 'Done for today ✓' : 'Not done yet today'}</strong><span class="muted">${td.done ? 'Come back tomorrow to keep your streak going.' : 'About 5 minutes of flashcards and questions from all your lessons.'}</span></a>` : '';
+  const cont = part ? `<a class="pv-watch" href="#${esc(part.x.d.id)}" data-watch="1"><span class="code">CONTINUE WATCHING</span><strong>${esc(part.x.d.title)}</strong><span class="muted">From ${fmtT(part.v.vid.pos)} · ${part.v.vidPct || 0}% watched</span></a>` : '';
   $('pv-next').innerHTML = `<div class="row"><div class="row" style="gap:16px">${ring(avg, 'lg')}<div><div class="code">OVERALL</div><div class="muted">${started} of ${stats.length} lessons started</div></div></div><span class="spacer"></span>
-    ${next ? `<div class="next-box"><div class="code">REVISE NEXT</div><strong>${esc(next.d.title)}</strong><div class="muted">${next.started ? `Weakest area: ${esc(weakest[0])} (${pct(weakest[1], weakest[2])}%)` : 'You haven\'t started this one yet.'}</div><a class="btn small" href="#${esc(next.d.id)}">Open lesson</a></div>` : '<div class="next-box"><strong>Everything is at 100%. Amazing work!</strong></div>'}</div>`;
+    ${next ? `<div class="next-box"><div class="code">REVISE NEXT</div><strong>${esc(next.d.title)}</strong><div class="muted">${next.started ? `Weakest area: ${esc(weakest[0])} (${pct(weakest[1], weakest[2])}%)` : 'You haven\'t started this one yet.'}</div><a class="btn small" href="#${esc(next.d.id)}">Open lesson</a></div>` : '<div class="next-box"><strong>Everything is at 100%. Amazing work!</strong></div>'}</div><div class="pv-more">${today}${cont}</div>`;
   $('pv-list').innerHTML = stats.map(x => `
     <div class="card pv-card">
       <div class="row pv-head">${ring(x.overall, 'sm')}<a class="pv-title" href="#${esc(x.d.id)}">${esc(x.d.title)}</a></div>
       ${x.miss ? `<a class="pv-miss" href="#${esc(x.d.id)}" data-miss="1">${x.miss} mistake${x.miss === 1 ? '' : 's'} to fix →</a>` : ''}
       <div class="pv-bars">${x.parts.map(([name, got, of]) => { const n = pct(got, of); return `
-        <div class="pv-bar"><span>${name}</span><div class="progress"><div class="${level(n)}" style="width:${n}%"></div></div><span class="score">${got}/${of}</span></div>`; }).join('')}
+        <div class="pv-bar"><span>${name}</span><div class="progress"><div class="${level(n)}" style="width:${n}%"></div></div><span class="score">${name === 'Video' ? got + '%' : got + '/' + of}</span></div>`; }).join('')}
       </div>
     </div>`).join('');
   stagger($('pv-list').children, 10);
   if (window.renderLeaderboard) window.renderLeaderboard(); // account.js
   $('pv-list').querySelectorAll('[data-miss]').forEach(a => a.addEventListener('click', () => { intent = 'mistakes'; }));
+  $('pv-next').querySelectorAll('[data-watch]').forEach(a => a.addEventListener('click', () => { intent = 'watch'; }));
 }
 $('pv-reset').onclick = () => {
   const b = $('pv-reset');
@@ -646,7 +684,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 function route() {
   if (document.documentElement.classList.contains('gated')) return showView('account'); // sign in first (account.js)
   const h = location.hash.slice(1);
-  if (h === 'progress' || h === 'glossary' || h === 'account' || h === 'admin') return showView(h);
+  if (h === 'progress' || h === 'glossary' || h === 'today' || h === 'account' || h === 'admin') return showView(h);
   if (h && index.some(d => d.id === h)) { showView('lessons'); return openDeck(h); }
   showView('lessons');
 }
@@ -661,5 +699,5 @@ window.addEventListener('hashchange', route);
   const id = [h, last].find(x => x && index.some(d => d.id === x)) || (index[0] && index[0].id);
   if (id) openDeck(id); else $('d-title').textContent = 'No topics yet.';
   if (document.documentElement.classList.contains('gated')) showView('account');
-  else if (h === 'progress' || h === 'glossary' || h === 'account' || h === 'admin') showView(h); else showView('lessons');
+  else if (h === 'progress' || h === 'glossary' || h === 'today' || h === 'account' || h === 'admin') showView(h); else showView('lessons');
 })();

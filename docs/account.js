@@ -37,6 +37,12 @@
     const newer = (b._t || 0) > (a._t || 0) ? b : a, older = newer === a ? b : a;
     const out = { ...older, ...newer, answers: {} };
     for (const k of ['fcBest', 'qzBest', 'apBest']) out[k] = Math.max(a[k] || 0, b[k] || 0);
+    if (a.vidPct || b.vidPct) out.vidPct = Math.max(a.vidPct || 0, b.vidPct || 0);
+    if (a.vid && b.vid) { // watched video pieces add up across devices; carry on from the latest place
+      const wa = a.vid.w || '', wb = b.vid.w || '', w = Array.from({ length: Math.max(wa.length, wb.length) }, (_, i) => wa[i] === '1' || wb[i] === '1' ? '1' : '0').join('');
+      out.vid = { ...((a.vid.at || 0) > (b.vid.at || 0) ? a.vid : b.vid), w };
+    }
+    if (Array.isArray(a.days) || Array.isArray(b.days)) out.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort().slice(-400); // Today's revision
     const qids = new Set([...Object.keys(a.answers || {}), ...Object.keys(b.answers || {})]);
     for (const q of qids) {
       const n = (newer.answers || {})[q], o = (older.answers || {})[q];
