@@ -322,7 +322,8 @@
    "quiz": 17,
    "apply": 12,
    "marks": 22,
-   "long": 6
+   "long": 6,
+   "video": true
   },
   {
    "id": "lesson-26-a4-2-encryption",
@@ -334,7 +335,8 @@
    "quiz": 17,
    "apply": 12,
    "marks": 23,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-27-a4-3-wlan-protection",
@@ -359,7 +361,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 26,
-   "long": 8
+   "long": 8,
+   "video": true
   },
   {
    "id": "lesson-29-b1-4-1-b1-4-2-virtualisation-and-cloud-computing",
@@ -371,7 +374,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 21,
-   "long": 18
+   "long": 18,
+   "video": true
   }
  ],
  "diagrams": [

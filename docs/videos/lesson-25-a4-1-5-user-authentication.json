@@ -1,0 +1,466 @@
+{
+ "title": "Lesson 25 - User Authentication",
+ "audio": "videos/lesson-25-a4-1-5-user-authentication.mp3?v=a4e7bacd",
+ "duration": 174.78,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 13.73,
+   "title": "Logins"
+  },
+  {
+   "t": 35.6,
+   "title": "Strong passwords"
+  },
+  {
+   "t": 57.54,
+   "title": "MFA factors"
+  },
+  {
+   "t": 85.59,
+   "title": "Biometrics & tokens"
+  },
+  {
+   "t": 105.76,
+   "title": "When MFA isn't enough"
+  },
+  {
+   "t": 131.11,
+   "title": "Kerberos & certificates"
+  },
+  {
+   "t": 159.6,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.89,
+   "cap": "Today: proving you are who you say you are. Easy for me. I've got my name on my chips."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.24,
+   "t1": 12.83,
+   "cap": "Big question: how does a system check that a user, or a device, really is who they claim to be?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 13.73,
+   "t1": 21.94,
+   "cap": "Authentication checks who you are. Authorisation then decides what you can access. The username says which account, and the password proves it's yours."
+  },
+  {
+   "id": "c1l1",
+   "t0": 22.29,
+   "t1": 25.27,
+   "cap": "A secure login locks the account after several failed attempts."
+  },
+  {
+   "id": "c1l2",
+   "t0": 25.62,
+   "t1": 28.55,
+   "cap": "It logs unusual activity, so attacks are spotted."
+  },
+  {
+   "id": "c1l3",
+   "t0": 28.9,
+   "t1": 34.7,
+   "cap": "And it says 'username or password incorrect', not 'wrong password'. That way, hackers can't tell which usernames are real.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 35.6,
+   "t1": 39.7,
+   "cap": "A strong password is long, at least twelve characters, unpredictable, and unique to one account."
+  },
+  {
+   "id": "c2l1",
+   "t0": 40.05,
+   "t1": 44.23,
+   "cap": "Dictionary words and football teams are weak. Random characters are strong."
+  },
+  {
+   "id": "c2l2",
+   "t0": 44.58,
+   "t1": 50.83,
+   "cap": "Swapping letters for symbols is too predictable. But a long string of random words is strong, even with no capitals!"
+  },
+  {
+   "id": "c2l3",
+   "t0": 51.18,
+   "t1": 56.64,
+   "cap": "And never use personal details. Reusing passwords is dangerous too: one breach unlocks every account.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l0",
+   "t0": 57.54,
+   "t1": 64.77,
+   "cap": "Single-factor uses one thing, usually a password. If it's stolen, the attacker's in. Multi-factor uses two or more different types."
+  },
+  {
+   "id": "c3l1",
+   "t0": 65.12,
+   "t1": 67.44,
+   "cap": "Knowledge: something you know, like a password, or PIN."
+  },
+  {
+   "id": "c3l2",
+   "t0": 67.79,
+   "t1": 71.06,
+   "cap": "Possession: something you have, like a phone code, or a smartcard."
+  },
+  {
+   "id": "c3l3",
+   "t0": 71.41,
+   "t1": 73.42,
+   "cap": "Inherence: something you are, like a fingerprint."
+  },
+  {
+   "id": "c3l4",
+   "t0": 73.77,
+   "t1": 77.56,
+   "cap": "Plus location, like your IP address, and behaviour, like your typing style."
+  },
+  {
+   "id": "c3l5",
+   "t0": 77.91,
+   "t1": 83.23,
+   "cap": "Watch out: a password plus a security question isn't true MFA. They're both things you know!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l6",
+   "t0": 83.58,
+   "t1": 84.69,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 85.59,
+   "t1": 93.01,
+   "cap": "Biometrics can't be forgotten or shared. Security tokens are physical items you must have, like a USB key, or an authenticator app."
+  },
+  {
+   "id": "c4l1",
+   "t0": 93.36,
+   "t1": 99.69,
+   "cap": "But a copied fingerprint can't be changed. Tokens can be connected, contactless, or disconnected, like a code generator."
+  },
+  {
+   "id": "c4l2",
+   "t0": 100.04,
+   "t1": 104.86,
+   "cap": "So biometrics work best alongside another factor. And tokens can be lost or stolen.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 105.76,
+   "t1": 108.89,
+   "cap": "A retail manager is phished, and gives away her password."
+  },
+  {
+   "id": "c5l1",
+   "t0": 109.24,
+   "t1": 112.77,
+   "cap": "But the login also needs a code from her app, so the attacker's blocked."
+  },
+  {
+   "id": "c5l2",
+   "t0": 113.12,
+   "t1": 117.26,
+   "cap": "Then the attacker phones, pretends to be IT support, and asks for her code.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l3",
+   "t0": 117.61,
+   "t1": 127.25,
+   "cap": "She reads it out, and they're in. MFA worked perfectly. The human was the weak link. A USB security key would have stopped it: there's no code to read out!",
+   "ram": "point"
+  },
+  {
+   "id": "c5l4",
+   "t0": 127.6,
+   "t1": 130.21,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 131.11,
+   "t1": 140.57,
+   "cap": "Devices prove who they are too. Kerberos gives single sign-on: log in once, using encrypted tickets, and your password never crosses the network. Like a festival wristband!"
+  },
+  {
+   "id": "c6l1",
+   "t0": 140.92,
+   "t1": 147.37,
+   "cap": "When you visit an HTTPS website, the browser first sends random data, and the encryption methods it supports."
+  },
+  {
+   "id": "c6l2",
+   "t0": 147.72,
+   "t1": 152.46,
+   "cap": "The server picks one, and sends its digital certificate, issued by a trusted Certificate Authority."
+  },
+  {
+   "id": "c6l3",
+   "t0": 152.81,
+   "t1": 155.34,
+   "cap": "The browser checks the server is genuine."
+  },
+  {
+   "id": "c6l4",
+   "t0": 155.69,
+   "t1": 158.7,
+   "cap": "Then they agree a shared key, and everything after that is encrypted.",
+   "ram": "hop"
+  },
+  {
+   "id": "c7l0",
+   "t0": 159.6,
+   "t1": 168.9,
+   "cap": "Top tip for the exam. MFA needs factors from different categories. A bank card and a PIN counts. A password and a security question doesn't."
+  },
+  {
+   "id": "c7l1",
+   "t0": 169.25,
+   "t1": 173.23,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 84.84,
+   "q": "Which of these is true multi-factor authentication?",
+   "o": [
+    "Password + security question",
+    "Bank card + PIN",
+    "Two different passwords"
+   ],
+   "a": 1,
+   "e": "Possession (card) + knowledge (PIN) are different categories."
+  },
+  {
+   "at": 130.36,
+   "q": "In the case study, why did MFA fail?",
+   "o": [
+    "The app was broken",
+    "The manager read her code to a fake IT caller",
+    "The password was too long"
+   ],
+   "a": 1,
+   "e": "Social engineering beat the human, not the system."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998431114785134443334434226422220353011000000000000445972005713223432333364621345200000000000000998892297456530000000000000035105624985775665674022430001210000000000009610039110112200244015312232421023201247400000040013223321132100022331162035531103886576221320430006543100101211000000000000000000000000095496234205993324313496012165556663000000000000008992138999325985112445754132327977672210241134014620132200110000000000000019999954557665457941172021022998730000145510149723314400019997223212134222111110000000000006585315997558702444550012253022885221410023369126311089984330233100013310000000000000022679951210223453222120011412301231000000215431115300112110022001200000000000003655425486312455245432210031016522044142114871010367201674300261211210000000000000000996259752134005320134421225766352011555113444432232245421100000000000000000000000002422897530651330343022148854330035222079810145510123110000351151750031044310000012323310121243203410000000000009902358866327765013202311193026650216766522431431000000000000000001686555640116874001132122233025421100000000000002321900765796024633102343966376421420439504126100420110000000000000026114957974313205445312576542543333201111240179633100134224433124556201330000134210100000000000025669715435320059954265304631112211011000000000000000055696357303531115501120066553243211144128855158420021023333511321791699211432100000000000000000000000000004499868115900222013433530584203331003421266200462231121000000000000000034100633521997544442156402561022223321000000000000005993121059200164452331031766854468604310120214320001110000000000004799921112253203223345442253000027212015531210121002210000000000000566993442432000000002344301333327503641030057643012766520000354133167710124210000000000000555899775221012397105555665457302006533105522010000000000002954199303532121111230056346643100355401389831110000012212134420444630220145500432120275321100000000000197203399851100000000101486220133000441122322014665012300351211243312310122444222620000011100000000000000599709941034442113544322100000000000034997512740128400035841000000000000000000000000000799956920112021146210301104401011101211123210000000000000000010158880010129950143162001822112541775101221255582217102551023233331441110003220010343210024442221037430120023301010144000000000000000403201520250000445440024210265101102322111021000000000000002299414541004232023530000200011631129200331022101421312014430013411144001101166630027654321000210000000000002499807653430012210102552000082203546532125663547732005300022000000000000000231489950243401144386785120153231177543221000000000000000000000000059699812299666654312431132300782210000000132067411133367652330036211012110000000000000030075654154444223532332023000355500015631232201362001223313443011540004310034420000000000000000009997786032401400067554210001222875532012054124443200002044212310396520100001220251210230022301242110000000000000013758884023016878400133344433311100000000000000697786100025552499500004998103300021100000000000000075299999965552036388500125643100000000000000003699869872420005643311110158860121011298864131133078500174111475249970219970022277619875200000000000000000086037964200000129400259971000000000000003684599861632199741000000000000000000000000016179842231100266302653553022542100000000000001392099987752027513334568624245444543110000388616332366311220231132332159101512281383023100002367300452100562588470118712232145566200121000000000000000000169203600661205446425833210021111000000000000167772882430254432011012553003346520006433212106720124763000020068653124000999454243431146555343204542123530000000455442116103255556100220122113210033210000111000000000000324589937014500101443200023123333332120103831102111111291020131000322242000032210014220231335026103004201003211011100000000000086019999995386014299201330354539999717984001422039755432211100000000000099999992147662339875100269986212201694143025433200112522235512470001120100000000000000000000000000247100259800547712275210000000000089664354000003432356641200650003422100332161003210136102123321010000000000000000051087531011443143320164431132110001110000000000000043002786332189877300000022223200158660110006311013542221111110000000000000069992799654213631103013320210000000000000008996599997431003665324444545514431000000354133200454300000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 25 · USER AUTHENTICATION",
+   "big": "How does a system check that a user, or a device, really is who they claim to be?"
+  },
+  {
+   "title": "Logins",
+   "layout": "list",
+   "heading": "Authentication = checking who you are",
+   "head": "A secure login procedure will...",
+   "items": [
+    {
+     "text": "Lock the account after several failed attempts",
+     "icon": "padlock",
+     "at": 1
+    },
+    {
+     "text": "Log unusual login activity",
+     "icon": "eye",
+     "at": 2
+    },
+    {
+     "text": "Never say which part was wrong",
+     "icon": "warn",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Strong passwords",
+   "layout": "compare",
+   "heading": "Strong or weak?",
+   "left": {
+    "title": "Weak",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Strong",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "sunshine · Liverpool2024",
+     "r": "7yQ#mL2vX!pR4t",
+     "at": 1
+    },
+    {
+     "l": "P@ssw0rd! (predictable swaps)",
+     "r": "correct-horse-battery-staple-92",
+     "at": 2
+    },
+    {
+     "l": "Emma14082009 (personal details)",
+     "r": "Long, unpredictable, unique",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "MFA factors",
+   "layout": "grid",
+   "heading": "Multi-factor authentication: mix the categories",
+   "tiles": [
+    {
+     "icon": "key",
+     "label": "Knowledge: something you know",
+     "at": 1
+    },
+    {
+     "icon": "phone",
+     "label": "Possession: something you have",
+     "at": 2
+    },
+    {
+     "icon": "fingerprint",
+     "label": "Inherence: something you are",
+     "at": 3
+    },
+    {
+     "icon": "globe",
+     "label": "Location: where you are",
+     "at": 4
+    },
+    {
+     "icon": "eye",
+     "label": "Behaviour: how you do things",
+     "at": 4,
+     "d": 2
+    }
+   ]
+  },
+  {
+   "title": "Biometrics & tokens",
+   "layout": "compare",
+   "heading": "Biometrics and security tokens",
+   "left": {
+    "title": "Biometrics",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Security tokens",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Can't be forgotten or shared",
+     "r": "A physical item you must have",
+     "at": 0
+    },
+    {
+     "l": "Can't be changed if copied",
+     "r": "Connected, contactless or disconnected",
+     "at": 1
+    },
+    {
+     "l": "So combine with another factor",
+     "r": "Can be lost or stolen",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "When MFA isn't enough",
+   "layout": "flow",
+   "heading": "Case study: when MFA isn't enough",
+   "steps": [
+    {
+     "head": "Phished",
+     "sub": "she gives away her password",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "head": "Blocked",
+     "sub": "the app code stops the attacker",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "head": "The call",
+     "sub": "'Hi, it's IT, read me your code'",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "head": "Logged in",
+     "sub": "the human was the weak link",
+     "kind": "bad",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Kerberos & certificates",
+   "layout": "flow",
+   "heading": "How devices prove who they are: key exchange",
+   "steps": [
+    {
+     "head": "Client request",
+     "sub": "random data + cipher suites",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Server response",
+     "sub": "chosen cipher + digital certificate",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Authenticate",
+     "sub": "client checks the server is genuine",
+     "kind": "amb",
+     "at": 3
+    },
+    {
+     "head": "Key exchange",
+     "sub": "shared key agreed, data encrypted",
+     "kind": "good",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "MFA = factors from DIFFERENT categories",
+   "sub": "bank card + PIN = MFA · password + security question = NOT MFA"
+  }
+ ]
+}

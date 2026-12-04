@@ -1,0 +1,437 @@
+{
+ "title": "Lesson 28 - Security Design Principles",
+ "audio": "videos/lesson-28-a4-4-security-design-principles.mp3?v=8c585576",
+ "duration": 167.22,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 14.05,
+   "title": "Secure by design"
+  },
+  {
+   "t": 32.56,
+   "title": "Expect attacks"
+  },
+  {
+   "t": 53.93,
+   "title": "Least privilege"
+  },
+  {
+   "t": 76.96,
+   "title": "Assume it's exposed"
+  },
+  {
+   "t": 106.68,
+   "title": "ISO 27001"
+  },
+  {
+   "t": 128.19,
+   "title": "Meridian Health"
+  },
+  {
+   "t": 153.76,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 8.09,
+   "cap": "Today: building security in from day one. Like I was built with a heat spreader."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.44,
+   "t1": 13.15,
+   "cap": "Big question: how do we build security into a system from the start, instead of bolting it on later?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 14.05,
+   "t1": 21.81,
+   "cap": "Secure by design means security is built in from the very start. Who can log in, what's monitored, what's encrypted: all decided at the design stage."
+  },
+  {
+   "id": "c1l1",
+   "t0": 22.16,
+   "t1": 25.5,
+   "cap": "It's planned alongside everything else, just like speed, or ease of use."
+  },
+  {
+   "id": "c1l2",
+   "t0": 25.85,
+   "t1": 31.66,
+   "cap": "Bolting it on after launch is expensive, can break features, and leaves gaps. Fixing it on the plan is much cheaper!",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 32.56,
+   "t1": 37.93,
+   "cap": "Assume attacks will happen, not that they might. The goal changes from 'stop every attack' to 'limit the damage'."
+  },
+  {
+   "id": "c2l1",
+   "t0": 38.28,
+   "t1": 41.3,
+   "cap": "Detect: logging and monitoring spot suspicious activity early."
+  },
+  {
+   "id": "c2l2",
+   "t0": 41.65,
+   "t1": 46.46,
+   "cap": "Contain: stop it spreading, like unplugging an infected laptop, or separating the network into segments."
+  },
+  {
+   "id": "c2l3",
+   "t0": 46.81,
+   "t1": 51.57,
+   "cap": "Recover: restore from backups kept separately, using a tested incident response plan.",
+   "ram": "hop"
+  },
+  {
+   "id": "c2l4",
+   "t0": 51.92,
+   "t1": 53.03,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 53.93,
+   "t1": 60.83,
+   "cap": "Every user, program, and service gets only the access it needs. A receptionist can book appointments, but can't open payroll."
+  },
+  {
+   "id": "c3l1",
+   "t0": 61.18,
+   "t1": 64.35,
+   "cap": "Use a normal account every day, and admin rights only when needed."
+  },
+  {
+   "id": "c3l2",
+   "t0": 64.7,
+   "t1": 69.46,
+   "cap": "Automated programs get narrow permissions, and sensitive files only open for the team that needs them."
+  },
+  {
+   "id": "c3l3",
+   "t0": 69.81,
+   "t1": 76.06,
+   "cap": "And remove access quickly when people leave. Giving an apprentice the IT manager's access 'to save time'? Big no!",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l0",
+   "t0": 76.96,
+   "t1": 84.05,
+   "cap": "Assume everyone, including attackers, will one day see how your system is built. Designs leak through leavers, contractors, and mistakes."
+  },
+  {
+   "id": "c4l1",
+   "t0": 84.4,
+   "t1": 88.8,
+   "cap": "So security must rest on things that stay secret, like passwords, keys, and access control."
+  },
+  {
+   "id": "c4l2",
+   "t0": 89.15,
+   "t1": 94.0,
+   "cap": "Security through obscurity means relying on hidden details, like running a login page on an unusual port."
+  },
+  {
+   "id": "c4l3",
+   "t0": 94.35,
+   "t1": 97.75,
+   "cap": "Or a secret web address. Scanning tools find those quickly!",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l4",
+   "t0": 98.1,
+   "t1": 102.82,
+   "cap": "It's like hiding the spare key under the doormat. It slows people down, but it doesn't stop them.",
+   "ram": "happy look"
+  },
+  {
+   "id": "c4l5",
+   "t0": 103.17,
+   "t1": 105.78,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 106.68,
+   "t1": 113.5,
+   "cap": "ISO 27000 is a family of international information security standards. The main one is ISO 27001."
+  },
+  {
+   "id": "c5l1",
+   "t0": 113.85,
+   "t1": 119.67,
+   "cap": "It sets the rules for an ISMS: the policies, processes, and controls that keep information secure."
+  },
+  {
+   "id": "c5l2",
+   "t0": 120.02,
+   "t1": 127.29,
+   "cap": "Complying means regular risk assessments, staff training, audits, and external certification. Customers trust certified suppliers more!",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 128.19,
+   "t1": 133.27,
+   "cap": "Let's spot the problems. A chain of GP surgeries is building a new patient system."
+  },
+  {
+   "id": "c6l1",
+   "t0": 133.62,
+   "t1": 137.59,
+   "cap": "Logging and backups will be added later. So they're not expecting attacks.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l2",
+   "t0": 137.94,
+   "t1": 142.39,
+   "cap": "All receptionists share one login, with admin rights. That breaks least privilege."
+  },
+  {
+   "id": "c6l3",
+   "t0": 142.74,
+   "t1": 148.55,
+   "cap": "The login page is on a secret web address, and they rely on the design staying private. That's obscurity."
+  },
+  {
+   "id": "c6l4",
+   "t0": 148.9,
+   "t1": 152.86,
+   "cap": "And they won't follow ISO 27001. Every principle ignored!",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 153.76,
+   "t1": 161.34,
+   "cap": "Top tip for the exam. Name the principle, quote the evidence from the scenario, and give a fix. And explain how two principles work better together."
+  },
+  {
+   "id": "c7l1",
+   "t0": 161.69,
+   "t1": 165.67,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 53.18,
+   "q": "A hospital restores its records from last night's offline backup. Detect, contain or recover?",
+   "o": [
+    "Detect",
+    "Contain",
+    "Recover"
+   ],
+   "a": 2,
+   "e": "Getting the data back is recovery."
+  },
+  {
+   "at": 105.93,
+   "q": "A login page is protected only by being on a secret, unlinked web address. What is this?",
+   "o": [
+    "Least privilege",
+    "Security through obscurity",
+    "Secure by design"
+   ],
+   "a": 1,
+   "e": "Relying on hidden details is obscurity; scanning tools find them quickly."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998431114785135543334444226422220353011000000000000141999862019986353222001455551112321220034139654111100000000000000189950168744410008972012230231041154232000000000000000098010712012320024421484520553133101166620121123201233423105520033312207998300332303743200497520145531456534310114110000000000000000000000000000126999218998614446875556655232101477841145201999211662103563499962221034321000000000000000000000000009701144541333333401146552133213313231139100112124431124289824121000244374221121021100110000000000002321007743344797422653233314225445411013521265301210444300000012246524111221011100000000000099912566334354102758875312242313089545362200354164300135002232220000033345422114300012210000000000000189113297742322100596642157910202352002210000000000000000000000000125664886401174021032127202347971531443222220000000000000000025089960226555424121133130698100027710577402175101033555510220232111001000000000000533599102147981244434566530145423008911253007942142232001432112332333111000000000000197328765322199001211009546433320136510025344433200750133456100255100000002235103532002333345113201321212232011100011000000000000384022991499500043234105762003420595201430021025401333500472024320000023213330219722135433120222001334009752000532100000000000003999631671116710022862000000000000000000000000000057059546762240001889413321210122121675152201992013655541454310122124012210011000000000000003432448201212111012205820000029841133210110000000061023853111394003210134454421000000000003753377899964431210145520049505731764321000221761365256511137777512644332110000000000000599511354111000542044211103013555400135223122112002122264220154000999996102564352166002541022210203322003124321101100000000000004777979999166105644010921187535541047106657553000000000000000003935675400795112210122661011764397430121100043001211012219940003654110000000000099159999971000000000000000000000000025549997694046424433200032004992445202540005421000045367554285524467546754441232420034432004422100000000000000003358865542552002665325541321013211430003431100233442203210011000000000000014973531256302223320396215420343311320120664133620233000015510008932241240016663221000233420343301331123210000000000000111019998113002542020155201435554311222332211211323312440112673102320011122333464033200017540121111111234431431000121100000000000158964656740126115923401432023210000000000000012198565541134321107863355311460002200000000000020223686011597412221104876201254323221310243211100000000000000000131443977520024001204954322022110275243350772001110000000000000006902697530000002860016798200000000000000175719997154318995200000000000000000000000000898644695003312111363011024311321310097443322123110243020221221022332110211100124301210104434212000000000000000000012369875445542575222541021530223451210043312344332110000000000002135393131083486531100254335545322027754464123321000000330099852334200088622132324221000023112541215754210420011772034411446633313242001454332100000000000144018765556555421056301321431101122273212421122312873000024532221114643201210000022311211875552233721103002212100000000000000215220355311014123323999010089896023200599885102233210000000000000000000000000397133108940240047103221100110000000000000030259999862036864100000023111342997123321112100574223343457981019942211121111001100000000000000000189513434235201450100313423412346531012100000000000000145998375683023110840223320125300012200000000000069996773549701424422224266644765566145422336624654444321000231000000000000001981007983012137752100272132100100000000000036599548400244201221122213466101520141351115310122000012133212255433222013126432112016422100332200000000000000000007992444009950210266766212431000000000005855487877100897853233322153013851334753541099425666421100000000000000392796026633203540155553100000000000000000000000000032920003970005478412764320000000000799763015522103310108984027992422312002222313578888875310000000212621300031001210000000000000026823512301674324412421353231024211254100089112202226313200000000000069993699655213631103013321210000000000000008996599997532001775324444555524431000000354133200454300000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 28 · SECURITY DESIGN PRINCIPLES",
+   "big": "How do we build security into a system from the start, instead of bolting it on later?"
+  },
+  {
+   "title": "Secure by design",
+   "layout": "compare",
+   "heading": "Secure by design",
+   "left": {
+    "title": "Built in (at design)",
+    "kind": "good"
+   },
+   "right": {
+    "title": "Bolted on (after launch)",
+    "kind": "bad"
+   },
+   "rows": [
+    {
+     "l": "Planned with everything else",
+     "r": "Added once it's finished",
+     "at": 1
+    },
+    {
+     "l": "Cheaper, with fewer gaps",
+     "r": "Expensive, can break features",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Expect attacks",
+   "layout": "flow",
+   "heading": "Principle: expect attacks to happen",
+   "steps": [
+    {
+     "head": "Expect attacks",
+     "sub": "assume they WILL happen",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Detect",
+     "sub": "logging and monitoring",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Contain",
+     "sub": "stop the spread: separate segments",
+     "kind": "amb",
+     "at": 2
+    },
+    {
+     "head": "Recover",
+     "sub": "separate backups, a tested plan",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Least privilege",
+   "layout": "list",
+   "heading": "Principle: least privilege (fewest privileges)",
+   "head": "In practice",
+   "items": [
+    {
+     "text": "Normal account day to day; admin only when needed",
+     "icon": "keycard",
+     "at": 1
+    },
+    {
+     "text": "Service accounts: narrow, task-only permissions",
+     "icon": "gear",
+     "at": 2
+    },
+    {
+     "text": "Sensitive files open only to the right team",
+     "icon": "file",
+     "at": 2,
+     "d": 2
+    },
+    {
+     "text": "Remove access when people leave or move",
+     "icon": "cross",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Assume it's exposed",
+   "layout": "compare",
+   "heading": "Assume everyone will see the design",
+   "left": {
+    "title": "Obscurity (weak)",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Real security",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Login on an unusual port",
+     "r": "Strong passwords and MFA",
+     "at": 2
+    },
+    {
+     "l": "A hidden web address",
+     "r": "Encryption keys kept secret",
+     "at": 3
+    },
+    {
+     "l": "Key under the doormat",
+     "r": "A door with a fingerprint scanner",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "ISO 27001",
+   "layout": "term",
+   "term": "ISO 27001",
+   "kind": "gold",
+   "icon": "certificate",
+   "iconAt": 1,
+   "def": "The main standard in the ISO 27000 family. It sets the rules for an ISMS: an Information Security Management System.",
+   "example": "risk assessments, written controls, training, audits, certification",
+   "exampleAt": 2
+  },
+  {
+   "title": "Meridian Health",
+   "layout": "list",
+   "heading": "Case study: Meridian Health's new system",
+   "head": "Every principle ignored!",
+   "items": [
+    {
+     "text": "Logging and backups 'added later'",
+     "icon": "cross",
+     "at": 1
+    },
+    {
+     "text": "One shared login with admin rights",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Login page on a secret web address",
+     "icon": "cross",
+     "at": 3
+    },
+    {
+     "text": "'Nobody can break in if the design stays private'",
+     "icon": "cross",
+     "at": 3,
+     "d": 2
+    },
+    {
+     "text": "'We don't need an outside standard'",
+     "icon": "cross",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name the principle, quote the evidence, give the fix",
+   "sub": "and show how TWO principles together protect better than one alone"
+  }
+ ]
+}

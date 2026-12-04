@@ -190,7 +190,7 @@
     "Here's a real-style example. The testers found Remote Desktop open to the internet. Fix: close the port, or use a VPN.",
     "Server software three versions out of date. Fix: install the update.",
     {
-     "cap": "Nine out of forty staff typed their details into a fake login page! The fix: phishing training for everyone.",
+     "cap": "Nine out of forty staff typed their details into a fake login page! So everyone needs training to spot phishing.",
      "ram": "worried"
     },
     {

@@ -1,0 +1,463 @@
+{
+ "title": "Lesson 26 - Encryption",
+ "audio": "videos/lesson-26-a4-2-encryption.mp3?v=c4ba692d",
+ "duration": 154.94,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.6,
+   "title": "What is encryption?"
+  },
+  {
+   "t": 31.52,
+   "title": "Hashing passwords"
+  },
+  {
+   "t": 51.11,
+   "title": "Storage encryption"
+  },
+  {
+   "t": 68.94,
+   "title": "Symmetric vs asymmetric"
+  },
+  {
+   "t": 93.57,
+   "title": "HTTPS, VPN, TOR, E2EE"
+  },
+  {
+   "t": 124.26,
+   "title": "Apple vs the FBI"
+  },
+  {
+   "t": 140.56,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.35,
+   "cap": "Today: secret codes. Proper spy stuff."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.7,
+   "t1": 10.7,
+   "cap": "Big question: how does encryption keep data safe when it's stored, and when it's sent?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.6,
+   "t1": 14.22,
+   "cap": "Encryption turns readable data, called plaintext..."
+  },
+  {
+   "id": "c1l1",
+   "t0": 14.57,
+   "t1": 17.51,
+   "cap": "...into unreadable ciphertext, using an algorithm and a key."
+  },
+  {
+   "id": "c1l2",
+   "t0": 17.86,
+   "t1": 20.12,
+   "cap": "Only someone with the correct key can decrypt it back."
+  },
+  {
+   "id": "c1l3",
+   "t0": 20.47,
+   "t1": 25.16,
+   "cap": "The algorithms are public and well tested. What keeps it safe is keeping the key secret.",
+   "ram": "point"
+  },
+  {
+   "id": "c1l4",
+   "t0": 25.51,
+   "t1": 30.62,
+   "cap": "It protects data at rest, like on a lost laptop, and data in transit, like Wi-Fi traffic."
+  },
+  {
+   "id": "c2l0",
+   "t0": 31.52,
+   "t1": 38.49,
+   "cap": "Passwords should never be stored as plain text. Instead, they're hashed: turned into a fixed-length value, by a one-way process."
+  },
+  {
+   "id": "c2l1",
+   "t0": 38.84,
+   "t1": 43.09,
+   "cap": "A random salt is added first, so two people with 'sunshine' get different hashes."
+  },
+  {
+   "id": "c2l2",
+   "t0": 43.44,
+   "t1": 48.75,
+   "cap": "At login, what you type is hashed, and compared. Encryption can be reversed with a key. Hashing can't!",
+   "ram": "point"
+  },
+  {
+   "id": "c2l3",
+   "t0": 49.1,
+   "t1": 50.21,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 51.11,
+   "t1": 53.17,
+   "cap": "You can encrypt one file, or a whole folder."
+  },
+  {
+   "id": "c3l1",
+   "t0": 53.52,
+   "t1": 59.25,
+   "cap": "Full disk encryption, like BitLocker, protects the whole drive. Even if a thief pulls out the disk, they can't read it.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l2",
+   "t0": 59.6,
+   "t1": 62.48,
+   "cap": "Phones encrypt all their storage once you set a passcode."
+  },
+  {
+   "id": "c3l3",
+   "t0": 62.83,
+   "t1": 68.04,
+   "cap": "And Digital Rights Management, or DRM, encrypts films and games, so only your account can play them."
+  },
+  {
+   "id": "c4l0",
+   "t0": 68.94,
+   "t1": 71.76,
+   "cap": "To send data securely, there are two types of encryption."
+  },
+  {
+   "id": "c4l1",
+   "t0": 72.11,
+   "t1": 79.17,
+   "cap": "Symmetric uses one shared secret key. Asymmetric uses a key pair: a public key, shared openly, and a private key, kept secret."
+  },
+  {
+   "id": "c4l2",
+   "t0": 79.52,
+   "t1": 84.11,
+   "cap": "Symmetric, like AES, is fast. Asymmetric, like RSA, is slower."
+  },
+  {
+   "id": "c4l3",
+   "t0": 84.46,
+   "t1": 92.67,
+   "cap": "But symmetric has a problem: how do you share the key safely? Asymmetric solves that. Anyone can encrypt with your public key, but only your private key can decrypt.",
+   "ram": "hop"
+  },
+  {
+   "id": "c5l0",
+   "t0": 93.57,
+   "t1": 100.88,
+   "cap": "HTTPS encrypts traffic between your browser and a website, using TLS. The padlock shows the connection's encrypted."
+  },
+  {
+   "id": "c5l1",
+   "t0": 101.23,
+   "t1": 105.36,
+   "cap": "But a padlock doesn't mean a site is safe! Scam sites have padlocks too.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l2",
+   "t0": 105.71,
+   "t1": 110.2,
+   "cap": "A VPN creates an encrypted tunnel, so snoopers on café Wi-Fi can't read your traffic.",
+   "ram": "happy"
+  },
+  {
+   "id": "c5l3",
+   "t0": 110.55,
+   "t1": 114.67,
+   "cap": "TOR, the onion router, wraps traffic in layers through several relays, for anonymity."
+  },
+  {
+   "id": "c5l4",
+   "t0": 115.02,
+   "t1": 120.41,
+   "cap": "And end-to-end encryption means only the sender and receiver can read a message. Not even WhatsApp itself!",
+   "ram": "point"
+  },
+  {
+   "id": "c5l5",
+   "t0": 120.76,
+   "t1": 123.36,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 124.26,
+   "t1": 128.55,
+   "cap": "In 2016, the FBI asked Apple to help unlock an encrypted iPhone."
+  },
+  {
+   "id": "c6l1",
+   "t0": 128.9,
+   "t1": 135.31,
+   "cap": "Its encryption couldn't be bypassed, even by Apple. And Apple refused to build a tool, because it would weaken security for everyone."
+  },
+  {
+   "id": "c6l2",
+   "t0": 135.66,
+   "t1": 139.66,
+   "cap": "It became a landmark case: where do we draw the line between privacy and security?",
+   "ram": "look"
+  },
+  {
+   "id": "c7l0",
+   "t0": 140.56,
+   "t1": 149.06,
+   "cap": "Top tip for the exam. Match the encryption to the need. Stolen laptop? Full disk encryption. Working from home? A VPN."
+  },
+  {
+   "id": "c7l1",
+   "t0": 149.41,
+   "t1": 153.39,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 50.36,
+   "q": "Why is a random salt added before hashing a password?",
+   "o": [
+    "To make it reversible",
+    "So identical passwords are stored differently",
+    "To make it shorter"
+   ],
+   "a": 1,
+   "e": "Without a salt, everyone with the same password has the same hash."
+  },
+  {
+   "at": 123.51,
+   "q": "A scam website shows a padlock. What does the padlock mean?",
+   "o": [
+    "The site is safe",
+    "The connection is encrypted",
+    "The site is run by a bank"
+   ],
+   "a": 1,
+   "e": "The padlock means HTTPS encryption and a valid certificate, not that the site is honest."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999996200000000000002323399843111478513444333443422642222035301100000000000138499975213384124812586432012100000000000009700122002332110242000000000000000592000822201221001597127435420184012231102100057411333366200132202233105754410001333210232221100000000000000000000000000000695019302256424986521257143142175402232000353000275320012100110000000000008994235789899939127446589961012461021100378624778999224441023222201132100000000000696563445446444212016991000177215544112910233000354100000000000000799998225563025421310099156202543799501251200110000000000000002771229912552439960276701983017555015984655600274011000000000001100203892020197402142101441210122553011355588132369700133000000000012210166520236201101258543210112550002674005952124200041000000000000000000000000001179321056411214223464253020120354541011000153321122100110000000000000000354220099911000343211201100000023644232102000630122554300008986344410454444214554344200032101121011000000000000653896643432222664100021005526000056641110000011221113200242002201002223111222102310053002100230101100000000000000172599615332352332298204231442210012013202331100000000000000004531297013244013554442179953200221201243100000000000000094559926996420000000000035996513830137300036730000000000000000000000000000350167511750003553100785442000058832998100343111000000000000000699612633037328501133224520000561398200331000101750110321196430033211000000000000000004994998102200695100056428750101545010240116642233111000000000000089876661227402366341320677642011000000016653112131131015212300332100000000000001786159220332595311377562100432000022035666433343311153013004433311220275322111000000012543766654555011565410100001100253320000000000000000000000000000000000001366986619975022321011576542044332011511146501220331113001111000000000000023479402240022234116643122898223265011520010642000000000000004723245730123014223240206530177630000210350240010554234388716750034555310000233001992201136520114003325200111100000000000000243699122363000366200775102545852203231067411221000000000000000076455782113100013320068624231004443101233235311100000000000631234630124013224011790142201455039964233198811001463335761102310000000000000018676589502251025498512115210000000000000000003777989540144311164002114301303100255320016685445400499621125301332112542000010000000000000000000000000385112012199872031897500069976512144211930130148104300210444420044344321211223379910217851015633641219755543247411100000000000000004002780155101279851321345610112331223012400024200000000000002513101483365200000043231254432328750021223532100000000000000000365089742329972114600158169201001353100000000000241069992003322210115430113443010520022011985431121411126500331321110006655333320032011243102441430104200010000000000000001787234445775422221001100000146100101295002100232234332110012011440131023322232210012016664322101110000000000004546855411743112201770113333321001343331334367553641111313234212004333552334632221001000000000000002792015514333202340020033554320000000000000000008602786420000012930035996000000000000000468369985263219974100000000000000000000000003652329711999942432325122035443100122200001443333114111049500520121466100445710023211540003165440025321100000000000043566322930224425976242057850023120023213424752210001000000000000000024217930453530014552112047544203256420010155244131026510142321004553011100201771243122110000000000005506115755646994466300133211321000004415755631289993954544220214420463323334310023232013433200121000000000000000000000000002292002940013276201554321000000000159202125421140021312213332201000000000000000001099969866631004510000000000000000039993029943114422293002142210000000000000002999501564017641365432000000000000330699109999865410000000000059993698655212631103002420110000000000000006996589997531001665324444554524431000000254133200454310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 26 · ENCRYPTION",
+   "big": "How does encryption keep data safe when it's stored and when it's sent?"
+  },
+  {
+   "title": "What is encryption?",
+   "layout": "flow",
+   "heading": "Encryption: scramble it with a key",
+   "steps": [
+    {
+     "head": "Plaintext",
+     "sub": "readable: 'Meet at 3pm'",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "Encrypt",
+     "sub": "algorithm + key",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Ciphertext",
+     "sub": "unreadable: 'Xq7#pL2!'",
+     "kind": "amb",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "head": "Decrypt",
+     "sub": "needs the correct key",
+     "kind": "good",
+     "at": 2
+    }
+   ],
+   "note": "Security depends on keeping the KEY secret, not the algorithm",
+   "noteAt": 3
+  },
+  {
+   "title": "Hashing passwords",
+   "layout": "flow",
+   "heading": "Safe password storage: hash and salt",
+   "steps": [
+    {
+     "head": "Password + salt",
+     "sub": "'sunshine' + random 'x9F2'",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "head": "Hash function",
+     "sub": "one-way: can't be reversed",
+     "kind": "amb",
+     "at": 1,
+     "d": 2
+    },
+    {
+     "head": "Stored hash",
+     "sub": "'a7F3…9c1B'",
+     "kind": "good",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Storage encryption",
+   "layout": "list",
+   "heading": "Encrypting data at rest",
+   "head": "Levels of storage encryption",
+   "items": [
+    {
+     "text": "File: one spreadsheet before emailing it",
+     "icon": "file",
+     "at": 0
+    },
+    {
+     "text": "Folder: everything in 'HR records'",
+     "icon": "file",
+     "at": 0,
+     "d": 1.5
+    },
+    {
+     "text": "Disc: the whole drive, e.g. BitLocker",
+     "icon": "disk",
+     "at": 1
+    },
+    {
+     "text": "Device: phones encrypt once a passcode is set",
+     "icon": "phone",
+     "at": 2
+    },
+    {
+     "text": "DRM: films and games locked to your account",
+     "icon": "tv",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Symmetric vs asymmetric",
+   "layout": "compare",
+   "heading": "Encrypting data in transit",
+   "left": {
+    "title": "Symmetric",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Asymmetric",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "One shared secret key",
+     "r": "A public key + a private key",
+     "at": 1
+    },
+    {
+     "l": "e.g. AES: fast",
+     "r": "e.g. RSA: slower",
+     "at": 2
+    },
+    {
+     "l": "Problem: how do you share the key?",
+     "r": "Solves key distribution",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "HTTPS, VPN, TOR, E2EE",
+   "layout": "grid",
+   "heading": "Encryption you use every day",
+   "tiles": [
+    {
+     "icon": "padlock",
+     "label": "HTTPS: the padlock",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "shield",
+     "label": "VPN: an encrypted tunnel",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "globe",
+     "label": "TOR: layers, for anonymity",
+     "at": 3
+    },
+    {
+     "icon": "phone",
+     "label": "E2EE: only you two can read it",
+     "kind": "good",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Apple vs the FBI",
+   "layout": "flow",
+   "heading": "Case study: Apple vs the FBI, 2016",
+   "steps": [
+    {
+     "head": "The request",
+     "sub": "unlock an encrypted iPhone",
+     "kind": "acc",
+     "at": 0
+    },
+    {
+     "head": "The problem",
+     "sub": "not even Apple could bypass it",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "The refusal",
+     "sub": "a tool would weaken every user",
+     "kind": "bad",
+     "at": 1,
+     "d": 2
+    },
+    {
+     "head": "The debate",
+     "sub": "privacy vs security",
+     "kind": "good",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Match the encryption to the need in the scenario",
+   "sub": "stolen laptop → full disk · paying online → HTTPS · home working → VPN · private messages → E2EE"
+  }
+ ]
+}

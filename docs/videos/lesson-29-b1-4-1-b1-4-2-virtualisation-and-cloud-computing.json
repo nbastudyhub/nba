@@ -1,0 +1,438 @@
+{
+ "title": "Lesson 29 - Virtualisation and Cloud Computing",
+ "audio": "videos/lesson-29-b1-4-1-b1-4-2-virtualisation-and-cloud-computing.mp3?v=84e22eae",
+ "duration": 152.53,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 13.06,
+   "title": "What is virtualisation?"
+  },
+  {
+   "t": 33.02,
+   "title": "Uses of virtualisation"
+  },
+  {
+   "t": 51.12,
+   "title": "Security benefits"
+  },
+  {
+   "t": 82.95,
+   "title": "Cloud computing"
+  },
+  {
+   "t": 108.8,
+   "title": "Cloud security issues"
+  },
+  {
+   "t": 140.04,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 7.66,
+   "cap": "Today: computers inside computers. And I'm the memory they all share!"
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.01,
+   "t1": 12.16,
+   "cap": "Big question: how does virtualisation help security, and what are the risks of the cloud?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 13.06,
+   "t1": 18.5,
+   "cap": "Virtualisation uses software to create virtual machines, or VMs, on one physical computer."
+  },
+  {
+   "id": "c1l1",
+   "t0": 18.85,
+   "t1": 22.76,
+   "cap": "Each VM acts like its own computer, with its own operating system and apps."
+  },
+  {
+   "id": "c1l2",
+   "t0": 23.11,
+   "t1": 28.27,
+   "cap": "A program called the hypervisor creates and runs them, and shares out the processor, memory, and storage."
+  },
+  {
+   "id": "c1l3",
+   "t0": 28.62,
+   "t1": 32.12,
+   "cap": "One catch: if the physical server breaks, every VM on it stops.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 33.02,
+   "t1": 36.47,
+   "cap": "Many virtual servers on one machine saves money, space, and energy."
+  },
+  {
+   "id": "c2l1",
+   "t0": 36.82,
+   "t1": 41.23,
+   "cap": "You can test new software in a VM. If it goes wrong, just delete the VM."
+  },
+  {
+   "id": "c2l2",
+   "t0": 41.58,
+   "t1": 45.74,
+   "cap": "You can keep an old operating system running for software that won't work on new systems."
+  },
+  {
+   "id": "c2l3",
+   "t0": 46.09,
+   "t1": 50.22,
+   "cap": "And a VM is just files, so it can be backed up and restored onto new hardware quickly.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 51.12,
+   "t1": 56.64,
+   "cap": "Segmentation splits a network into separate parts. Like fire doors, an attack stays in one segment."
+  },
+  {
+   "id": "c3l1",
+   "t0": 56.99,
+   "t1": 61.82,
+   "cap": "Isolation means each VM runs on its own. If one gets a virus, the others are fine."
+  },
+  {
+   "id": "c3l2",
+   "t0": 62.17,
+   "t1": 66.66,
+   "cap": "Sandboxing runs suspicious files in a locked-down space, so you can watch what they do safely.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l3",
+   "t0": 67.01,
+   "t1": 75.06,
+   "cap": "Containerisation packs an app with everything it needs. But careful: containers share the host's operating system. They're not full VMs!"
+  },
+  {
+   "id": "c3l4",
+   "t0": 75.41,
+   "t1": 80.59,
+   "cap": "And each VM only runs the services it needs. Fewer services means fewer ways in.",
+   "ram": "hop"
+  },
+  {
+   "id": "c3l5",
+   "t0": 80.94,
+   "t1": 82.05,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 82.95,
+   "t1": 88.57,
+   "cap": "Cloud computing means renting storage, processing, and software over the internet, instead of buying your own hardware."
+  },
+  {
+   "id": "c4l1",
+   "t0": 88.92,
+   "t1": 95.21,
+   "cap": "With infrastructure as a service, you rent virtual machines and storage, but manage the operating system yourself."
+  },
+  {
+   "id": "c4l2",
+   "t0": 95.56,
+   "t1": 99.03,
+   "cap": "With platform as a service, you rent a place to build and run your own apps."
+  },
+  {
+   "id": "c4l3",
+   "t0": 99.38,
+   "t1": 107.9,
+   "cap": "And with software as a service, you just use a finished app in your browser, like Microsoft 365. Going down the list, you manage less.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 108.8,
+   "t1": 111.26,
+   "cap": "Now, the cloud's four big security issues."
+  },
+  {
+   "id": "c5l1",
+   "t0": 111.61,
+   "t1": 117.45,
+   "cap": "Wrong settings. Many leaks happen because a folder's set to 'anyone with the link can view'. Not clever hacking!",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l2",
+   "t0": 117.8,
+   "t1": 121.37,
+   "cap": "Reliance on the provider. If they're hacked, or go down, your data's at risk."
+  },
+  {
+   "id": "c5l3",
+   "t0": 121.72,
+   "t1": 128.6,
+   "cap": "Insecure APIs, the way software talks to cloud services. A leaked API key can let attackers skip the login."
+  },
+  {
+   "id": "c5l4",
+   "t0": 128.95,
+   "t1": 136.18,
+   "cap": "And account hijacking, through phishing or reused passwords. Fix: MFA, unique passwords, and one admin account per person.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c5l5",
+   "t0": 136.53,
+   "t1": 139.14,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 140.04,
+   "t1": 146.65,
+   "cap": "Top tip for the exam. Nine-mark evaluate questions need strengths and weaknesses, linked to the scenario, then a clear judgement."
+  },
+  {
+   "id": "c6l1",
+   "t0": 147.0,
+   "t1": 150.98,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 82.2,
+   "q": "A developer wants to test a free tool from an unknown website. Which technique?",
+   "o": [
+    "Segmentation",
+    "Sandboxing",
+    "SaaS"
+   ],
+   "a": 1,
+   "e": "Sandboxing runs it in a locked-down space, so malware can't harm the real system."
+  },
+  {
+   "at": 139.29,
+   "q": "A cloud folder is left open to 'anyone with the link'. Which issue is this?",
+   "o": [
+    "Default access settings",
+    "Account hijacking",
+    "Reliance on the provider"
+   ],
+   "a": 0,
+   "e": "Wrong or default settings cause many cloud leaks."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999996200000000000002333399843111478513454333444422642222035301100000000000015399997101052146212431100134253986111530475012110100000000000000044333333447755663043245411113221000000000000992012611012221001266414721155111345521552212114630012000563012321000002332355242632101200201166433200000000000000000000000000099914486775224421133444112233381006510101186300798021775772221664544211000000573107976510246895121007743355520088370125113400220001100000000000068612317998876662023267205234996313301995312210000023211268787200785233542434311464114543210121000000000002401499913322111885151137620120265531300125430110123233443214433211321214432023331400168521231122223443556532002132002211111010000000000003999611153100110000230001027332002112353132003321021053133004432233413443012013100011000000000000000000000000049999929999021032122586221133323544442223654122786411034332121048753120123222101121000000000000284018862284312898333951004665667511787523433221000000000000230591009998214999654227943028895026204975433221000000000003401541012540017577844820029622244222253003333455430032456711003442100211796147511444456344532101110000000000000057562274223354320144131004866553110222453010223003730013000333120466334311334442147750396012420011220000000000000000000000000025992256421543111212003612133456202310211121113001300022110001100000000000001694000097650155444210012200121001202532112222233231320011100000000000278434369983214456555413640110056536766424442243310104543210000000000000040099861796112520698875110246668213000422110000000000000013585540693012222225443112222107421321047667334444771001443110665411000223432003335301003303431022124852000110000000000000442287445554314542223101620113441024068114105311002221011100000000000000086101199101410000000000411697653222256777400421343112128101553022411111200100000000000000004999983112774119999741266667312210000000000006645861435885325556403986667747554213355399635658446123321013310000000000000117999947639995875387315975542211599999998823102210000000000003599751374013830003684100000000000000000000000000010999600145112530123345444310355421233111057643010005421131133332112312265000144433233113244341113331012120571210087554444455431156500221000000000000165198740163202720013455321131344798613311012289631102998004337665233353322222300011353069999720120000002123674531113461003663012212334410233333122332110000000000000012001492000033211111233587425311143654131019631002007987400001335977666777644320022100000000000059655943557511002886630002213244559999545232000220159330255522321107999622001462000004532200068665233420001341035541013354584012110666553425763351141210015320000000000000000013999987965333412101223322020232011100000000000000000000000000699995150117765522410099800698313100035554003331212111011100000000000089541227101221111100000000000000379886568302127501432301731410099973342338920023444434432201444331014313666420000000000000089201696721310001221000000000001699955322254310020454202100000000000000210267428500001202418966333303753011111011111000000000000005634311467413200014331023210000000002111022333310012230003420121443010100048850123531112111000000000000000000254950011644100552342000452023232033025602368306102335310210000000000002547211564100355202200122100023100421133212433222212100022110111000100000000000000197002200045431014400002433100002445310002551212442031000000233564344024432101454200110133212200000000000000000590269753000000286001679820000000000000017581998725531899520000000000000000000000000023930012640003265102332210000000000000399989840041654434201052110122210344123116631111233441021224220000354101242324445455654320000000000000076410139981250101110000000000000289972998654204522122004321210000000000000019976599996421004665234344545415430000000453133101544200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 29 · VIRTUALISATION & CLOUD COMPUTING",
+   "big": "How does virtualisation help security, and what are the risks of the cloud?"
+  },
+  {
+   "title": "What is virtualisation?",
+   "layout": "stage",
+   "heading": "Virtual machines on one physical server",
+   "items": [
+    {
+     "chip": "VM 1: email",
+     "kind": "acc",
+     "x": 520,
+     "y": 260,
+     "size": 26,
+     "at": 1
+    },
+    {
+     "chip": "VM 2: files",
+     "kind": "acc",
+     "x": 805,
+     "y": 260,
+     "size": 26,
+     "at": 1,
+     "d": 0.6
+    },
+    {
+     "chip": "VM 3: learning platform",
+     "kind": "acc",
+     "x": 1080,
+     "y": 260,
+     "size": 26,
+     "at": 1,
+     "d": 1.2
+    },
+    {
+     "chip": "Hypervisor: creates the VMs, shares the hardware",
+     "kind": "gold",
+     "x": 805,
+     "y": 380,
+     "at": 2
+    },
+    {
+     "icon": "server",
+     "x": 805,
+     "y": 650,
+     "s": 0.9,
+     "label": "one physical server",
+     "at": 0
+    },
+    {
+     "chip": "Server breaks = ALL VMs stop",
+     "kind": "bad",
+     "x": 805,
+     "y": 150,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Uses of virtualisation",
+   "layout": "grid",
+   "heading": "Why organisations use it",
+   "tiles": [
+    {
+     "icon": "coin",
+     "label": "Fewer servers",
+     "kind": "good",
+     "at": 0
+    },
+    {
+     "icon": "bug",
+     "label": "Safe testing",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "label": "Older software",
+     "at": 2
+    },
+    {
+     "icon": "disk",
+     "label": "Fast recovery",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Security benefits",
+   "layout": "list",
+   "heading": "How virtualisation helps security",
+   "head": "Five techniques",
+   "items": [
+    {
+     "text": "Segmentation: split the network, like fire doors",
+     "icon": "wall",
+     "at": 0
+    },
+    {
+     "text": "Isolation: a virus in one VM doesn't spread",
+     "icon": "shield",
+     "at": 1
+    },
+    {
+     "text": "Sandboxing: open suspicious files safely",
+     "icon": "bug",
+     "at": 2
+    },
+    {
+     "text": "Containerisation: apps packed in containers",
+     "icon": "file",
+     "at": 3
+    },
+    {
+     "text": "Reduced attack surface: fewer services, fewer ways in",
+     "icon": "tick",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Cloud computing",
+   "layout": "compare",
+   "heading": "Cloud computing: rent it over the internet",
+   "left": {
+    "title": "You rent...",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Example",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "IaaS: virtual machines and storage",
+     "r": "Renting VMs from AWS",
+     "at": 1
+    },
+    {
+     "l": "PaaS: a place to build and run apps",
+     "r": "Google App Engine",
+     "at": 2
+    },
+    {
+     "l": "SaaS: a finished app in a browser",
+     "r": "Microsoft 365, Google Drive",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Cloud security issues",
+   "layout": "grid",
+   "heading": "Four cloud security issues",
+   "tiles": [
+    {
+     "icon": "gear",
+     "label": "Wrong settings & defaults",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "building",
+     "label": "Reliance on the provider",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "key",
+     "label": "Insecure APIs",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "hacker",
+     "label": "Account hijacking",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Evaluate = strengths AND weaknesses, then a judgement",
+   "sub": "link every point to the organisation in the scenario, then say what to fix first"
+  }
+ ]
+}

@@ -142,8 +142,7 @@
     "Every connected device is another potential way in.",
     "Default passwords: an attacker looks up the maker's default, and logs straight in.",
     {
-     "cap": "Weak encryption, or none at all, so data can be intercepted.",
-     "say": "Weak encryption, or none at all, so data can be intercepted."
+     "cap": "Encryption that is missing, or too easy to break, so data can be intercepted."
     },
     "No updates, so holes stay open for years.",
     "Insecure control apps and dashboards, with weak logins.",
