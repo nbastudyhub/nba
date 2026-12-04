@@ -1,0 +1,491 @@
+{
+ "title": "Lesson 22 - Antivirus Detection Techniques",
+ "audio": "videos/lesson-22-a4-1-3-antivirus-detection-techniques.mp3?v=1e93f1a9",
+ "duration": 160.01,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.94,
+   "title": "What is antivirus?"
+  },
+  {
+   "t": 29.85,
+   "title": "Virus signatures"
+  },
+  {
+   "t": 51.41,
+   "title": "Scanning"
+  },
+  {
+   "t": 66.24,
+   "title": "Heuristic detection"
+  },
+  {
+   "t": 91.75,
+   "title": "Checksums"
+  },
+  {
+   "t": 105.71,
+   "title": "Responding to threats"
+  },
+  {
+   "t": 127.2,
+   "title": "Case study"
+  },
+  {
+   "t": 145.17,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.67,
+   "cap": "Today: antivirus. Basically, a bug detective."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.02,
+   "t1": 11.04,
+   "cap": "Big question: how does antivirus find malware, and what does it do when it finds a threat?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.94,
+   "t1": 14.9,
+   "cap": "Antivirus software detects, prevents, and responds to malware."
+  },
+  {
+   "id": "c1l1",
+   "t0": 15.25,
+   "t1": 21.95,
+   "cap": "Despite the name, it tackles far more than viruses. It runs in the background, checking files as they're opened, downloaded, or run."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.3,
+   "t1": 28.95,
+   "cap": "But it's just one layer of defence, alongside firewalls, access controls, and training. No single method catches everything.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 29.85,
+   "t1": 34.05,
+   "cap": "A virus signature is a unique pattern of code, like a fingerprint for one piece of malware."
+  },
+  {
+   "id": "c2l1",
+   "t0": 34.4,
+   "t1": 39.36,
+   "cap": "Antivirus compares each file with a huge database of signatures. A match means it's flagged."
+  },
+  {
+   "id": "c2l2",
+   "t0": 39.71,
+   "t1": 41.85,
+   "cap": "It's fast, and accurate, for known malware."
+  },
+  {
+   "id": "c2l3",
+   "t0": 42.2,
+   "t1": 49.05,
+   "cap": "But it can't catch malware that isn't in the database yet, or polymorphic malware that changes its code. So keep signatures updated!",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l4",
+   "t0": 49.4,
+   "t1": 50.51,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 51.41,
+   "t1": 55.72,
+   "cap": "On-access scans run automatically whenever a file is opened, saved, or downloaded."
+  },
+  {
+   "id": "c3l1",
+   "t0": 56.07,
+   "t1": 58.86,
+   "cap": "On-demand scans are when you choose a file, folder, or drive."
+  },
+  {
+   "id": "c3l2",
+   "t0": 59.21,
+   "t1": 65.34,
+   "cap": "And scheduled scans check everything at set times, like overnight. Mix them: on-access never stops, and scheduled scans catch what it missed.",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 66.24,
+   "t1": 73.85,
+   "cap": "Heuristic detection looks for signs of malware, rather than an exact match. So it can catch zero-day threats with no signature yet."
+  },
+  {
+   "id": "c4l1",
+   "t0": 74.2,
+   "t1": 80.95,
+   "cap": "It checks for suspicious content, like code that changes system files. And suspicious behaviour, like rapidly encrypting files."
+  },
+  {
+   "id": "c4l2",
+   "t0": 81.3,
+   "t1": 84.96,
+   "cap": "Or code that tries to hide, or a program contacting unusual servers."
+  },
+  {
+   "id": "c4l3",
+   "t0": 85.31,
+   "t1": 90.85,
+   "cap": "The catch: it can't be a hundred percent sure, so it can give false positives, flagging safe programs.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l0",
+   "t0": 91.75,
+   "t1": 96.74,
+   "cap": "A checksum is a short value calculated from a file. Change one byte, and it's completely different."
+  },
+  {
+   "id": "c5l1",
+   "t0": 97.09,
+   "t1": 99.16,
+   "cap": "Checksums are stored while the system is clean."
+  },
+  {
+   "id": "c5l2",
+   "t0": 99.51,
+   "t1": 104.81,
+   "cap": "Later, they're recalculated. If a trusted file's checksum doesn't match, it may have been infected.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 105.71,
+   "t1": 108.51,
+   "cap": "Once it finds a threat, antivirus has to respond."
+  },
+  {
+   "id": "c6l1",
+   "t0": 108.86,
+   "t1": 111.58,
+   "cap": "It can warn the user, and log the details as evidence."
+  },
+  {
+   "id": "c6l2",
+   "t0": 111.93,
+   "t1": 113.51,
+   "cap": "It can stop the file from running."
+  },
+  {
+   "id": "c6l3",
+   "t0": 113.86,
+   "t1": 118.5,
+   "cap": "It can quarantine it: move it to a safe, isolated area, where it can't run, but can be restored.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l4",
+   "t0": 118.85,
+   "t1": 123.34,
+   "cap": "Or delete it permanently. That's safest for confirmed malware, but it can't be undone.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l5",
+   "t0": 123.69,
+   "t1": 126.3,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 127.2,
+   "t1": 133.94,
+   "cap": "A designer downloads a free font tool from an unverified website. It starts encrypting files, and contacting a strange server."
+  },
+  {
+   "id": "c7l1",
+   "t0": 134.29,
+   "t1": 138.83,
+   "cap": "There's no signature, because it's brand new. But the heuristic engine flags its behaviour."
+  },
+  {
+   "id": "c7l2",
+   "t0": 139.18,
+   "t1": 144.27,
+   "cap": "Best response? Quarantine. If it turns out to be a false positive, it can be restored.",
+   "ram": "hop"
+  },
+  {
+   "id": "c8l0",
+   "t0": 145.17,
+   "t1": 154.13,
+   "cap": "Top tip for the exam. Zero-day threat? Heuristics. Changed file? Checksum. Not sure it's malware? Quarantine, don't delete."
+  },
+  {
+   "id": "c8l1",
+   "t0": 154.48,
+   "t1": 158.46,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 50.66,
+   "q": "What is the main weakness of signature-based detection?",
+   "o": [
+    "It's too slow",
+    "It can't catch malware that isn't in the database yet",
+    "It deletes safe files"
+   ],
+   "a": 1,
+   "e": "Signatures only catch known malware, so brand-new or polymorphic malware slips past."
+  },
+  {
+   "at": 126.45,
+   "q": "Antivirus isn't sure a file is malware. What's the best response?",
+   "o": [
+    "Delete it",
+    "Quarantine it",
+    "Ignore it"
+   ],
+   "a": 1,
+   "e": "Quarantine isolates it but can be undone if it was a false positive."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998441114785135543334444226422220353011000000000000262999712652102322100011000000000000000998547016655109910018612561000653000000000000089301082211122116851262145422129865210586544467885585310000246400494221068587530004644310010466410000000000000000000000000067633119877424383003974140348402104159743013100334331056421023478744311000000000000533008994023345421101101252014223109996665324320453221101011000000000000000111299987333332077300024322100025300342006654421212443366301333311654544441310000222112210000000000005202311015310454577555400010015332120000235996522246400025443223321100320024422002201144432110023311141100000000000000000389992113324233310310013101121014202100211000000000000000000000000005108999955435204631235420132244556710012301431012654023530220066542015420035126553001421230045575322100000000000027531118997210021013443110131130498753221200243030386223205320111334211001001100000000000000045778103167652415510058510000000000000000002154009611201221002466200044200015655545664233310000000000015053012421012410113676334320130021231133205860120321221520000410055444540021013699856654100100225432221102010321000000000000000001449901583035397176202222110025430121000000000000013999531670117700022861000000000000000000000000000087983011320111110343320044310471013342012001210133321442004666441102440002111223753000110220564322211000000000000000054434575323215532112222211002232111000777520029655221013101322210000000000000067343971454255047653234930198273013222032801286531367206733232210000000000039802313211685740334318727541796100231231254025223216543301471010432111111000000000000000000000000000000000000000002757954240042114001234447201211133343242158884586310078714016544420275100242000100000000000000000000013298970012311271133225677760386411157510100312568612251033001210011100000000000000052034440010022214204922312013941116531000024201199504103565335233332043100987531000000000000000056533322069421212031144124312300035003233310011024710134410034332210000000000000058121885122021998611124114566301000033420007741222101453012510112212444442232121321001000000000000000201139500021000000003100155302431367324200225442011375443100000000224400033206400077310003523711663110004895022112454300034310211000000000000000000000000000000011046920121332121233699600577554023630046752002001330034432100000000000000249764389742497510000231202310473256105100131000000000000000229300328641323304999114995122233103334230113221100000000000189993114310000244323300352002243210021000000000000000000076187248451521001966832066820132641952433584002024268772015563015200122000000000000000000000000001997433440006643311100004530010110231210365443110311012223200221110000000000000331199989885444698325442003554852000822996316762222166151100001210000000000002200154321930131039987410043334543211000000000004302341149996401465433000047962302142438774011054232244301415555332211155552011453114432100041002435442121023332000000000000078269799413500179998886422421000000000000008513448951022200100330024433235999655421100000343001163202423323110000000000000004902598530000002770016798300000000000000075819997255317995300000000000000000000000000413943998664059565554202300044300784121431023333441698500276311340123110000000000000000003255139830112211164002332008987862100110114630205301222123119974212322221021000000000000342169992244014202243200000221583221100697333446410000000000000003710422468632121397525520189721132205667512321000000000007993210553201753320111000000000000039985112432100000000000000560360147974424530100354100999210029434015323101233433121032211000000000000000000000000002195000279000335763112654320000000015999994498630005853000000000000000899995640998203541000000000000029997511118764332100000000000003892055343100000000000002494034399984144477875333210000000000001599862155432997214344420100000000000289972998654204522122004321210000000000000029976599997421004665235344555415420000000453233101554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 22 · ANTIVIRUS DETECTION TECHNIQUES",
+   "big": "How does antivirus find malware, and what does it do when it finds a threat?"
+  },
+  {
+   "title": "What is antivirus?",
+   "layout": "term",
+   "term": "Antivirus software",
+   "kind": "good",
+   "icon": "shield",
+   "iconAt": 1,
+   "def": "Software that detects, prevents and responds to malware on a device.",
+   "example": "it tackles spyware, ransomware and trojans too, not just viruses",
+   "exampleAt": 1
+  },
+  {
+   "title": "Virus signatures",
+   "layout": "stage",
+   "heading": "Signatures: a digital fingerprint for malware",
+   "items": [
+    {
+     "icon": "file",
+     "x": 470,
+     "y": 420,
+     "id": "f",
+     "label": "downloaded file",
+     "at": 0
+    },
+    {
+     "icon": "database",
+     "x": 1110,
+     "y": 420,
+     "id": "db",
+     "label": "signature database",
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "link": [
+      "f",
+      "db"
+     ],
+     "packet": "compare",
+     "at": 1
+    },
+    {
+     "chip": "MATCH: ransomware!",
+     "kind": "bad",
+     "x": 805,
+     "y": 180,
+     "at": 1,
+     "d": 2
+    },
+    {
+     "chip": "+ fast and accurate for KNOWN malware",
+     "kind": "good",
+     "x": 805,
+     "y": 580,
+     "at": 2
+    },
+    {
+     "chip": "− misses brand-new and polymorphic malware",
+     "kind": "bad",
+     "x": 805,
+     "y": 650,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Scanning",
+   "layout": "grid",
+   "heading": "Three kinds of scan",
+   "tiles": [
+    {
+     "icon": "file",
+     "label": "On-access: when a file opens",
+     "at": 0
+    },
+    {
+     "icon": "magnifier",
+     "label": "On-demand: you choose",
+     "at": 1
+    },
+    {
+     "icon": "clock",
+     "label": "Scheduled: e.g. overnight",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Heuristic detection",
+   "layout": "compare",
+   "heading": "Heuristics: looking for SIGNS of malware",
+   "left": {
+    "title": "Suspicious content",
+    "kind": "amb"
+   },
+   "right": {
+    "title": "Suspicious behaviour",
+    "kind": "amb"
+   },
+   "rows": [
+    {
+     "l": "Code that changes system files",
+     "r": "Rapidly encrypting files",
+     "at": 1
+    },
+    {
+     "l": "Code that hides from the user",
+     "r": "Contacting unusual servers",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Checksums",
+   "layout": "flow",
+   "heading": "File integrity checks",
+   "steps": [
+    {
+     "head": "Clean system",
+     "sub": "store each file's checksum",
+     "kind": "good",
+     "at": 1
+    },
+    {
+     "head": "Later",
+     "sub": "recalculate the checksums",
+     "kind": "acc",
+     "at": 2
+    },
+    {
+     "head": "Compare",
+     "sub": "a mismatch = the file changed",
+     "kind": "bad",
+     "at": 2,
+     "d": 2
+    }
+   ]
+  },
+  {
+   "title": "Responding to threats",
+   "layout": "list",
+   "heading": "Detecting is only half the job",
+   "head": "Responses, gentlest to strongest",
+   "items": [
+    {
+     "text": "Warning: tell the user what was found",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Logging: record it, as evidence",
+     "icon": "file",
+     "at": 1,
+     "d": 1.5
+    },
+    {
+     "text": "Prevent execution: block it from running",
+     "icon": "cross",
+     "at": 2
+    },
+    {
+     "text": "Quarantine: isolate it, can be restored",
+     "icon": "padlock",
+     "at": 3
+    },
+    {
+     "text": "Deletion: removed forever",
+     "icon": "trash",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Case study",
+   "layout": "flow",
+   "heading": "A threat with no signature",
+   "steps": [
+    {
+     "head": "Free font tool",
+     "sub": "downloaded from an unverified website",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "head": "No signature",
+     "sub": "the file is brand new",
+     "kind": "amb",
+     "at": 1
+    },
+    {
+     "head": "Heuristics",
+     "sub": "flag it: encrypting files, odd server",
+     "kind": "acc",
+     "at": 1,
+     "d": 2
+    },
+    {
+     "head": "Quarantine",
+     "sub": "safe, and restorable if wrong",
+     "kind": "good",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Zero-day? Heuristics. Changed file? Checksum. Unsure? Quarantine.",
+   "sub": "signatures only catch KNOWN malware, and only if they're kept up to date"
+  }
+ ]
+}

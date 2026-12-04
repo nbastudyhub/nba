@@ -1,0 +1,463 @@
+{
+ "title": "Lesson 21 - Data Storage, Backup and Recovery",
+ "audio": "videos/lesson-21-a4-1-2-data-storage-backup-and-recovery.mp3?v=38babfc3",
+ "duration": 162.13,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.01,
+   "title": "What is a backup?"
+  },
+  {
+   "t": 28.42,
+   "title": "Three types of backup"
+  },
+  {
+   "t": 51.19,
+   "title": "Where to store backups"
+  },
+  {
+   "t": 68.16,
+   "title": "Strategies & recovery sites"
+  },
+  {
+   "t": 88.78,
+   "title": "RAID vs backup vs archive"
+  },
+  {
+   "t": 112.19,
+   "title": "Three types of recovery"
+  },
+  {
+   "t": 129.29,
+   "title": "Sunrise Logistics"
+  },
+  {
+   "t": 150.75,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.72,
+   "cap": "Today's topic is close to my heart. I AM memory, after all!"
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.07,
+   "t1": 11.11,
+   "cap": "Big question: how can an organisation make sure it never permanently loses its data?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.01,
+   "t1": 17.02,
+   "cap": "A backup is a copy of data, stored separately from the original, so it can be restored if something goes wrong."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.37,
+   "t1": 20.35,
+   "cap": "Like a school copying its student records to the cloud every night."
+  },
+  {
+   "id": "c1l2",
+   "t0": 20.7,
+   "t1": 27.52,
+   "cap": "It protects against hardware failure, deletion, ransomware, fire, flood, and theft. But a backup that's never been tested can't be trusted!",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 28.42,
+   "t1": 29.72,
+   "cap": "There are three types of backup."
+  },
+  {
+   "id": "c2l1",
+   "t0": 30.07,
+   "t1": 36.27,
+   "cap": "A full backup copies everything, every time. Simplest to restore, but slowest to make, and uses the most space."
+  },
+  {
+   "id": "c2l2",
+   "t0": 36.62,
+   "t1": 41.16,
+   "cap": "A differential copies everything changed since the last full backup. It gets bigger every day."
+  },
+  {
+   "id": "c2l3",
+   "t0": 41.51,
+   "t1": 48.83,
+   "cap": "An incremental copies only what changed since the last backup of any type. Fastest and smallest. But lose one, and the whole chain breaks!",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l4",
+   "t0": 49.18,
+   "t1": 50.29,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 51.19,
+   "t1": 52.56,
+   "cap": "Where you keep backups matters."
+  },
+  {
+   "id": "c3l1",
+   "t0": 52.91,
+   "t1": 57.76,
+   "cap": "Onsite is fast to restore. But the same fire, flood, or theft can destroy it too."
+  },
+  {
+   "id": "c3l2",
+   "t0": 58.11,
+   "t1": 61.2,
+   "cap": "Offsite is safe from local disasters, but slower to get back."
+  },
+  {
+   "id": "c3l3",
+   "t0": 61.55,
+   "t1": 67.26,
+   "cap": "And cloud backups are offsite, and reachable from anywhere. But they need the internet, and you rely on the provider.",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 68.16,
+   "t1": 73.19,
+   "cap": "Automated backups run on a schedule, so nobody can forget. Just check they actually worked!"
+  },
+  {
+   "id": "c4l1",
+   "t0": 73.54,
+   "t1": 81.7,
+   "cap": "A recovery site can take over if the main site fails. A hot site is fully working, with live data. A warm site has the hardware, but no data."
+  },
+  {
+   "id": "c4l2",
+   "t0": 82.05,
+   "t1": 87.88,
+   "cap": "A hot site gets you back in minutes, but it's very expensive. A warm site takes hours, but costs less.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 88.78,
+   "t1": 89.88,
+   "cap": "Don't mix these three up."
+  },
+  {
+   "id": "c5l1",
+   "t0": 90.23,
+   "t1": 99.1,
+   "cap": "RAID spreads data across several disks, so one can fail without stopping. But a deletion, or ransomware, hits every disk at once. So it's NOT a backup!",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l2",
+   "t0": 99.45,
+   "t1": 102.53,
+   "cap": "A backup is a separate copy, so it gets your data back.",
+   "ram": "happy"
+  },
+  {
+   "id": "c5l3",
+   "t0": 102.88,
+   "t1": 108.34,
+   "cap": "And an archive is old data, kept for legal reasons, like records for six years. It doesn't have the latest data."
+  },
+  {
+   "id": "c5l4",
+   "t0": 108.69,
+   "t1": 111.29,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 112.19,
+   "t1": 117.1,
+   "cap": "A file restore gets back individual files. Like when someone deletes one spreadsheet."
+  },
+  {
+   "id": "c6l1",
+   "t0": 117.45,
+   "t1": 122.66,
+   "cap": "An image restore restores a whole disk from an exact copy. Like when an update breaks the operating system."
+  },
+  {
+   "id": "c6l2",
+   "t0": 123.01,
+   "t1": 128.39,
+   "cap": "And a full, bare-metal restore rebuilds everything onto new hardware. Like after a server burns down.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 129.29,
+   "t1": 135.09,
+   "cap": "Ransomware encrypts every file at Sunrise Logistics. Down for two days. What went wrong?"
+  },
+  {
+   "id": "c7l1",
+   "t0": 135.44,
+   "t1": 139.35,
+   "cap": "They used RAID, and thought it was a backup. Fix: take real backups."
+  },
+  {
+   "id": "c7l2",
+   "t0": 139.7,
+   "t1": 145.39,
+   "cap": "Their only backup was in the same server room, so it was encrypted too. Fix: keep a copy offsite, or in the cloud.",
+   "ram": "worried"
+  },
+  {
+   "id": "c7l3",
+   "t0": 145.74,
+   "t1": 149.85,
+   "cap": "And no recovery site. Fix: arrange a warm, or hot, site.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c8l0",
+   "t0": 150.75,
+   "t1": 156.25,
+   "cap": "Top tip for the exam. RAID keeps it running. A backup gets it back. An archive keeps old data."
+  },
+  {
+   "id": "c8l1",
+   "t0": 156.6,
+   "t1": 160.58,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 50.44,
+   "q": "Which backup type copies only files changed since the last backup of ANY type?",
+   "o": [
+    "Full",
+    "Differential",
+    "Incremental"
+   ],
+   "a": 2,
+   "e": "Incremental: smallest and fastest, but you need every one in the chain to restore."
+  },
+  {
+   "at": 111.44,
+   "q": "Why isn't RAID a backup?",
+   "o": [
+    "It's too expensive",
+    "A deletion or ransomware hits every disk at once",
+    "It only works in the cloud"
+   ],
+   "a": 1,
+   "e": "RAID keeps the system running if one disk fails, but it doesn't keep a separate copy."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000006999996200000000000002333399843111478513454333444422642222035301100000000000012498310378014043202189621134653134433420000000000001687899989753462004432100000000000498000082121122223550114432440354553146412123342014427875213982400488554321233321221110201544201310000000000000000000000000085199511340121120104100331000354320122200222013202242003130012212344213441011333300123334331210343222111320033322432111321000000000000259930222059850119300333203321341320053002430101010117886357103322221000000000000002200502640120342121246612630008885654200333652223246532224662000786400069811001110022100000000000000000161041086000220000022010344143043202361202400011774212013411001100000000000000000000000000388830137731176312330042001100000000000001400187511961024100013503515701300333333002301222110000000000000001248513762011242220079999930000000212139996101348999200000243321232047456621204973000000000000000052499139742353038701431781430333213653322443432205466243004630673002100000000000000032049932037164262165468763100000000000246774144542133023710424665545302374321223422034752204840120022014431114421000000000000000096120241005522125564411200000000000000009950049973215798530001455423972133755430884200132100000000000359975127401384000358410000000000000000000000000001554301241048101301211431223213100000000000265423499951211008212012321210387630000000000000009714343397544002764541000699611100030007700000034122210078655001132100000000000019211565103223277510132465201420434612101211100003313338765111046200121000000000000000164302576301941034001223421216530000001111011003100210443322211210000000000000058200999999403455213443100000001345446867976754410241355422310000000000000000000000000189501564201310039400110010685322210117620210011434566505733310002100003320000000000000000144315799000000457002134256630000100000000000156501693255213265101311154102651021000002234433123354000422110000000000000000002115920336998301130058565443100443331123444100431011100000000000000033599953221699721211131599980145421038234653343200121000000000000111940222863000796100000000110750011111110000000321102554443001002000100000000000000000046899986238960026960154966533210000670045824313542122100000000000000000000000000399625302146243114534310000000000000159950330671120176501242010023233930442153220122347546874015200998752433872023052011100000000000000000000663740464444232132200034325743132556997311850220595036301422203200332100111000000000000000149995120664120641002000000000000000880299500388000021123251012001630033210011223330017811214404533012013220000000000000006575787200451052577401986212200134100143523524642243213454103300022101012335102111110011000000000000001614967724405469842422019740263000000000000000680269742000000186001679720000000000000017672999615421899420000000000000000000000000010009999886424212045410660000620035443031012200008755420011000000000000000078981036534448567526668611107532201830122100000000000000599978612121214677443055423511896402623000223330257100012300120000000000000004973000755574001973000994010234003652012111211001100000000000056571105431009973253014535222026656502974210057404500131122112122342148870023210000000000000015986118920047212249862404764321035321000000000000000000000000001895211344666223201262001001750430009997422102225247765212411211100100011000000000000005885301113686035542210100000000000000037737975247643100000000000000685699711889998111000132000799214322300871010000000000000000008960130033950005772162002310011110000000000059985562195013101113532356443334666123356644132444311121144001310112111000000000000000098002100013501303640344511189972000025533422167633200000000000004999999999764017921566413234321000100000000000004960042004579985324313321100154111860011232322210000000000000000000000000000021950002710023451279866767510218711334013332111000000000000000291596101320038951131153200000000000000002589700240001640126774004420102000000000000179982998654214522122004321210000000000000019975599996421004665224344545414431000000453133101554200000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 21 · BACKUP AND RECOVERY",
+   "big": "How can an organisation make sure it never permanently loses its data?"
+  },
+  {
+   "title": "What is a backup?",
+   "layout": "term",
+   "term": "Backup",
+   "kind": "good",
+   "icon": "disk",
+   "iconAt": 1,
+   "def": "A copy of data, stored separately from the original, so it can be restored after something goes wrong.",
+   "example": "a school copies its student records to the cloud every night",
+   "exampleAt": 1
+  },
+  {
+   "title": "Three types of backup",
+   "layout": "compare",
+   "heading": "Full, differential, incremental",
+   "left": {
+    "title": "Copies...",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "To restore you need...",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Full: everything, every time",
+     "r": "Just that 1 backup",
+     "at": 1
+    },
+    {
+     "l": "Differential: changes since the last FULL",
+     "r": "Last full + latest differential",
+     "at": 2
+    },
+    {
+     "l": "Incremental: changes since the last backup of ANY type",
+     "r": "Last full + EVERY incremental, in order",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Where to store backups",
+   "layout": "grid",
+   "heading": "Where should backups live?",
+   "tiles": [
+    {
+     "icon": "server",
+     "label": "Onsite: fast, but same disaster",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "building",
+     "label": "Offsite: safe from local disasters",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "cloud",
+     "label": "Cloud: anywhere, needs internet",
+     "kind": "good",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Strategies & recovery sites",
+   "layout": "compare",
+   "heading": "Recovery sites: a second place to run",
+   "left": {
+    "title": "Hot site",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Warm site",
+    "kind": "amb"
+   },
+   "rows": [
+    {
+     "l": "Fully working, with live data",
+     "r": "Hardware ready, but no data",
+     "at": 1
+    },
+    {
+     "l": "Back in minutes",
+     "r": "Back in hours",
+     "at": 2
+    },
+    {
+     "l": "Very expensive",
+     "r": "Cheaper",
+     "at": 2,
+     "d": 2
+    }
+   ]
+  },
+  {
+   "title": "RAID vs backup vs archive",
+   "layout": "grid",
+   "heading": "Don't mix these up!",
+   "tiles": [
+    {
+     "icon": "disk",
+     "label": "RAID keeps it running",
+     "kind": "acc",
+     "at": 1
+    },
+    {
+     "icon": "shield",
+     "label": "A backup gets it back",
+     "kind": "good",
+     "at": 2
+    },
+    {
+     "icon": "file",
+     "label": "An archive keeps old data",
+     "kind": "gold",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Three types of recovery",
+   "layout": "list",
+   "heading": "Three types of recovery",
+   "head": "Pick the right one",
+   "items": [
+    {
+     "text": "File restore: one deleted spreadsheet",
+     "icon": "file",
+     "at": 0
+    },
+    {
+     "text": "Image restore: an update corrupts the OS",
+     "icon": "laptop",
+     "at": 1
+    },
+    {
+     "text": "Bare-metal restore: server destroyed in a fire",
+     "icon": "bomb",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Sunrise Logistics",
+   "layout": "compare",
+   "heading": "Worked example: a bad week at Sunrise Logistics",
+   "left": {
+    "title": "Evidence",
+    "kind": "bad"
+   },
+   "right": {
+    "title": "Fix",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "'the servers use RAID'",
+     "r": "Take real backups, kept apart",
+     "at": 1
+    },
+    {
+     "l": "'backup in the same server room'",
+     "r": "Keep a copy offsite or in the cloud",
+     "at": 2
+    },
+    {
+     "l": "'no recovery site'",
+     "r": "Arrange a warm or hot site",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "RAID keeps it running · a backup gets it back · an archive keeps old data",
+   "sub": "and always ask: where is the backup kept, and has it been tested?"
+  }
+ ]
+}

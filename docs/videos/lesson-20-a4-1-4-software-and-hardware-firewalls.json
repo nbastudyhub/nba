@@ -1,0 +1,586 @@
+{
+ "title": "Lesson 20 - Software and Hardware Firewalls",
+ "audio": "videos/lesson-20-a4-1-4-software-and-hardware-firewalls.mp3?v=2ae0223c",
+ "duration": 160.75,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.24,
+   "title": "What is a firewall?"
+  },
+  {
+   "t": 28.43,
+   "title": "Software vs hardware"
+  },
+  {
+   "t": 52.24,
+   "title": "Layered defence"
+  },
+  {
+   "t": 74.07,
+   "title": "Filtering techniques"
+  },
+  {
+   "t": 98.29,
+   "title": "Application layer & rules"
+  },
+  {
+   "t": 126.42,
+   "title": "A gap in the defences"
+  },
+  {
+   "t": 143.92,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.25,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.6,
+   "t1": 6.47,
+   "cap": "Today: firewalls. The bouncers of the network."
+  },
+  {
+   "id": "c0l2",
+   "t0": 6.82,
+   "t1": 10.34,
+   "cap": "Big question: how do firewalls decide which traffic to allow, or block?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.24,
+   "t1": 15.8,
+   "cap": "A firewall sits between a trusted network, like a school, and an untrusted one, like the internet."
+  },
+  {
+   "id": "c1l1",
+   "t0": 16.15,
+   "t1": 21.37,
+   "cap": "Every packet of data is checked against its rules. If it matches an allow rule, it goes through."
+  },
+  {
+   "id": "c1l2",
+   "t0": 21.72,
+   "t1": 23.94,
+   "cap": "If it matches a block rule, it's stopped."
+  },
+  {
+   "id": "c1l3",
+   "t0": 24.29,
+   "t1": 27.53,
+   "cap": "Without a firewall, every device is open to traffic from the internet.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 28.43,
+   "t1": 29.45,
+   "cap": "There are two types."
+  },
+  {
+   "id": "c2l1",
+   "t0": 29.8,
+   "t1": 35.52,
+   "cap": "A software firewall is a program on one device. A hardware firewall is a separate physical box."
+  },
+  {
+   "id": "c2l2",
+   "t0": 35.87,
+   "t1": 40.46,
+   "cap": "Software protects only its own device. Hardware protects every device behind it."
+  },
+  {
+   "id": "c2l3",
+   "t0": 40.81,
+   "t1": 46.19,
+   "cap": "A software firewall decides which apps can connect. A hardware firewall sits at the edge of the network."
+  },
+  {
+   "id": "c2l4",
+   "t0": 46.54,
+   "t1": 51.34,
+   "cap": "Windows Defender Firewall is software. Schools usually have a hardware firewall too.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 52.24,
+   "t1": 57.39,
+   "cap": "Most organisations use both. The hardware firewall stops most unwanted traffic at the edge."
+  },
+  {
+   "id": "c3l1",
+   "t0": 57.74,
+   "t1": 60.71,
+   "cap": "Software firewalls add a second layer on each device."
+  },
+  {
+   "id": "c3l2",
+   "t0": 61.06,
+   "t1": 66.05,
+   "cap": "So if a virus starts inside, say from a USB stick, it hasn't crossed the edge at all.",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l3",
+   "t0": 66.4,
+   "t1": 71.71,
+   "cap": "But the software firewalls on each PC can still stop it spreading. One layer leaves big gaps!",
+   "ram": "happy point"
+  },
+  {
+   "id": "c3l4",
+   "t0": 72.06,
+   "t1": 73.17,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 74.07,
+   "t1": 75.93,
+   "cap": "Firewalls use different techniques."
+  },
+  {
+   "id": "c4l1",
+   "t0": 76.28,
+   "t1": 82.16,
+   "cap": "Packet filtering checks just the header of each packet, like the address label on a parcel: the IP address, port, and protocol."
+  },
+  {
+   "id": "c4l2",
+   "t0": 82.51,
+   "t1": 90.2,
+   "cap": "It's stateless, with no memory of connections. Stateful inspection tracks every active connection, so it spots a packet pretending to be a reply."
+  },
+  {
+   "id": "c4l3",
+   "t0": 90.55,
+   "t1": 97.39,
+   "cap": "Packet filtering is fast, and suits busy networks. Stateful inspection uses more resources, but protects much better.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l0",
+   "t0": 98.29,
+   "t1": 103.13,
+   "cap": "Application layer awareness understands protocols like web and email, and checks the actual content."
+  },
+  {
+   "id": "c5l1",
+   "t0": 103.48,
+   "t1": 107.46,
+   "cap": "It's used by next-generation firewalls, and can find a virus hidden inside an email."
+  },
+  {
+   "id": "c5l2",
+   "t0": 107.81,
+   "t1": 112.61,
+   "cap": "Inbound rules control what comes in, like blocking remote logins from untrusted addresses."
+  },
+  {
+   "id": "c5l3",
+   "t0": 112.96,
+   "t1": 117.54,
+   "cap": "Outbound rules control what leaves. They stop an infected device phoning home to the hacker!",
+   "ram": "point"
+  },
+  {
+   "id": "c5l4",
+   "t0": 117.89,
+   "t1": 122.56,
+   "cap": "And address filtering uses an allow-list, which is strongest, or a block-list of known bad addresses.",
+   "ram": "happy"
+  },
+  {
+   "id": "c5l5",
+   "t0": 122.91,
+   "t1": 125.52,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 126.42,
+   "t1": 129.24,
+   "cap": "An organisation only had a hardware firewall, at the edge."
+  },
+  {
+   "id": "c6l1",
+   "t0": 129.59,
+   "t1": 132.58,
+   "cap": "A laptop with malware was plugged into the internal network.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l2",
+   "t0": 132.93,
+   "t1": 139.1,
+   "cap": "With no software firewalls, and no outbound rules, the malware quietly sent data out. Nobody noticed!"
+  },
+  {
+   "id": "c6l3",
+   "t0": 139.45,
+   "t1": 143.02,
+   "cap": "Outbound rules, or software firewalls, would have made the biggest difference.",
+   "ram": "happy point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 143.92,
+   "t1": 154.87,
+   "cap": "Top tip for the exam. Learn the clues. Headers only? Packet filtering. Tracks connections? Stateful inspection. Checks content? Application layer awareness."
+  },
+  {
+   "id": "c7l1",
+   "t0": 155.22,
+   "t1": 159.2,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 73.32,
+   "q": "A virus on a USB stick attacks other PCs inside an office. Which firewall can stop it?",
+   "o": [
+    "Only the hardware firewall at the edge",
+    "Software firewalls on each PC",
+    "Neither"
+   ],
+   "a": 1,
+   "e": "The threat started inside, so it never crossed the edge; device firewalls add the second layer."
+  },
+  {
+   "at": 125.67,
+   "q": "Which rules stop an infected device 'phoning home' to a hacker's server?",
+   "o": [
+    "Inbound rules",
+    "Outbound rules",
+    "Block-lists only"
+   ],
+   "a": 1,
+   "e": "Outbound rules control what can leave the network."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000069999962000000000000023333998431114785134443334444226422220353011000000000000428999710087544232222011100000000000000030198753132224103345211210000000000000005930019221111101466118771106544323311022436775000220201730020010565587651002410355300000000000000000000000000003000996666798333252010021143300143102123430034200354001221057543320000111112101462203101432345200456540212111000000000000049315301262032020001754023300211136001220443110211102344432100100000000000000030065036501142145448996249999300120036542121003321000000000002412971269300216424200797000299964100110343104420000000000000000024356742300039965522320046314412306854211100230002202101350021000022222320111100000000000000000000000002665022584131874100111000000000000012357921004762000454332222111121001754033201211333221012110001100000000000000023289970154100564432233420021112227001310024230013201431001111000000000001349910019990033015720107874554110576432012110011000000000000000399930698200303461001476124144166321032112221021000000000000224559610069720035544333220223255442100034010252012012111122100000000000000000222999203970006654434412235110201222012003332000221000000000000005996665997203210543310099775545432112337701002432100000000000000011009998213442234125045126560025510007997322210102110000000000000000000000000159963325631456226442312101133210055321000000000000000000323899106993105554333422203930212543104655541171236930030030133432011000000000000023892000695000254432222000331121215100233334432112320012101010111000100000000000001329999800300599886230564200112323324444200233543003433335456531220000332122069710000011105512311138322013345411002000111100000000000051253439410059610067553332211332001000004421023366530013220242122196000211026512100000000000000059997698653323420026300014441012210000000000034997512740128400035841000000000000000000000000000001999996499741115431004500122001001220011100000000000001811440003750133210337101113420433513431011001001410130001242003411472220366513322200274221220000344433200023320155220002433000000100047402100210000000000014134379973144201100132337995777555767600122231001111100100000000000000021089701564322058301212101317600311612784001373000124100121210000002255213300540221055024001202696444311012211004543210000000000002920210069612123312007940232000000015434253001005944653420002210001100000000000000001320998402565320392022444423431469996435986233453221000004300020167111251010331012200000000000000000000000000660250045411022236654333343322112100333334210554332100000552000221023100464201101333435421110225400144300113000211112100000000000042122566520077448711117665885123101997642444211121114303854420399876330795944534255323333332111000000000000058972887622576542011662104554234101258666323553247520000076000333333378512578126564220232105652226121131520341221110100000000000085028765315765210021117765356222210110000000000000004435319500133320371014303047532200664664466432011211430013200000000000056721692210453022321244223411222456543123201000010123302533323311000012320004700034110130023333314860210221211111000000000000000093139864100000149200459950000000000000006492899843632399631000000000000000000000000047999914767621441121334654431443218982047300599773231100011023420021000000000000647930023101210235777347763211000024310144023244311034322234430012110000000000000005857799934394000486400058854344321000134555432000131005344423799851114456885465300159742121224642056611341122200000000000004999714995574326875012631110000000000000300687542589632201100111224500001320000154332233311002011004565101005404210020000000110000000000000000000000000021940028900031662116321100000000004999987002999832210000000000000008939899998862000000000000059117300009741121111000000000000001870211224200102221110000000000000002069920169663206810112100000000000003791240242123853201000000000000014003002961212222678863234244211110012100000000000049995299755310551203001431120000000000000005996569998642100666423434554533442000000145223210354310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 20 · SOFTWARE & HARDWARE FIREWALLS",
+   "big": "How do firewalls decide which network traffic to allow or block?"
+  },
+  {
+   "title": "What is a firewall?",
+   "layout": "stage",
+   "heading": "A firewall checks every packet against rules",
+   "items": [
+    {
+     "icon": "globe",
+     "x": 460,
+     "y": 400,
+     "id": "net",
+     "label": "untrusted: the internet",
+     "at": 0
+    },
+    {
+     "icon": "wall",
+     "x": 805,
+     "y": 520,
+     "s": 1.2,
+     "id": "fw",
+     "at": 0,
+     "d": 0.6
+    },
+    {
+     "icon": "building",
+     "x": 1110,
+     "y": 610,
+     "s": 0.8,
+     "id": "lan",
+     "label": "trusted: school network",
+     "at": 0,
+     "d": 1
+    },
+    {
+     "link": [
+      "net",
+      "fw"
+     ],
+     "kind": "good",
+     "packet": "allowed",
+     "at": 1,
+     "until": 2
+    },
+    {
+     "icon": "tick",
+     "x": 805,
+     "y": 230,
+     "s": 0.8,
+     "at": 1,
+     "d": 0.8,
+     "hide": 2
+    },
+    {
+     "link": [
+      "net",
+      "fw"
+     ],
+     "kind": "bad",
+     "packet": "hacker",
+     "at": 2,
+     "d": 0.2
+    },
+    {
+     "icon": "cross",
+     "x": 805,
+     "y": 230,
+     "s": 0.8,
+     "at": 2,
+     "d": 1
+    },
+    {
+     "chip": "No firewall = every device exposed",
+     "kind": "bad",
+     "x": 805,
+     "y": 140,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Software vs hardware",
+   "layout": "compare",
+   "heading": "Two types of firewall",
+   "left": {
+    "title": "Software firewall",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Hardware firewall",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "A program on one device",
+     "r": "A separate physical box",
+     "at": 1
+    },
+    {
+     "l": "Protects only that device",
+     "r": "Protects the whole network",
+     "at": 2
+    },
+    {
+     "l": "Allows or blocks each app",
+     "r": "Sits at the edge (perimeter)",
+     "at": 3
+    },
+    {
+     "l": "e.g. Windows Defender Firewall",
+     "r": "Handles lots of traffic at once",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Layered defence",
+   "layout": "stage",
+   "heading": "Use both: layered defence",
+   "items": [
+    {
+     "icon": "wall",
+     "x": 560,
+     "y": 560,
+     "s": 1.1,
+     "label": "hardware: at the edge",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "x": 870,
+     "y": 560,
+     "id": "l1",
+     "at": 1
+    },
+    {
+     "icon": "laptop",
+     "x": 1100,
+     "y": 560,
+     "id": "l2",
+     "at": 1,
+     "d": 0.4
+    },
+    {
+     "icon": "shield",
+     "x": 870,
+     "y": 420,
+     "s": 0.5,
+     "at": 1,
+     "d": 0.8
+    },
+    {
+     "icon": "shield",
+     "x": 1100,
+     "y": 420,
+     "s": 0.5,
+     "at": 1,
+     "d": 1
+    },
+    {
+     "icon": "badusb",
+     "x": 985,
+     "y": 300,
+     "s": 0.8,
+     "label": "virus from INSIDE",
+     "labelColor": "#ff5a5c",
+     "at": 2
+    },
+    {
+     "chip": "Software firewalls stop it spreading",
+     "kind": "good",
+     "x": 900,
+     "y": 150,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Filtering techniques",
+   "layout": "compare",
+   "heading": "How firewalls check traffic",
+   "left": {
+    "title": "Packet filtering",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Stateful inspection",
+    "kind": "good"
+   },
+   "rows": [
+    {
+     "l": "Checks the header only: IP, port, protocol",
+     "r": "Tracks every active connection",
+     "at": 1
+    },
+    {
+     "l": "Stateless: no memory of connections",
+     "r": "Spots packets faking a connection",
+     "at": 2
+    },
+    {
+     "l": "Fast, few resources",
+     "r": "More resources, stronger protection",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Application layer & rules",
+   "layout": "list",
+   "heading": "Smarter checks",
+   "head": "More techniques",
+   "items": [
+    {
+     "text": "Application layer awareness: checks the CONTENT",
+     "icon": "magnifier",
+     "at": 0
+    },
+    {
+     "text": "Inbound rules: what can come in",
+     "icon": "door",
+     "at": 2
+    },
+    {
+     "text": "Outbound rules: what can leave",
+     "icon": "email",
+     "at": 3
+    },
+    {
+     "text": "Allow-list: only trusted addresses (strongest)",
+     "icon": "tick",
+     "at": 4
+    },
+    {
+     "text": "Block-list: stop known bad addresses",
+     "icon": "cross",
+     "at": 4,
+     "d": 2
+    }
+   ]
+  },
+  {
+   "title": "A gap in the defences",
+   "layout": "stage",
+   "heading": "Case study: only one layer",
+   "items": [
+    {
+     "icon": "wall",
+     "x": 1100,
+     "y": 560,
+     "s": 1.1,
+     "label": "hardware firewall only",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "x": 560,
+     "y": 560,
+     "id": "inf",
+     "label": "infected laptop",
+     "labelColor": "#ff5a5c",
+     "at": 1
+    },
+    {
+     "icon": "bug",
+     "x": 560,
+     "y": 350,
+     "s": 0.6,
+     "at": 1,
+     "d": 0.5
+    },
+    {
+     "icon": "hacker",
+     "x": 1100,
+     "y": 300,
+     "s": 0.7,
+     "id": "h",
+     "at": 2
+    },
+    {
+     "link": [
+      "inf",
+      "h"
+     ],
+     "kind": "bad",
+     "packet": "data",
+     "at": 2,
+     "d": 0.4
+    },
+    {
+     "chip": "Fix: outbound rules + software firewalls",
+     "kind": "good",
+     "x": 805,
+     "y": 150,
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name the technique from its clue",
+   "sub": "headers only → packet filtering · tracks connections → stateful · checks content → application layer"
+  }
+ ]
+}

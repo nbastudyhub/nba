@@ -47,7 +47,10 @@
     }
    ],
    "lines": [
-    "Seven forty AM. A man in a hi-vis jacket, carrying a toolbox, walks up to a college.",
+    {
+     "cap": "7:40am. A man in a hi-vis jacket, carrying a toolbox, walks up to a college.",
+     "say": "Twenty to eight in the morning. A man in a hi-vis jacket, carrying a toolbox, walks up to a college."
+    },
     "He slips through the side door, right behind a member of staff. That's tailgating.",
     "At reception, he watches a teacher type a door code. That's shoulder surfing.",
     {
@@ -343,8 +346,8 @@
    "noteAt": 4,
    "lines": [
     {
-     "cap": "When you recommend a measure, use W-R-E.",
-     "say": "When you recommend a measure, use W, R, E."
+     "cap": "When you recommend a measure, use W-R-E: weakness, recommend, explain.",
+     "say": "When you recommend a measure, use three steps: weakness, recommend, explain."
     },
     "Weakness: find the problem, and quote it. 'Reception was empty.'",
     "Recommend: a specific measure. 'A security guard on reception at all times.'",

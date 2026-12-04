@@ -102,7 +102,9 @@
     }
    ],
    "lines": [
-    "Where you keep backups matters.",
+    {
+     "cap": "It really matters where you keep your backups."
+    },
     "Onsite is fast to restore. But the same fire, flood, or theft can destroy it too.",
     "Offsite is safe from local disasters, but slower to get back.",
     {
