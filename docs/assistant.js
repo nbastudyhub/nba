@@ -32,7 +32,8 @@
     </button>
     <section class="helper-panel" id="helper-panel" role="dialog" aria-label="Study helper" hidden>
       <header class="helper-head">
-        <div>
+        <span class="helper-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2.5l2.1 5.6 5.9 2.4-5.9 2.4L12 18.5l-2.1-5.6L4 10.5l5.9-2.4z"/><path fill="currentColor" d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z" opacity=".85"/></svg></span>
+        <div class="helper-title">
           <strong>Study helper</strong>
           <div class="helper-lesson" id="helper-lesson"></div>
         </div>
@@ -52,7 +53,34 @@
   const $ = id => document.getElementById(id);
   const fab = $('helper-fab'), panel = $('helper-panel'), log = $('helper-log'), input = $('helper-input');
   const chats = {}; // per lesson: [{ role, text }]
-  let busy = false, shown = 0; // shown: messages already on screen, so only new ones animate in
+  let busy = false, shown = 0, greet = false; // shown: messages already on screen, so only new ones animate in
+
+  // ---------- motion (GSAP from vendor/, loaded after this file; plain CSS if it's missing) ----------
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = () => (!calm() && window.gsap) || null;
+  function stagger(el, sel) { const g = G(); if (g && el) g.from(el.querySelectorAll(sel), { y: 6, opacity: 0, duration: 0.25, stagger: 0.07, ease: 'power2.out' }); }
+  // A reply appears word by word, each word fading up out of a blur.
+  function reveal(el) {
+    const g = G(); if (!g) return;
+    const words = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (const n of nodes) {
+      const frag = document.createDocumentFragment();
+      for (const part of n.textContent.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+        const w = document.createElement('span'); w.className = 'hw'; w.textContent = part; frag.appendChild(w); words.push(w);
+      }
+      n.parentNode.replaceChild(frag, n);
+    }
+    if (!words.length) return;
+    g.fromTo(words, { opacity: 0, y: 7, filter: 'blur(5px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power2.out', stagger: Math.min(0.03, 1.4 / words.length), delay: 0.08, clearProps: 'filter,transform' });
+  }
+  // The panel grows out of the round button as an expanding circle, then its parts slide in one after another.
+  function circleAt() {
+    const f = fab.getBoundingClientRect(), p = panel.getBoundingClientRect();
+    return { x: f.left + f.width / 2 - p.left, y: f.top + f.height / 2 - p.top, r: f.width / 2, R: Math.hypot(p.width, p.height) * 1.05 };
+  }
 
   const deck = () => (window.studyHub && window.studyHub.deck) || null;
   const chat = () => { const d = deck(); return d ? (chats[d.id] = chats[d.id] || []) : []; };
@@ -61,11 +89,13 @@
     const d = deck();
     $('helper-lesson').textContent = d ? d.title : 'Open a lesson to ask about it';
     const msgs = chat();
-    log.innerHTML = `<div class="helper-msg bot">${format(!d ? 'Pick a lesson first, then ask me about it.'
+    log.innerHTML = `<div class="helper-msg bot welcome${greet ? ' new' : ''}">${format(!d ? 'Pick a lesson first, then ask me about it.'
       : `Hi! Ask me anything about **${d.title}**. I can explain things another way, give examples, quiz you, or help you plan an exam answer.`)}</div>` +
       msgs.map((m, i) => `<div class="helper-msg ${m.role === 'user' ? 'me' : m.error ? 'bot err' : 'bot'}${i >= shown ? ' new' : ''}">${m.role === 'user' ? `<p>${esc(m.text)}</p>` : format(m.text)}</div>`).join('') +
       (busy ? '<div class="helper-msg bot typing"><span></span><span></span><span></span></div>' : '');
-    shown = msgs.length;
+    shown = msgs.length; greet = false;
+    log.querySelectorAll('.helper-msg.bot.new:not(.typing)').forEach(reveal);
+    stagger(log.querySelector('.typing'), '.typing span');
     input.maxLength = MAX_LEN;
     input.placeholder = 'Ask about this lesson…';
     $('helper-chips').innerHTML = msgs.length || !d ? '' : SUGGESTIONS.map(s => `<button type="button" class="helper-chip">${esc(s)}</button>`).join('');
@@ -90,6 +120,7 @@
     const history = msgs.filter(m => !m.error).slice(-8).map(m => ({ role: m.role, text: m.text }));
     msgs.push({ role: 'user', text: q });
     busy = true; input.value = ''; render();
+    { const g = G(); if (g) g.fromTo('#helper-send', { scale: 0.86 }, { scale: 1, duration: 0.45, ease: 'back.out(3)', clearProps: 'transform' }); }
     try {
       const res = await fetch('api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ deckId: d.id, question: q, history }) });
       let data = {}; try { data = await res.json(); } catch (e) {}
@@ -102,13 +133,32 @@
   }
 
   // Opens out of the round button and shrinks back into it when closed (the close is a little quicker).
-  let closing = null;
+  let closing = null, fabSpot = null;
   function open(on) {
     clearTimeout(closing); panel.classList.remove('closing');
     fab.setAttribute('aria-expanded', String(on));
-    if (on) { panel.hidden = false; root.classList.add('open'); shown = chat().length; render(); input.focus(); return; }
-    const done = () => { panel.hidden = true; panel.classList.remove('closing'); root.classList.remove('open'); fab.focus(); };
-    if (panel.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    const g = G();
+    if (on) {
+      if (g) { root.classList.add('gs'); g.killTweensOf(panel); }
+      panel.hidden = false;
+      if (g) fabSpot = circleAt(); // measured while the button is still on screen
+      root.classList.add('open'); shown = chat().length; greet = true; render();
+      if (g) {
+        const c = fabSpot;
+        g.fromTo(panel, { clipPath: `circle(${c.r}px at ${c.x}px ${c.y}px)` }, { clipPath: `circle(${c.R}px at ${c.x}px ${c.y}px)`, duration: 0.55, ease: 'power2.out', clearProps: 'clipPath' });
+        g.from(panel.querySelectorAll('.helper-head > *, .helper-chips .helper-chip, .helper-form, .helper-note'), { y: 18, opacity: 0, duration: 0.45, ease: 'back.out(1.6)', stagger: 0.045, delay: 0.12, clearProps: 'transform,opacity' });
+        g.from('.helper-spark', { rotation: -140, scale: 0, duration: 0.7, ease: 'back.out(2.2)', delay: 0.1 });
+      }
+      input.focus({ preventScroll: true });
+      return;
+    }
+    const done = () => { panel.hidden = true; panel.classList.remove('closing'); root.classList.remove('open'); fab.focus(); if (g) g.fromTo(fab, { scale: 0.4, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2)', clearProps: 'transform' }); };
+    if (panel.hidden || calm()) return done();
+    if (g && fabSpot) {
+      const c = fabSpot;
+      g.to(panel, { clipPath: `circle(${c.r}px at ${c.x}px ${c.y}px)`, duration: 0.32, ease: 'power3.in', onComplete: () => { g.set(panel, { clearProps: 'clipPath' }); done(); } });
+      return;
+    }
     panel.classList.add('closing'); closing = setTimeout(done, 190);
   }
   fab.onclick = () => open(panel.hidden);
