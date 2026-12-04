@@ -258,26 +258,26 @@
     {
      "chip": "VM 1: email",
      "kind": "acc",
-     "x": 520,
+     "x": 500,
      "y": 260,
-     "size": 26,
+     "size": 24,
      "at": 1
     },
     {
      "chip": "VM 2: files",
      "kind": "acc",
-     "x": 805,
+     "x": 770,
      "y": 260,
-     "size": 26,
+     "size": 24,
      "at": 1,
      "d": 0.6
     },
     {
-     "chip": "VM 3: learning platform",
+     "chip": "VM 3: learning app",
      "kind": "acc",
-     "x": 1080,
+     "x": 1060,
      "y": 260,
-     "size": 26,
+     "size": 24,
      "at": 1,
      "d": 1.2
     },
