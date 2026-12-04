@@ -488,5 +488,6 @@
    "tip": "Name the attack AND the tell in the scenario",
    "sub": "e.g. 'urgent threat of a fine in a text = smishing'; then say how to verify it"
   }
- ]
+ ],
+ "custom": "7aa61294"
 }
