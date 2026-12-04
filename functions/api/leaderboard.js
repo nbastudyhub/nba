@@ -26,7 +26,7 @@ export function rankUsers(rows, decks) {
     const u = users.get(r.id) || { id: r.id, username: r.username, hidden: !!r.lb_hide, completed: 0, pctSum: 0 };
     users.set(r.id, u);
     const deck = byId.get(r.deck_id);
-    if (!deck) continue; // e.g. Business work isn't a lesson
+    if (!deck) continue; // not a current lesson (e.g. old Business work)
     let data = null; try { data = JSON.parse(r.data); } catch { /* skip a damaged row */ }
     const d = lessonDone(deck, data);
     u.pctSum += d.pct; if (d.complete) u.completed++;

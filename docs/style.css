@@ -181,7 +181,7 @@ nav.tabs button[aria-selected="true"] { background: var(--stone); color: var(--e
 .pane > div:first-child h2 { margin-bottom: 4px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
 .card p { margin: 4px 0; }
-#learn, #bz-learn { counter-reset: sec; }
+#learn { counter-reset: sec; }
 .sec { position: relative; padding-left: 64px; }
 .sec::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: transparent; color: var(--loud); font: 400 22px var(--font-display); }
 .sec h3 { font: 400 22px/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .02em; margin-top: 4px; }
@@ -343,70 +343,7 @@ footer img { flex: none; border-radius: 6px; opacity: .85; }
 .fc-tag { display: inline-block; margin-bottom: 10px; font: 600 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .pv-miss { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px; color: var(--accent); }
 
-/* ---------- Subject switch (IT / Business) ---------- */
-.subject-switch { display: flex; gap: 4px; padding: 4px; margin: 0 0 16px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.subject-switch a { font: 400 15px var(--font-display); text-transform: uppercase; letter-spacing: .05em; padding: 8px 14px; border-radius: 9px; color: var(--muted); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, transform .1s; }
-.subject-switch a:hover { color: var(--ink); background: var(--accent-soft); }
-.subject-switch a[aria-current="page"] { background: var(--highlight); color: #ffffff; }
-.subject-switch a:active { transform: scale(.97); }
-@media (max-width: 480px) { .subject-switch { width: 100%; } .subject-switch a { flex: 1; text-align: center; font-size: 13px; padding: 8px 6px; } }
-
-/* ---------- Business exam writing ---------- */
-.bz-sum { align-items: baseline; gap: 6px; }
-
-.bz-booklet { border-left: 4px solid var(--highlight); }
-.bz-booklet p { margin: 6px 0 0; }
 input[type=number] { font: 15px var(--font-body); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
-
-/* Business: the 7 steps */
-.bz-steps-nav { list-style: none; margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); columns: 2; column-gap: 24px; }
-.bz-steps-nav li { margin: 3px 0; break-inside: avoid; }
-.bz-steps-nav a { display: flex; gap: 10px; align-items: baseline; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
-.bz-nav-n { flex: none; min-width: 1.2em; color: var(--highlight); font: 400 17px var(--font-display); }
-.bz-steps-nav a:hover { color: var(--accent); text-decoration: underline; }
-@media (max-width: 560px) { .bz-steps-nav { columns: 1; } }
-.bz-step-card { scroll-margin-top: calc(var(--topbar-h) + 16px); }
-.bz-step-head { flex-wrap: nowrap; gap: 12px; align-items: center; }
-.bz-step-head h2 { margin: 0; font-size: 24px; }
-.bz-step-num { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--highlight); color: #ffffff; font: 400 22px var(--font-display); }
-.bz-step-card.complete .bz-step-num { background: var(--good); }
-.bz-step-card.complete [data-role=count] { color: var(--good); font-weight: 600; }
-.bz-marks { margin: 4px 0 0; font: 600 12px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--highlight); }
-.bz-write { width: 100%; min-height: 160px; margin-top: 10px; font: 16px/1.6 var(--font-body); resize: vertical; }
-.bz-actions { margin-top: 8px; }
-.bz-help { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--line); background: var(--surface-2); }
-.bz-help > p:first-child { margin-top: 0; }
-.bz-help-parts li.bz-help-g { list-style: none; margin: 8px 0 2px -18px; font: 400 15px var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--highlight); }
-.bz-aim { margin: 6px 0 2px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 15px; }
-.bz-fields { display: grid; gap: 10px; margin-top: 10px; }
-.bz-group { margin: 8px 0 -2px; font: 400 17px var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--highlight); }
-.bz-field { display: grid; gap: 4px; }
-.bz-field-l { font-weight: 700; font-size: 14px; }
-.bz-field textarea { min-height: 76px; margin: 0; }
-.bz-field input[type=text] { max-width: 360px; }
-
-.bz-example { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--good); background: var(--good-soft); }
-.bz-example summary { cursor: pointer; }
-.bz-example p { margin: 8px 0 0; }
-.bz-example-note { font-size: 14px; }
-
-.bz-aims { display: flex; flex-wrap: wrap; gap: 8px; }
-.bz-aims a { font: 400 15px var(--font-display); text-transform: uppercase; letter-spacing: .05em; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; }
-.bz-aims a:hover { border-color: var(--highlight); }
-.bz-aim-h { margin: 14px 0 -2px; color: var(--highlight); scroll-margin-top: calc(var(--topbar-h) + 16px); }
-
-/* Business: tabs and key terms matching */
-.bz-tabs { display: flex; gap: 4px; padding: 4px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.bz-tabs button { font: 400 15px var(--font-display); text-transform: uppercase; letter-spacing: .05em; padding: 8px 16px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; transition: background .15s, color .15s, transform .1s; }
-.bz-tabs button[aria-pressed="true"] { background: var(--highlight); color: #ffffff; }
-.bz-tabs button:active { transform: scale(.97); }
-.kt-match { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 14px; align-items: start; }
-.kt-term { display: grid; gap: 8px; align-content: center; min-height: 180px; text-align: center; border-color: var(--highlight); }
-.kt-label { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.kt-word { font: 400 clamp(26px, 4vw, 36px)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .02em; }
-.kt-defs { margin-top: 0; }
-.kt-list { display: grid; gap: 8px; margin: 12px 0 0; }
-@media (max-width: 640px) { .kt-match { grid-template-columns: 1fr; } .kt-term { min-height: 0; } }
 
 /* ---------- Admin ---------- */
 .ad-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
@@ -515,9 +452,9 @@ html { background: var(--bg); }
 html.gated .gate-intro { display: grid; justify-items: center; gap: 8px; text-align: center; margin: 24px auto 4px; max-width: 560px; }
 html.gated .gate-intro img { border-radius: 16px; box-shadow: var(--shadow-md); }
 html.gated .gate-intro .lead { margin: 0 auto; }
-html.gated #ac-title, html.gated .topbar .views, html.gated .subject-switch, html.gated .shelf-head, html.gated .shelf,
+html.gated #ac-title, html.gated .topbar .views, html.gated .shelf-head, html.gated .shelf,
 html.gated .search-results, html.gated #deckview, html.gated #progressview, html.gated #glossaryview, html.gated #adminview,
-html.gated #businessview, html.gated .helper, html.gated .install-tip, html.gated footer { display: none !important; }
+html.gated .helper, html.gated .install-tip, html.gated footer { display: none !important; }
 html.gated #accountview { display: grid !important; max-width: 560px; margin: 0 auto; }
 
 /* ---------- Lesson videos: the Watch tab (docs/video.js, docs/videos/) ---------- */

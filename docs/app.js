@@ -18,7 +18,6 @@ window.studyHub = {
   reloadProgress() {
     if (current) { progress = ls.get('sh-prog-' + current.id, { answers: {} }); if (!progress.answers) progress.answers = {}; renderExam(); renderLong(); }
     if (view === 'progress') renderProgress();
-    if (window.renderBusiness && view === 'business') window.renderBusiness();
     updateRing(); renderShelf();
   }
 };
@@ -524,8 +523,6 @@ let view = 'lessons';
 function showView(v) {
   view = v;
   document.body.dataset.view = v;
-  $('subj-it').setAttribute('aria-current', v === 'lessons' ? 'page' : 'false');
-  $('subj-biz').setAttribute('aria-current', v === 'business' ? 'page' : 'false');
   $('deckview').classList.toggle('hidden', v !== 'lessons');
   $('shelf').classList.toggle('hidden', v !== 'lessons');
   $('shelf-head').classList.toggle('hidden', v !== 'lessons');
@@ -533,17 +530,14 @@ function showView(v) {
   $('glossaryview').classList.toggle('hidden', v !== 'glossary');
   $('accountview').classList.toggle('hidden', v !== 'account');
   $('adminview').classList.toggle('hidden', v !== 'admin');
-  $('businessview').classList.toggle('hidden', v !== 'business');
-  document.querySelector('.subject-switch').classList.toggle('hidden', v !== 'lessons' && v !== 'business');
   document.querySelectorAll('.view-link').forEach(a => a.setAttribute('aria-current', a.dataset.view === v ? 'page' : 'false'));
   if (v === 'progress') { renderProgress(); document.title = 'My progress · Study Hub'; }
   if (v === 'glossary') { renderGlossary(); document.title = 'Glossary · Study Hub'; }
   if (v === 'account') document.title = 'Account · Study Hub';
   if (v === 'admin') document.title = 'Admin · Study Hub';
-  if (v === 'business') document.title = 'Business · Study Hub';
   if (v === 'lessons' && current) document.title = current.title + ' · Study Hub';
   window.dispatchEvent(new CustomEvent('studyhub:view', { detail: { view: v } }));
-  if (v !== 'lessons' && v !== 'business') stagger($(v + 'view').children, 4);
+  if (v !== 'lessons') stagger($(v + 'view').children, 4);
   window.scrollTo(0, 0);
 }
 // ---------- Menu (☰) ----------
@@ -557,7 +551,6 @@ menuBtn.onclick = e => { e.stopPropagation(); setMenu(menu.hidden); };
 menu.addEventListener('click', e => { if (e.target.closest('.view-link')) setMenu(false); });
 document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && e.target !== menuBtn) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-$('subj-it').onclick = e => { e.preventDefault(); document.querySelector('.view-link[data-view=lessons]').click(); };
 document.querySelector('.view-link[data-view=lessons]').onclick = e => {
   e.preventDefault();
   const id = (current && current.id) || ls.get('sh-last', null) || (index[0] && index[0].id);
@@ -653,7 +646,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 function route() {
   if (document.documentElement.classList.contains('gated')) return showView('account'); // sign in first (account.js)
   const h = location.hash.slice(1);
-  if (h === 'progress' || h === 'glossary' || h === 'account' || h === 'admin' || h === 'business') return showView(h);
+  if (h === 'progress' || h === 'glossary' || h === 'account' || h === 'admin') return showView(h);
   if (h && index.some(d => d.id === h)) { showView('lessons'); return openDeck(h); }
   showView('lessons');
 }
@@ -668,5 +661,5 @@ window.addEventListener('hashchange', route);
   const id = [h, last].find(x => x && index.some(d => d.id === x)) || (index[0] && index[0].id);
   if (id) openDeck(id); else $('d-title').textContent = 'No topics yet.';
   if (document.documentElement.classList.contains('gated')) showView('account');
-  else if (h === 'progress' || h === 'glossary' || h === 'account' || h === 'admin' || h === 'business') showView(h); else showView('lessons');
+  else if (h === 'progress' || h === 'glossary' || h === 'account' || h === 'admin') showView(h); else showView('lessons');
 })();
