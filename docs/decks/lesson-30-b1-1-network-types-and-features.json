@@ -1,0 +1,852 @@
+{
+ "id": "lesson-30-b1-1-network-types-and-features",
+ "title": "Lesson 30 - B1.1-B1.1.5 Network Types and Features",
+ "code": "IT · Unit 2 · B1.1.1–B1.1.5",
+ "subject": "Information Technology",
+ "added": "2026-12-07",
+ "bigQuestion": "What types of network are there, and what makes one secure?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Have a go at each one before reading the answer.",
+   "points": [
+    "1. Sort them. Wired: Ethernet, fibre optic, coax cable. Wireless: Wi-Fi, Bluetooth, 4G/5G",
+    "2. How many networks have you used today, and who owns each one? E.g. home Wi-Fi (your family), the school network (the school), mobile data (the phone company), café Wi-Fi (the café)",
+    "3. Which felt most secure, and why? Usually the one you control or that needs a login, e.g. home Wi-Fi with WPA2/WPA3, rather than open public Wi-Fi",
+    "Prior knowledge: what a network is, and Unit 2 threats such as hacking, malware and unauthorised access",
+    "Today: network types, private network types, how wired and wireless parts work together, network diagrams, and the features a secure network needs. Next: network topologies (B1.2)"
+   ]
+  },
+  {
+   "heading": "What is a network?",
+   "text": "A network is two or more devices connected together so they can share data and resources.",
+   "points": [
+    "Example: the school network links classroom PCs, printers and servers. You log in with your own username and save work to a shared drive",
+    "Why we use them: people can share files, printers and internet access",
+    "The security catch: more devices means more ways in for attackers. Nearly 30 billion devices could be connected by 2030"
+   ]
+  },
+  {
+   "heading": "Six types of network (B1.1.1)",
+   "text": "Networks are named by how far they reach and what they're for.",
+   "table": {
+    "head": [
+     "Type",
+     "What it is",
+     "Example"
+    ],
+    "rows": [
+     [
+      "LAN (Local Area Network)",
+      "Devices joined together on one site. Mostly cabled",
+      "All the PCs in a classroom"
+     ],
+     [
+      "WLAN (Wireless LAN)",
+      "A LAN that uses Wi-Fi instead of cables",
+      "Your Wi-Fi at home"
+     ],
+     [
+      "WAN (Wide Area Network)",
+      "Joins sites that are far apart, using lines owned by other companies",
+      "A supermarket's stores"
+     ],
+     [
+      "SAN (Storage Area Network)",
+      "A separate, very fast network just for storing data",
+      "A bank's shared storage"
+     ],
+     [
+      "PAN (Personal Area Network)",
+      "A tiny network around one person, usually Bluetooth",
+      "Earbuds linked to your phone"
+     ],
+     [
+      "The internet",
+      "A worldwide network of networks: the biggest WAN",
+      "Any website you visit"
+     ]
+    ]
+   },
+   "points": [
+    "LAN vs WAN: a LAN covers one site; a WAN links sites far apart over lines owned by other companies",
+    "A WLAN can be easier to attack than a wired LAN, because the signal travels through the air and can reach outside the building, so an attacker doesn't need to plug in"
+   ],
+   "diagram": {
+    "src": "diagrams/network-types.svg",
+    "alt": "Four boxes get bigger from left to right along an arrow labelled how far it reaches. PAN covers one person, for example earbuds and a phone. LAN or WLAN covers one site, for example a school or home Wi-Fi. WAN joins many sites, for example a chain's stores. The internet covers the whole world: a network of networks. Below the LAN, linked by a dashed line, is a SAN: a separate, fast network just for storage.",
+    "caption": "Network types are mostly about how far they reach. A SAN is the odd one out: it's for storage."
+   }
+  },
+  {
+   "heading": "Private networks (B1.1.2)",
+   "text": "Some networks are private: only certain people can use them.",
+   "table": {
+    "head": [
+     "Type",
+     "What it is",
+     "Who can use it",
+     "Watch out"
+    ],
+    "rows": [
+     [
+      "Intranet",
+      "A private network or website only for people inside the organisation",
+      "Staff only",
+      "If an attacker gets inside, they can see everything"
+     ],
+     [
+      "Extranet",
+      "Part of the intranet opened up to chosen outsiders",
+      "Staff and invited partners, e.g. suppliers, who must log in",
+      "Outsiders' passwords can be stolen"
+     ],
+     [
+      "Cloud network",
+      "Systems run by another company and reached over the internet",
+      "Anyone given access, from anywhere",
+      "You rely on the provider's security and the internet working"
+     ]
+    ]
+   },
+   "points": [
+    "Parents logging in to the school portal to see reports = extranet: outsiders (parents) are invited in and must log in",
+    "Where the server is doesn't decide it: a server in the owner's garage that only the practice's own PCs can reach is still an intranet, because it's private to the organisation and not run by another company over the internet",
+    "Why a small business might pick the cloud: no servers to buy or look after, staff can work from anywhere, and the provider handles backups and updates. But it relies on the internet and on the provider's security"
+   ],
+   "diagram": {
+    "src": "diagrams/private-networks.svg",
+    "alt": "Inside a box for the organisation is the intranet, for staff only; its risk is that an attacker who gets inside can see everything. Next to it, still inside the organisation, is the extranet: part of the intranet opened to invited partners such as a supplier, who must log in; its risk is that their passwords can be stolen. Outside the organisation, reached over the internet, is a cloud network run by another company; its risk is relying on the provider's security and the internet working.",
+    "caption": "Ask: staff only (intranet), invited outsiders (extranet), or run by another company over the internet (cloud)?"
+   }
+  },
+  {
+   "heading": "Wired and wireless together (B1.1.3)",
+   "text": "Most networks mix both. Cables for servers, desktop PCs and anything that needs speed. Wi-Fi for laptops, phones and visitors.",
+   "table": {
+    "head": [
+     "IEEE standard",
+     "Covers",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "802.3",
+      "Wired Ethernet (copper or fibre cable)",
+      "A desktop PC on an Ethernet cable; a fibre link between two switches; a printer on a CAT6 cable"
+     ],
+     [
+      "802.11",
+      "Wi-Fi (wireless LAN)",
+      "A laptop's wireless adapter; a smart speaker on home Wi-Fi; a games console joining the router by Wi-Fi; a new wireless access point"
+     ]
+    ]
+   },
+   "points": [
+    "To work together, wired and wireless kit follows the same rules: the IEEE 802 family of standards",
+    "Why it matters: kit from different makers works together, and security (e.g. WPA2/WPA3) works the same way on all of it"
+   ]
+  },
+  {
+   "heading": "When wired and wireless don't get along",
+   "text": "Integration problems fall into three groups. Ask: devices can't talk? Not planned or recorded? Signal or interference?",
+   "table": {
+    "head": [
+     "Challenge",
+     "Problem",
+     "Example",
+     "Fix"
+    ],
+    "rows": [
+     [
+      "Compatibility / interoperability",
+      "Devices and access points using different or old protocols can't 'talk', or force weaker security",
+      "An old smart TV can't join the new Wi-Fi; a printer that only supports WPA keeps WPA switched on for everyone",
+      "Update firmware or replace old kit"
+     ],
+     [
+      "Admin issues",
+      "Wi-Fi channels and IP addresses must be planned and recorded",
+      "No list of IP addresses, so an unknown device joins unnoticed; two staff given the same static IP",
+      "Keep records up to date; use IP management software"
+     ],
+     [
+      "Technical issues",
+      "Weak signal strength, and interference from walls, metal or other devices",
+      "Poor Wi-Fi in the sports hall, so staff use their own phone hotspot",
+      "Move access points, add extenders, change channel"
+     ]
+    ]
+   },
+   "points": [
+    "Staff using their own hotspot at work is a security risk: their traffic bypasses the school's firewall and monitoring, and the hotspot may have weak security",
+    "Leaving old WPA (or WEP) on for one device weakens the whole network, because attackers can attack the weakest method. Better: replace or update the device, or put it on its own separate network"
+   ]
+  },
+  {
+   "heading": "Network diagrams: physical vs logical (B1.1.4)",
+   "text": "Two kinds of schematic diagram show a network in different ways.",
+   "table": {
+    "head": [
+     "",
+     "Physical diagram",
+     "Logical diagram"
+    ],
+    "rows": [
+     [
+      "Shows",
+      "The real kit and cables: where things actually are (floors, rooms, ports, cable runs)",
+      "How data moves: IP addresses, port numbers, subnets, routes"
+     ],
+     [
+      "Used to",
+      "Plan and install a network; find which room a broken switch is in",
+      "Fix problems and spot weak points"
+     ]
+    ]
+   },
+   "points": [
+    "Physical = WHERE things are. Logical = HOW data flows",
+    "Watch out: an out-of-date diagram is a security risk, because you can't protect devices you don't know are there",
+    "Keep both, and update them every time the network changes: physical for finding and fixing kit quickly, logical for spotting weak points and unknown devices",
+    "Reading the diagram below: the router links the network to the internet; every subnet connects through the firewall; it's logical because it shows IP ranges and data flow, not rooms or cables"
+   ],
+   "diagram": {
+    "src": "diagrams/logical-diagram.svg",
+    "alt": "The internet connects to a router, which connects to a firewall. Below the firewall, four subnets branch off: staff on 192.168.1.0/24, guest Wi-Fi on 192.168.50.0/24, tills on 10.0.10.0/24 and servers on 10.0.20.0/24. Every subnet reaches the internet through the firewall and the router. It is a logical diagram because it shows IP address ranges and how data flows, not rooms or cables.",
+    "caption": "IP ranges and data flow, not rooms and cables, so it's a logical diagram."
+   }
+  },
+  {
+   "heading": "What makes a good, secure network? (B1.1.5)",
+   "text": "Nine features to judge a network against.",
+   "table": {
+    "head": [
+     "#",
+     "Feature",
+     "What it means"
+    ],
+    "rows": [
+     [
+      "1",
+      "Scalability",
+      "Can grow without a redesign"
+     ],
+     [
+      "2",
+      "Software and hardware sharing / compatibility",
+      "Shared apps and printers"
+     ],
+     [
+      "3",
+      "Data and file sharing / transfer",
+      "Safe sharing: no USBs or personal email"
+     ],
+     [
+      "4",
+      "Performance / response time",
+      "Fast, so people don't use unsafe workarounds"
+     ],
+     [
+      "5",
+      "Backup management",
+      "Copies kept safe, ideally off-site"
+     ],
+     [
+      "6",
+      "Security settings",
+      "Firewalls, encryption and strong logins"
+     ],
+     [
+      "7",
+      "Reliability",
+      "Works when people need it, often 24/7"
+     ],
+     [
+      "8",
+      "Fault tolerance",
+      "Keeps going if one part fails"
+     ],
+     [
+      "9",
+      "Communications",
+      "Email, video calls and file sharing work"
+     ]
+    ]
+   },
+   "points": [
+    "A hospital network stops for a day: reliability (and fault tolerance) has failed. Doctors, nurses and patients are all affected, e.g. records and test results can't be reached"
+   ]
+  },
+  {
+   "heading": "Case study: Maersk and NotPetya (2017)",
+   "text": "Maersk is the world's largest shipping company. Its offices worldwide are joined by one WAN. NotPetya malware got in through one office in Ukraine. The WAN wasn't split into sections (segments), so the malware spread to nearly every office within hours. Around 4,000 servers and tens of thousands of PCs were wiped. Staff used pen and paper for about 10 days. Cost: about $300 million.",
+   "points": [
+    "Which network type let it spread so far? The WAN, joining every office",
+    "Security settings failed: the WAN wasn't segmented, so nothing stopped the malware moving between offices",
+    "Fault tolerance (and reliability) failed: one infected office took down almost everything, instead of the network carrying on"
+   ]
+  },
+  {
+   "heading": "Plenary and exam technique",
+   "text": "Check you can answer these, then use the command words carefully.",
+   "points": [
+    "Three network types with examples: LAN (a classroom), WAN (a chain's stores), PAN (earbuds and a phone)",
+    "Intranet = staff only. Extranet = part of it opened to invited outsiders who log in",
+    "802.11 = Wi-Fi. 802.3 = wired Ethernet",
+    "Identify / State = name it. Describe = say what it is or how it works. Explain = a point, then 'so', 'because' or 'which means', linked to the scenario",
+    "Recommend / justify = a specific measure and how it reduces the risk in THIS scenario. Use the marks as a guide: 2 marks is usually a point plus a linked reason"
+   ]
+  }
+ ],
+ "keyIdea": "Networks are named by how far they reach: PAN (one person), LAN and WLAN (one site), WAN (many sites) and the internet (the whole world), plus the SAN for fast storage. Private networks are the intranet (staff only), extranet (invited outsiders) and cloud network (another company's systems over the internet). Wired and wireless parts work together through IEEE 802.3 (Ethernet) and 802.11 (Wi-Fi), but can clash through compatibility, admin and technical problems. Physical diagrams show where kit is; logical diagrams show how data flows. Judge a network against nine features, from scalability to fault tolerance.",
+ "flashcards": [
+  [
+   "Network",
+   "Two or more devices connected together so they can share data and resources"
+  ],
+  [
+   "LAN",
+   "Local Area Network: devices joined together on one site, e.g. a school or office. Mostly cabled"
+  ],
+  [
+   "WLAN",
+   "Wireless LAN: a LAN that uses Wi-Fi instead of cables"
+  ],
+  [
+   "WAN",
+   "Wide Area Network: joins sites that are far apart, using lines owned by other companies"
+  ],
+  [
+   "SAN",
+   "Storage Area Network: a separate, very fast network just for storing data"
+  ],
+  [
+   "PAN",
+   "Personal Area Network: a tiny network around one person, usually Bluetooth"
+  ],
+  [
+   "The internet",
+   "A worldwide network of networks: the biggest WAN"
+  ],
+  [
+   "Intranet",
+   "A private network or website only for people inside the organisation (staff only)"
+  ],
+  [
+   "Extranet",
+   "Part of an intranet opened up to chosen outsiders, e.g. suppliers, who must log in"
+  ],
+  [
+   "Cloud network",
+   "Systems run by another company and reached over the internet, from anywhere"
+  ],
+  [
+   "IEEE 802",
+   "The family of standards that lets wired and wireless kit from different makers work together"
+  ],
+  [
+   "IEEE 802.3",
+   "The standard for wired Ethernet (copper or fibre cable)"
+  ],
+  [
+   "IEEE 802.11",
+   "The standard for Wi-Fi (wireless LAN)"
+  ],
+  [
+   "Compatibility / interoperability issue",
+   "Devices using different or old protocols can't talk, or force weaker security, e.g. an old TV can't join new Wi-Fi"
+  ],
+  [
+   "Admin issue",
+   "Wi-Fi channels and IP addresses not planned or recorded, e.g. an unknown device joins unnoticed"
+  ],
+  [
+   "Technical issue",
+   "Weak signal or interference from walls, metal or other devices"
+  ],
+  [
+   "Physical diagram",
+   "Shows the real kit and cables, and where they are. Used to plan and install a network"
+  ],
+  [
+   "Logical diagram",
+   "Shows how data moves: IP addresses, port numbers and subnets. Used to fix problems and spot weak points"
+  ],
+  [
+   "Scalability",
+   "The network can grow without a redesign"
+  ],
+  [
+   "Performance / response time",
+   "The network is fast, so people don't use unsafe workarounds"
+  ],
+  [
+   "Backup management",
+   "Copies of data are kept safe, ideally off-site"
+  ],
+  [
+   "Security settings",
+   "Firewalls, encryption and strong logins"
+  ],
+  [
+   "Reliability",
+   "The network works when people need it, often 24/7"
+  ],
+  [
+   "Fault tolerance",
+   "The network keeps going if one part fails"
+  ],
+  [
+   "Segmentation",
+   "Splitting a network into sections so an attack in one part can't spread easily (missing at Maersk)"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is the main difference between a LAN and a WAN?",
+   "o": [
+    "A LAN is wireless; a WAN is wired",
+    "A LAN covers one site; a WAN joins sites far apart",
+    "A LAN is for storage only",
+    "A WAN is always private"
+   ],
+   "a": 1,
+   "e": "A LAN is on one site. A WAN links sites far apart, using lines owned by other companies."
+  },
+  {
+   "q": "Earbuds linked to your phone by Bluetooth form a…",
+   "o": [
+    "LAN",
+    "SAN",
+    "WAN",
+    "PAN"
+   ],
+   "a": 3,
+   "e": "A PAN is a tiny network around one person, usually Bluetooth."
+  },
+  {
+   "q": "A bank's separate, very fast network used only for storing data is a…",
+   "o": [
+    "SAN",
+    "WLAN",
+    "PAN",
+    "Extranet"
+   ],
+   "a": 0,
+   "e": "A Storage Area Network is a separate, fast network just for storage."
+  },
+  {
+   "q": "Why might a WLAN be easier to attack than a wired LAN?",
+   "o": [
+    "It uses older cables",
+    "It has no passwords at all",
+    "Its signal travels through the air, so attackers don't need to plug in",
+    "It only works for one person"
+   ],
+   "a": 2,
+   "e": "Wi-Fi signals can reach outside the building, so an attacker can try to connect without physical access."
+  },
+  {
+   "q": "Parents log in to the school portal to see reports. This is…",
+   "o": [
+    "An intranet",
+    "An extranet",
+    "A PAN",
+    "A SAN"
+   ],
+   "a": 1,
+   "e": "Outsiders (parents) are invited in and must log in, so it's an extranet."
+  },
+  {
+   "q": "What's the main risk of a cloud network?",
+   "o": [
+    "Only staff can use it",
+    "It can't be reached from home",
+    "It needs Bluetooth",
+    "You rely on the provider's security and the internet working"
+   ],
+   "a": 3,
+   "e": "Another company runs it, and you reach it over the internet."
+  },
+  {
+   "q": "Which IEEE standard covers Wi-Fi?",
+   "o": [
+    "802.11",
+    "802.3",
+    "802.1",
+    "802.15"
+   ],
+   "a": 0,
+   "e": "802.11 is Wi-Fi. 802.3 is wired Ethernet."
+  },
+  {
+   "q": "A fibre cable connecting two switches in a server room follows…",
+   "o": [
+    "802.11",
+    "No standard",
+    "802.3",
+    "WPA3"
+   ],
+   "a": 2,
+   "e": "Wired Ethernet, copper or fibre, is 802.3."
+  },
+  {
+   "q": "Why do IEEE 802 standards matter for security?",
+   "o": [
+    "They stop all malware",
+    "Kit from different makers works together and security like WPA2/WPA3 works the same",
+    "They replace firewalls",
+    "They make Wi-Fi reach further"
+   ],
+   "a": 1,
+   "e": "Shared standards mean devices interoperate and security works the same across makers."
+  },
+  {
+   "q": "No one keeps a list of IP addresses, so an unknown device joins unnoticed. Which kind of challenge?",
+   "o": [
+    "Technical",
+    "Compatibility",
+    "Admin",
+    "Physical"
+   ],
+   "a": 2,
+   "e": "Not planning or recording things is an admin issue."
+  },
+  {
+   "q": "Wi-Fi drops out behind thick brick walls and metal shelving. Which kind of challenge?",
+   "o": [
+    "Technical",
+    "Admin",
+    "Compatibility",
+    "Logical"
+   ],
+   "a": 0,
+   "e": "Weak signal and interference are technical issues."
+  },
+  {
+   "q": "Which diagram helps an engineer find which room a broken switch is in?",
+   "o": [
+    "Logical",
+    "Physical",
+    "Flow chart",
+    "Subnet map"
+   ],
+   "a": 1,
+   "e": "A physical diagram shows where the real kit is."
+  },
+  {
+   "q": "A diagram shows which subnet each team is on. It is…",
+   "o": [
+    "Physical",
+    "A floor plan",
+    "Logical",
+    "A PAN"
+   ],
+   "a": 2,
+   "e": "Subnets and IP addresses are about how data flows: logical."
+  },
+  {
+   "q": "Why is an out-of-date network diagram a security risk?",
+   "o": [
+    "It uses too much storage",
+    "It slows the network down",
+    "It breaks the IEEE standards",
+    "You can't protect devices you don't know are there"
+   ],
+   "a": 3,
+   "e": "Unknown devices can't be patched, monitored or secured."
+  },
+  {
+   "q": "A network keeps going when one part fails. Which feature is this?",
+   "o": [
+    "Fault tolerance",
+    "Scalability",
+    "Communications",
+    "Performance"
+   ],
+   "a": 0,
+   "e": "Fault tolerance means carrying on if one part fails."
+  },
+  {
+   "q": "At Maersk, which problem let NotPetya spread to nearly every office?",
+   "o": [
+    "The Wi-Fi was too slow",
+    "The WAN wasn't split into segments",
+    "There was no internet",
+    "Staff used PANs"
+   ],
+   "a": 1,
+   "e": "One unsegmented WAN let the malware move between offices within hours."
+  }
+ ],
+ "apply": {
+  "title": "Name the network or the problem",
+  "intro": "Worksheet scenarios. Pick the best answer and look for the clue words.",
+  "items": [
+   {
+    "task": "A coffee shop offers free wireless access for customers to browse on their phones while they wait.",
+    "o": [
+     "LAN",
+     "WLAN",
+     "WAN",
+     "SAN"
+    ],
+    "a": 1,
+    "e": "WLAN. Clue: 'wireless access' on one site."
+   },
+   {
+    "task": "A bank links its branches in Birmingham, Manchester and Glasgow over leased lines so staff can reach central customer records.",
+    "o": [
+     "LAN",
+     "PAN",
+     "WAN",
+     "SAN"
+    ],
+    "a": 2,
+    "e": "WAN. Clue: sites far apart joined over leased lines."
+   },
+   {
+    "task": "A hospital connects its database servers to a separate high-speed network for patient-record storage, kept off the staff network.",
+    "o": [
+     "SAN",
+     "WLAN",
+     "Intranet",
+     "PAN"
+    ],
+    "a": 0,
+    "e": "SAN. Clue: separate, high-speed, just for storage."
+   },
+   {
+    "task": "A runner pairs her smartwatch with her phone by Bluetooth to send running data.",
+    "o": [
+     "WAN",
+     "LAN",
+     "SAN",
+     "PAN"
+    ],
+    "a": 3,
+    "e": "PAN. Clue: Bluetooth, around one person."
+   },
+   {
+    "task": "A car factory's parts supplier logs in to a secure section of the manufacturer's portal to see forecast orders.",
+    "o": [
+     "Intranet",
+     "Extranet",
+     "Cloud network",
+     "The internet"
+    ],
+    "a": 1,
+    "e": "Extranet. Clue: an outside partner logs in to part of the private network."
+   },
+   {
+    "task": "An accountancy firm keeps all client documents with a third-party provider, and staff open them from the office and from home over the internet.",
+    "o": [
+     "Intranet",
+     "Extranet",
+     "Cloud network",
+     "SAN"
+    ],
+    "a": 2,
+    "e": "Cloud network. Clue: run by a third party, reached over the internet."
+   },
+   {
+    "task": "A small vet practice runs its appointment system on a server in the owner's garage. Only PCs inside the practice can reach it.",
+    "o": [
+     "Cloud network",
+     "Extranet",
+     "Intranet",
+     "WAN"
+    ],
+    "a": 2,
+    "e": "Intranet. It's private to the practice and not run by another company, even though the server is in a garage."
+   },
+   {
+    "task": "A new printer can only log in with WPA, not WPA2, so WPA is kept on for the staff Wi-Fi.",
+    "o": [
+     "Compatibility / interoperability",
+     "Admin",
+     "Technical"
+    ],
+    "a": 0,
+    "e": "Compatibility: old protocol forcing weaker security. Better: replace or update the printer, or move it to its own network."
+   },
+   {
+    "task": "Visitors keep passing the guest Wi-Fi password on, and IT has lost track of who is on the network.",
+    "o": [
+     "Technical",
+     "Admin",
+     "Compatibility / interoperability"
+    ],
+    "a": 1,
+    "e": "Admin: access isn't being controlled or recorded."
+   },
+   {
+    "task": "Two staff were given the same static IP address by accident, so both keep dropping off.",
+    "o": [
+     "Admin",
+     "Technical",
+     "Compatibility / interoperability"
+    ],
+    "a": 0,
+    "e": "Admin: IP addresses weren't planned and recorded."
+   },
+   {
+    "task": "A diagram lists the IP-address ranges for the staff, guest and till networks.",
+    "o": [
+     "Physical diagram",
+     "Logical diagram"
+    ],
+    "a": 1,
+    "e": "Logical: IP ranges show how data flows."
+   },
+   {
+    "task": "A floor plan shows the firewall sitting in the server cupboard.",
+    "o": [
+     "Physical diagram",
+     "Logical diagram"
+    ],
+    "a": 0,
+    "e": "Physical: it shows where the kit actually is."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Brightside Opticians has three stores. Each store has wired PCs and Wi-Fi for staff tablets. Customer eye-test records are kept by an outside company and reached over the internet. Staff check a lens supplier's stock by logging in to the supplier's secure website. In one store, the Wi-Fi keeps dropping out in the back testing rooms.",
+   "q": "1(a). Identify the type of private network staff use to check the supplier's stock.",
+   "m": 1,
+   "pts": [
+    "Extranet"
+   ],
+   "tip": "Identify = just name it. Staff are outsiders logging in to the supplier's secure site."
+  },
+  {
+   "sc": "Brightside Opticians has three stores. Each store has wired PCs and Wi-Fi for staff tablets. Customer eye-test records are kept by an outside company and reached over the internet. Staff check a lens supplier's stock by logging in to the supplier's secure website. In one store, the Wi-Fi keeps dropping out in the back testing rooms.",
+   "q": "1(b). Explain one technical issue that could cause the Wi-Fi to drop out in the testing rooms.",
+   "m": 2,
+   "pts": [
+    "Weak signal strength / interference (e.g. from other electrical equipment or Wi-Fi networks)",
+    "Because walls or distance from the access point weaken the signal / the interference disrupts it"
+   ],
+   "tip": "Explain = a point (1) + a linked reason (1). Use 'because' or 'so'."
+  },
+  {
+   "sc": "Brightside Opticians has three stores. Each store has wired PCs and Wi-Fi for staff tablets. Customer eye-test records are kept by an outside company and reached over the internet. Staff check a lens supplier's stock by logging in to the supplier's secure website. In one store, the Wi-Fi keeps dropping out in the back testing rooms.",
+   "q": "1(c). The technician wants a diagram showing the IP address of every device. Identify the type of diagram.",
+   "m": 1,
+   "pts": [
+    "Logical (network) diagram"
+   ],
+   "tip": "IP addresses = how data flows = logical."
+  },
+  {
+   "sc": "Brightside Opticians has three stores. Each store has wired PCs and Wi-Fi for staff tablets. Customer eye-test records are kept by an outside company and reached over the internet. Staff check a lens supplier's stock by logging in to the supplier's secure website. In one store, the Wi-Fi keeps dropping out in the back testing rooms.",
+   "q": "1(d). Explain one risk of keeping customer records on a cloud network.",
+   "m": 2,
+   "pts": [
+    "It relies on the internet / the data is held by a third party",
+    "So if the connection fails staff can't open records / a breach at the provider exposes customer data"
+   ],
+   "tip": "Accept either risk, but the reason must match the point."
+  },
+  {
+   "sc": "Brightside Opticians has three stores. Each store has wired PCs and Wi-Fi for staff tablets. Customer eye-test records are kept by an outside company and reached over the internet. Staff check a lens supplier's stock by logging in to the supplier's secure website. In one store, the Wi-Fi keeps dropping out in the back testing rooms.",
+   "q": "1(e). Brightside will open five more stores next year. Explain why scalability is important.",
+   "m": 2,
+   "pts": [
+    "The network must grow to add the new stores",
+    "Without a redesign / without adding security weaknesses"
+   ],
+   "tip": "Link it to Brightside: five more stores."
+  },
+  {
+   "sc": "",
+   "q": "2. Explain one reason why a WLAN may be easier to attack than a wired LAN.",
+   "m": 2,
+   "pts": [
+    "The Wi-Fi signal travels through the air / can reach outside the building",
+    "So an attacker can try to connect without plugging in or getting into the building"
+   ],
+   "tip": "A point plus a linked reason."
+  },
+  {
+   "sc": "",
+   "q": "3. State the IEEE 802 standard for (i) Wi-Fi and (ii) wired Ethernet.",
+   "m": 2,
+   "pts": [
+    "(i) 802.11",
+    "(ii) 802.3"
+   ],
+   "tip": "State = just the number. Don't swap them."
+  },
+  {
+   "sc": "A college's Wi-Fi is weak in the sports hall, so staff connect their laptops to their own phone hotspots.",
+   "q": "4. Explain why staff using their own phone hotspots is a security risk.",
+   "m": 2,
+   "pts": [
+    "Their traffic bypasses the college network's firewall / monitoring / filtering",
+    "So malware or data leaks can't be blocked or spotted (and the hotspot may have weak security)"
+   ],
+   "tip": "Say what's bypassed, then what that leads to."
+  },
+  {
+   "sc": "",
+   "q": "5. Explain why an organisation should keep its network diagrams up to date.",
+   "m": 2,
+   "pts": [
+    "An out-of-date diagram may miss devices that have been added",
+    "So they can't be protected / patched / monitored, and faults take longer to find"
+   ],
+   "tip": "'You can't protect devices you don't know are there.'"
+  },
+  {
+   "sc": "Maersk's offices worldwide were joined by one WAN. NotPetya malware got in through one office in Ukraine and spread to nearly every office within hours.",
+   "q": "6(a). Identify the type of network that let the malware spread so far.",
+   "m": 1,
+   "pts": [
+    "WAN (wide area network)"
+   ],
+   "tip": "Name it."
+  },
+  {
+   "sc": "Maersk's offices worldwide were joined by one WAN. NotPetya malware got in through one office in Ukraine and spread to nearly every office within hours. About 4,000 servers were wiped and staff used pen and paper for about 10 days.",
+   "q": "6(b). Explain one network feature that failed at Maersk.",
+   "m": 2,
+   "pts": [
+    "Security settings: the WAN wasn't segmented / fault tolerance or reliability: one infected office took the whole network down",
+    "So the malware could move freely between offices / so staff couldn't work for about 10 days"
+   ],
+   "tip": "Name the feature, then link it to what happened at Maersk."
+  },
+  {
+   "sc": "GreenLeaf Garden Centres has four sites in the South of England. Each site has till PCs wired to a local server, and one Wi-Fi network shared by customers and staff. The sites link to head office in Reading over a leased-line WAN. HR uses an internal site on a head-office server, for staff only. Payroll software has moved to a third-party provider so the accountant can work from home. The Reading Wi-Fi hasn't been upgraded since 2014, and staff use personal phone hotspots in the seed shed because the signal is weak. Two Guildford tills can only log in using WEP, so WEP is left on across the network. There's no network diagram, only a 2018 sketch in a notebook; when a switch failed, it took three days to find it and order a spare. The only backup is one nightly copy to an external drive kept on top of the server.",
+   "q": "7. Identify four types of network (including private network types) used across GreenLeaf. Give one piece of evidence for each.",
+   "m": 4,
+   "pts": [
+    "WAN: the four sites link to head office over a leased line",
+    "LAN: till PCs wired to a local server / WLAN: the Wi-Fi shared by customers and staff",
+    "Intranet: the HR site on a head-office server, staff only",
+    "Cloud network: payroll software with a third-party provider, used from home"
+   ],
+   "tip": "One mark per type with matching evidence from the scenario."
+  }
+ ],
+ "long": [
+  {
+   "sc": "GreenLeaf Garden Centres has four sites in the South of England. Each site has till PCs wired to a local server, and one Wi-Fi network shared by customers and staff. The sites link to head office in Reading over a leased-line WAN. HR uses an internal site on a head-office server, for staff only. Payroll software has moved to a third-party provider so the accountant can work from home. The Reading Wi-Fi hasn't been upgraded since 2014, and staff use personal phone hotspots in the seed shed because the signal is weak. Two Guildford tills can only log in using WEP, so WEP is left on across the network. There's no network diagram, only a 2018 sketch in a notebook; when a switch failed, it took three days to find it and order a spare. The only backup is one nightly copy to an external drive kept on top of the server.",
+   "q": "Evaluate how well GreenLeaf's network meets the features an organisation needs from it. In your answer, consider security settings, backup management and fault tolerance, and recommend which improvement should come first.",
+   "m": 9,
+   "pts": [
+    "Strength: a WAN links all four sites so stock and prices are shared; HR uses a staff-only intranet; payroll in the cloud lets the accountant work from home",
+    "Security settings: WEP is left on across the whole network for two old tills; WEP is weak, so attackers can break in and reach everything. Fix: replace/upgrade the tills or put them on a separate network, then switch WEP off",
+    "Security settings: staff use personal hotspots in the seed shed, bypassing the firewall; the 2014 Wi-Fi is out of date",
+    "Backup management: one nightly copy on a drive on top of the server; a fire, theft or ransomware would destroy both. Fix: extra copies, one off-site or in the cloud, and test restores",
+    "Fault tolerance: a failed switch took three days to find and replace; no spares list or diagram. Fix: keep spares, draw and update physical and logical diagrams",
+    "Technical issue: weak warehouse signal. Fix: move access points or add extenders",
+    "Judgement: first fix WEP (or the backups), e.g. because WEP exposes the whole network right now and is cheap and quick to fix by isolating two tills, while the backup fix protects against total data loss"
+   ],
+   "tip": "Level 3 (7–9): uses evidence from GreenLeaf for each feature, gives specific fixes, and makes a justified choice of what to do first (weigh cost, speed and how much risk it removes)."
+  }
+ ]
+}

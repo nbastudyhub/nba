@@ -376,6 +376,18 @@
    "marks": 21,
    "long": 18,
    "video": true
+  },
+  {
+   "id": "lesson-30-b1-1-network-types-and-features",
+   "title": "Lesson 30 - B1.1-B1.1.5 Network Types and Features",
+   "code": "IT · Unit 2 · B1.1.1–B1.1.5",
+   "subject": "Information Technology",
+   "added": "2026-12-07",
+   "cards": 25,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 23,
+   "long": 9
   }
  ],
  "diagrams": [
@@ -395,11 +407,14 @@
   "diagrams/four-losses.svg",
   "diagrams/integrity-check.svg",
   "diagrams/key-exchange.svg",
+  "diagrams/logical-diagram.svg",
   "diagrams/lost-device-response.svg",
   "diagrams/mantrap.svg",
   "diagrams/mobile-lifecycle.svg",
+  "diagrams/network-types.svg",
   "diagrams/nist-csf.svg",
   "diagrams/port-states.svg",
+  "diagrams/private-networks.svg",
   "diagrams/review-timescales.svg",
   "diagrams/security-layers.svg",
   "diagrams/sql-injection.svg",

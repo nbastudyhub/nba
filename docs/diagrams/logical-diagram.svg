@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="t d"><title id="t">A logical network diagram</title><desc id="d">The internet connects to a router, which connects to a firewall. Below the firewall, four subnets branch off: staff on 192.168.1.0/24, guest Wi-Fi on 192.168.50.0/24, tills on 10.0.10.0/24 and servers on 10.0.20.0/24. Every subnet reaches the internet through the firewall and the router. It is a logical diagram because it shows IP address ranges and how data flows, not rooms or cables.</desc><style>
+.bg{fill:#0a2b4b}
+.t{font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f2f6fa}
+.tb{font:700 17px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f2f6fa}
+.s{font:500 13px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#a3bbd0}
+.m{font:600 13px ui-monospace,Menlo,Consolas,monospace;fill:#f2f6fa}
+.h{font:700 12px ui-monospace,Menlo,Consolas,monospace;fill:#629cc3;letter-spacing:.08em}
+.w{fill:#ffffff}
+.box{fill:#0f3557;stroke:#2c5a80;stroke-width:1.5}
+.acc{fill:#123c60;stroke:#629cc3;stroke-width:1.5}
+.bad{fill:#3d1a2c;stroke:#ff5a5c;stroke-width:1.5}
+.good{fill:#0f3b3a;stroke:#4cc38a;stroke-width:1.5}
+.amb{fill:#33301f;stroke:#f2b544;stroke-width:1.5}
+.dim{fill:#0c3052;stroke:#24496b;stroke-width:1.5}
+.solid-acc{fill:#629cc3}.solid-bad{fill:#3f7aa3}.solid-good{fill:#2f9a5f}.solid-amb{fill:#c98f22}.solid-ink{fill:#f2f6fa}
+.ln{stroke:#a3bbd0;stroke-width:2;fill:none}
+.ln-acc{stroke:#629cc3;stroke-width:2.2;fill:none}
+.ln-bad{stroke:#ff5a5c;stroke-width:2.2;fill:none}
+.ln-good{stroke:#4cc38a;stroke-width:2.2;fill:none}
+.dash{stroke-dasharray:6 5}
+.tx-acc{fill:#629cc3}.tx-bad{fill:#ff5a5c}.tx-good{fill:#4cc38a}.tx-amb{fill:#f2b544}
+.ic{fill:none;stroke:#f2f6fa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-bad{fill:none;stroke:#ff5a5c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-acc{fill:none;stroke:#629cc3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mk-ln{fill:#a3bbd0}.mk-acc{fill:#629cc3}.mk-bad{fill:#ff5a5c}.mk-good{fill:#4cc38a}
+</style><defs><marker id="a-ln" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-ln"/></marker><marker id="a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-acc"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-bad"/></marker><marker id="a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-good"/></marker></defs><rect class="bg" width="760" height="360" rx="16"/><text x="20" y="26" class="h" text-anchor="start">A LOGICAL NETWORK DIAGRAM</text><path transform="translate(380 70) scale(1.2)" d="M-26 12 h52 a13 13 0 0 0 0 -26 a19 19 0 0 0 -36 -6 a13 13 0 0 0 -16 32 z" class="ic"/><text x="380" y="104" class="s" text-anchor="middle">Internet</text><rect x="320" y="116" width="120" height="40" rx="10" class="acc"/><text x="380.0" y="141.0" class="t" text-anchor="middle">Router</text><path d="M380 106 L380 116" class="ln" marker-end="url(#a-ln)"/><rect x="320" y="178" width="120" height="40" rx="10" class="amb"/><text x="380.0" y="203.0" class="t" text-anchor="middle">Firewall</text><path d="M380 156 L380 178" class="ln" marker-end="url(#a-ln)"/><path d="M380 218 V240 H110 V262" class="ln"/><rect x="40" y="262" width="140" height="54" rx="10" class="box"/><text x="110.0" y="286.0" class="t" text-anchor="middle">Staff</text><text x="110.0" y="305.0" class="s" text-anchor="middle">192.168.1.0/24</text><path d="M380 218 V240 H290 V262" class="ln"/><rect x="220" y="262" width="140" height="54" rx="10" class="box"/><text x="290.0" y="286.0" class="t" text-anchor="middle">Guest Wi-Fi</text><text x="290.0" y="305.0" class="s" text-anchor="middle">192.168.50.0/24</text><path d="M380 218 V240 H470 V262" class="ln"/><rect x="400" y="262" width="140" height="54" rx="10" class="box"/><text x="470.0" y="286.0" class="t" text-anchor="middle">Tills</text><text x="470.0" y="305.0" class="s" text-anchor="middle">10.0.10.0/24</text><path d="M380 218 V240 H650 V262" class="ln"/><rect x="580" y="262" width="140" height="54" rx="10" class="box"/><text x="650.0" y="286.0" class="t" text-anchor="middle">Servers</text><text x="650.0" y="305.0" class="s" text-anchor="middle">10.0.20.0/24</text><text x="380" y="342" class="s" text-anchor="middle">Every subnet reaches the internet through the firewall and router. It shows IP ranges, not rooms or cables.</text></svg>

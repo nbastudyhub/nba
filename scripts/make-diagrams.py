@@ -533,6 +533,58 @@ def build():
     svg("virtual-machines", 760, 284, "Virtual machines on one physical server",
         "Three virtual machines, each with its own operating system and apps (an email server, a file server and a learning platform), sit on a hypervisor, which creates and runs them and shares out the processor, memory and storage of one physical server.", b)
 
+    # ---------- Lesson 30: network types by size ----------
+    b = T(20, 26, "NETWORK TYPES, FROM SMALLEST TO BIGGEST", "h", "start")
+    sizes = [("PAN", "one person", "earbuds + phone", 96, "box"), ("LAN / WLAN", "one site", "school, home Wi-Fi", 140, "acc"),
+             ("WAN", "many sites", "a chain's stores", 184, "acc"), ("Internet", "the whole world", "a network of networks", 228, "amb")]
+    x = 24
+    for nm, reach, eg, h, cls in sizes:
+        w = 150 if nm != "Internet" else 170
+        y = 250 - h
+        b += R(x, y, w, h, cls) + T(x + w / 2, y + 28, nm, "tb") + T(x + w / 2, y + 50, reach, "s") + T(x + w / 2, y + 68, eg, "s")
+        x += w + 14
+    b += A(24, 270, 728, 270, "acc") + T(376, 290, "how far it reaches", "s")
+    b += R(148, 300, 210, 52, "good") + T(253, 322, "SAN", "tb") + T(253, 341, "separate, fast storage network", "s")
+    b += P("M253 300 V262", "ln dash")
+    svg("network-types", 760, 366, "Network types from smallest to biggest",
+        "Four boxes get bigger from left to right along an arrow labelled how far it reaches. "
+        "PAN, a personal area network, covers one person, for example earbuds linked to a phone. "
+        "LAN or WLAN covers one site, for example a school or home Wi-Fi. "
+        "WAN joins many sites, for example a chain's stores. "
+        "The internet covers the whole world: a network of networks and the biggest WAN. "
+        "Below the LAN, linked by a dashed line, is a SAN: a separate, very fast network just for storage.", b)
+
+    # ---------- Lesson 30: intranet, extranet, cloud ----------
+    b = T(20, 26, "PRIVATE NETWORKS: WHO CAN GET IN?", "h", "start")
+    b += R(24, 44, 430, 250, "dim", 18) + T(40, 66, "THE ORGANISATION", "h", "start")
+    b += R(50, 84, 220, 190, "acc") + T(160, 112, "Intranet", "tb") + T(160, 132, "staff only", "s")
+    for i in range(3):
+        b += person(110 + i * 50, 182)
+    b += T(160, 240, "risk: an attacker inside", "s") + T(160, 257, "can see everything", "s")
+    b += R(290, 84, 150, 190, "amb") + T(365, 112, "Extranet", "tb") + T(365, 132, "part opened to", "s") + T(365, 149, "invited partners", "s")
+    b += padlock(365, 182) + T(365, 222, "they must log in", "s") + T(365, 240, "risk: their passwords", "s") + T(365, 257, "can be stolen", "s")
+    b += person(510, 178) + T(510, 212, "supplier", "s") + A(488, 178, 444, 178, "ln")
+    b += cloud(650, 150, "ic-acc", 1.4) + R(560, 196, 180, 98, "acc") + T(650, 220, "Cloud network", "tb") + T(650, 240, "run by another company,", "s")
+    b += T(650, 257, "reached over the internet", "s") + T(650, 276, "risk: rely on the provider", "s")
+    b += A(456, 120, 594, 132, "acc", dash=True) + T(525, 112, "internet", "s")
+    svg("private-networks", 760, 314, "Intranet, extranet and cloud network",
+        "Inside a box for the organisation is the intranet, for staff only; its risk is that an attacker who gets inside can see everything. "
+        "Next to it, still inside the organisation, is the extranet: part of the intranet opened to invited partners such as a supplier, who must log in; its risk is that their passwords can be stolen. "
+        "Outside the organisation, reached over the internet, is a cloud network run by another company; its risk is relying on the provider's security and the internet working.", b)
+
+    # ---------- Lesson 30: reading a logical network diagram ----------
+    b = T(20, 26, "A LOGICAL NETWORK DIAGRAM", "h", "start")
+    b += cloud(380, 70, "ic", 1.2) + T(380, 104, "Internet", "s")
+    b += node(320, 116, 120, 40, "Router", None, "acc") + A(380, 106, 380, 116, "ln")
+    b += node(320, 178, 120, 40, "Firewall", None, "amb") + A(380, 156, 380, 178, "ln")
+    subnets = [("Staff", "192.168.1.0/24", 40), ("Guest Wi-Fi", "192.168.50.0/24", 220), ("Tills", "10.0.10.0/24", 400), ("Servers", "10.0.20.0/24", 580)]
+    for nm, ip, x in subnets:
+        b += P(f"M380 218 V240 H{x + 70} V262", "ln") + node(x, 262, 140, 54, nm, ip, "box", "t")
+    b += T(380, 342, "Every subnet reaches the internet through the firewall and router. It shows IP ranges, not rooms or cables.", "s")
+    svg("logical-diagram", 760, 360, "A logical network diagram",
+        "The internet connects to a router, which connects to a firewall. Below the firewall, four subnets branch off: staff on 192.168.1.0/24, guest Wi-Fi on 192.168.50.0/24, tills on 10.0.10.0/24 and servers on 10.0.20.0/24. "
+        "Every subnet reaches the internet through the firewall and the router. It is a logical diagram because it shows IP address ranges and how data flows, not rooms or cables.", b)
+
 
 if __name__ == "__main__":
     build()

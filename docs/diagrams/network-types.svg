@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" width="760" height="366" role="img" aria-labelledby="t d"><title id="t">Network types from smallest to biggest</title><desc id="d">Four boxes get bigger from left to right along an arrow labelled how far it reaches. PAN, a personal area network, covers one person, for example earbuds linked to a phone. LAN or WLAN covers one site, for example a school or home Wi-Fi. WAN joins many sites, for example a chain&#x27;s stores. The internet covers the whole world: a network of networks and the biggest WAN. Below the LAN, linked by a dashed line, is a SAN: a separate, very fast network just for storage.</desc><style>
+.bg{fill:#0a2b4b}
+.t{font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f2f6fa}
+.tb{font:700 17px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f2f6fa}
+.s{font:500 13px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#a3bbd0}
+.m{font:600 13px ui-monospace,Menlo,Consolas,monospace;fill:#f2f6fa}
+.h{font:700 12px ui-monospace,Menlo,Consolas,monospace;fill:#629cc3;letter-spacing:.08em}
+.w{fill:#ffffff}
+.box{fill:#0f3557;stroke:#2c5a80;stroke-width:1.5}
+.acc{fill:#123c60;stroke:#629cc3;stroke-width:1.5}
+.bad{fill:#3d1a2c;stroke:#ff5a5c;stroke-width:1.5}
+.good{fill:#0f3b3a;stroke:#4cc38a;stroke-width:1.5}
+.amb{fill:#33301f;stroke:#f2b544;stroke-width:1.5}
+.dim{fill:#0c3052;stroke:#24496b;stroke-width:1.5}
+.solid-acc{fill:#629cc3}.solid-bad{fill:#3f7aa3}.solid-good{fill:#2f9a5f}.solid-amb{fill:#c98f22}.solid-ink{fill:#f2f6fa}
+.ln{stroke:#a3bbd0;stroke-width:2;fill:none}
+.ln-acc{stroke:#629cc3;stroke-width:2.2;fill:none}
+.ln-bad{stroke:#ff5a5c;stroke-width:2.2;fill:none}
+.ln-good{stroke:#4cc38a;stroke-width:2.2;fill:none}
+.dash{stroke-dasharray:6 5}
+.tx-acc{fill:#629cc3}.tx-bad{fill:#ff5a5c}.tx-good{fill:#4cc38a}.tx-amb{fill:#f2b544}
+.ic{fill:none;stroke:#f2f6fa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-bad{fill:none;stroke:#ff5a5c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-acc{fill:none;stroke:#629cc3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mk-ln{fill:#a3bbd0}.mk-acc{fill:#629cc3}.mk-bad{fill:#ff5a5c}.mk-good{fill:#4cc38a}
+</style><defs><marker id="a-ln" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-ln"/></marker><marker id="a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-acc"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-bad"/></marker><marker id="a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-good"/></marker></defs><rect class="bg" width="760" height="366" rx="16"/><text x="20" y="26" class="h" text-anchor="start">NETWORK TYPES, FROM SMALLEST TO BIGGEST</text><rect x="24" y="154" width="150" height="96" rx="10" class="box"/><text x="99.0" y="182" class="tb" text-anchor="middle">PAN</text><text x="99.0" y="204" class="s" text-anchor="middle">one person</text><text x="99.0" y="222" class="s" text-anchor="middle">earbuds + phone</text><rect x="188" y="110" width="150" height="140" rx="10" class="acc"/><text x="263.0" y="138" class="tb" text-anchor="middle">LAN / WLAN</text><text x="263.0" y="160" class="s" text-anchor="middle">one site</text><text x="263.0" y="178" class="s" text-anchor="middle">school, home Wi-Fi</text><rect x="352" y="66" width="150" height="184" rx="10" class="acc"/><text x="427.0" y="94" class="tb" text-anchor="middle">WAN</text><text x="427.0" y="116" class="s" text-anchor="middle">many sites</text><text x="427.0" y="134" class="s" text-anchor="middle">a chain&#x27;s stores</text><rect x="516" y="22" width="170" height="228" rx="10" class="amb"/><text x="601.0" y="50" class="tb" text-anchor="middle">Internet</text><text x="601.0" y="72" class="s" text-anchor="middle">the whole world</text><text x="601.0" y="90" class="s" text-anchor="middle">a network of networks</text><path d="M24 270 L728 270" class="ln-acc" marker-end="url(#a-acc)"/><text x="376" y="290" class="s" text-anchor="middle">how far it reaches</text><rect x="148" y="300" width="210" height="52" rx="10" class="good"/><text x="253" y="322" class="tb" text-anchor="middle">SAN</text><text x="253" y="341" class="s" text-anchor="middle">separate, fast storage network</text><path d="M253 300 V262" class="ln dash"/></svg>
