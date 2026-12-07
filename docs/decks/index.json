@@ -387,7 +387,8 @@
    "quiz": 16,
    "apply": 12,
    "marks": 23,
-   "long": 9
+   "long": 9,
+   "video": true
   },
   {
    "id": "lesson-31-b1-4-3-sdn-san-iot-and-remote-working",

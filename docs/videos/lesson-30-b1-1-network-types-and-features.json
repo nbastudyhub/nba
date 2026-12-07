@@ -1,0 +1,516 @@
+{
+ "title": "Lesson 30 - Network Types and Features",
+ "audio": "videos/lesson-30-b1-1-network-types-and-features.mp3?v=1f1eea45",
+ "duration": 199.58,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.36,
+   "title": "Six types of network"
+  },
+  {
+   "t": 50.17,
+   "title": "Private networks"
+  },
+  {
+   "t": 73.91,
+   "title": "Wired and wireless"
+  },
+  {
+   "t": 93.83,
+   "title": "When they don't get along"
+  },
+  {
+   "t": 117.9,
+   "title": "Network diagrams"
+  },
+  {
+   "t": 134.87,
+   "title": "A good, secure network"
+  },
+  {
+   "t": 161.77,
+   "title": "Maersk and NotPetya"
+  },
+  {
+   "t": 188.17,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.22,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.57,
+   "t1": 7.43,
+   "cap": "Today: networks. From your earbuds, all the way up to the whole internet."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.78,
+   "t1": 11.46,
+   "cap": "Big question: what types of network are there, and what makes one secure?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.36,
+   "t1": 16.29,
+   "cap": "A network is two or more devices connected, so they can share data and resources."
+  },
+  {
+   "id": "c1l1",
+   "t0": 16.64,
+   "t1": 21.7,
+   "cap": "A PAN is a tiny network around one person. Like earbuds linked to your phone by Bluetooth."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.05,
+   "t1": 27.96,
+   "cap": "A LAN joins devices on one site, like a school. And a WLAN is a LAN that uses Wi-Fi instead of cables."
+  },
+  {
+   "id": "c1l3",
+   "t0": 28.31,
+   "t1": 34.06,
+   "cap": "A WAN joins sites that are far apart, using lines owned by other companies. Like a supermarket's stores."
+  },
+  {
+   "id": "c1l4",
+   "t0": 34.41,
+   "t1": 38.98,
+   "cap": "The internet is a worldwide network of networks. The biggest WAN of all."
+  },
+  {
+   "id": "c1l5",
+   "t0": 39.33,
+   "t1": 43.16,
+   "cap": "And a SAN is a separate, very fast network, just for storing data."
+  },
+  {
+   "id": "c1l6",
+   "t0": 43.51,
+   "t1": 49.27,
+   "cap": "Careful: Wi-Fi signals leak outside the building, so a WLAN can be easier to attack than cables.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 50.17,
+   "t1": 55.95,
+   "cap": "An intranet is a private network only for people inside the organisation. If an attacker gets in, they see everything."
+  },
+  {
+   "id": "c2l1",
+   "t0": 56.3,
+   "t1": 62.19,
+   "cap": "An extranet opens part of it to invited outsiders, like suppliers, who must log in. Their passwords can be stolen."
+  },
+  {
+   "id": "c2l2",
+   "t0": 62.54,
+   "t1": 67.47,
+   "cap": "And a cloud network is run by another company, and reached over the internet. You rely on their security."
+  },
+  {
+   "id": "c2l3",
+   "t0": 67.82,
+   "t1": 71.52,
+   "cap": "So, parents logging in to the school portal? That's an extranet.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l4",
+   "t0": 71.87,
+   "t1": 73.01,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 73.91,
+   "t1": 80.44,
+   "cap": "Most networks mix both. Cables for servers and desktops. Wi-Fi for laptops, phones, and visitors."
+  },
+  {
+   "id": "c3l1",
+   "t0": 80.79,
+   "t1": 88.18,
+   "cap": "They work together by following the same rules: the IEEE 802 standards. 802.3 is wired Ethernet. 802.11 is Wi-Fi."
+  },
+  {
+   "id": "c3l2",
+   "t0": 88.53,
+   "t1": 92.93,
+   "cap": "So kit from different makers works together, and security works the same on all of it."
+  },
+  {
+   "id": "c4l0",
+   "t0": 93.83,
+   "t1": 101.71,
+   "cap": "Compatibility. Old devices can't talk to new ones, or force weaker security. Like a printer that only works with old WPA."
+  },
+  {
+   "id": "c4l1",
+   "t0": 102.06,
+   "t1": 108.14,
+   "cap": "Admin. Nobody keeps a list of IP addresses, so an unknown device joins without anyone noticing."
+  },
+  {
+   "id": "c4l2",
+   "t0": 108.49,
+   "t1": 113.91,
+   "cap": "Technical. Thick walls and metal weaken the signal, so staff start using their own phone hotspots."
+  },
+  {
+   "id": "c4l3",
+   "t0": 114.26,
+   "t1": 117.0,
+   "cap": "And that's risky, because their traffic skips the firewall completely!",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l0",
+   "t0": 117.9,
+   "t1": 121.02,
+   "cap": "A physical diagram shows the real kit and cables, and where they are."
+  },
+  {
+   "id": "c5l1",
+   "t0": 121.37,
+   "t1": 125.66,
+   "cap": "A logical diagram shows how data moves: IP addresses, and subnets."
+  },
+  {
+   "id": "c5l2",
+   "t0": 126.01,
+   "t1": 131.13,
+   "cap": "Watch out: an out-of-date diagram is a security risk. You can't protect devices you don't know are there.",
+   "ram": "point"
+  },
+  {
+   "id": "c5l3",
+   "t0": 131.48,
+   "t1": 133.97,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 134.87,
+   "t1": 142.78,
+   "cap": "To judge a network, check nine features. Can it grow without a redesign? That's scalability. Can people share apps and files safely?"
+  },
+  {
+   "id": "c6l1",
+   "t0": 143.13,
+   "t1": 149.0,
+   "cap": "Is it fast enough, so nobody uses unsafe workarounds? Are backups kept safe, ideally off-site?"
+  },
+  {
+   "id": "c6l2",
+   "t0": 149.35,
+   "t1": 154.7,
+   "cap": "Are the security settings strong: firewalls, encryption, and logins? Does it work whenever people need it?"
+  },
+  {
+   "id": "c6l3",
+   "t0": 155.05,
+   "t1": 160.87,
+   "cap": "Does it keep going if one part fails? That's fault tolerance. And do email and video calls work?"
+  },
+  {
+   "id": "c7l0",
+   "t0": 161.77,
+   "t1": 166.02,
+   "cap": "Maersk, the world's biggest shipping company, joined all its offices with one WAN."
+  },
+  {
+   "id": "c7l1",
+   "t0": 166.37,
+   "t1": 170.26,
+   "cap": "In 2017, NotPetya malware got in through just one office, in Ukraine."
+  },
+  {
+   "id": "c7l2",
+   "t0": 170.61,
+   "t1": 175.83,
+   "cap": "The WAN wasn't split into segments, so the malware spread to nearly every office within hours."
+  },
+  {
+   "id": "c7l3",
+   "t0": 176.18,
+   "t1": 184.45,
+   "cap": "About 4,000 servers were wiped. Staff used pen and paper for ten days. Cost? About 300 million dollars.",
+   "ram": "worried"
+  },
+  {
+   "id": "c7l4",
+   "t0": 184.8,
+   "t1": 187.27,
+   "cap": "Security settings and fault tolerance both failed."
+  },
+  {
+   "id": "c8l0",
+   "t0": 188.17,
+   "t1": 193.95,
+   "cap": "Top tip for the exam. Look for the clue words in the scenario, name the network, then link it back with because, or so."
+  },
+  {
+   "id": "c8l1",
+   "t0": 194.3,
+   "t1": 198.03,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 73.16,
+   "q": "A supplier logs in to a secure part of a manufacturer's portal. Which private network is this?",
+   "o": [
+    "Intranet",
+    "Extranet",
+    "Cloud network"
+   ],
+   "a": 1,
+   "e": "Invited outsiders who log in = an extranet."
+  },
+  {
+   "at": 134.12,
+   "q": "Which diagram shows the IP address of every device?",
+   "o": [
+    "Physical",
+    "Logical"
+   ],
+   "a": 1,
+   "e": "IP addresses and subnets are how data flows, so it's a logical diagram."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "000000000000029999984100000000000034433999541116642244533333343047312220164021000000000000282996446840033210012210000000000000015767896358992166011056554486565001265222995246541133321000000000000795012672110112211000003510279830113223561037510143034431000133463364110099523220147644310000000000000000000000000055696266200310021443442233202035411131011222001101224304200212134441046530155301112102320111100000000000001200159764131134865555553003530134433221014432033312110000000000000000000000000699601497152003541125410597541564014520121100000000000000769662276443100304742223123222554344564013320123113211000000000000001657420753678757866653564698552511354223212699401664346543078240013653032101000000000000131961765412332144430255543343575202102012007997002994012312334444321444216543220123201110001100000000000000499302344571046951211220253222011000000000000299981325683233977999992157886125410477212325740244200033210000000000000042069359400471275566555541344640255431000000000000793846569754310013233439500043010008865520057302126871003563000000003731024228866640554202320000000000000000000029996119984100000037840552345314443119811675212354103057644422100000000044302953755445332024442027732465200003411155003540144410110000000000000000000000000000045776221234221120039991203640133013674410200254004344221999202334202122113212100000000000000062005682219302514994022045534312336986610310121100000000000046993010243232014400122110005731213010122206640126840115452342112342021000575531213345321147502321000000000000009930256221044132246465220755432200000000000066440219851443002320033111653339644475320122012211000023332001015522133320111100000000000000025699999865532110005443010200000000000002389993007986322101145303444431220121048860005653110100000000000000196448777102135323200100000000000239997414940168400137962000000000000000000000000000499943069810221022098221004320111000000000000002999279632102339983775220245338522000120002221000000000000006994103964006479301241022003864332100022125111011101110000000000017749820100450410542004756644222364445664311124455301220211441255620023123201131203212120000033200005761021005510000222200179854200342000223300264100354023106403479723121013531013221000000000000229990297000231351104224766002410377500102421773221000000000000002122000542012312565011123245322335776532010000000000000000000000000158529324814956203663000000000000005995111728992244201242101596001333343444321123201046452115300222220025421011200000000000000000000004910201464211210002438756446540213288741077276661003431333110000000000004972699752100000000000038994052300042021322421020035431001321000101384110332110000011334322345555444221045421000003322110000112210154453222122000110000000000000039500410244000000000000000593000389931001234301131264014333132371023210012253121054001221541001341122133124330039951004101002100001100000000000006554611134220110001033104211740020251182113108765432013300444222100000000000000000000000002300954920574197761364422268520322788411992136502266513532113434443102221110000000000005669831330320165650032110115754310365400464111222343111201232000133211100494011211021200112222001100001000000000000016981032865310000145521220999600176640055321121234431177502211221100000000000000003501783102147003129841121130564456655122210000000000002720269952000002694001498720000000000001837549986125331754200000000000000000000000000167139624767950076000033830036554200430021311100000000000001399600379998774999565358642499765310000000000005724403996551664311241000000000000149830699103873235864320341011120110779872244487301232000000000000322840009723103455302237678893044121344311321210002233265500046400243321111110000000000000002600982014001016402325443000014336345213112553211000000000000002841744310465301222671014431320385432000997855431123121940011432000234343122211111000000000000059737426852004547624011862006557822310000000000099671026400695430007854000752000565432101000000000000000594209940249643211001210000000000002776631899322444678860000002210532654011764114422000000000000000000000000000049994103104425442000693151212284005750124310232210025433346563011400311231040025442066133332002221001110000000000003303692299324222943412442101347400154022544447897787415622210014114320385671005311112211154222100000000000744926977663102333100257652001231220200384016511112471023101001213212443688545422006991022556643449405521320031200213222111101100000000000003996100059930035586222243654232210232113321000010000000000000022099895000454200697532000002310059970054000002012365421765443111100000000000000299322110000000000000006998000159742565314124555544134211101000000000000022139992153437212322110012000775212685866421008840028653110000000000000000000000000010600029700033695111543210000000000692001140004875898630122212135554466542254333344630035410001753345420042008540001300010114531100331121322100000000000039996299865421452103002321110000000000000059953999875320234213335544313321000012212220254310000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 30 · NETWORK TYPES & FEATURES",
+   "big": "What types of network are there, and what makes one secure?"
+  },
+  {
+   "title": "Six types of network",
+   "layout": "list",
+   "heading": "Six types of network",
+   "head": "Smallest to biggest",
+   "items": [
+    {
+     "text": "PAN: around one person",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "LAN and WLAN: one site",
+     "icon": "dot",
+     "at": 2
+    },
+    {
+     "text": "WAN: many sites",
+     "icon": "dot",
+     "at": 3
+    },
+    {
+     "text": "The internet: the whole world",
+     "icon": "dot",
+     "at": 4
+    },
+    {
+     "text": "SAN: just for storage",
+     "icon": "dot",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "title": "Private networks",
+   "layout": "list",
+   "heading": "Private networks: who can get in?",
+   "head": "Three private networks",
+   "items": [
+    {
+     "text": "Intranet: staff only",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "Extranet: invited outsiders log in",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "Cloud: another company's systems",
+     "icon": "dot",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Wired and wireless",
+   "layout": "compare",
+   "heading": "Wired and wireless together",
+   "left": {
+    "title": "802.3",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "802.11",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Wired Ethernet",
+     "r": "Wi-Fi",
+     "at": 1
+    },
+    {
+     "l": "Servers, desktop PCs",
+     "r": "Laptops, phones, visitors",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "title": "When they don't get along",
+   "layout": "list",
+   "heading": "When wired and wireless don't get along",
+   "head": "Three kinds of problem",
+   "items": [
+    {
+     "text": "Compatibility: old kit can't talk",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "Admin: nothing planned or recorded",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Technical: weak signal, interference",
+     "icon": "warn",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Network diagrams",
+   "layout": "compare",
+   "heading": "Physical vs logical diagrams",
+   "left": {
+    "title": "Physical",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Logical",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Where the kit and cables are",
+     "r": "How data flows: IPs, subnets",
+     "at": 0
+    },
+    {
+     "l": "Plan, install, find a broken switch",
+     "r": "Fix problems, spot weak points",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "title": "A good, secure network",
+   "layout": "grid",
+   "heading": "Nine features of a good, secure network",
+   "tiles": [
+    {
+     "icon": "chart",
+     "label": "Scalability",
+     "at": 0
+    },
+    {
+     "icon": "file",
+     "label": "Sharing",
+     "at": 0
+    },
+    {
+     "icon": "clock",
+     "label": "Performance",
+     "at": 1
+    },
+    {
+     "icon": "database",
+     "label": "Backups",
+     "at": 1
+    },
+    {
+     "icon": "padlock",
+     "label": "Security settings",
+     "at": 2
+    },
+    {
+     "icon": "shield",
+     "label": "Reliability",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Fault tolerance",
+     "at": 3
+    },
+    {
+     "icon": "email",
+     "label": "Communications",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Maersk and NotPetya",
+   "layout": "flow",
+   "heading": "Case study: Maersk and NotPetya (2017)",
+   "steps": [
+    {
+     "head": "One WAN",
+     "sub": "every office joined"
+    },
+    {
+     "head": "Malware gets in",
+     "sub": "one office in Ukraine",
+     "kind": "bad"
+    },
+    {
+     "head": "No segments",
+     "sub": "spreads in hours",
+     "kind": "bad"
+    },
+    {
+     "head": "$300 million",
+     "sub": "10 days on paper",
+     "kind": "bad"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name it, then link it to the scenario",
+   "sub": "spot the clue words: one site = LAN, far apart = WAN, invited outsiders = extranet"
+  }
+ ],
+ "custom": "d18fa6bc"
+}

@@ -42,7 +42,7 @@ StudyVideo.scenes['lesson-30-b1-1-network-types-and-features'] = function (v) {
   // Wi-Fi leaks out of the building to an attacker
   const lk = v.put(g1, waves(RED), 760, 420, 1.1); v.pop(lk, c1.at(6, 1)); v.blink(lk, c1.at(6, 1.4), 4);
   v.pop(v.put(g1, P('hacker'), 470, 700, 0.4), c1.at(6, 2.2));
-  v.bubble(g1, 'no cable needed!', 560, 620, c1.at(6, 3), null, 'bad', 15);
+  v.bubble(g1, 'no cable needed!', 480, 610, c1.at(6, 3), null, 'bad', 15);
 
   // ---------- Private networks ----------
   const c2 = C.chapter(2, { heading: 'Private networks: who can get in?' });
