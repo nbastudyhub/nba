@@ -585,6 +585,48 @@ def build():
         "The internet connects to a router, which connects to a firewall. Below the firewall, four subnets branch off: staff on 192.168.1.0/24, guest Wi-Fi on 192.168.50.0/24, tills on 10.0.10.0/24 and servers on 10.0.20.0/24. "
         "Every subnet reaches the internet through the firewall and the router. It is a logical diagram because it shows IP address ranges and how data flows, not rooms or cables.", b)
 
+    # ---------- Lesson 31: normal network vs SDN ----------
+    b = T(20, 26, "NORMAL NETWORK VS SOFTWARE-DEFINED NETWORKING", "h", "start")
+    b += T(190, 58, "Normal network", "tb") + T(190, 78, "each switch is set up one by one", "s")
+    for i in range(3):
+        x = 50 + i * 100
+        b += person(x + 40, 120, "ic") + A(x + 40, 138, x + 40, 170, "ln") + node(x, 172, 80, 40, "Switch", None, "box")
+    b += T(190, 240, "each switch makes its own decisions", "s")
+    b += P("M380 44 V250", "ln dash")
+    b += T(570, 58, "SDN", "tb") + T(570, 78, "one controller sends rules to every switch", "s")
+    b += node(480, 96, 180, 44, "SDN controller", None, "amb") + person(690, 118, "ic")
+    for i in range(3):
+        x = 430 + i * 100
+        b += A(570, 140, x + 40, 172, "acc") + node(x, 172, 80, 40, "Switch", None, "box")
+    b += T(570, 240, "risk: take over the controller = control everything", "s tx-bad")
+    svg("sdn", 760, 262, "Normal network versus software-defined networking",
+        "On the left, a normal network: an admin sets up each of three switches one by one, and each switch makes its own decisions. "
+        "On the right, SDN: one admin uses a central SDN controller, which sends rules to all three switches at once. "
+        "The risk is that an attacker who takes over the controller can control everything.", b)
+
+    # ---------- Lesson 31: storage area network ----------
+    b = T(20, 26, "A STORAGE AREA NETWORK (SAN)", "h", "start")
+    for i, nm in enumerate(["Bookings", "Pharmacy", "Scans"]):
+        x = 70 + i * 220
+        b += server(x + 70, 70, "ic") + node(x, 94, 140, 40, nm + " server", None, "box") + A(x + 70, 134, x + 70, 162, "acc", both=True)
+    b += R(40, 164, 680, 44, "acc") + T(380, 191, "SAN: separate, high-speed network", "tb")
+    b += A(380, 208, 380, 230, "acc", both=True)
+    b += R(200, 232, 360, 56, "amb") + T(380, 256, "Shared storage: patient records", "tb") + T(380, 276, "encrypted • access controls • certificates", "s")
+    b += R(600, 232, 130, 56, "good") + T(665, 256, "Copy at a", "s") + T(665, 274, "second site", "s") + A(562, 260, 598, 260, "good")
+    svg("san", 760, 306, "A storage area network",
+        "Three servers, for bookings, the pharmacy and scans, all connect through a SAN, a separate high-speed network, to one shared pool of storage holding patient records. "
+        "The storage is protected by encryption, access controls and digital certificates, and copied to a second site for redundancy.", b)
+
+    # ---------- Lesson 31: remote working ----------
+    b = T(20, 26, "REMOTE WORKING: THREE THINGS OUTSIDE THE ORGANISATION'S CONTROL", "h", "start")
+    parts = [("The device", "may be shared or personal", "company laptop, screen lock", 30), ("The network", "home or public Wi-Fi", "VPN, new router password", 270), ("The surroundings", "others can see or hear", "a private space for calls", 510)]
+    for nm, risk, fix, x in parts:
+        b += R(x, 46, 220, 120, "bad") + T(x + 110, 78, nm, "tb") + T(x + 110, 102, risk, "s")
+        b += R(x + 10, 116, 200, 40, "good") + T(x + 110, 133, "FIX", "h") + T(x + 110, 150, fix, "s")
+    svg("remote-working", 760, 184, "Remote working: three things outside the organisation's control",
+        "Three risks: the device, which may be shared or personal (fix: a company laptop and screen lock); the network, which is home or public Wi-Fi (fix: a VPN and changing the router password); "
+        "and the surroundings, where others can see or hear (fix: a private space for calls).", b)
+
 
 if __name__ == "__main__":
     build()

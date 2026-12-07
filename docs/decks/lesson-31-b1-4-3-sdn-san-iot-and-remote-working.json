@@ -1,0 +1,788 @@
+{
+ "id": "lesson-31-b1-4-3-sdn-san-iot-and-remote-working",
+ "title": "Lesson 31 - B1.4.3 SDN, SAN, IoT and Remote Working",
+ "code": "IT · Unit 2 · B1.4.3",
+ "subject": "Information Technology",
+ "added": "2026-12-07",
+ "bigQuestion": "How do SDN, SANs, IoT devices and remote working change the way a network must be secured?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Recap from earlier lessons. Have a go before reading the answers.",
+   "points": [
+    "1. Network segmentation means splitting a network into separate parts, so an attacker in one part can't move easily into the others",
+    "2. A VPN encrypts data sent over the internet, creating a secure 'tunnel', so anyone intercepting it can't read it",
+    "3. BYOD (Bring Your Own Device) means staff use their own phones, laptops or tablets for work",
+    "Prior knowledge: virtualisation, segmentation and cloud computing; BYOD and work data on personal devices",
+    "Today: how SDN and SANs work, with their security features and issues, and the security issues of IoT devices and remote working. Next: network components (end-user devices and hardware)"
+   ]
+  },
+  {
+   "heading": "What is Software-Defined Networking (SDN)?",
+   "text": "SDN separates the control of the network from the hardware that carries the traffic. One central piece of software, the controller, decides how traffic moves and tells every switch and router what to do.",
+   "points": [
+    "In a normal network, each switch or router makes its own decisions and is set up one by one",
+    "In SDN, decisions are made centrally by software, which tells the hardware what to do. Admins change the network by updating rules, not by re-cabling",
+    "Example: a university changes the network rules for 300 switches from one screen, instead of setting up each switch by hand",
+    "Used by large organisations to manage big networks quickly and keep parts of the network separate. But the controller must be well protected"
+   ],
+   "diagram": {
+    "src": "diagrams/sdn.svg",
+    "alt": "On the left, a normal network: an admin sets up each of three switches one by one, and each switch makes its own decisions. On the right, SDN: one admin uses a central SDN controller, which sends rules to all three switches at once. The risk is that an attacker who takes over the controller can control everything.",
+    "caption": "SDN = one controller makes every decision. Efficient, but a single point of compromise."
+   }
+  },
+  {
+   "heading": "SDN: features and security issues",
+   "text": "Each SDN feature brings a benefit and a risk. The central controller is the single point that could be attacked: if it's taken over, the whole network's rules can be changed.",
+   "table": {
+    "head": [
+     "Feature",
+     "Benefit",
+     "Security issue"
+    ],
+    "rows": [
+     [
+      "Segmentation",
+      "Splits the network in software, so an attacker can't move around (sideways) easily",
+      "Only works if the rules are set up correctly"
+     ],
+     [
+      "Remote management",
+      "Efficient: the whole network is managed from one place",
+      "The controller becomes a high-value target"
+     ],
+     [
+      "Automation",
+      "Changes go out fast",
+      "Mistakes go out fast too, to every device"
+     ],
+     [
+      "Scalability",
+      "Easy to grow",
+      "Each new part is another way in"
+     ],
+     [
+      "Less hardware",
+      "Lower cost",
+      "More reliance on the few devices left"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "What is a Storage Area Network (SAN)?",
+   "text": "A SAN is a separate, high-speed network that connects servers to shared storage. Servers use one central pool of storage instead of their own drives.",
+   "points": [
+    "UK example: an NHS trust stores patient records on a SAN. The appointments, prescriptions and scan systems all use it",
+    "So much important data is in one place, so securing it really matters. A hacked SAN can expose every system's data at once, not just one server's"
+   ],
+   "diagram": {
+    "src": "diagrams/san.svg",
+    "alt": "Three servers, for bookings, the pharmacy and scans, all connect through a SAN, a separate high-speed network, to one shared pool of storage holding patient records. The storage is protected by encryption, access controls and digital certificates, and copied to a second site for redundancy.",
+    "caption": "Many servers, one pool of storage: a big prize, so it needs strong controls."
+   }
+  },
+  {
+   "heading": "SAN: features and security issues",
+   "text": "Without access controls and encryption, a SAN puts a lot of valuable data in one place, which makes it a big prize for attackers.",
+   "table": {
+    "head": [
+     "Feature",
+     "What it does",
+     "Watch out"
+    ],
+    "rows": [
+     [
+      "Redundancy",
+      "Data is copied across drives or sites",
+      "Must be set up correctly: copies in the same place can all be lost to one fire, flood or power surge"
+     ],
+     [
+      "Scalability",
+      "Storage can grow without stopping servers",
+      "Each addition widens the attack surface"
+     ],
+     [
+      "Access controls",
+      "Only approved servers and users can read or write each area",
+      "Weak or missing controls expose everything"
+     ],
+     [
+      "Encryption and digital certificates",
+      "Stored data is encrypted; certificates check each device that connects",
+      "Without them, stolen data can be read and fake devices could connect"
+     ]
+    ]
+   },
+   "points": [
+    "Keep backup copies in a different place, because one event could destroy both copies"
+   ]
+  },
+  {
+   "heading": "What is the Internet of Things (IoT)?",
+   "text": "IoT means everyday objects connected to a network that can send or receive data. They have small processors and sensors, but very little built-in security.",
+   "points": [
+    "Examples: smart thermostat, video doorbell, fitness tracker, hospital equipment, factory machine, smart speaker",
+    "In a school or workplace: CCTV, door entry, smart heating, smart boards, printers",
+    "There are so many types, and their security is often weak, so they're a big concern. They're built to be cheap and easy to use, so security comes second"
+   ]
+  },
+  {
+   "heading": "IoT security issues",
+   "text": "Some issues come from how the devices are built; others from how they connect and what they control.",
+   "table": {
+    "head": [
+     "Issue",
+     "What goes wrong"
+    ],
+    "rows": [
+     [
+      "API security",
+      "Devices and apps talk through APIs. Weak APIs let attackers send commands or take data"
+     ],
+     [
+      "Default passwords and settings",
+      "Many devices come with the same factory password, which is never changed"
+     ],
+     [
+      "Lack of patches and updates",
+      "Makers often stop supporting devices quickly, so weaknesses stay open for years"
+     ],
+     [
+      "Low-power wireless",
+      "Zigbee and Bluetooth 5 make mesh networks. Signals can be intercepted, and range causes problems"
+     ],
+     [
+      "Botnets",
+      "Large numbers of insecure devices are taken over and used together, e.g. in DDoS attacks"
+     ],
+     [
+      "Spying",
+      "Networked cameras, smart hubs and TVs with microphones can be used to spy, e.g. a smart TV's microphone or camera records the room"
+     ],
+     [
+      "Non-traditional devices",
+      "Hacked medical equipment, vehicles or machinery can cause real physical harm"
+     ]
+    ]
+   },
+   "points": [
+    "A botnet is a network of hacked devices controlled together by an attacker, e.g. thousands of webcams flooding a website with traffic",
+    "A hacked medical device can cause more harm than a hacked laptop, because it could hurt a patient, not just lose data"
+   ]
+  },
+  {
+   "heading": "Remote working",
+   "text": "Staff do their job away from the organisation's buildings: at home, in shared offices, hotels or while travelling. It became common in the UK during and after COVID-19. The device, the network and the surroundings are all outside the organisation's direct control.",
+   "table": {
+    "head": [
+     "Risk",
+     "What goes wrong"
+    ],
+    "rows": [
+     [
+      "Seen or heard by others",
+      "Family or housemates may see screens, hear calls or use the device"
+     ],
+     [
+      "Home network and Wi-Fi",
+      "Routers with default passwords, old encryption and other insecure devices"
+     ],
+     [
+      "VPN / encrypted link",
+      "Work traffic must be protected over an internet link the firm doesn't control"
+     ],
+     [
+      "Third-party services",
+      "Video calls and messaging rely on the provider's security and uptime"
+     ],
+     [
+      "Cloud storage and transfer",
+      "Files often leave the organisation's network over the internet"
+     ]
+    ]
+   },
+   "points": [
+    "Ways to make home working safer: a VPN, a screen lock, changing the router password, and a private space for calls"
+   ],
+   "diagram": {
+    "src": "diagrams/remote-working.svg",
+    "alt": "Three risks: the device, which may be shared or personal (fix: a company laptop and screen lock); the network, which is home or public Wi-Fi (fix: a VPN and a new router password); and the surroundings, where others can see or hear (fix: a private space for calls).",
+    "caption": "Device, network, surroundings: all outside the organisation's control."
+   }
+  },
+  {
+   "heading": "Case study: Colonial Pipeline (2021)",
+   "text": "A ransomware attack shut down one of the biggest fuel pipelines in the USA.",
+   "points": [
+    "The target: the pipeline carries about 45% of the fuel for the US East Coast",
+    "The way in: one leaked VPN password for an old remote-access account. It had no MFA",
+    "The attack: ransomware locked business systems, and the company shut the pipeline down",
+    "The impact: fuel shortages in several states, and a ransom of about $4.4 million was paid",
+    "The remote-working issue: insecure remote access (a VPN account protected only by a password)",
+    "The control that would have stopped it at the first step: MFA on remote access, so a stolen password alone isn't enough",
+    "Stretch: old, unused accounts should be switched off, because nobody watches them, so a leaked password goes unnoticed"
+   ]
+  },
+  {
+   "heading": "Key knowledge and exam technique",
+   "text": "Name the technology or issue, then use the command words.",
+   "points": [
+    "Network rules set centrally by software instead of on each switch = SDN",
+    "Stored data copied to a second site so it survives if one fails = SAN redundancy",
+    "Thousands of hacked webcams flood a website with traffic = an IoT botnet",
+    "A housemate overhears a confidential work call = remote working: seen or heard by others",
+    "Hardest to secure? Any reasoned answer, e.g. IoT, because devices are cheap, varied and rarely updated",
+    "Identify / State / Give = a short answer, 1 mark each. Explain = a point + a linked reason (usually 2). Describe = several linked points (3–4). Evaluate = strengths AND weaknesses, then a judgement (9, marked in levels). About 1.5 minutes per mark",
+    "Model 'explain': turning on MFA for remote access reduces risk because a stolen password alone is no longer enough to log in, so attackers can't get onto the network"
+   ]
+  }
+ ],
+ "keyIdea": "SDN puts one software controller in charge of every switch: fast to manage and easy to segment, but the controller is a single point of compromise. A SAN joins servers to one shared pool of storage: it needs redundancy in a second place, access controls, encryption and certificates because so much valuable data sits together. IoT devices are cheap and weak: default passwords, no updates, insecure APIs and wireless, botnets, spying and real-world harm. Remote working puts the device, the network and the surroundings outside the organisation's control, so it needs VPNs, MFA, secure home routers and private spaces.",
+ "flashcards": [
+  [
+   "SDN (Software-Defined Networking)",
+   "One central piece of software, the controller, decides how traffic moves and tells every switch and router what to do"
+  ],
+  [
+   "SDN controller",
+   "The central software that makes every network decision in SDN; a single point of compromise and a high-value target"
+  ],
+  [
+   "Single point of compromise",
+   "One part that, if attacked, gives control of everything, e.g. an SDN controller"
+  ],
+  [
+   "Segmentation (SDN)",
+   "Splitting the network in software so an attacker can't move sideways easily"
+  ],
+  [
+   "Automation (SDN)",
+   "Changes go out to every device fast, including mistakes"
+  ],
+  [
+   "SAN (Storage Area Network)",
+   "A separate, high-speed network that connects servers to one shared pool of storage"
+  ],
+  [
+   "Redundancy (SAN)",
+   "Data is copied across drives or sites so it survives if one fails; copies should be in a different place"
+  ],
+  [
+   "Access controls (SAN)",
+   "Only approved servers and users can read or write each area of storage"
+  ],
+  [
+   "Encryption (SAN)",
+   "Stored data is scrambled, so it can't be read if it's stolen"
+  ],
+  [
+   "Digital certificates (SAN)",
+   "Check the identity of each device that connects, so fake devices can't get in"
+  ],
+  [
+   "IoT (Internet of Things)",
+   "Everyday objects connected to a network that can send or receive data, with very little built-in security"
+  ],
+  [
+   "API security (IoT)",
+   "Weak APIs let attackers send commands to devices or take data"
+  ],
+  [
+   "Default passwords (IoT)",
+   "Many devices share the same factory password, which is never changed"
+  ],
+  [
+   "Lack of patches (IoT)",
+   "Makers stop releasing updates, so weaknesses stay open for years"
+  ],
+  [
+   "Low-power wireless",
+   "Zigbee and Bluetooth 5 mesh networks; signals can be intercepted"
+  ],
+  [
+   "Botnet",
+   "A large number of hacked devices controlled together by an attacker, e.g. for a DDoS attack"
+  ],
+  [
+   "Non-traditional devices",
+   "Medical equipment, vehicles or machinery; if hacked they can cause real physical harm"
+  ],
+  [
+   "Remote working",
+   "Working away from the organisation's buildings, e.g. at home, in hotels or while travelling"
+  ],
+  [
+   "Three things outside control (remote working)",
+   "The device, the network and the surroundings"
+  ],
+  [
+   "VPN",
+   "Encrypts work traffic and sends it through a secure tunnel over an internet link the firm doesn't control"
+  ],
+  [
+   "MFA",
+   "Needs two or more types of proof to log in, so a stolen password alone isn't enough"
+  ],
+  [
+   "Colonial Pipeline (2021)",
+   "Ransomware got in through a leaked VPN password on an old account with no MFA; the pipeline shut and about $4.4m ransom was paid"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "In SDN, where are the network decisions made?",
+   "o": [
+    "On each switch separately",
+    "Centrally, by software on the controller",
+    "By each user's device",
+    "By the internet provider"
+   ],
+   "a": 1,
+   "e": "The controller decides and tells every switch what to do."
+  },
+  {
+   "q": "Why is an SDN controller a single point of compromise?",
+   "o": [
+    "It's the slowest part",
+    "It only works with Wi-Fi",
+    "If it's taken over, the whole network's rules can be changed",
+    "It stores all the passwords in plain text"
+   ],
+   "a": 2,
+   "e": "One controller makes every decision, so controlling it means controlling everything."
+  },
+  {
+   "q": "Which SDN feature helps stop an attacker moving sideways?",
+   "o": [
+    "Segmentation",
+    "Automation",
+    "Less hardware",
+    "Scalability"
+   ],
+   "a": 0,
+   "e": "Segmentation splits the network in software."
+  },
+  {
+   "q": "What's the risk of SDN automation?",
+   "o": [
+    "It needs more cables",
+    "Changes go out fast, including mistakes",
+    "It can't scale",
+    "It turns off encryption"
+   ],
+   "a": 1,
+   "e": "A bad rule reaches every device just as fast as a good one."
+  },
+  {
+   "q": "What is a SAN?",
+   "o": [
+    "A personal Bluetooth network",
+    "A VPN for home workers",
+    "A type of firewall",
+    "A separate high-speed network connecting servers to shared storage"
+   ],
+   "a": 3,
+   "e": "Storage Area Network: servers share one central pool of storage."
+  },
+  {
+   "q": "Why should SAN backup copies be kept in a different place?",
+   "o": [
+    "One event, like a fire or flood, could destroy both copies",
+    "It makes the SAN faster",
+    "Certificates need it",
+    "It's cheaper"
+   ],
+   "a": 0,
+   "e": "Copies in the same cabinet can all be lost at once."
+  },
+  {
+   "q": "What do digital certificates do on a SAN?",
+   "o": [
+    "Speed up the disks",
+    "Check each device that connects",
+    "Delete old files",
+    "Replace passwords for users"
+   ],
+   "a": 1,
+   "e": "They confirm a connecting device is genuine."
+  },
+  {
+   "q": "Why are old IoT devices often left unpatched?",
+   "o": [
+    "Users refuse updates",
+    "Updates are illegal",
+    "Makers stop releasing updates",
+    "They don't need any"
+   ],
+   "a": 2,
+   "e": "Makers stop supporting them quickly, so weaknesses stay open."
+  },
+  {
+   "q": "Smart cameras still use their factory passwords. Which IoT issue is this?",
+   "o": [
+    "Botnet",
+    "Low-power wireless",
+    "API security",
+    "Default passwords and settings"
+   ],
+   "a": 3,
+   "e": "The factory password is the same on many devices and easy to find."
+  },
+  {
+   "q": "Thousands of hacked webcams flood a website with traffic. This is…",
+   "o": [
+    "An IoT botnet",
+    "SAN redundancy",
+    "SDN automation",
+    "An extranet"
+   ],
+   "a": 0,
+   "e": "Hacked IoT devices used together form a botnet, e.g. for DDoS."
+  },
+  {
+   "q": "How could a smart TV be used to spy?",
+   "o": [
+    "By using too much electricity",
+    "Its microphone or camera could record the room",
+    "By changing the channel",
+    "By blocking Wi-Fi"
+   ],
+   "a": 1,
+   "e": "Devices with microphones and cameras can be used to listen or watch."
+  },
+  {
+   "q": "Why could a hacked medical device cause more harm than a hacked laptop?",
+   "o": [
+    "It costs more",
+    "It holds more files",
+    "It could physically hurt a patient",
+    "It's harder to switch off"
+   ],
+   "a": 2,
+   "e": "Non-traditional devices control the real world, so attacks can cause physical harm."
+  },
+  {
+   "q": "Which three things are outside the organisation's control in remote working?",
+   "o": [
+    "Passwords, files and email",
+    "The device, the network and the surroundings",
+    "The VPN, MFA and firewall",
+    "The cloud, the SAN and SDN"
+   ],
+   "a": 1,
+   "e": "Device (shared/personal), network (home or public Wi-Fi), surroundings (others can see or hear)."
+  },
+  {
+   "q": "A housemate overhears a confidential work call. Which remote-working risk is this?",
+   "o": [
+    "Third-party services",
+    "Cloud storage",
+    "Home network",
+    "Seen or heard by others"
+   ],
+   "a": 3,
+   "e": "The surroundings aren't private."
+  },
+  {
+   "q": "How did attackers get into Colonial Pipeline?",
+   "o": [
+    "A leaked VPN password for an old account with no MFA",
+    "A hacked smart thermostat",
+    "A stolen laptop",
+    "An unpatched SAN"
+   ],
+   "a": 0,
+   "e": "One password, no MFA, on an unused remote-access account."
+  },
+  {
+   "q": "Which single control would have stopped the Colonial Pipeline attack at the first step?",
+   "o": [
+    "A bigger SAN",
+    "SDN automation",
+    "MFA on remote access",
+    "A faster VPN"
+   ],
+   "a": 2,
+   "e": "With MFA, the leaked password alone wouldn't have let them log in."
+  }
+ ],
+ "apply": {
+  "title": "Name the technology or issue",
+  "intro": "Pick the best answer for each scenario.",
+  "items": [
+   {
+    "task": "A university changes the network rules for 300 switches from one screen.",
+    "o": [
+     "SDN",
+     "SAN",
+     "IoT",
+     "VPN"
+    ],
+    "a": 0,
+    "e": "SDN: rules set centrally by software."
+   },
+   {
+    "task": "Stored data is copied to a second site so it survives if one fails.",
+    "o": [
+     "SDN automation",
+     "SAN redundancy",
+     "IoT patching",
+     "A botnet"
+    ],
+    "a": 1,
+    "e": "SAN redundancy (in a different place)."
+   },
+   {
+    "task": "An NHS trust's bookings, pharmacy and scan systems all use one shared pool of storage over a separate fast network.",
+    "o": [
+     "SDN",
+     "WAN",
+     "SAN",
+     "PAN"
+    ],
+    "a": 2,
+    "e": "A SAN connects servers to shared storage."
+   },
+   {
+    "task": "A bad network rule is pushed out and breaks every switch within seconds.",
+    "o": [
+     "SAN encryption",
+     "Low-power wireless",
+     "Remote management",
+     "SDN automation"
+    ],
+    "a": 3,
+    "e": "Automation sends mistakes out fast too."
+   },
+   {
+    "task": "An attacker sends commands to a smart lock through its poorly protected app connection.",
+    "o": [
+     "API security",
+     "Default passwords",
+     "Botnet",
+     "Spying"
+    ],
+    "a": 0,
+    "e": "Weak APIs let attackers send commands or take data."
+   },
+   {
+    "task": "A video doorbell hasn't had an update for four years because the maker stopped supporting it.",
+    "o": [
+     "Botnet",
+     "Lack of patches and updates",
+     "Low-power wireless",
+     "Access controls"
+    ],
+    "a": 1,
+    "e": "Unsupported devices keep their weaknesses."
+   },
+   {
+    "task": "Signals from a Zigbee smart-light mesh are picked up from outside the building.",
+    "o": [
+     "API security",
+     "SAN redundancy",
+     "Low-power wireless",
+     "Third-party services"
+    ],
+    "a": 2,
+    "e": "Low-power wireless signals can be intercepted."
+   },
+   {
+    "task": "A hacked factory machine runs at the wrong speed and injures a worker.",
+    "o": [
+     "Spying",
+     "Botnet",
+     "Default passwords",
+     "Non-traditional devices: real-world harm"
+    ],
+    "a": 3,
+    "e": "Hacked machinery can cause physical harm."
+   },
+   {
+    "task": "A remote worker's home router still uses the password printed on the back.",
+    "o": [
+     "Home network and Wi-Fi",
+     "Seen or heard by others",
+     "Cloud storage",
+     "SDN controller"
+    ],
+    "a": 0,
+    "e": "Home routers with default passwords are a remote-working risk."
+   },
+   {
+    "task": "A team relies on a free video-call app for client meetings, and it goes down for a day.",
+    "o": [
+     "Home network",
+     "Third-party services",
+     "SAN scalability",
+     "Segmentation"
+    ],
+    "a": 1,
+    "e": "Video calls rely on the provider's security and uptime."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Kestrel Insurance has 200 staff. It has moved to SDN, with one central controller. The IT team logs in to the controller from home using just a password. Its public web servers and its customer claims system are on the same network segment. Customer claims are stored on a SAN. The SAN copies every file to a second drive in the same cabinet, and stored data is not encrypted.",
+   "q": "1(a). State what is meant by a storage area network (SAN).",
+   "m": 1,
+   "pts": [
+    "A separate, high-speed network that connects servers to shared (central) storage"
+   ],
+   "tip": "Say both parts: a separate fast network, and shared storage."
+  },
+  {
+   "sc": "Kestrel Insurance has 200 staff. It has moved to SDN, with one central controller. The IT team logs in to the controller from home using just a password. Its public web servers and its customer claims system are on the same network segment. Customer claims are stored on a SAN. The SAN copies every file to a second drive in the same cabinet, and stored data is not encrypted.",
+   "q": "1(b). Identify the SDN feature that could keep the web servers apart from the claims system.",
+   "m": 1,
+   "pts": [
+    "Segmentation"
+   ],
+   "tip": "Identify = name it."
+  },
+  {
+   "sc": "Kestrel Insurance has 200 staff. It has moved to SDN, with one central controller. The IT team logs in to the controller from home using just a password. Its public web servers and its customer claims system are on the same network segment. Customer claims are stored on a SAN. The SAN copies every file to a second drive in the same cabinet, and stored data is not encrypted.",
+   "q": "1(c). Explain why Kestrel's SDN controller is a high-value target for attackers.",
+   "m": 2,
+   "pts": [
+    "The controller makes every network decision / is a single point of compromise",
+    "So if it's taken over, attackers can change the whole network's rules (and IT only log in with a password from home)"
+   ],
+   "tip": "Point + linked reason. Use Kestrel's detail: password-only remote logins."
+  },
+  {
+   "sc": "Kestrel Insurance has 200 staff. It has moved to SDN, with one central controller. The IT team logs in to the controller from home using just a password. Its public web servers and its customer claims system are on the same network segment. Customer claims are stored on a SAN. The SAN copies every file to a second drive in the same cabinet, and stored data is not encrypted.",
+   "q": "1(d). Describe how encryption and digital certificates could protect the data on Kestrel's SAN.",
+   "m": 3,
+   "pts": [
+    "Encryption scrambles the stored claims data",
+    "So if it's stolen, attackers can't read it without the key",
+    "Digital certificates check each device that connects, so only genuine/approved servers can reach the storage"
+   ],
+   "tip": "Describe = three linked points. Cover both encryption and certificates."
+  },
+  {
+   "sc": "Lumen Accounts has 15 staff. They work from home three days a week on company laptops, using a free video-call app for client meetings. Several staff keep a smart speaker switched on next to them during calls. Most home routers still use the password printed on the back. In the office, smart cameras and a smart thermostat are on the same Wi-Fi as staff laptops, and still use their factory passwords.",
+   "q": "2(a). Identify the IoT security issue shown by the office cameras and thermostat.",
+   "m": 1,
+   "pts": [
+    "Default (factory) passwords and settings"
+   ],
+   "tip": "Name it."
+  },
+  {
+   "sc": "Lumen Accounts has 15 staff. They work from home three days a week on company laptops, using a free video-call app for client meetings. Several staff keep a smart speaker switched on next to them during calls. Most home routers still use the password printed on the back. In the office, smart cameras and a smart thermostat are on the same Wi-Fi as staff laptops, and still use their factory passwords.",
+   "q": "2(b). State what is meant by a botnet.",
+   "m": 1,
+   "pts": [
+    "A large number of hacked (IoT) devices controlled together by an attacker, e.g. for DDoS attacks"
+   ],
+   "tip": "Hacked devices + controlled together."
+  },
+  {
+   "sc": "Lumen Accounts has 15 staff. They work from home three days a week on company laptops, using a free video-call app for client meetings. Several staff keep a smart speaker switched on next to them during calls. Most home routers still use the password printed on the back. In the office, smart cameras and a smart thermostat are on the same Wi-Fi as staff laptops, and still use their factory passwords.",
+   "q": "2(c). Explain one risk of staff taking client calls with a smart speaker switched on.",
+   "m": 2,
+   "pts": [
+    "The speaker's microphone could record or listen to the call / it may be hacked and used to spy",
+    "So confidential client information could be leaked"
+   ],
+   "tip": "Link it to client confidentiality at Lumen."
+  },
+  {
+   "sc": "Lumen Accounts has 15 staff. They work from home three days a week on company laptops, using a free video-call app for client meetings. Several staff keep a smart speaker switched on next to them during calls. Most home routers still use the password printed on the back. In the office, smart cameras and a smart thermostat are on the same Wi-Fi as staff laptops, and still use their factory passwords.",
+   "q": "2(d). Describe how a VPN protects client data sent from a member of staff's home.",
+   "m": 3,
+   "pts": [
+    "The VPN creates an encrypted tunnel between the laptop and the company network",
+    "Data is encrypted before it leaves the home network / router",
+    "So anyone intercepting it (e.g. on a weak home Wi-Fi) can't read the client data"
+   ],
+   "tip": "Three linked steps: tunnel, encryption, so interceptors can't read it."
+  },
+  {
+   "sc": "",
+   "q": "3. Explain why an SDN controller is a single point of compromise.",
+   "m": 2,
+   "pts": [
+    "One controller sends the rules to every switch and router",
+    "So if an attacker takes it over, they can change the rules for the whole network"
+   ],
+   "tip": "Point + 'so'."
+  },
+  {
+   "sc": "An NHS trust keeps patient records on a SAN. It copies every file to a second drive in the same server room.",
+   "q": "4. Explain why the backup copy should be kept in a different place.",
+   "m": 2,
+   "pts": [
+    "One event, such as a fire, flood or power surge, could hit the server room",
+    "So both copies would be destroyed at once and the records lost"
+   ],
+   "tip": "Name an event, then what it does to both copies."
+  },
+  {
+   "sc": "",
+   "q": "5. Explain why many older IoT devices stay vulnerable.",
+   "m": 2,
+   "pts": [
+    "Makers often stop releasing patches/updates quickly (security comes second to cost)",
+    "So known weaknesses stay open for years and attackers can use them"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "In 2021, ransomware shut down Colonial Pipeline, which carries about 45% of the fuel for the US East Coast. The attackers got in with one leaked VPN password for an old remote-access account that had no MFA.",
+   "q": "6(a). Identify the remote-working issue that let the attackers in.",
+   "m": 1,
+   "pts": [
+    "Insecure remote access: a leaked VPN password on an account with no MFA"
+   ],
+   "tip": "Be specific: the VPN account, password only."
+  },
+  {
+   "sc": "In 2021, ransomware shut down Colonial Pipeline, which carries about 45% of the fuel for the US East Coast. The attackers got in with one leaked VPN password for an old remote-access account that had no MFA.",
+   "q": "6(b). Explain one control that would have stopped the attack at the first step.",
+   "m": 2,
+   "pts": [
+    "MFA on remote access / switching off old unused accounts",
+    "Because a leaked password alone would no longer be enough to log in / the account wouldn't exist to be used"
+   ],
+   "tip": "Name the control, then say how it blocks the leaked password."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Kestrel Insurance has 200 staff. It has moved to SDN, with one central controller. The IT team logs in to the controller from home using just a password. Its public web servers and its customer claims system are on the same network segment. Customer claims are stored on a SAN. The SAN copies every file to a second drive in the same cabinet, and stored data is not encrypted.",
+   "q": "Evaluate Kestrel's use of SDN and a SAN to manage its network and data.",
+   "m": 9,
+   "pts": [
+    "Strength: SDN lets IT manage the whole network from one controller, quickly, and could segment it",
+    "Strength: the SAN gives servers fast, shared storage that can grow without stopping them, and it copies every file (some redundancy)",
+    "Weakness: IT log in to the controller from home with just a password, so a stolen password gives control of the whole network (single point of compromise); fix: MFA and a VPN",
+    "Weakness: the public web servers and claims system are on the same segment, so an attacker on a web server can reach customer claims; fix: segmentation",
+    "Weakness: the second copy is in the same cabinet, so a fire or power surge destroys both; fix: copy to another site",
+    "Weakness: stored claims aren't encrypted, so stolen data can be read; risk of UK GDPR fines and lost customer trust",
+    "Conclusion: the technology is good but badly configured, so customer data is at serious risk; first change e.g. MFA on the controller or segmenting the web servers, with reasons"
+   ],
+   "tip": "Level 1 (1–3) basic, one side. Level 2 (4–6) both sides, linked to Kestrel. Level 3 (7–9) balanced, detailed, with a well-supported conclusion that says what to change first."
+  },
+  {
+   "sc": "Lumen Accounts has 15 staff. They work from home three days a week on company laptops, using a free video-call app for client meetings. Several staff keep a smart speaker switched on next to them during calls. Most home routers still use the password printed on the back. In the office, smart cameras and a smart thermostat are on the same Wi-Fi as staff laptops, and still use their factory passwords.",
+   "q": "Lumen Accounts plans to let all staff work from home full time. Evaluate this plan.",
+   "m": 9,
+   "pts": [
+    "For: staff already work from home three days a week on company laptops, so the set-up partly exists; saves office costs and travel; staff may be happier",
+    "Against: most home routers still use the printed password, so home networks are weak and laptops could be attacked",
+    "Against: smart speakers are on during client calls, so confidential client information could be overheard or recorded",
+    "Against: a free video-call app relies on the provider's security and uptime, and may not protect client meetings",
+    "Against: office smart cameras and thermostat use factory passwords on the same Wi-Fi as laptops (weak IoT security already)",
+    "Needed controls: VPN, MFA, changing router passwords, a private space for calls with smart speakers off, a business video-call service, training",
+    "Conclusion: e.g. go ahead only after these controls are in place, because accountants handle confidential financial data"
+   ],
+   "tip": "Evaluate = both sides + a judgement. Link every point to Lumen Accounts, not to home working in general."
+  }
+ ]
+}

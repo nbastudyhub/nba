@@ -388,6 +388,18 @@
    "apply": 12,
    "marks": 23,
    "long": 9
+  },
+  {
+   "id": "lesson-31-b1-4-3-sdn-san-iot-and-remote-working",
+   "title": "Lesson 31 - B1.4.3 SDN, SAN, IoT and Remote Working",
+   "code": "IT · Unit 2 · B1.4.3",
+   "subject": "Information Technology",
+   "added": "2026-12-07",
+   "cards": 22,
+   "quiz": 16,
+   "apply": 10,
+   "marks": 23,
+   "long": 18
   }
  ],
  "diagrams": [
@@ -415,7 +427,10 @@
   "diagrams/nist-csf.svg",
   "diagrams/port-states.svg",
   "diagrams/private-networks.svg",
+  "diagrams/remote-working.svg",
   "diagrams/review-timescales.svg",
+  "diagrams/san.svg",
+  "diagrams/sdn.svg",
   "diagrams/security-layers.svg",
   "diagrams/sql-injection.svg",
   "diagrams/trusted-computing.svg",
