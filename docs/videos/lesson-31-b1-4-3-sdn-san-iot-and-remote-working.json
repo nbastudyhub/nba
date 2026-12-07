@@ -1,0 +1,514 @@
+{
+ "title": "Lesson 31 - SDN, SAN, IoT and Remote Working",
+ "audio": "videos/lesson-31-b1-4-3-sdn-san-iot-and-remote-working.mp3?v=e237b64d",
+ "duration": 181.15,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.48,
+   "title": "What is SDN?"
+  },
+  {
+   "t": 34.28,
+   "title": "SDN features"
+  },
+  {
+   "t": 53.13,
+   "title": "What is a SAN?"
+  },
+  {
+   "t": 68.19,
+   "title": "Protecting a SAN"
+  },
+  {
+   "t": 90.3,
+   "title": "Internet of Things"
+  },
+  {
+   "t": 125.55,
+   "title": "Remote working"
+  },
+  {
+   "t": 144.79,
+   "title": "Colonial Pipeline"
+  },
+  {
+   "t": 168.37,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.22,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.57,
+   "t1": 8.28,
+   "cap": "Today: smart networks, smart storage, smart devices. And working from your bedroom."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.63,
+   "t1": 11.58,
+   "cap": "Big question: how do these change the way a network must be secured?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.48,
+   "t1": 16.55,
+   "cap": "In a normal network, every switch makes its own decisions, and is set up one by one."
+  },
+  {
+   "id": "c1l1",
+   "t0": 16.9,
+   "t1": 22.31,
+   "cap": "In software-defined networking, one central controller decides how traffic moves, and tells every switch what to do."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.66,
+   "t1": 27.28,
+   "cap": "So a university can change the rules for 300 switches, from one screen."
+  },
+  {
+   "id": "c1l3",
+   "t0": 27.63,
+   "t1": 33.38,
+   "cap": "But if an attacker takes over the controller, they control the whole network. It's a single point of compromise.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 34.28,
+   "t1": 38.56,
+   "cap": "Segmentation splits the network in software, so an attacker can't move around easily."
+  },
+  {
+   "id": "c2l1",
+   "t0": 38.91,
+   "t1": 42.99,
+   "cap": "Remote management is efficient. But it makes the controller a high-value target."
+  },
+  {
+   "id": "c2l2",
+   "t0": 43.34,
+   "t1": 47.03,
+   "cap": "Automation pushes changes out fast. Including mistakes!"
+  },
+  {
+   "id": "c2l3",
+   "t0": 47.38,
+   "t1": 50.74,
+   "cap": "And it's easy to grow. But every new part is another way in."
+  },
+  {
+   "id": "c2l4",
+   "t0": 51.09,
+   "t1": 52.23,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c3l0",
+   "t0": 53.13,
+   "t1": 57.64,
+   "cap": "A storage area network is a separate, high-speed network that connects servers to shared storage."
+  },
+  {
+   "id": "c3l1",
+   "t0": 57.99,
+   "t1": 63.32,
+   "cap": "An NHS trust might keep patient records on a SAN, used by its bookings, pharmacy, and scan systems."
+  },
+  {
+   "id": "c3l2",
+   "t0": 63.67,
+   "t1": 67.29,
+   "cap": "So much valuable data in one place makes it a big prize for attackers.",
+   "ram": "worried"
+  },
+  {
+   "id": "c4l0",
+   "t0": 68.19,
+   "t1": 74.74,
+   "cap": "Redundancy copies data across drives or sites. Keep a copy somewhere else, because one fire could destroy both."
+  },
+  {
+   "id": "c4l1",
+   "t0": 75.09,
+   "t1": 79.38,
+   "cap": "Access controls mean only approved servers and users can read or write each area."
+  },
+  {
+   "id": "c4l2",
+   "t0": 79.73,
+   "t1": 84.33,
+   "cap": "Encryption scrambles the stored data, and digital certificates check every device that connects."
+  },
+  {
+   "id": "c4l3",
+   "t0": 84.68,
+   "t1": 89.4,
+   "cap": "And it can grow without stopping the servers. But each addition widens the attack surface."
+  },
+  {
+   "id": "c5l0",
+   "t0": 90.3,
+   "t1": 96.7,
+   "cap": "The Internet of Things means everyday objects on a network. Thermostats, doorbells, cameras, even hospital equipment."
+  },
+  {
+   "id": "c5l1",
+   "t0": 97.05,
+   "t1": 103.42,
+   "cap": "They're built to be cheap, so security comes second. Many keep their factory password, and makers stop sending updates."
+  },
+  {
+   "id": "c5l2",
+   "t0": 103.77,
+   "t1": 109.13,
+   "cap": "Weak APIs let attackers send commands. And low-power wireless, like Zigbee, can be intercepted."
+  },
+  {
+   "id": "c5l3",
+   "t0": 109.48,
+   "t1": 114.03,
+   "cap": "Thousands of hacked devices can be used together as a botnet, to flood a website in a DDoS attack."
+  },
+  {
+   "id": "c5l4",
+   "t0": 114.38,
+   "t1": 118.1,
+   "cap": "Smart speakers and TVs with microphones can be used to spy."
+  },
+  {
+   "id": "c5l5",
+   "t0": 118.45,
+   "t1": 121.81,
+   "cap": "And a hacked medical device, or a car, can cause real physical harm.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l6",
+   "t0": 122.16,
+   "t1": 124.65,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c6l0",
+   "t0": 125.55,
+   "t1": 129.92,
+   "cap": "Since COVID, lots of people work from home, hotels, or on the move."
+  },
+  {
+   "id": "c6l1",
+   "t0": 130.27,
+   "t1": 131.95,
+   "cap": "But the device might be shared with family."
+  },
+  {
+   "id": "c6l2",
+   "t0": 132.3,
+   "t1": 135.24,
+   "cap": "The home router might still use the password printed on the back."
+  },
+  {
+   "id": "c6l3",
+   "t0": 135.59,
+   "t1": 137.88,
+   "cap": "And housemates might overhear a confidential call."
+  },
+  {
+   "id": "c6l4",
+   "t0": 138.23,
+   "t1": 143.89,
+   "cap": "So use a VPN, MFA, a screen lock, a new router password, and a private space for calls.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 144.79,
+   "t1": 151.27,
+   "cap": "In 2021, ransomware shut down Colonial Pipeline, which carries almost half the fuel for America's East Coast."
+  },
+  {
+   "id": "c7l1",
+   "t0": 151.62,
+   "t1": 156.92,
+   "cap": "The way in? One leaked password, for an old remote-access VPN account, with no MFA."
+  },
+  {
+   "id": "c7l2",
+   "t0": 157.27,
+   "t1": 161.92,
+   "cap": "Fuel ran short in several states, and a ransom of about 4.4 million dollars was paid.",
+   "ram": "worried"
+  },
+  {
+   "id": "c7l3",
+   "t0": 162.27,
+   "t1": 167.47,
+   "cap": "MFA would have stopped it at step one. And old accounts nobody uses should be switched off."
+  },
+  {
+   "id": "c8l0",
+   "t0": 168.37,
+   "t1": 175.53,
+   "cap": "Top tip for the exam. For a nine-mark evaluate, give strengths and weaknesses from the scenario, then say what you'd fix first, and why."
+  },
+  {
+   "id": "c8l1",
+   "t0": 175.88,
+   "t1": 179.61,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 52.38,
+   "q": "Which SDN feature stops an attacker moving sideways through the network?",
+   "o": [
+    "Automation",
+    "Segmentation",
+    "Remote management"
+   ],
+   "a": 1,
+   "e": "Segmentation splits the network in software, so an attacker can't move around easily."
+  },
+  {
+   "at": 124.8,
+   "q": "Thousands of hacked webcams flood a website with traffic. What is this?",
+   "o": [
+    "A SAN",
+    "An IoT botnet",
+    "SDN automation"
+   ],
+   "a": 1,
+   "e": "Hacked IoT devices controlled together form a botnet, used here in a DDoS attack."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000299999841000000000000344339995411166422445433333430473122211641210000000000001161799743200026257632485005541022276831203544321112215992110332122121110000000000000016444499113101224400995023210000000000003970017412022210004651078375203454420549997557730651486420322101044322100000000000000000000000000589988998665446200453001620231212413265102111016442123682145542100001331353712400145655405321012211000000000003548689100698422016543336610232002211025422354113201232124998573133534443120264015501001456642210001011774104811312023010130112024221000000000000219999844977406652221013630000000000000142114556510221399975411003000107754310110210430013221003322895344014331000000000000098031045401560032019720110343130200442178654520000002300052116544102116755444300111000000000000000002212433325434300786411410217520222222100000000000000000000000000003553157521542112220145110013468400232002213337200035432100000025754212450141028523541343555540143112111000000000000156999902454430002100110110131111000000000000000094047357312041027211498767564259831655433112521101200000000000792216989421541015221101288662425562000642122100000000000000026631299939865544413520001321000000000005757934499956352299886530000000000000097069815534660008999111333566417557633112110000000000004699972179111972003298400000000000000000000000000005233029999840235544323610033300222232581003100254120275425710243102200145520122387123110113337851230444321001100000000000489999863555201200031102764168982011640004752233013301276501444232554434310264201039013321003997653245420000021220343423222201111100000000000002187554010253211022035431012210011112220099812013201110320550000035332110120002100000000000000000000000000000000162599656653332013700221076402230003120015997412223123274520001210000000000000000029920990118202322288666873069641110010127321785300997621420235501797500475410000000000000006500237220123116965202555345656201598600022397334221000022222211210144336554400003324776300110011233221100000000000025428810234231165313441112440488720398630123200012055111012121016303022010113200397146342078611032012222000001110000000000008468101563178965407651220992003345334654102211100000000000000047000575023416332432247970353214302285025354200222321000000000000000000000000019999822378731310066443322675552169319569945730149400112455567820377400100000000000000599763306730120027684044321101138443323000343553112822001124320156101210000000000009999109980123460233663003427623101199996024302366222301222100000000000000004997811278100441057101243001732105420100003457540133441175002364434443003311001210000000000000000026501354420145321169211013202424253301443321000100000000000000038666899600155554138876742110134112330042012334332220121320001100000000000017783342531126100120795121310121111112211121167232212005933441001001497232364011544000111024330472121201031000000000000000122299924300993146333002101365200555323212220023024432000005554210331333343110013200321100000000000000766846710004699330147235045542121015650024873003421148751267520054221148720346431000000000002820379852000002694002599720000000000001838369986135332764200000000000000000000000000021431244476412432004654445630453354112310016400232124431001143101998541243012365432111000256433322333210000000000000048296371796122664123235873132007853332210000000000022139975549941234473133127744355203001751220443001543116344443005420001000000000002863257521452010554002551422665430115403548532133011221000000000000134999978943720098640002653124520234213200002443011341179976667400045568659912100038422016502100000000024301189996000200297512020114332011000000000000000000000000024430239923965235652118541132046554365431124565234710554430045566544420034200332211000000101011399762114544432111430002001598652002544689750154210452301131001100000000000034699743553200000000000004999874100465221141000354333301445530117400132512102433100044424564210006444301000000144321443054000011100000000000003399998478754231554013335670231314854201220001343454221221314986000057000585320048855654767269745423123100023111000000000000007888930066422114044012009710016213300204710123110000000000000054698513037542212000000455520673322222232323300123022010332100000000000000000000000000000226700129300336641155422000000000003997688787774200106665434430000463010019641021001323310022223221012223313344445432100000000004522235742332210027300200553120100000001222332210000000000028999299965522253203100321011000000000000009983799986331044312334654422332000012212220054420000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 31 · SDN, SAN, IoT & REMOTE WORKING",
+   "big": "How do SDN, SANs, IoT and remote working change how we secure a network?"
+  },
+  {
+   "title": "What is SDN?",
+   "layout": "list",
+   "heading": "Software-Defined Networking (SDN)",
+   "head": "One controller decides",
+   "items": [
+    {
+     "text": "Normal: each switch set up one by one",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "SDN: one controller sends rules to all",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "300 switches, changed from one screen",
+     "icon": "tick",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "SDN features",
+   "layout": "list",
+   "heading": "SDN: features and security issues",
+   "head": "Every feature has a catch",
+   "items": [
+    {
+     "text": "Segmentation: attackers can't move sideways",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Remote management: controller = big target",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Automation: mistakes spread fast",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "Scalability: each new part is a way in",
+     "icon": "warn",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "What is a SAN?",
+   "layout": "list",
+   "heading": "Storage Area Network (SAN)",
+   "head": "Many servers, one pool of storage",
+   "items": [
+    {
+     "text": "Separate, high-speed network",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "NHS trust: all systems use one store",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "Hacked SAN = everything exposed",
+     "icon": "warn",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Protecting a SAN",
+   "layout": "list",
+   "heading": "SAN: features and controls",
+   "head": "Four protections",
+   "items": [
+    {
+     "text": "Redundancy: a copy at another site",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Access controls: approved servers only",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Encryption: stolen data is unreadable",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "Certificates: check every device",
+     "icon": "tick",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Internet of Things",
+   "layout": "grid",
+   "heading": "IoT: smart, but not very secure",
+   "tiles": [
+    {
+     "icon": "camera",
+     "label": "Default passwords",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "gear",
+     "label": "No updates",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "key",
+     "label": "Weak APIs",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "wifi",
+     "label": "Low-power wireless",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "bot",
+     "label": "Botnets",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "eye",
+     "label": "Spying",
+     "kind": "bad",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Remote working",
+   "layout": "list",
+   "heading": "Remote working",
+   "head": "Three things outside the firm's control",
+   "items": [
+    {
+     "text": "The device: shared or personal",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "The network: home or public Wi-Fi",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "The surroundings: others see or hear",
+     "icon": "warn",
+     "at": 3
+    },
+    {
+     "text": "Fixes: VPN, MFA, router password, private space",
+     "icon": "tick",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "title": "Colonial Pipeline",
+   "layout": "flow",
+   "heading": "Case study: Colonial Pipeline (2021)",
+   "steps": [
+    {
+     "head": "Old VPN account",
+     "sub": "no MFA"
+    },
+    {
+     "head": "Password leaked",
+     "sub": "attackers log in",
+     "kind": "bad"
+    },
+    {
+     "head": "Ransomware",
+     "sub": "pipeline shut down",
+     "kind": "bad"
+    },
+    {
+     "head": "$4.4 million",
+     "sub": "ransom paid",
+     "kind": "bad"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Evaluate = both sides + a judgement",
+   "sub": "link every point to the organisation, then say what to fix first"
+  }
+ ],
+ "custom": "a9247d0e"
+}
