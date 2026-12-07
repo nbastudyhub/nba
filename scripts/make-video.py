@@ -45,7 +45,7 @@ STYLE = SynthesisConfig(length_scale=1.0, noise_scale=0.6, noise_w_scale=0.75)
 SAY = [
     (r"\bRam-sey\b", "Ramsey"), (r"\bWPA3\b", "W, P, A, three"), (r"\bWPA2\b", "W, P, A, two"), (r"\bE2EE\b", "end to end encryption"),
     (r"\bDDR5\b", "D, D, R, five"), (r"\b2FA\b", "two factor"), (r"\bWLANs?\b", "double-you lan"), (r"\bDDoS\b", "dee doss"), (r"\bDoS\b", "doss"),
-    (r"\bIoT\b", "I, O, T"), (r"\bIaaS\b", "I, A, A, S"), (r"\bPaaS\b", "pass"), (r"\bSaaS\b", "sass"), (r"\bRuBAC\b", "roo back"), (r"\bRBAC\b", "R, back"),
+    (r"\bIoT\b", "I, O, T"), (r"\bLANs?\b", "lan"), (r"\bWANs?\b", "wan"), (r"\bSANs?\b", "san"), (r"\bPANs?\b", "pan"), (r"\bIEEE\b", "I, triple E"), (r"\b802\.11\b", "eight oh two dot eleven"), (r"\b802\.3\b", "eight oh two dot three"), (r"\bNotPetya\b", "not petya"), (r"\bAPIs\b", "A, P, Is"), (r"\bIaaS\b", "I, A, A, S"), (r"\bPaaS\b", "pass"), (r"\bSaaS\b", "sass"), (r"\bRuBAC\b", "roo back"), (r"\bRBAC\b", "R, back"),
     (r"\bDAC\b", "dack"), (r"\bSQL\b", "sequel"), (r"\bOWASP\b", "oh wasp"), (r"\bNIST\b", "nist"), (r"\bTOR\b", "tor"), (r"\bPIN\b", "pin"),
     (r"\b[Cc]hecksums?\b", lambda m: m.group(0)[0] + "heck sum" + ("s" if m.group(0).endswith("s") else "")), (r"\b([Zz])ero-day\b", r"\1ero day"),
     (r"\bMAC\b", "mac"), (r"\bOR\b", "or"), (r"\bAND\b", "and"), (r"\bNOT\b", "not"), (r"\bINSIDE\b", "inside"), (r"\bBEFORE\b", "before"), (r"\bRAID\b", "raid"), (r"\bNAS\b", "nas"), (r"\bISO\b", "eye so"), (r"\bVMs\b", "V, Ms"), (r"\bPCs\b", "P, Cs"), (r"\bIDs\b", "I, Ds"),

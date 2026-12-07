@@ -1,0 +1,313 @@
+{
+ "title": "Lesson 31 - SDN, SAN, IoT and Remote Working",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 31 · SDN, SAN, IoT & REMOTE WORKING",
+   "big": "How do SDN, SANs, IoT and remote working change how we secure a network?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: smart networks, smart storage, smart devices. And working from your bedroom.",
+    "Big question: how do these change the way a network must be secured?"
+   ]
+  },
+  {
+   "title": "What is SDN?",
+   "layout": "list",
+   "heading": "Software-Defined Networking (SDN)",
+   "head": "One controller decides",
+   "items": [
+    {
+     "text": "Normal: each switch set up one by one",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "SDN: one controller sends rules to all",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "300 switches, changed from one screen",
+     "icon": "tick",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "In a normal network, every switch makes its own decisions, and is set up one by one.",
+    "In software-defined networking, one central controller decides how traffic moves, and tells every switch what to do.",
+    "So a university can change the rules for 300 switches, from one screen.",
+    {
+     "cap": "But if an attacker takes over the controller, they control the whole network. It's a single point of compromise.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "SDN features",
+   "layout": "list",
+   "heading": "SDN: features and security issues",
+   "head": "Every feature has a catch",
+   "items": [
+    {
+     "text": "Segmentation: attackers can't move sideways",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Remote management: controller = big target",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Automation: mistakes spread fast",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "Scalability: each new part is a way in",
+     "icon": "warn",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Segmentation splits the network in software, so an attacker can't move around easily.",
+    "Remote management is efficient. But it makes the controller a high-value target.",
+    "Automation pushes changes out fast. Including mistakes!",
+    "And it's easy to grow. But every new part is another way in."
+   ]
+  },
+  {
+   "title": "What is a SAN?",
+   "layout": "list",
+   "heading": "Storage Area Network (SAN)",
+   "head": "Many servers, one pool of storage",
+   "items": [
+    {
+     "text": "Separate, high-speed network",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "NHS trust: all systems use one store",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "Hacked SAN = everything exposed",
+     "icon": "warn",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "A storage area network is a separate, high-speed network that connects servers to shared storage.",
+    "An NHS trust might keep patient records on a SAN, used by its bookings, pharmacy, and scan systems.",
+    {
+     "cap": "So much valuable data in one place makes it a big prize for attackers.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Protecting a SAN",
+   "layout": "list",
+   "heading": "SAN: features and controls",
+   "head": "Four protections",
+   "items": [
+    {
+     "text": "Redundancy: a copy at another site",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Access controls: approved servers only",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Encryption: stolen data is unreadable",
+     "icon": "tick",
+     "at": 2
+    },
+    {
+     "text": "Certificates: check every device",
+     "icon": "tick",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Redundancy copies data across drives or sites. Keep a copy somewhere else, because one fire could destroy both.",
+    "Access controls mean only approved servers and users can read or write each area.",
+    "Encryption scrambles the stored data, and digital certificates check every device that connects.",
+    "And it can grow without stopping the servers. But each addition widens the attack surface."
+   ]
+  },
+  {
+   "title": "Internet of Things",
+   "layout": "grid",
+   "heading": "IoT: smart, but not very secure",
+   "tiles": [
+    {
+     "icon": "camera",
+     "label": "Default passwords",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "gear",
+     "label": "No updates",
+     "kind": "bad",
+     "at": 1
+    },
+    {
+     "icon": "key",
+     "label": "Weak APIs",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "wifi",
+     "label": "Low-power wireless",
+     "kind": "bad",
+     "at": 2
+    },
+    {
+     "icon": "bot",
+     "label": "Botnets",
+     "kind": "bad",
+     "at": 3
+    },
+    {
+     "icon": "eye",
+     "label": "Spying",
+     "kind": "bad",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "The Internet of Things means everyday objects on a network. Thermostats, doorbells, cameras, even hospital equipment.",
+    "They're built to be cheap, so security comes second. Many keep their factory password, and makers stop sending updates.",
+    "Weak APIs let attackers send commands. And low-power wireless, like Zigbee, can be intercepted.",
+    "Thousands of hacked devices can be used together as a botnet, to flood a website in a DDoS attack.",
+    "Smart speakers and TVs with microphones can be used to spy.",
+    {
+     "cap": "And a hacked medical device, or a car, can cause real physical harm.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Remote working",
+   "layout": "list",
+   "heading": "Remote working",
+   "head": "Three things outside the firm's control",
+   "items": [
+    {
+     "text": "The device: shared or personal",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "The network: home or public Wi-Fi",
+     "icon": "warn",
+     "at": 2
+    },
+    {
+     "text": "The surroundings: others see or hear",
+     "icon": "warn",
+     "at": 3
+    },
+    {
+     "text": "Fixes: VPN, MFA, router password, private space",
+     "icon": "tick",
+     "at": 4
+    }
+   ],
+   "lines": [
+    "Since COVID, lots of people work from home, hotels, or on the move.",
+    "But the device might be shared with family.",
+    "The home router might still use the password printed on the back.",
+    "And housemates might overhear a confidential call.",
+    {
+     "cap": "So use a VPN, MFA, a screen lock, a new router password, and a private space for calls.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Colonial Pipeline",
+   "layout": "flow",
+   "heading": "Case study: Colonial Pipeline (2021)",
+   "steps": [
+    {
+     "head": "Old VPN account",
+     "sub": "no MFA"
+    },
+    {
+     "head": "Password leaked",
+     "sub": "attackers log in",
+     "kind": "bad"
+    },
+    {
+     "head": "Ransomware",
+     "sub": "pipeline shut down",
+     "kind": "bad"
+    },
+    {
+     "head": "$4.4 million",
+     "sub": "ransom paid",
+     "kind": "bad"
+    }
+   ],
+   "lines": [
+    "In 2021, ransomware shut down Colonial Pipeline, which carries almost half the fuel for America's East Coast.",
+    "The way in? One leaked password, for an old remote-access VPN account, with no MFA.",
+    {
+     "cap": "Fuel ran short in several states, and a ransom of about 4.4 million dollars was paid.",
+     "say": "Fuel ran short in several states, and a ransom of about four point four million dollars was paid.",
+     "ram": "worried"
+    },
+    "MFA would have stopped it at step one. And old accounts nobody uses should be switched off."
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Evaluate = both sides + a judgement",
+   "sub": "link every point to the organisation, then say what to fix first",
+   "lines": [
+    "Top tip for the exam. For a nine-mark evaluate, give strengths and weaknesses from the scenario, then say what you'd fix first, and why.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "Which SDN feature stops an attacker moving sideways through the network?",
+   "o": [
+    "Automation",
+    "Segmentation",
+    "Remote management"
+   ],
+   "a": 1,
+   "e": "Segmentation splits the network in software, so an attacker can't move around easily."
+  },
+  {
+   "after": "c5",
+   "q": "Thousands of hacked webcams flood a website with traffic. What is this?",
+   "o": [
+    "A SAN",
+    "An IoT botnet",
+    "SDN automation"
+   ],
+   "a": 1,
+   "e": "Hacked IoT devices controlled together form a botnet, used here in a DDoS attack."
+  }
+ ]
+}

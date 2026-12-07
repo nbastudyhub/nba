@@ -1,0 +1,315 @@
+{
+ "title": "Lesson 30 - Network Types and Features",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 30 · NETWORK TYPES & FEATURES",
+   "big": "What types of network are there, and what makes one secure?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: networks. From your earbuds, all the way up to the whole internet.",
+    "Big question: what types of network are there, and what makes one secure?"
+   ]
+  },
+  {
+   "title": "Six types of network",
+   "layout": "list",
+   "heading": "Six types of network",
+   "head": "Smallest to biggest",
+   "items": [
+    {
+     "text": "PAN: around one person",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "LAN and WLAN: one site",
+     "icon": "dot",
+     "at": 2
+    },
+    {
+     "text": "WAN: many sites",
+     "icon": "dot",
+     "at": 3
+    },
+    {
+     "text": "The internet: the whole world",
+     "icon": "dot",
+     "at": 4
+    },
+    {
+     "text": "SAN: just for storage",
+     "icon": "dot",
+     "at": 5
+    }
+   ],
+   "lines": [
+    "A network is two or more devices connected, so they can share data and resources.",
+    "A PAN is a tiny network around one person. Like earbuds linked to your phone by Bluetooth.",
+    "A LAN joins devices on one site, like a school. And a WLAN is a LAN that uses Wi-Fi instead of cables.",
+    "A WAN joins sites that are far apart, using lines owned by other companies. Like a supermarket's stores.",
+    "The internet is a worldwide network of networks. The biggest WAN of all.",
+    "And a SAN is a separate, very fast network, just for storing data.",
+    {
+     "cap": "Careful: Wi-Fi signals leak outside the building, so a WLAN can be easier to attack than cables.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Private networks",
+   "layout": "list",
+   "heading": "Private networks: who can get in?",
+   "head": "Three private networks",
+   "items": [
+    {
+     "text": "Intranet: staff only",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "Extranet: invited outsiders log in",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "Cloud: another company's systems",
+     "icon": "dot",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "An intranet is a private network only for people inside the organisation. If an attacker gets in, they see everything.",
+    "An extranet opens part of it to invited outsiders, like suppliers, who must log in. Their passwords can be stolen.",
+    "And a cloud network is run by another company, and reached over the internet. You rely on their security.",
+    {
+     "cap": "So, parents logging in to the school portal? That's an extranet.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Wired and wireless",
+   "layout": "compare",
+   "heading": "Wired and wireless together",
+   "left": {
+    "title": "802.3",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "802.11",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Wired Ethernet",
+     "r": "Wi-Fi",
+     "at": 1
+    },
+    {
+     "l": "Servers, desktop PCs",
+     "r": "Laptops, phones, visitors",
+     "at": 0
+    }
+   ],
+   "lines": [
+    "Most networks mix both. Cables for servers and desktops. Wi-Fi for laptops, phones, and visitors.",
+    "They work together by following the same rules: the IEEE 802 standards. 802.3 is wired Ethernet. 802.11 is Wi-Fi.",
+    "So kit from different makers works together, and security works the same on all of it."
+   ]
+  },
+  {
+   "title": "When they don't get along",
+   "layout": "list",
+   "heading": "When wired and wireless don't get along",
+   "head": "Three kinds of problem",
+   "items": [
+    {
+     "text": "Compatibility: old kit can't talk",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "Admin: nothing planned or recorded",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Technical: weak signal, interference",
+     "icon": "warn",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Compatibility. Old devices can't talk to new ones, or force weaker security. Like a printer that only works with old WPA.",
+    "Admin. Nobody keeps a list of IP addresses, so an unknown device joins without anyone noticing.",
+    "Technical. Thick walls and metal weaken the signal, so staff start using their own phone hotspots.",
+    {
+     "cap": "And that's risky, because their traffic skips the firewall completely!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Network diagrams",
+   "layout": "compare",
+   "heading": "Physical vs logical diagrams",
+   "left": {
+    "title": "Physical",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Logical",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Where the kit and cables are",
+     "r": "How data flows: IPs, subnets",
+     "at": 0
+    },
+    {
+     "l": "Plan, install, find a broken switch",
+     "r": "Fix problems, spot weak points",
+     "at": 1
+    }
+   ],
+   "lines": [
+    "A physical diagram shows the real kit and cables, and where they are.",
+    "A logical diagram shows how data moves: IP addresses, and subnets.",
+    {
+     "cap": "Watch out: an out-of-date diagram is a security risk. You can't protect devices you don't know are there.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "A good, secure network",
+   "layout": "grid",
+   "heading": "Nine features of a good, secure network",
+   "tiles": [
+    {
+     "icon": "chart",
+     "label": "Scalability",
+     "at": 0
+    },
+    {
+     "icon": "file",
+     "label": "Sharing",
+     "at": 0
+    },
+    {
+     "icon": "clock",
+     "label": "Performance",
+     "at": 1
+    },
+    {
+     "icon": "database",
+     "label": "Backups",
+     "at": 1
+    },
+    {
+     "icon": "padlock",
+     "label": "Security settings",
+     "at": 2
+    },
+    {
+     "icon": "shield",
+     "label": "Reliability",
+     "at": 2
+    },
+    {
+     "icon": "gear",
+     "label": "Fault tolerance",
+     "at": 3
+    },
+    {
+     "icon": "email",
+     "label": "Communications",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "To judge a network, check nine features. Can it grow without a redesign? That's scalability. Can people share apps and files safely?",
+    "Is it fast enough, so nobody uses unsafe workarounds? Are backups kept safe, ideally off-site?",
+    "Are the security settings strong: firewalls, encryption, and logins? Does it work whenever people need it?",
+    "Does it keep going if one part fails? That's fault tolerance. And do email and video calls work?"
+   ]
+  },
+  {
+   "title": "Maersk and NotPetya",
+   "layout": "flow",
+   "heading": "Case study: Maersk and NotPetya (2017)",
+   "steps": [
+    {
+     "head": "One WAN",
+     "sub": "every office joined"
+    },
+    {
+     "head": "Malware gets in",
+     "sub": "one office in Ukraine",
+     "kind": "bad"
+    },
+    {
+     "head": "No segments",
+     "sub": "spreads in hours",
+     "kind": "bad"
+    },
+    {
+     "head": "$300 million",
+     "sub": "10 days on paper",
+     "kind": "bad"
+    }
+   ],
+   "lines": [
+    "Maersk, the world's biggest shipping company, joined all its offices with one WAN.",
+    "In 2017, NotPetya malware got in through just one office, in Ukraine.",
+    "The WAN wasn't split into segments, so the malware spread to nearly every office within hours.",
+    {
+     "cap": "About 4,000 servers were wiped. Staff used pen and paper for ten days. Cost? About 300 million dollars.",
+     "say": "About four thousand servers were wiped. Staff used pen and paper for ten days. Cost? About three hundred million dollars.",
+     "ram": "worried"
+    },
+    "Security settings and fault tolerance both failed."
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name it, then link it to the scenario",
+   "sub": "spot the clue words: one site = LAN, far apart = WAN, invited outsiders = extranet",
+   "lines": [
+    "Top tip for the exam. Look for the clue words in the scenario, name the network, then link it back with because, or so.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c2",
+   "q": "A supplier logs in to a secure part of a manufacturer's portal. Which private network is this?",
+   "o": [
+    "Intranet",
+    "Extranet",
+    "Cloud network"
+   ],
+   "a": 1,
+   "e": "Invited outsiders who log in = an extranet."
+  },
+  {
+   "after": "c5",
+   "q": "Which diagram shows the IP address of every device?",
+   "o": [
+    "Physical",
+    "Logical"
+   ],
+   "a": 1,
+   "e": "IP addresses and subnets are how data flows, so it's a logical diagram."
+  }
+ ]
+}
