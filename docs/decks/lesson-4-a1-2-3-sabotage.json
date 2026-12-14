@@ -121,6 +121,15 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Data poisoning feeds false data into a system, such as an AI model, so it gives wrong results, e.g. a fraud detection system trained to ignore real fraud",
+    "Fakes can be made with traditional software or with AI, e.g. a deepfake voice of the director asking finance to make a payment",
+    "Hijacking devices includes industrial processes and critical infrastructure, e.g. attackers changing settings at a water treatment works"
+   ]
+  },
+  {
    "heading": "Why critical infrastructure matters most",
    "points": [
     "Attacking one device affects one user. Attacking critical infrastructure affects whole cities",
@@ -644,6 +653,16 @@
     "Justified conclusion: the greatest risk is the one with the biggest impact on public safety, with a reason"
    ],
    "tip": "Top-grade \"assess\" = compare at least two forms of sabotage, weigh likelihood AND impact, use the scenario, and give a clear judgement."
+  },
+  {
+   "sc": "",
+   "q": "Booklet challenge: Explain why AI-generated fakes make social engineering harder to spot than traditional methods.",
+   "m": 2,
+   "pts": [
+    "AI fakes can look or sound exactly like a real person, e.g. a cloned voice or video of the boss",
+    "So staff can't rely on recognising them, and the usual warning signs (poor spelling, odd voice) are missing"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

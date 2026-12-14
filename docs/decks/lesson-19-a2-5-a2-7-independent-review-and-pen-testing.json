@@ -266,6 +266,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "A penetration test is authorised. Without permission, it's hacking",
+    "Risk transfer doesn't make the risk disappear. The organisation still suffers reputational loss if the provider is breached",
+    "Buying cyber insurance is a form of risk transfer"
+   ]
+  },
+  {
    "heading": "Plenary and exam tips",
    "points": [
     "Review a design before it's built because problems are cheaper and easier to fix on paper",
@@ -561,6 +570,36 @@
    ],
    "a": 1,
    "e": "E.g. a low-value test server."
+  },
+  {
+   "q": "A small charity decides not to take online donations, so it holds no card details. Which risk measure?",
+   "o": [
+    "Transfer",
+    "Avoidance",
+    "Acceptance"
+   ],
+   "a": 1,
+   "e": "Stopping the activity = avoidance."
+  },
+  {
+   "q": "A company decides an old printer's weakness is low risk and keeps using it. Which risk measure?",
+   "o": [
+    "Transfer",
+    "Avoidance",
+    "Acceptance"
+   ],
+   "a": 2,
+   "e": "Living with a low risk = acceptance."
+  },
+  {
+   "q": "A firm buys cyber insurance to cover the cost of an attack. Which risk measure?",
+   "o": [
+    "Transfer",
+    "Avoidance",
+    "Acceptance"
+   ],
+   "a": 0,
+   "e": "Passing the cost to an insurer = transfer."
   }
  ],
  "apply": {
@@ -795,6 +834,27 @@
     "Gain certification (e.g. ISO 27001) and retest regularly, to show the NHS partner it is secure"
    ],
    "tip": "Follow the assurance journey: review → test → certify and retest."
+  },
+  {
+   "sc": "Harlow Credit Union is launching a new online loans website. The manager wants to make sure the site is secure before it goes live.",
+   "q": "Booklet: Describe how a penetration test of the new website would be carried out.",
+   "m": 3,
+   "pts": [
+    "Harlow gives written permission to an ethical tester and agrees the scope",
+    "The tester scans the site and checks it against known weaknesses such as the OWASP Top 10, then tries to exploit them (e.g. SQL injection) like a real attacker",
+    "They write a report of the weaknesses found and how to fix them before launch"
+   ],
+   "tip": "Steps in order: permission, test, report."
+  },
+  {
+   "sc": "Harlow Credit Union is launching a new online loans website. The manager wants to make sure the site is secure before it goes live.",
+   "q": "Booklet: Explain one benefit of a third-party review of the website design before it is built.",
+   "m": 2,
+   "pts": [
+    "An independent expert spots design weaknesses early, without bias",
+    "So they're fixed before building, which is cheaper, and shows due diligence (can lead to certification)"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

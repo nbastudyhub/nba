@@ -149,6 +149,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Be specific about impact: 'it costs money' won't get marks. Say what kind of financial loss and why",
+    "Reputational loss often leads to financial loss later, because customers go elsewhere. Showing this link is good analysis",
+    "Compensation can include refunds, credit or identity protection for customers, contract default payments and discounts to keep customers"
+   ]
+  },
+  {
    "heading": "Thinking deeper (plenary)",
    "points": [
     "Why is reputational loss often harder to fix than financial loss? Money can be recovered; trust takes years to rebuild",
@@ -420,6 +429,28 @@
    ],
    "a": 1,
    "e": "Customers feel the knock-on effects: downtime, exposed data and the need to protect themselves from fraud."
+  },
+  {
+   "q": "A rival company gets the plans for a new electric bike. Which type of loss?",
+   "o": [
+    "Operational",
+    "Intellectual property",
+    "Reputational",
+    "Legal liability"
+   ],
+   "a": 1,
+   "e": "Stolen designs = intellectual property loss."
+  },
+  {
+   "q": "The company pays for identity protection for every affected customer. Which type of loss?",
+   "o": [
+    "Financial: compensation",
+    "Operational",
+    "Intellectual property",
+    "Financial: legal liability"
+   ],
+   "a": 0,
+   "e": "Money paid to others = compensation."
   }
  ],
  "apply": {
@@ -659,6 +690,26 @@
     "Justified conclusion, e.g. IP loss is most serious because the leaked designs can't be taken back and the launch was the studio's main source of future income"
    ],
    "tip": "Top-grade \"assess\" = weigh up ALL four types using the scenario's facts, say which is short-term vs long-term, then make a clear, justified choice."
+  },
+  {
+   "sc": "Kinsley Bakeries makes bread for supermarkets. A cyber attack stopped its production line computers for three days.",
+   "q": "Booklet: (a) Explain one financial impact of this attack on Kinsley Bakeries.",
+   "m": 2,
+   "pts": [
+    "No bread was made for three days, so orders for supermarkets were missed",
+    "So Kinsley lost sales/profit, or paid penalties for breaking supply contracts"
+   ],
+   "tip": "Name the kind of financial loss and link it to Kinsley."
+  },
+  {
+   "sc": "Kinsley Bakeries makes bread for supermarkets. A cyber attack stopped its production line computers for three days.",
+   "q": "Booklet challenge: Explain how operational loss at Kinsley could lead to reputational loss.",
+   "m": 2,
+   "pts": [
+    "Supermarkets don't get their bread on time",
+    "So they see Kinsley as unreliable and may move their contracts to another bakery"
+   ],
+   "tip": "Show the chain: operational → reputational (→ financial)."
   }
  ],
  "long": [

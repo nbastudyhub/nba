@@ -143,6 +143,14 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Don't mix up DoS and DDoS: the difference is the number of sources (one vs many, often a botnet)",
+    "Data tampering changes data. Data destruction deletes it. Data theft copies or removes it"
+   ]
+  },
+  {
    "heading": "Consequences: who gets hurt?",
    "table": {
     "head": [
@@ -440,6 +448,28 @@
    ],
    "a": 2,
    "e": "Businesses, governments and individuals are all targets."
+  },
+  {
+   "q": "The home page of a council website is changed to show offensive messages. Which attack is this?",
+   "o": [
+    "Back-end data tampering",
+    "Front-end data tampering",
+    "Data theft",
+    "DoS"
+   ],
+   "a": 1,
+   "e": "Changing a web page people see is front-end tampering (defacement)."
+  },
+  {
+   "q": "Thousands of hacked smart cameras send requests to a shop website at the same time. Which attack?",
+   "o": [
+    "DoS",
+    "Data poisoning",
+    "DDoS",
+    "Browser hijack"
+   ],
+   "a": 2,
+   "e": "Many sources at once = DDoS, here from an IoT botnet."
   }
  ],
  "apply": {

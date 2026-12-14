@@ -226,6 +226,16 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "RAID isn't a backup. This is one of the most common exam mistakes: a deleted or encrypted file is deleted or encrypted on every disk",
+    "Students often swap differential and incremental. Differential = since the last FULL backup. Incremental = since the last backup of any type",
+    "A backup kept in the same room as the server is lost in the same fire",
+    "An archive moves old data to long-term storage (often off the live system). A backup is a copy of current data"
+   ]
+  },
+  {
    "heading": "Check what you have learned",
    "points": [
     "Copies only files changed since the last backup of any type → incremental",
@@ -499,6 +509,28 @@
    ],
    "a": 1,
    "e": "A resilient system keeps running through a problem."
+  },
+  {
+   "q": "Full backup Sunday, incremental every night Mon–Fri. The server fails Thursday morning. Which backups do you need?",
+   "o": [
+    "Sunday only",
+    "Sunday + Wednesday",
+    "Sunday + Monday + Tuesday + Wednesday",
+    "Wednesday only"
+   ],
+   "a": 2,
+   "e": "Incremental: the last full plus every incremental in order."
+  },
+  {
+   "q": "Same set-up, but the nightly backups are differential. Which backups do you need?",
+   "o": [
+    "Sunday + Wednesday",
+    "Sunday + Monday + Tuesday + Wednesday",
+    "Wednesday only",
+    "Sunday only"
+   ],
+   "a": 0,
+   "e": "Differential: the last full plus the latest differential."
   }
  ],
  "apply": {
@@ -724,6 +756,37 @@
     "so a deletion, ransomware or fire wouldn't permanently lose customer bookings and payment records"
    ],
    "tip": "Justify with the biggest risk in the scenario."
+  },
+  {
+   "sc": "Ashgrove Dental Lab makes crowns and braces using designs stored on one server. The server has two mirrored disks (RAID 1). The manager copies the design folder to a USB stick every Friday and keeps it in the desk drawer next to the server.",
+   "q": "Booklet: (a) Explain why RAID 1 does not protect Ashgrove against ransomware.",
+   "m": 2,
+   "pts": [
+    "RAID 1 mirrors every change to both disks straight away",
+    "So when ransomware encrypts the designs, both disks are encrypted; it isn't a separate copy"
+   ],
+   "tip": "RAID is not a backup."
+  },
+  {
+   "sc": "Ashgrove Dental Lab makes crowns and braces using designs stored on one server. The server has two mirrored disks (RAID 1). The manager copies the design folder to a USB stick every Friday and keeps it in the desk drawer next to the server.",
+   "q": "Booklet: (b) Explain one weakness of the USB backup.",
+   "m": 2,
+   "pts": [
+    "It's kept in the drawer next to the server / only weekly / manual",
+    "So a fire or theft would destroy both, or up to a week's designs are lost, or it's forgotten"
+   ],
+   "tip": "Think about where, how often and who."
+  },
+  {
+   "sc": "Northway Physiotherapy has two clinics. Patient notes are stored on a server in a small room at the main clinic. The room is also used to store cleaning products and is not locked. Physiotherapists use laptops to write notes during home visits. The laptops are not encrypted. Northway backs up the server every Friday to an external hard drive, which the manager takes home.",
+   "q": "Booklet: Describe how Northway's backup could be changed to use incremental backups.",
+   "m": 3,
+   "pts": [
+    "Keep a full backup once a week (e.g. Friday)",
+    "Each night, back up only what changed since the last backup of any type",
+    "To restore, use the last full backup plus every incremental in order (stored safely, e.g. offsite or cloud)"
+   ],
+   "tip": "Describe the steps."
   }
  ],
  "long": [

@@ -70,4 +70,6 @@ Copy `docs/decks/lesson-1-a1-1-internal-threats.json` as the example. Title each
 
 For "explain" questions, write `pts` as a point and then a linked reason.
 
+The teacher's Unit 2 revision booklets (Sections A and B) were added in December 2026: each lesson has a "Revision booklet: watch out" section (common mistakes, plus gaps such as the 2025 NCSC/OWASP update in Lesson 8, sources of vulnerability information in Lesson 14 and BYOD in Lesson 31), and the booklets' Apply-it and exam-practice questions are appended to `exam`/`quiz`/`long` with question text starting "Booklet:" (append new questions at the end, because saved answers are matched by position). Booklets C (C1 internal policies) and D (forensic procedures) match no lesson yet; use them when those lessons arrive.
+
 When a new lesson has an idea that's much easier to understand as a picture (a process, a comparison, a flow of data), add a diagram: draw it in `scripts/make-diagrams.py` using the existing helpers, regenerate, and attach it to the section. The `alt` text must describe the whole diagram (screen readers and the AI helper rely on it).

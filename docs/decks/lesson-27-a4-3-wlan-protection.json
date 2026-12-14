@@ -171,6 +171,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Hiding the SSID is security through obscurity. It slows down casual users, not attackers",
+    "A VPN protects users on an evil twin network, because the traffic in the tunnel is still encrypted",
+    "MAC addresses can be spoofed, so MAC filtering isn't strong on its own"
+   ]
+  },
+  {
    "heading": "Case study: the Bean Counter Café",
    "text": "A café offers free Wi-Fi. The router still has its default admin password and SSID; WPS is on; WPA2 uses a short, simple password; and a customer sees a second network with an identical name.",
    "points": [
@@ -676,6 +685,36 @@
    "pts": [
     "MAC addresses can be seen in Wi-Fi traffic",
     "so an attacker can spoof (copy) an allowed address and connect"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "The Coffee Loft is a small cafe. Its Wi-Fi router still has the name and admin password it came with. Customers and staff use the same network, which uses WPA2. The card payment machine also uses the Wi-Fi.",
+   "q": "Booklet: (a) Explain one risk of leaving the router's default admin password.",
+   "m": 2,
+   "pts": [
+    "Default passwords are published online / the same on many routers",
+    "So an attacker could log in to the router and change its settings, e.g. turn off security or redirect customers"
+   ],
+   "tip": "Link to the Coffee Loft."
+  },
+  {
+   "sc": "The Coffee Loft is a small cafe. Its Wi-Fi router still has the name and admin password it came with. Customers and staff use the same network, which uses WPA2. The card payment machine also uses the Wi-Fi.",
+   "q": "Booklet: (b) Explain how an evil twin attack could affect Coffee Loft customers.",
+   "m": 2,
+   "pts": [
+    "An attacker sets up a fake access point with the same name as the cafe's Wi-Fi",
+    "So customers who join it have their traffic captured, e.g. passwords or card details"
+   ],
+   "tip": "Point + linked effect on customers."
+  },
+  {
+   "sc": "The Coffee Loft is a small cafe. Its Wi-Fi router still has the name and admin password it came with. Customers and staff use the same network, which uses WPA2. The card payment machine also uses the Wi-Fi.",
+   "q": "Booklet challenge: Explain why the card payment machine should not share a network with customers.",
+   "m": 2,
+   "pts": [
+    "Customers on the same network could reach or sniff the payment machine's traffic",
+    "So card data is at risk; putting it on a separate network keeps it apart"
    ],
    "tip": "Point + linked reason."
   }

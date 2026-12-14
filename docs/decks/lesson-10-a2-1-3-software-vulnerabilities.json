@@ -127,6 +127,16 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "A zero-day isn't the day the attack happens. It means the maker has had zero days to fix the weakness. The window of exploitation is the time before a patch is applied",
+    "Updates aren't only about new features. Most updates fix security weaknesses",
+    "Malicious or deceptive installers add extra unwanted or harmful software, e.g. a tick box that installs a browser toolbar",
+    "Safe downloads: use a trusted source, check for HTTPS, scan for malware before installing, and use a hash check"
+   ]
+  },
+  {
    "heading": "Research task: a real software vulnerability",
    "text": "Choose one: the Chrome zero-day, WannaCry and unpatched Windows, a real SQL injection attack (e.g. TalkTalk, Lesson 8), or a vulnerability in a popular app. Answer these five questions and say where you found the information:",
    "points": [
@@ -406,6 +416,15 @@
    ],
    "a": 1,
    "e": "Your slides list breaking privacy laws such as GDPR as a consequence."
+  },
+  {
+   "q": "True or false? Illegal copies of software still receive security updates.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "e": "False. Pirated software gets no security updates and may contain backdoors or malware."
   }
  ],
  "apply": {
@@ -645,6 +664,27 @@
     "Justified conclusion: which measure is most urgent (e.g. fixing the internet-facing website, as it holds medical data) and why"
    ],
    "tip": "Top-grade \"evaluate\" = several measures linked to Brightside's actual problems, their limits, and a clear priority."
+  },
+  {
+   "sc": "Greywell Primary School has an office PC that still runs an operating system that went out of support three years ago. Teachers often download free classroom apps from websites they find through search engines.",
+   "q": "Booklet: Describe the checks a teacher should make before installing a free app.",
+   "m": 3,
+   "pts": [
+    "Download only from a trusted/official source, not a random search result",
+    "Check the site uses HTTPS (padlock) and scan the file with antivirus before installing",
+    "Use a hash check to make sure the file hasn't been changed (and watch for extra tick boxes in the installer)"
+   ],
+   "tip": "Three linked checks."
+  },
+  {
+   "sc": "Pemberton Garden Centres has three garden centres and an online shop. Each centre has a cafe, tills and an office. Customer orders and loyalty card details are stored in a database behind the online shop. Staff log in to the tills and office PCs with a username and password. Seasonal staff are taken on every spring and leave in the autumn. Last year two seasonal workers still had working accounts in December.",
+   "q": "Booklet: Explain one reason why the online shop database is at risk from SQL injection.",
+   "m": 2,
+   "pts": [
+    "The database sits behind an internet-facing website with input boxes (orders, loyalty logins)",
+    "So if inputs aren't checked, attackers can type SQL commands to read or change customer and loyalty card details"
+   ],
+   "tip": "Point + linked reason about Pemberton."
   }
  ],
  "long": [

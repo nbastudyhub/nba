@@ -113,6 +113,14 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Physical vulnerabilities include poor or missing security for restricted areas, e.g. a server room door propped open",
+    "A flawed security process is a weakness built into a procedure, e.g. a process that lets anyone reset a password with just a name"
+   ]
+  },
+  {
    "heading": "Worked scenario: risks and measures",
    "text": "The slides' scenario: a company stores sensitive customer data on laptops, USB drives and servers. Here's one way to answer 'identify the risks and suggest a measure for each' (my worked answer, so try it yourself first):",
    "table": {
@@ -645,6 +653,16 @@
     "Measure 4, e.g. never email passwords and use a password policy / review access every 6 months and remove leavers immediately"
    ],
    "tip": "This is the slides' scenario task. 1 mark per risk + 1 per matching measure. Each measure must fix ITS risk."
+  },
+  {
+   "sc": "Northway Physiotherapy has two clinics. Patient notes are stored on a server in a small room at the main clinic. The room is also used to store cleaning products and is not locked. Physiotherapists use laptops to write notes during home visits. The laptops are not encrypted. Northway backs up the server every Friday to an external hard drive, which the manager takes home.",
+   "q": "Booklet: Explain one reason why the server room is at risk from accidental damage.",
+   "m": 2,
+   "pts": [
+    "The room is also used to store cleaning products / isn't locked",
+    "So liquids could be spilled on the server, or cleaners and others could knock or unplug it by accident"
+   ],
+   "tip": "Use Northway's details."
   }
  ],
  "long": [

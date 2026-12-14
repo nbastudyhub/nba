@@ -288,6 +288,16 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "An intranet isn't the same as the internet. Intranet means inside only",
+    "An extranet is for trusted outsiders such as suppliers, not for the general public",
+    "A LAN is owned and managed by the organisation, so it controls the security. A WAN's data travels over networks the organisation doesn't own. The internet is public, so it's untrusted",
+    "Reading a diagram means looking for what's wrong or missing: a missing firewall, a single point of failure, or an address in the wrong range. Private addresses here start 192.168; an address starting 169.254 means DHCP failed"
+   ]
+  },
+  {
    "heading": "Plenary and exam technique",
    "text": "Check you can answer these, then use the command words carefully.",
    "points": [
@@ -830,6 +840,54 @@
     "Cloud network: payroll software with a third-party provider, used from home"
    ],
    "tip": "One mark per type with matching evidence from the scenario."
+  },
+  {
+   "sc": "Ellis Wholesale wants its 40 trade customers to be able to log in and place orders online, and see their past invoices. It has two warehouses linked by a WAN.",
+   "q": "Booklet: State the type of private network that would meet this need.",
+   "m": 1,
+   "pts": [
+    "Extranet"
+   ],
+   "tip": "Trusted outsiders logging in = extranet."
+  },
+  {
+   "sc": "Ellis Wholesale wants its 40 trade customers to be able to log in and place orders online, and see their past invoices. It has two warehouses linked by a WAN.",
+   "q": "Booklet: Explain one security risk of giving trade customers access to part of the network.",
+   "m": 2,
+   "pts": [
+    "A trade customer's login could be stolen or shared",
+    "So an attacker could get into Ellis's network and see or change orders and invoices"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "Ellis Wholesale wants its 40 trade customers to be able to log in and place orders online, and see their past invoices. It has two warehouses linked by a WAN.",
+   "q": "Booklet challenge: Explain why data sent between Ellis's two warehouses over a WAN needs more protection than data on its LAN.",
+   "m": 2,
+   "pts": [
+    "WAN data travels over networks Ellis doesn't own or control",
+    "So it could be intercepted; it should be encrypted, e.g. with a VPN"
+   ],
+   "tip": "Contrast WAN with LAN."
+  },
+  {
+   "sc": "Brightwater Leisure runs four leisure centres. Each centre has a LAN with staff PCs, card readers on the doors and a reception PC. The centres are linked to head office. Members book classes on a website and in an app; the booking system is hosted by a cloud provider. Brightwater plans to fit smart sensors that control the pool heating and lighting at every centre.",
+   "q": "Booklet: State the type of network that links the four centres to head office.",
+   "m": 1,
+   "pts": [
+    "WAN"
+   ],
+   "tip": "State = name it."
+  },
+  {
+   "sc": "Brightwater Leisure runs four leisure centres. Each centre has a LAN with staff PCs, card readers on the doors and a reception PC. The centres are linked to head office. Members book classes on a website and in an app; the booking system is hosted by a cloud provider. Brightwater plans to fit smart sensors that control the pool heating and lighting at every centre.",
+   "q": "Booklet: Explain one reason Brightwater should use a VPN between the centres and head office.",
+   "m": 2,
+   "pts": [
+    "Data between the centres and head office travels over networks Brightwater doesn't control",
+    "A VPN encrypts it, so member and booking data can't be read if intercepted"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

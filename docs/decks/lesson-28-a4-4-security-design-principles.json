@@ -153,6 +153,14 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Fewest privileges is also called least privilege. The spec uses the words 'fewest privileges', so use them",
+    "Obscurity can be one extra layer, but it must never be the only protection"
+   ]
+  },
+  {
    "heading": "Exam technique",
    "text": "Use command words to judge how much to write.",
    "table": {
@@ -680,6 +688,26 @@
     "so together the damage is small, noticed quickly and recoverable"
    ],
    "tip": "Say what one does that the other can't, using the patient data."
+  },
+  {
+   "sc": "A developer says, \"No one will hack our app because they don't know how it works.\"",
+   "q": "Booklet: Explain why this is a weak approach.",
+   "m": 2,
+   "pts": [
+    "It relies on secrecy/obscurity, but attackers can learn how the app works (leaks, reverse engineering, leavers)",
+    "So once the design is known there's no real protection; security should rely on keys, passwords and access control"
+   ],
+   "tip": "Assume everyone will get access to the design."
+  },
+  {
+   "sc": "",
+   "q": "Booklet challenge: Explain how designing for fewest privileges could limit the damage of a successful attack.",
+   "m": 2,
+   "pts": [
+    "Each user and process can only reach what it needs",
+    "So an attacker who takes over one account can only reach a small part of the system"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

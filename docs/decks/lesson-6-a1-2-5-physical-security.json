@@ -150,6 +150,14 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Coercion means forcing someone, for example by threats, to let you in",
+    "Devices in public areas are a risk, e.g. a self-service kiosk in a public area with an open USB port"
+   ]
+  },
+  {
    "heading": "Task: training guide for new office tenants",
    "text": "The slides' one-page training document for new businesses in an office block uses these headings. Use this lesson to fill in each one:",
    "points": [
@@ -426,6 +434,28 @@
    ],
    "a": 1,
    "e": "Unattended devices, especially in public, can be stolen or accessed."
+  },
+  {
+   "q": "A man in a hi-vis jacket says he's checking the fire alarms and is let into the server room. Which technique?",
+   "o": [
+    "Tailgating",
+    "Impersonation",
+    "Forced entry",
+    "Shoulder surfing"
+   ],
+   "a": 1,
+   "e": "Pretending to be someone with a reason to be there = impersonation."
+  },
+  {
+   "q": "A worker watches a colleague type her password on a train. Which threat?",
+   "o": [
+    "Coercion",
+    "Tailgating",
+    "Shoulder surfing",
+    "Smishing"
+   ],
+   "a": 2,
+   "e": "Watching someone enter details = shoulder surfing."
   }
  ],
  "apply": {

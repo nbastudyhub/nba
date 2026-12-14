@@ -273,6 +273,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "GDPR applies to small organisations too, not just large ones",
+    "Consent is only one of six legal reasons. A business doesn't always need consent, e.g. when it must keep data by law",
+    "The Computer Misuse Act is about unauthorised access and changing data. GDPR is about how personal data is handled"
+   ]
+  },
+  {
    "heading": "Worked case study and exam technique",
    "text": "ShopRight keeps full customer records long after orders are complete. It reuses delivery-update emails for marketing and ignores customers who ask it to stop. Old admin accounts are never disabled and systems are rarely patched. It is hacked. Use the method: Evidence → Responsibility → Control.",
    "table": {
@@ -624,6 +633,28 @@
    ],
    "a": 0,
    "e": "Organisations must take due care to stop unauthorised access. Failing to do so breaks GDPR integrity and confidentiality."
+  },
+  {
+   "q": "A hospital uses a patient's data to save their life in an emergency. Which lawful basis?",
+   "o": [
+    "Consent",
+    "Vital interest",
+    "Legitimate interest",
+    "Public interest"
+   ],
+   "a": 1,
+   "e": "Protecting someone's life = vital interest."
+  },
+  {
+   "q": "Deleting old CVs after six months follows which GDPR principle?",
+   "o": [
+    "Accuracy",
+    "Storage limitation (keep for the minimum time)",
+    "Lawfulness",
+    "Portability"
+   ],
+   "a": 1,
+   "e": "Don't keep personal data longer than needed."
   }
  ],
  "apply": {
@@ -869,6 +900,45 @@
     "because he accessed and changed data without permission (unauthorised access and modification)"
    ],
    "tip": "Name the law, then link it to what Sam actually did."
+  },
+  {
+   "sc": "Swift Couriers keeps customer names, addresses and phone numbers. A driver used his work log in to look up his ex-partner's new address. Swift also keeps every delivery record forever, 'just in case'.",
+   "q": "Booklet: (a) Identify the law the driver has broken.",
+   "m": 1,
+   "pts": [
+    "The Computer Misuse Act 1990 (unauthorised access)"
+   ],
+   "tip": "Name the law."
+  },
+  {
+   "sc": "Swift Couriers keeps customer names, addresses and phone numbers. A driver used his work log in to look up his ex-partner's new address. Swift also keeps every delivery record forever, 'just in case'.",
+   "q": "Booklet: (b) Explain which GDPR principle Swift is not following by keeping delivery records forever.",
+   "m": 2,
+   "pts": [
+    "Storage limitation: keep personal data for the minimum time needed",
+    "Keeping records forever 'just in case' isn't needed, so more data is at risk if there's a breach"
+   ],
+   "tip": "Name the principle, then link it to Swift."
+  },
+  {
+   "sc": "Swift Couriers keeps customer names, addresses and phone numbers. A driver used his work log in to look up his ex-partner's new address. Swift also keeps every delivery record forever, 'just in case'.",
+   "q": "Booklet: (c) Explain one action Swift should take to meet its legal responsibilities.",
+   "m": 2,
+   "pts": [
+    "Limit drivers' access to only the customer data their job needs (and monitor/log access) / set a retention period and delete old records",
+    "So staff can't misuse personal data, and Swift keeps only what it needs"
+   ],
+   "tip": "A specific action + how it meets the law."
+  },
+  {
+   "sc": "Swift Couriers keeps customer names, addresses and phone numbers. A driver used his work log in to look up his ex-partner's new address. Swift also keeps every delivery record forever, 'just in case'.",
+   "q": "Booklet challenge: A customer asks Swift to delete all her data. Explain why Swift might not have to delete all of it.",
+   "m": 2,
+   "pts": [
+    "Some data must be kept for a legal reason (legal requirement), e.g. financial or delivery records for tax",
+    "So the right to erasure doesn't apply to data Swift is required by law to keep"
+   ],
+   "tip": "Link to a lawful basis."
   }
  ],
  "long": [

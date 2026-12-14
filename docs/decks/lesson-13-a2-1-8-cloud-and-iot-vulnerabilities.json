@@ -131,6 +131,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "IoT devices are often bought and set up by non-IT staff, so IT may not even know they're on the network",
+    "Moving to the cloud doesn't move all responsibility: the organisation still has to set the security settings correctly",
+    "Cloud vulnerabilities include data moving over the internet, and default settings, e.g. a storage bucket left open to the public by default"
+   ]
+  },
+  {
    "heading": "Worked scenario: cameras, doorbells, speakers and cloud",
    "text": "The slides' scenario: a business installed 20 smart cameras, 10 smart doorbells, smart speakers in meeting rooms and cloud storage, quickly, and some still use original settings. Here's one possible answer (mine, so try it first):",
    "table": {
@@ -652,6 +661,26 @@
     "Impact explained, e.g. confidential data leaked, or security cameras disabled so the building is exposed"
    ],
    "tip": "From your slides' exam practice. For 6 marks, cover BOTH the cloud and the cameras, and pair each risk with a control."
+  },
+  {
+   "sc": "Moorside Hotel has fitted smart thermostats and smart TVs in every room. They were installed by the maintenance team using the default settings. Guest booking data is stored with a cloud provider.",
+   "q": "Booklet: (a) Explain one risk of the maintenance team installing the smart TVs.",
+   "m": 2,
+   "pts": [
+    "They used default settings / passwords and IT may not know the TVs are on the network",
+    "So attackers could take over the TVs (e.g. to spy through microphones or reach the hotel network) without IT noticing"
+   ],
+   "tip": "Link to the maintenance team and default settings."
+  },
+  {
+   "sc": "Moorside Hotel has fitted smart thermostats and smart TVs in every room. They were installed by the maintenance team using the default settings. Guest booking data is stored with a cloud provider.",
+   "q": "Booklet: (b) Explain one risk of storing guest booking data in the cloud.",
+   "m": 2,
+   "pts": [
+    "The hotel relies on the provider's security / data travels over the internet / settings may be wrong",
+    "So a breach at the provider or a misconfiguration could expose guests' personal data"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

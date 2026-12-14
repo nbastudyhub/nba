@@ -160,6 +160,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Encryption doesn't stop data being stolen. It stops stolen data being read",
+    "In asymmetric encryption you encrypt with the receiver's public key, and only their private key can decrypt it",
+    "HTTPS protects data in transit. It doesn't mean the website itself is honest"
+   ]
+  },
+  {
    "heading": "Case study: Apple vs the FBI, and key knowledge",
    "text": "In 2016 the FBI asked Apple to help unlock an encrypted iPhone. Its storage encryption couldn't be bypassed, even by Apple. Apple refused, saying a tool to break it would weaken security for every user. It became a landmark privacy vs security case.",
    "points": [
@@ -680,6 +689,46 @@
     "so the public key can be shared openly, solving key distribution, but it's slower"
    ],
    "tip": "Compare both, with an example of each."
+  },
+  {
+   "sc": "Clearwater Legal Advice gives free advice to the public. Advisers work from home and at community centres. They store client notes on laptops and message clients using a phone app.",
+   "q": "Booklet: (a) Explain why Clearwater should use device encryption on the laptops.",
+   "m": 2,
+   "pts": [
+    "Advisers carry laptops with client notes between homes and community centres, so they could be lost or stolen",
+    "Encryption means the notes can't be read without the key, protecting clients' personal data"
+   ],
+   "tip": "Link to Clearwater."
+  },
+  {
+   "sc": "Clearwater Legal Advice gives free advice to the public. Advisers work from home and at community centres. They store client notes on laptops and message clients using a phone app.",
+   "q": "Booklet: (b) Explain one benefit of using an app with end-to-end encryption to message clients.",
+   "m": 2,
+   "pts": [
+    "Only the adviser and the client can read the messages",
+    "So not even the app provider (or anyone intercepting them) can read confidential legal advice"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "",
+   "q": "Booklet challenge: Explain why HTTPS uses both asymmetric and symmetric encryption.",
+   "m": 2,
+   "pts": [
+    "Asymmetric encryption lets the browser and server agree a session key safely over the internet",
+    "Then faster symmetric encryption is used for the rest of the data"
+   ],
+   "tip": "Each type does a different job."
+  },
+  {
+   "sc": "Northway Physiotherapy has two clinics. Patient notes are stored on a server in a small room at the main clinic. The room is also used to store cleaning products and is not locked. Physiotherapists use laptops to write notes during home visits. The laptops are not encrypted. Northway backs up the server every Friday to an external hard drive, which the manager takes home.",
+   "q": "Booklet: Explain why Northway should encrypt the laptops.",
+   "m": 2,
+   "pts": [
+    "Laptops with patient notes are taken on home visits, so they could be lost or stolen",
+    "Encryption stops the notes being read without the key, so it isn't a data breach of patients' health data"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

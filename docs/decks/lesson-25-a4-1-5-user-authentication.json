@@ -166,6 +166,14 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Two passwords isn't MFA: both are knowledge factors. MFA needs different types",
+    "Factor types: knowledge (know), possession (have), inherence (are), location (IP, MAC, GPS), behaviour (how you type or sign)"
+   ]
+  },
+  {
    "heading": "Key exchange and digital certificates",
    "text": "Before two devices can talk securely over a public network, they must agree a secret key without an eavesdropper learning it. This happens every time you visit an https:// website.",
    "diagram": {
@@ -517,6 +525,28 @@
    ],
    "a": 0,
    "e": "SSL is now insecure."
+  },
+  {
+   "q": "Only allowing log in from the office IP address is which factor?",
+   "o": [
+    "Knowledge",
+    "Possession",
+    "Location",
+    "Behaviour"
+   ],
+   "a": 2,
+   "e": "Where you are = location."
+  },
+  {
+   "q": "The rhythm a person types their password is which factor?",
+   "o": [
+    "Inherence",
+    "Behaviour",
+    "Knowledge",
+    "Possession"
+   ],
+   "a": 1,
+   "e": "How you do something = behaviour."
   }
  ],
  "apply": {
@@ -753,6 +783,29 @@
     "Staff click past untrusted certificate warnings (and the shared tablet is left where visitors can pick it up)"
    ],
    "tip": "Quote three different weaknesses from the scenario."
+  },
+  {
+   "sc": "Pemberton Garden Centres has three garden centres and an online shop. Each centre has a cafe, tills and an office. Customer orders and loyalty card details are stored in a database behind the online shop. Staff log in to the tills and office PCs with a username and password. Seasonal staff are taken on every spring and leave in the autumn. Last year two seasonal workers still had working accounts in December.",
+   "q": "Booklet: Pemberton wants to bring in MFA for office PCs. Describe how MFA would work for an office worker.",
+   "m": 4,
+   "pts": [
+    "The worker enters their username and password (something they know)",
+    "They're then asked for a second, different factor",
+    "E.g. a code from an authenticator app or token, or a fingerprint (something they have or are)",
+    "Access is only given if both are correct, so a stolen password alone isn't enough"
+   ],
+   "tip": "Describe the steps; name the factor types."
+  },
+  {
+   "sc": "Penrose Recruitment staff log in with a username and password. Antivirus on each PC updates its signatures once a month. A new type of malware has recently been sent to recruitment agencies.",
+   "q": "Booklet: Describe how a disconnected security token could be added to Penrose's log in.",
+   "m": 3,
+   "pts": [
+    "Each member of staff is given a token, e.g. an authenticator app on a phone or a key-fob code generator",
+    "It makes a new one-time code every few seconds without being connected to the PC",
+    "At log in, staff type their password and then the current code, so a stolen password alone won't work"
+   ],
+   "tip": "Three linked points."
   }
  ],
  "long": [

@@ -151,6 +151,16 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Internal doesn't always mean deliberate: most internal incidents are accidents, such as emailing the wrong person",
+    "Fire, flood and power loss count as internal threats in this unit, even though no person causes them",
+    "Unauthorised software isn't only a security risk: it can break licence law, clash with other software, slow the network, be used for spying or harassment, or hide activity from monitoring",
+    "Weak security measures include not vetting visitors, e.g. a visitor is let in without signing in and walks into the office"
+   ]
+  },
+  {
    "heading": "You do: writing a report",
    "points": [
     "Introduce the purpose of the report and use subheadings",
@@ -685,6 +695,44 @@
     "Reaches a justified conclusion, ideally with a specific recommendation (e.g. encrypt all USB drives and train staff)"
    ],
    "tip": "Top-grade \"assess\" answers weigh up more than one threat, compare likelihood AND impact, use the scenario, and finish with a clear judgement."
+  },
+  {
+   "sc": "Fernhill Opticians has four branches. Staff use shared PCs in each consulting room. Last month a member of staff sent a patient's eye test results to the wrong email address. Staff say they have never had any security training.",
+   "q": "Booklet: (a) Identify the human factor that most likely caused the data to be sent to the wrong person.",
+   "m": 1,
+   "pts": [
+    "Lack of training / negligence (human error)"
+   ],
+   "tip": "Identify = name it. The scenario says staff have had no training."
+  },
+  {
+   "sc": "Fernhill Opticians has four branches. Staff use shared PCs in each consulting room. Last month a member of staff sent a patient's eye test results to the wrong email address. Staff say they have never had any security training.",
+   "q": "Booklet: (b) Explain one way Fernhill Opticians could reduce the chance of this happening again.",
+   "m": 2,
+   "pts": [
+    "Give staff security training / a procedure to double-check the recipient (or encrypt patient results) before sending",
+    "So mistakes are caught before patients' personal data is sent to the wrong person"
+   ],
+   "tip": "Fernhill should ... because this would mean staff ..."
+  },
+  {
+   "sc": "Pemberton Garden Centres has three garden centres and an online shop. Each centre has a cafe, tills and an office. Customer orders and loyalty card details are stored in a database behind the online shop. Staff log in to the tills and office PCs with a username and password. Seasonal staff are taken on every spring and leave in the autumn. Last year two seasonal workers still had working accounts in December.",
+   "q": "Booklet: State one type of internal threat shown in the scenario.",
+   "m": 1,
+   "pts": [
+    "Weak security measures / poor procedures: leavers' accounts not removed (inadequate monitoring)"
+   ],
+   "tip": "Pick it out of the scenario."
+  },
+  {
+   "sc": "Pemberton Garden Centres has three garden centres and an online shop. Each centre has a cafe, tills and an office. Customer orders and loyalty card details are stored in a database behind the online shop. Staff log in to the tills and office PCs with a username and password. Seasonal staff are taken on every spring and leave in the autumn. Last year two seasonal workers still had working accounts in December.",
+   "q": "Booklet: Explain one risk to Pemberton of the seasonal workers' accounts not being removed.",
+   "m": 2,
+   "pts": [
+    "Former workers (or anyone who learns their logins) can still log in to the tills or office PCs",
+    "So they could steal or change customer and loyalty card data, or commit fraud, without being noticed"
+   ],
+   "tip": "Point + linked reason about Pemberton's data."
   }
  ],
  "long": [

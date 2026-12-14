@@ -226,6 +226,51 @@
    ]
   },
   {
+   "heading": "Revision booklet: BYOD and watch-outs",
+   "text": "BYOD (Bring Your Own Device) means staff use their own phones or laptops for work. It's part of B1.4.3 and comes up in exam scenarios.",
+   "points": [
+    "With BYOD, the organisation doesn't own the device. It can't just wipe it all, because the owner's personal data is on it too",
+    "Remote-working risks aren't only technical. A family member seeing the screen is a risk too",
+    "IoT devices are often used in botnets because there are so many of them, they're always on, and they often keep default passwords and never get updates"
+   ],
+   "table": {
+    "head": [
+     "BYOD issue",
+     "Why it matters"
+    ],
+    "rows": [
+     [
+      "Password policy",
+      "The organisation can't always force strong passwords or screen locks on a personal device"
+     ],
+     [
+      "Owner and organisation privacy",
+      "The device holds the owner's personal data as well as work data"
+     ],
+     [
+      "Data security on the device and in transfer",
+      "Work data could be lost with the phone, or sent over insecure home or public Wi-Fi"
+     ],
+     [
+      "Patches and updates",
+      "Owners may not update their devices, leaving known weaknesses open"
+     ],
+     [
+      "Work and personal apps mixed",
+      "A risky personal app could reach work data"
+     ],
+     [
+      "Wiping data when no longer needed",
+      "The organisation can't just wipe the whole device, because the owner's personal data is on it too"
+     ],
+     [
+      "Tracing data use",
+      "It's hard to see where work data has gone on a personal device"
+     ]
+    ]
+   }
+  },
+  {
    "heading": "Key knowledge and exam technique",
    "text": "Name the technology or issue, then use the command words.",
    "points": [
@@ -328,6 +373,14 @@
   [
    "Colonial Pipeline (2021)",
    "Ransomware got in through a leaked VPN password on an old account with no MFA; the pipeline shut and about $4.4m ransom was paid"
+  ],
+  [
+   "BYOD (Bring Your Own Device)",
+   "Staff use their own phones or laptops for work. Issues: password policy, privacy, data security on the device and in transfer, updates, mixed apps, wiping data and tracing data use"
+  ],
+  [
+   "BYOD wiping problem",
+   "The organisation can't wipe the whole device, because the owner's personal data is on it too"
   ]
  ],
  "quiz": [
@@ -506,6 +559,17 @@
    ],
    "a": 2,
    "e": "With MFA, the leaked password alone wouldn't have let them log in."
+  },
+  {
+   "q": "Why can't an organisation simply wipe a BYOD phone when a member of staff leaves?",
+   "o": [
+    "It's against the Computer Misuse Act",
+    "The phone also holds the owner's personal data",
+    "Phones can't be wiped remotely",
+    "The data is encrypted"
+   ],
+   "a": 1,
+   "e": "The device belongs to the employee and holds their own data too."
   }
  ],
  "apply": {
@@ -751,6 +815,38 @@
     "Because a leaked password alone would no longer be enough to log in / the account wouldn't exist to be used"
    ],
    "tip": "Name the control, then say how it blocks the leaked password."
+  },
+  {
+   "sc": "Tallis Recruitment lets consultants use their own phones for work email and candidate CVs. Some consultants work from home two days a week.",
+   "q": "Booklet: Explain one issue with storing candidate CVs on consultants' own phones.",
+   "m": 2,
+   "pts": [
+    "Tallis can't control the phones' security, e.g. passwords, updates or a lost phone",
+    "So candidates' personal data could be exposed, which is a GDPR breach for Tallis"
+   ],
+   "tip": "Link to Tallis's candidates."
+  },
+  {
+   "sc": "Tallis Recruitment lets consultants use their own phones for work email and candidate CVs. Some consultants work from home two days a week.",
+   "q": "Booklet: Describe how Tallis could reduce the risks of consultants working from home.",
+   "m": 3,
+   "pts": [
+    "Use a VPN for all work connections from home",
+    "Require screen locks and MFA, and keep CVs in a work app or cloud store rather than on the phone",
+    "Ask consultants to work where others can't see screens or hear calls, and to secure their home router"
+   ],
+   "tip": "Three linked controls."
+  },
+  {
+   "sc": "Brightwater Leisure runs four leisure centres. Each centre has a LAN with staff PCs, card readers on the doors and a reception PC. The centres are linked to head office. Members book classes on a website and in an app; the booking system is hosted by a cloud provider. Brightwater plans to fit smart sensors that control the pool heating and lighting at every centre.",
+   "q": "Booklet: Describe how Brightwater could reduce the security risks of the smart sensors.",
+   "m": 3,
+   "pts": [
+    "Change every default password and setting before connecting the sensors",
+    "Put the sensors on a separate network segment from staff PCs and card readers",
+    "Keep their firmware updated and monitor them (choose a maker that supports updates)"
+   ],
+   "tip": "Three linked controls."
   }
  ],
  "long": [
@@ -783,6 +879,22 @@
     "Conclusion: e.g. go ahead only after these controls are in place, because accountants handle confidential financial data"
    ],
    "tip": "Evaluate = both sides + a judgement. Link every point to Lumen Accounts, not to home working in general."
+  },
+  {
+   "sc": "Brightwater Leisure runs four leisure centres. Each centre has a LAN with staff PCs, card readers on the doors and a reception PC. The centres are linked to head office. Members book classes on a website and in an app; the booking system is hosted by a cloud provider. Brightwater plans to fit smart sensors that control the pool heating and lighting at every centre.",
+   "q": "Booklet: Brightwater is thinking of letting staff use their own phones to check rotas, email and member bookings. Evaluate the use of BYOD at Brightwater.",
+   "m": 9,
+   "pts": [
+    "Benefit: staff can check rotas and bookings anywhere, without Brightwater buying phones for four centres",
+    "Benefit: staff already know their own phones, so little training is needed",
+    "Drawback: member booking data on personal phones could be lost or stolen (GDPR)",
+    "Drawback: Brightwater can't force updates, strong passwords or screen locks on personal phones",
+    "Drawback: work and personal apps mixed; phones on home or public Wi-Fi",
+    "Drawback: when staff leave, Brightwater can't wipe the whole phone, so member data may stay on it",
+    "Controls: MDM / a separate work app that can be wiped on its own, MFA, a BYOD policy",
+    "Conclusion: e.g. acceptable for rotas and email, but member booking data should only be reached through a secure app with MFA"
+   ],
+   "tip": "Level 3 (7–9): both sides linked to Brightwater's staff and member data, ending with a supported judgement."
   }
  ]
 }

@@ -139,6 +139,14 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Tracking finds a device. Remote wipe protects the data. They do different jobs",
+    "Wiping after failed logins can delete data if a child plays with a phone, so make sure there's a backup"
+   ]
+  },
+  {
    "heading": "Case study and key knowledge",
    "text": "A sales manager leaves a work laptop in a taxi. It has cached customer records and is signed in to email and cloud storage. It has tracking software and a timed screen lockout, and IT can lock and wipe it through the MDM console.",
    "points": [
@@ -609,6 +617,28 @@
     "so no one can reach the customer records or signed-in accounts"
    ],
    "tip": "Action + how it reduces the risk, twice."
+  },
+  {
+   "sc": "Riverbank Care Homes has 120 staff in four homes. Care workers, nurses, managers and office staff all use the same records system. Care workers use shared tablets on each floor.",
+   "q": "Booklet: Describe two device-based security settings that should be set on the shared tablets.",
+   "m": 4,
+   "pts": [
+    "A timed screen lock after a short time of no use",
+    "So a tablet left on a floor can't be used by visitors or residents to see records",
+    "Lockout (or wipe) after a set number of failed logins / remote lock and wipe",
+    "So a stolen tablet can't be broken into by guessing, protecting residents' data"
+   ],
+   "tip": "Two settings, each with a linked reason."
+  },
+  {
+   "sc": "Riverbank Care Homes has 120 staff in four homes. Care workers, nurses, managers and office staff all use the same records system. Care workers use shared tablets on each floor.",
+   "q": "Booklet challenge: Explain one drawback for Riverbank of wiping a tablet after five failed log ins.",
+   "m": 2,
+   "pts": [
+    "Busy care workers sharing a tablet could mistype and trigger a wipe",
+    "So notes not yet saved/synced are lost and the tablet is unusable until it's set up again"
+   ],
+   "tip": "Point + linked consequence."
   }
  ],
  "long": [

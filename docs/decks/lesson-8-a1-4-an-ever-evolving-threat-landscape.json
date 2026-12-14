@@ -164,6 +164,16 @@
    }
   },
   {
+   "heading": "Revision booklet: keeping up to date (2025)",
+   "text": "Your revision booklet gives the latest figures. You don't need to learn the numbers, but know what each organisation provides.",
+   "points": [
+    "NCSC Annual Review 2025: 204 nationally significant cyber incidents in the 12 months to August 2025, up from 89 the year before. That's about four a week",
+    "OWASP Top 10:2025: A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions",
+    "NCSC publishes threat reports, malware analysis, news and advisories. NIST publishes news, reports and advisories. OWASP lists the biggest web application risks",
+    "This is why the spec says threats change over time"
+   ]
+  },
+  {
    "heading": "Worked example for your OWASP task",
    "text": "Task: choose one OWASP Top 10 risk, explain it simply, say why it threatens web security, and find a real example. Here's one done for you, so pick a different one for your own task:",
    "points": [
@@ -669,6 +679,16 @@
     "Justified conclusion: very useful, especially the NCSC, but Bloom still needs to act, e.g. update the website and test backups"
    ],
    "tip": "Top-grade \"evaluate\" = strengths AND weaknesses, linked to Bloom, then a clear judgement."
+  },
+  {
+   "sc": "Kinsley Bakeries makes bread for supermarkets. A cyber attack stopped its production line computers for three days.",
+   "q": "Booklet: Explain why an IT manager at Kinsley should read NCSC advisories.",
+   "m": 2,
+   "pts": [
+    "The NCSC publishes up-to-date advisories and threat reports about new attacks and weaknesses",
+    "So Kinsley can patch or prepare its production systems before attackers use them"
+   ],
+   "tip": "Point + linked reason, applied to Kinsley."
   }
  ],
  "long": [

@@ -201,6 +201,16 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "A worm spreads by itself. A virus needs a host file and usually needs a user to run it",
+    "A trojan doesn't copy itself. It relies on the user installing it",
+    "Not all adware is illegal: the spec separates legitimate adware from abusive or deceptive adware",
+    "Leakware is different from an encryptor: the threat is publishing the data, so backups don't solve it"
+   ]
+  },
+  {
    "heading": "Bots and botnets",
    "text": "A bot is a program that does tasks automatically. Malicious bots can send junk email, steal personal data or break into other computers. A botnet is a large network of infected computers, secretly controlled by a hacker to cause damage on a massive scale."
   }
@@ -510,6 +520,33 @@
    ],
    "a": 2,
    "e": "Reputable antivirus and regular updates help prevent and detect malware. The others increase the risk."
+  },
+  {
+   "q": "True or false? Ransomware lockers encrypt every file on the hard drive.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "e": "False. Lockers lock you out of the device; encryptors encrypt the files."
+  },
+  {
+   "q": "True or false? Web beacons and tracking cookies are a type of spyware.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "e": "True. They secretly track what users do."
+  },
+  {
+   "q": "True or false? A botnet is a single infected PC.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "e": "False. A botnet is many infected devices controlled together."
   }
  ],
  "apply": {
@@ -758,6 +795,26 @@
     "Justified conclusion: not enough on its own; it needs updates, offline backups, staff training and device controls too"
    ],
    "tip": "Top-grade \"evaluate\" = both sides, linked to the scenario, then a clear judgement. Finish with \"Therefore, antivirus alone is not enough because…\"."
+  },
+  {
+   "sc": "Lakeside Car Hire has had a ransomware attack. Booking files on the main server are unreadable and a message demands payment in cryptocurrency. A second message says customer driving licence details will be posted online if the company does not pay.",
+   "q": "Booklet: (a) State the two types of ransomware shown in this attack.",
+   "m": 2,
+   "pts": [
+    "Encryptor (the booking files are unreadable)",
+    "Leakware / doxware (the threat to publish the driving licence details)"
+   ],
+   "tip": "Two names, one mark each."
+  },
+  {
+   "sc": "Lakeside Car Hire has had a ransomware attack. Booking files on the main server are unreadable and a message demands payment in cryptocurrency. A second message says customer driving licence details will be posted online if the company does not pay.",
+   "q": "Booklet: (b) Explain why restoring from a backup would not fully solve the problem for Lakeside.",
+   "m": 2,
+   "pts": [
+    "A backup can bring back the encrypted booking files, but the attackers already have a copy of the customer data",
+    "So they can still publish the driving licence details (a data breach Lakeside must deal with)"
+   ],
+   "tip": "Link it to the leakware threat."
   }
  ],
  "long": [

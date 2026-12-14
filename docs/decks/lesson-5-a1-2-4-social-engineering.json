@@ -127,6 +127,14 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Social engineering attacks people, not technology: a firewall won't stop a phone call",
+    "Spear phishing targets a named person. Whaling targets a senior manager"
+   ]
+  },
+  {
    "heading": "Tools to identify a host or IP address",
    "points": [
     "Reverse DNS lookup: turn an IP address into a host name (e.g. dnschecker.org reverse DNS)",
@@ -403,6 +411,28 @@
    ],
    "a": 1,
    "e": "Once identified, an untrusted source can be added to the firewall's deny list."
+  },
+  {
+   "q": "A text message claims to be from the bank and asks the user to confirm their PIN. Which attack?",
+   "o": [
+    "Vishing",
+    "Smishing",
+    "Whaling",
+    "DNS spoofing"
+   ],
+   "a": 1,
+   "e": "Phishing by SMS text = smishing."
+  },
+  {
+   "q": "An email is sent only to the chief executive, using her name and a real company project. Which attack?",
+   "o": [
+    "Whaling",
+    "Vishing",
+    "Pretexting by phone",
+    "DDoS"
+   ],
+   "a": 0,
+   "e": "A targeted attack on a senior manager = whaling."
   }
  ],
  "apply": {
@@ -651,6 +681,36 @@
     "Justified conclusion: training is the most important defence but not enough on its own; it should be combined with policies and technical controls"
    ],
    "tip": "Top-grade \"evaluate\" = strengths AND weaknesses, linked to Oakwood, then a clear judgement with a reason."
+  },
+  {
+   "sc": "The accounts team at Brindle Building Supplies receives a phone call. The caller sounds exactly like the managing director and asks for an urgent payment to a new supplier. The real managing director was on holiday.",
+   "q": "Booklet: (a) Identify the type of social engineering used.",
+   "m": 1,
+   "pts": [
+    "Vishing (voice phishing) / impersonation (using a deepfake voice)"
+   ],
+   "tip": "Name it."
+  },
+  {
+   "sc": "The accounts team at Brindle Building Supplies receives a phone call. The caller sounds exactly like the managing director and asks for an urgent payment to a new supplier. The real managing director was on holiday.",
+   "q": "Booklet: (b) Explain one reason this attack might succeed.",
+   "m": 2,
+   "pts": [
+    "The caller sounds exactly like the managing director (an AI voice fake) / it's urgent",
+    "So staff trust it and feel pressured to pay without checking"
+   ],
+   "tip": "Link to Brindle's details."
+  },
+  {
+   "sc": "The accounts team at Brindle Building Supplies receives a phone call. The caller sounds exactly like the managing director and asks for an urgent payment to a new supplier. The real managing director was on holiday.",
+   "q": "Booklet: (c) Describe a procedure Brindle could use to stop this kind of attack.",
+   "m": 3,
+   "pts": [
+    "Any new supplier or urgent payment request must be checked before paying",
+    "By calling the managing director back on a known number (not the number that called) / getting a second person to approve",
+    "And staff are trained that no payment is made on a phone request alone"
+   ],
+   "tip": "Describe = three linked steps."
   }
  ],
  "long": [

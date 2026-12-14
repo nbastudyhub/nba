@@ -130,6 +130,14 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "A firewall controls traffic. It doesn't remove malware that's already on a PC",
+    "Application layer awareness understands the app data, so it can block file-sharing apps even if they use port 443"
+   ]
+  },
+  {
    "heading": "A gap in the defences, and the plenary",
    "text": "An organisation only used a hardware firewall at the edge. A laptop with malware was connected to the internal network. With no software firewalls on devices and no outbound rules, the malware sent data out without anyone noticing. The hardware firewall couldn't see a threat that started inside the network.",
    "points": [
@@ -631,6 +639,16 @@
     "so it stops the ongoing data leak / protects customers and the business from a GDPR breach"
    ],
    "tip": "Justify with the most urgent risk in the scenario."
+  },
+  {
+   "sc": "Penrose Recruitment staff log in with a username and password. Antivirus on each PC updates its signatures once a month. A new type of malware has recently been sent to recruitment agencies.",
+   "q": "Booklet challenge: Explain why outbound firewall rules are useful even if inbound rules are strong.",
+   "m": 2,
+   "pts": [
+    "Malware could still get in another way, e.g. an email attachment or USB stick",
+    "Outbound rules stop infected PCs sending data out or contacting the attacker's server"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

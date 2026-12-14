@@ -161,6 +161,14 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Antivirus doesn't make a system completely secure: signature scanning can't catch brand-new malware",
+    "Heuristics can catch new or polymorphic malware, but give more false alarms"
+   ]
+  },
+  {
    "heading": "Key knowledge (plenary)",
    "points": [
     "The three detection techniques: signatures and scanning, heuristic analysis, file integrity checks",
@@ -663,6 +671,26 @@
     "A range lets the response fit the threat, protecting the system without disrupting users more than needed"
    ],
    "tip": "Link to false positives and proportionate responses."
+  },
+  {
+   "sc": "Penrose Recruitment staff log in with a username and password. Antivirus on each PC updates its signatures once a month. A new type of malware has recently been sent to recruitment agencies.",
+   "q": "Booklet: (a) Explain why monthly signature updates leave Penrose at risk.",
+   "m": 2,
+   "pts": [
+    "The new malware's signature won't be in the database until the next update",
+    "So it can infect Penrose's PCs for up to a month without being detected"
+   ],
+   "tip": "Link to the new malware in the scenario."
+  },
+  {
+   "sc": "Penrose Recruitment staff log in with a username and password. Antivirus on each PC updates its signatures once a month. A new type of malware has recently been sent to recruitment agencies.",
+   "q": "Booklet: (b) Explain how heuristics could help Penrose.",
+   "m": 2,
+   "pts": [
+    "Heuristics look for suspicious code or behaviour, not an exact signature",
+    "So the new malware could be caught before a signature exists"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [

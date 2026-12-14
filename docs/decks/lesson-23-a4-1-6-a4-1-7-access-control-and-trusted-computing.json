@@ -175,6 +175,15 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Both Role-Based and Rule-Based Access Control can be shortened to RBAC in the spec, so write the full name in the exam",
+    "Rule-Based Access Control sets rules for individual users, e.g. User A can only log in 8am to 6pm on weekdays",
+    "Access control can restrict physical resources and devices too, e.g. a printer, not just files"
+   ]
+  },
+  {
    "heading": "Trusted computing: benefits and drawbacks",
    "table": {
     "head": [
@@ -680,6 +689,16 @@
     "so if an account were hacked, the attacker could only reach that small area"
    ],
    "tip": "Point + linked effect on the risk."
+  },
+  {
+   "sc": "Riverbank Care Homes has 120 staff in four homes. Care workers, nurses, managers and office staff all use the same records system. Care workers use shared tablets on each floor.",
+   "q": "Booklet: Explain why Role-Based Access Control suits Riverbank.",
+   "m": 2,
+   "pts": [
+    "There are 120 staff in clear roles (care workers, nurses, managers, office staff)",
+    "So access to records can be set once per role, and new staff get the right access by joining a group: easy to manage"
+   ],
+   "tip": "Link to Riverbank's roles."
   }
  ],
  "long": [

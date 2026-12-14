@@ -161,6 +161,14 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "GDPR covers personal data in storage and when it's transferred",
+    "Organisations must take due care to meet their security duties under GDPR; the Computer Misuse Act punishes the person who breaks in"
+   ]
+  },
+  {
    "heading": "Plenary: UK GDPR, Computer Misuse Act, or both?",
    "table": {
     "head": [
@@ -672,6 +680,16 @@
     "so it can't control or trace who accessed the data, meaning it isn't keeping personal data secure"
    ],
    "tip": "Pick two different practices from the scenario and link each to a GDPR duty."
+  },
+  {
+   "sc": "Northway Physiotherapy has two clinics. Patient notes are stored on a server in a small room at the main clinic. The room is also used to store cleaning products and is not locked. Physiotherapists use laptops to write notes during home visits. The laptops are not encrypted. Northway backs up the server every Friday to an external hard drive, which the manager takes home.",
+   "q": "Booklet: State two GDPR principles that apply to Northway's patient notes.",
+   "m": 2,
+   "pts": [
+    "Integrity and confidentiality (keep it secure)",
+    "Any other, e.g. accuracy / storage limitation / data minimisation / purpose limitation"
+   ],
+   "tip": "Two principles, one mark each."
   }
  ],
  "long": [

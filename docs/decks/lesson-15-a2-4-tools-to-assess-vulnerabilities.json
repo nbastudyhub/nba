@@ -157,6 +157,14 @@
    }
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "A vulnerability scan only lists weaknesses. A penetration test tries to use them, like a real attacker would",
+    "A network mapper can find a rogue access point plugged in by a member of staff"
+   ]
+  },
+  {
    "heading": "Limitations of automated tools",
    "points": [
     "Zero-day flaws: brand new, not in the database yet, so missed",
@@ -708,6 +716,15 @@
     "which gives a false sense of security, so an attacker could still get in"
    ],
    "tip": "Name the limitation precisely, then say what it leads to."
+  },
+  {
+   "sc": "Harlow Credit Union is launching a new online loans website. The manager wants to make sure the site is secure before it goes live.",
+   "q": "Booklet: State one tool Harlow could use to test the website.",
+   "m": 1,
+   "pts": [
+    "Website vulnerability scanner (or port scanner)"
+   ],
+   "tip": "State = name it."
   }
  ],
  "id": "lesson-15-a2-4-tools-to-assess-vulnerabilities",

@@ -117,6 +117,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "An out-of-support OS is no longer updated by the maker, so new weaknesses are never fixed",
+    "Missing or incorrect security settings in the OS, GUI or CLI are a vulnerability, e.g. a guest account left switched on",
+    "Many phones rely on the OEM (Original Equipment Manufacturer) to send system updates, so older phones stop getting them"
+   ]
+  },
+  {
    "heading": "Your independent study tasks",
    "points": [
     "Do the Flying Start from memory first",
@@ -606,6 +615,16 @@
     "Reduce (until replaced): restrict the phones' access to sensitive data and the network, keep anti-malware on, and install any remaining updates"
    ],
    "tip": "This is the slides' own exam question. Top marks need risks AND impacts AND realistic solutions, all linked to the 50 phones."
+  },
+  {
+   "sc": "Greywell Primary School has an office PC that still runs an operating system that went out of support three years ago. Teachers often download free classroom apps from websites they find through search engines.",
+   "q": "Booklet: Explain one risk of using the out-of-support operating system.",
+   "m": 2,
+   "pts": [
+    "The maker no longer releases security updates for it",
+    "So new weaknesses are never fixed and attackers could exploit them to reach the school's data"
+   ],
+   "tip": "Point + linked reason applied to Greywell."
   }
  ],
  "long": [

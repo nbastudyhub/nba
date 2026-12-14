@@ -209,6 +209,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Virtual machines on the same host share hardware. If the host is attacked or fails, all of them can be affected",
+    "The cloud isn't automatically safe or unsafe. Security depends on the settings and on the provider",
+    "An API key left in public code can give attackers access to cloud data"
+   ]
+  },
+  {
    "heading": "Case study and exam technique",
    "text": "Tilbury & Cross (40 staff, four offices) moved every office's servers onto two virtual hosts at the main branch, and client financial records and email to a big cloud provider. Some cloud folders are 'anyone with the link can view', and both IT admins share one admin account.",
    "points": [
@@ -738,6 +747,38 @@
     "Safe testing of new software / running older software / fast backup and recovery"
    ],
    "tip": "Two different reasons."
+  },
+  {
+   "sc": "Quayside Software tests new apps it writes. It wants to use virtual machines on one powerful server, and keep customer data in cloud storage.",
+   "q": "Booklet: (a) Explain how sandboxing helps Quayside test new apps safely.",
+   "m": 2,
+   "pts": [
+    "New apps run in a closed space (a sandbox VM)",
+    "So if an app is faulty or malicious it can't reach real files or the rest of the system"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "Quayside Software tests new apps it writes. It wants to use virtual machines on one powerful server, and keep customer data in cloud storage.",
+   "q": "Booklet: (b) Describe two security issues Quayside must think about when storing customer data in the cloud.",
+   "m": 4,
+   "pts": [
+    "Configuration: default or wrong settings could leave storage public",
+    "So customer data could be exposed",
+    "Reliance on the provider / account hijacking / insecure APIs",
+    "E.g. a provider breach or a stolen admin login could leak or delete the data"
+   ],
+   "tip": "Two issues, each with a linked point."
+  },
+  {
+   "sc": "Quayside Software tests new apps it writes. It wants to use virtual machines on one powerful server, and keep customer data in cloud storage.",
+   "q": "Booklet challenge: Explain why MFA on the cloud admin account is important for Quayside.",
+   "m": 2,
+   "pts": [
+    "The admin account can reach (or delete) all customer data",
+    "MFA means a stolen password alone can't be used to hijack it"
+   ],
+   "tip": "Point + linked reason."
   }
  ],
  "long": [
@@ -772,6 +813,22 @@
     "Conclusion: go ahead only after fixing settings, securing the API key, and adding MFA and unique passwords"
    ],
    "tip": "Both sides linked to Pixel & Pine, then a clear judgement about what must be fixed first."
+  },
+  {
+   "sc": "Corran Architects has 12 staff in one studio. Project drawings are confidential; some clients are well-known companies building new headquarters. Staff reach the file server from home using a VPN. Corran is thinking about moving all project drawings from the file server to a cloud storage service, so staff can reach them from home without the VPN.",
+   "q": "Booklet: Evaluate the use of cloud storage for Corran's project drawings.",
+   "m": 9,
+   "pts": [
+    "Strength: staff can reach drawings from anywhere without the VPN, which is easier for home working",
+    "Strength: the provider handles backups and hardware, so the file server is no longer a single point of failure",
+    "Strength: can scale as projects grow",
+    "Weakness: confidential drawings for well-known clients would rely on the provider's security",
+    "Weakness: without the VPN, security depends on account logins; a hijacked account (no MFA) could leak drawings",
+    "Weakness: default or wrong sharing settings could expose drawings; needs internet to work",
+    "Controls: MFA, encryption, careful sharing settings, a reputable provider with UK data centres",
+    "Conclusion: e.g. suitable only with MFA and tight settings, because the drawings are confidential"
+   ],
+   "tip": "Level 3 (7–9): balanced, linked to Corran's confidential drawings and home working, with a supported conclusion."
   }
  ]
 }

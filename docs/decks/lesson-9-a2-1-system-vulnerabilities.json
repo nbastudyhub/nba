@@ -226,6 +226,17 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "An open port isn't a problem by itself. It's a problem when it's open and not needed, or the service behind it isn't secure",
+    "A password policy can also set a maximum length, how often passwords can be reused, and a minimum password age (stops users changing straight back to an old password), and ban sharing",
+    "Lockout of inactive accounts: accounts not used for a set time are disabled, so old accounts can't be used by attackers",
+    "New user and leaving user processes set up and remove accounts correctly. A leaver whose account isn't removed can still log in",
+    "External storage includes USB/flash drives, SD cards, external hard drives and SSDs, optical disks and magnetic tape (for backup): easy to lose, steal or bring in malware"
+   ]
+  },
+  {
    "heading": "Exam method: the four-step chain",
    "text": "Build stronger answers by linking four steps. Here's the slides' mini scenario (a school's old till system with unpatched software) done as an example:",
    "table": {
@@ -546,6 +557,24 @@
    ],
    "a": 1,
    "e": "Cause (the vulnerability) → Risk (how exploited) → Impact (what happens) → Response (the fix)."
+  },
+  {
+   "q": "True or false? Dynamic ports are used for permanent services such as email.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "e": "False. Dynamic ports (49152–65535) are given out for a short time; email uses well-known ports."
+  },
+  {
+   "q": "True or false? A minimum password age stops users changing their password straight back to an old one.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "e": "True."
   }
  ],
  "apply": {
@@ -785,6 +814,27 @@
     "Justified conclusion: chooses one policy as most urgent, with a clear reason linked to Hillside"
    ],
    "tip": "Top-grade \"evaluate\" = weigh up several policies against Hillside's actual weaknesses, then make a clear, justified choice."
+  },
+  {
+   "sc": "Pemberton Garden Centres has three garden centres and an online shop. Each centre has a cafe, tills and an office. Customer orders and loyalty card details are stored in a database behind the online shop. Staff log in to the tills and office PCs with a username and password. Seasonal staff are taken on every spring and leave in the autumn. Last year two seasonal workers still had working accounts in December.",
+   "q": "Booklet: Describe an effective leaving user process for Pemberton.",
+   "m": 3,
+   "pts": [
+    "HR tells IT each seasonal worker's leaving date in advance",
+    "IT disables the account (tills and office PCs) on their last day and collects any cards or devices",
+    "Accounts are checked regularly (e.g. after each season) and old ones deleted"
+   ],
+   "tip": "Describe = linked steps in order."
+  },
+  {
+   "sc": "Greywell Primary School has an office PC that still runs an operating system that went out of support three years ago. Teachers often download free classroom apps from websites they find through search engines.",
+   "q": "Booklet challenge: The school wants to stop teachers installing any software. Explain how permissions could do this.",
+   "m": 2,
+   "pts": [
+    "Give teachers standard user accounts without administrator (install) rights",
+    "So installing software needs an administrator to approve it"
+   ],
+   "tip": "Name the permission change, then its effect."
   }
  ],
  "long": [

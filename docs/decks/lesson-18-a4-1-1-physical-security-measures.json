@@ -234,6 +234,15 @@
    ]
   },
   {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Network-connected locks can be changed remotely when a card is lost",
+    "Cards can be lost, shared or cloned. Biometrics can't be lent to a friend, but can't be changed if copied",
+    "The best lock fails if staff hold the door open, so staff training matters"
+   ]
+  },
+  {
    "heading": "Case study and exam skills: Meridian Logistics",
    "text": "A visitor followed an employee through the main door. Reception was empty. He found the server room door propped open and a network cabinet unlocked. He plugged a USB stick carrying malware into a network switch and left within ten minutes. No alarm went off and nobody challenged him.",
    "points": [
@@ -776,6 +785,15 @@
     "Train staff to challenge strangers and not hold doors, and repeat the training regularly for new starters"
    ],
    "tip": "Three clear, linked points. Use the lunchtime problem from the scenario."
+  },
+  {
+   "sc": "Northway Physiotherapy has two clinics. Patient notes are stored on a server in a small room at the main clinic. The room is also used to store cleaning products and is not locked. Physiotherapists use laptops to write notes during home visits. The laptops are not encrypted. Northway backs up the server every Friday to an external hard drive, which the manager takes home.",
+   "q": "Booklet: Give one physical security measure that should be used on the server room.",
+   "m": 1,
+   "pts": [
+    "A lock on the door (e.g. electronic/card lock) / alarm / CCTV / move cleaning products out"
+   ],
+   "tip": "Give one."
   }
  ],
  "long": [
@@ -794,6 +812,22 @@
     "Justified conclusion weighing cost, speed and risk removed"
    ],
    "tip": "Use W-R-E for each measure, then justify your priority."
+  },
+  {
+   "sc": "Pemberton Garden Centres has three garden centres and an online shop. Each centre has a cafe, tills and an office. Customer orders and loyalty card details are stored in a database behind the online shop. Staff log in to the tills and office PCs with a username and password. Seasonal staff are taken on every spring and leave in the autumn. Last year two seasonal workers still had working accounts in December.",
+   "q": "Booklet: Pemberton is thinking about using fingerprint scanners on the tills instead of passwords. Evaluate the use of fingerprint scanners on the Pemberton tills.",
+   "m": 9,
+   "pts": [
+    "Strength: a fingerprint can't be shared, written down or forgotten, so staff can't use each other's till logins",
+    "Strength: quick to use at a busy till; each sale is linked to the right person",
+    "Strength: seasonal staff don't need to remember new passwords each spring",
+    "Weakness: cost of scanners at every till in three centres, plus setting up every seasonal worker",
+    "Weakness: fingerprints are special category data under UK GDPR, so must be stored securely, and some staff may object",
+    "Weakness: a copied fingerprint can't be changed; dirty or wet hands (garden centre, cafe) can cause false rejections",
+    "Weakness: leavers' fingerprints must still be removed, or the old-accounts problem stays",
+    "Conclusion: e.g. worthwhile if combined with a PIN (two factors) and a proper leaving process"
+   ],
+   "tip": "Level 3 (7–9): strengths and weaknesses linked to Pemberton's tills and seasonal staff, then a supported conclusion."
   }
  ]
 }
