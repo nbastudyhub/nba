@@ -229,7 +229,10 @@
     }
    ],
    "lines": [
-    "HarbourLine Marketing has twenty five staff. A director lost her work tablet on a train. It had no PIN.",
+    {
+     "cap": "HarbourLine Marketing has twenty five staff. A director lost her work tablet on a train. It had no PIN.",
+     "say": "Harbour Line Marketing has twenty five staff. A director lost her work tablet on a train. It had no pin code."
+    },
     "The printer, NAS, and server sit in a kitchen cupboard that's rarely shut.",
     "And a smart TV shares the same Wi-Fi as the laptops and the server. If it's hacked, it's a way in.",
     {

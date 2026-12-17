@@ -1,0 +1,440 @@
+{
+ "title": "Lesson 33 - End-User Devices",
+ "audio": "videos/lesson-33-b2-1-1-end-user-devices.mp3?v=5fef555c",
+ "duration": 152.03,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 12.12,
+   "title": "Edge or middle?"
+  },
+  {
+   "t": 29.08,
+   "title": "Mobile devices"
+  },
+  {
+   "t": 43.79,
+   "title": "Mobile risks"
+  },
+  {
+   "t": 62.77,
+   "title": "Mobile vs fixed"
+  },
+  {
+   "t": 74.58,
+   "title": "Fixed devices"
+  },
+  {
+   "t": 100.44,
+   "title": "Multi-functional devices"
+  },
+  {
+   "t": 118.59,
+   "title": "HarbourLine Marketing"
+  },
+  {
+   "t": 140.43,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.22,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.57,
+   "t1": 7.76,
+   "cap": "Today: the devices you actually touch. Phones, laptops, printers, and more."
+  },
+  {
+   "id": "c0l2",
+   "t0": 8.11,
+   "t1": 11.22,
+   "cap": "Big question: which devices do we use, and why are they a risk?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 12.12,
+   "t1": 17.01,
+   "cap": "An end-user device is one a person uses directly, that connects to a network and processes data."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.36,
+   "t1": 22.36,
+   "cap": "They sit at the edge of the network. In the middle, routers and switches just pass data along."
+  },
+  {
+   "id": "c1l2",
+   "t0": 22.71,
+   "t1": 28.18,
+   "cap": "So the modem isn't an end-user device. But a server is, because it stores and processes data.",
+   "ram": "point"
+  },
+  {
+   "id": "c2l0",
+   "t0": 29.08,
+   "t1": 33.67,
+   "cap": "Mobile devices go everywhere with you. Smartphones, laptops, and tablets."
+  },
+  {
+   "id": "c2l1",
+   "t0": 34.02,
+   "t1": 38.18,
+   "cap": "Smartwatches and fitness trackers record your location, your heart rate, and your routine."
+  },
+  {
+   "id": "c2l2",
+   "t0": 38.53,
+   "t1": 42.89,
+   "cap": "Even games consoles, cameras, and VR headsets hold accounts, and card details."
+  },
+  {
+   "id": "c3l0",
+   "t0": 43.79,
+   "t1": 49.74,
+   "cap": "A stolen phone with weak screen security shows the thief everything. So use a PIN, fingerprint, or face lock."
+  },
+  {
+   "id": "c3l1",
+   "t0": 50.09,
+   "t1": 54.93,
+   "cap": "A stolen laptop's files can be read. So use full-disk encryption, and a strong login."
+  },
+  {
+   "id": "c3l2",
+   "t0": 55.28,
+   "t1": 60.39,
+   "cap": "And consoles, smartwatches, and cameras need updating too. Your smartwatch knows where you sleep!",
+   "ram": "worried"
+  },
+  {
+   "id": "c3l3",
+   "t0": 60.74,
+   "t1": 61.87,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 62.77,
+   "t1": 66.75,
+   "cap": "Mobile devices run on batteries, go everywhere, and join Wi-Fi or 4G."
+  },
+  {
+   "id": "c4l1",
+   "t0": 67.1,
+   "t1": 73.68,
+   "cap": "Fixed devices are plugged in, stay put, and are shared. So their main risk is different: one attack hits many users."
+  },
+  {
+   "id": "c5l0",
+   "t0": 74.58,
+   "t1": 80.57,
+   "cap": "Servers are always on, providing files, email, and logins. Attack one, and every user it serves is hit."
+  },
+  {
+   "id": "c5l1",
+   "t0": 80.92,
+   "t1": 88.5,
+   "cap": "A PC sits on one desk. A workstation is a high-spec PC, for video or 3D design. Left logged in, it's an open door."
+  },
+  {
+   "id": "c5l2",
+   "t0": 88.85,
+   "t1": 94.47,
+   "cap": "Printers and scanners are shared, and they have no screen, so they're easy to forget. But they hold real documents."
+  },
+  {
+   "id": "c5l3",
+   "t0": 94.82,
+   "t1": 99.54,
+   "cap": "And a NAS, network attached storage, is a box where lots of staff save their files."
+  },
+  {
+   "id": "c6l0",
+   "t0": 100.44,
+   "t1": 106.82,
+   "cap": "A multi-functional device combines two or more devices in one unit. Like the office printer that prints, scans, and copies."
+  },
+  {
+   "id": "c6l1",
+   "t0": 107.17,
+   "t1": 110.84,
+   "cap": "Your smartphone is one too: a phone, camera, music player, and payment card."
+  },
+  {
+   "id": "c6l2",
+   "t0": 111.19,
+   "t1": 114.85,
+   "cap": "The catch? One attack can expose the data from every job it does.",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l3",
+   "t0": 115.2,
+   "t1": 117.69,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 118.59,
+   "t1": 125.03,
+   "cap": "HarbourLine Marketing has twenty five staff. A director lost her work tablet on a train. It had no PIN."
+  },
+  {
+   "id": "c7l1",
+   "t0": 125.38,
+   "t1": 128.72,
+   "cap": "The printer, NAS, and server sit in a kitchen cupboard that's rarely shut."
+  },
+  {
+   "id": "c7l2",
+   "t0": 129.07,
+   "t1": 134.23,
+   "cap": "And a smart TV shares the same Wi-Fi as the laptops and the server. If it's hacked, it's a way in."
+  },
+  {
+   "id": "c7l3",
+   "t0": 134.58,
+   "t1": 139.53,
+   "cap": "Fix first? Screen locks, and remote wipe, because a lost device is leaking data right now.",
+   "ram": "point"
+  },
+  {
+   "id": "c8l0",
+   "t0": 140.43,
+   "t1": 146.4,
+   "cap": "Top tip for the exam. Name the device, say if it's mobile or fixed, give its risk, then a control that fits the scenario."
+  },
+  {
+   "id": "c8l1",
+   "t0": 146.75,
+   "t1": 150.48,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 62.02,
+   "q": "A laptop is stolen. Which control stops the thief reading its files?",
+   "o": [
+    "A brighter screen",
+    "Full-disk encryption",
+    "Bluetooth"
+   ],
+   "a": 1,
+   "e": "Encryption makes the files unreadable without the key."
+  },
+  {
+   "at": 117.84,
+   "q": "Why does an office printer that prints, scans and copies need extra security?",
+   "o": [
+    "It uses more ink",
+    "One attack exposes every job's data",
+    "It's mobile"
+   ],
+   "a": 1,
+   "e": "It's a multi-functional device, so one attack hits every function."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "00000000000002999998410000000000003443399954111654224453333334304731222016402100000000000014299941423507763222023773001347201230000100000000000000099965411771001001100196411221110000233333221000000000000496011931202221000320330440387221312002997554455541100023487664487754412100000000000000000000000000026798872355230223997311220067440047842143441321146750000210000003013661000113134410023210000000110037621252232003221003100000000000029467991265035663033033685003643010000000000000006876684143200014763010221210011232042001210001643000384220187602343355211000000000000128993767765416455522330134556511442222022232210011000000000000000671875539999279852101112972333530476651102401259623643232005542013200000000000000000000000001479506996240687311333156213530222443321011110000000000000001037998200088544321025200131011100002321132001000012100000000000000001047992240236410231003434220136106621361015224444003421121221299311443200000000012444452011432100000000000006976883675443220149743265330114555563430011005743367522532286112115631201443111212331158940046521133332111000000000000000000000000011321999776410465443002551012014765422111355540123222532002000365300002730220011000000000000000004599996243009752005986400154520100110018753254200000000000000145219998685545400260131044444110044233223321000000000000000012399889822016541532205323910222221001332311595655540042200000000000154011753235875223236892014102455423100011110353442124563530068740133201034210000000000000000475449971430225541065432411642000000000000004499973169201872002298500000000000000000000000000004998219994340465221110276433433176300034211034685026544443211210233333224741000553121005441012210000000000000491130381997322313400055104432120385200796010245121422100000000000000003549999985977788666542795230152102510044421100000036865102165001026500104775554465310100100000000000000000000000000134499949325567777521354201982697513310077654321035445443200002333333201211010000000000000000258100004765320023454014334531122201335875112210022100000000000002301899759899946462035655699550674234210000000000000075699602327532324314412862305730000331134344300310441466545411430004886018854524533211000000000000059101699920354432013556610464244321000000000000199602483310012112017554211211227765110002234314565222027644111320465412441220210032033200000000000000006413763499711999730561001211000110000000000000867665784122145400123210100200127201213114443220022000223105910120143236300221022118530134449752003630003532110011000000000000000000000000005679962210243222024201079722047757544320136977433465230366311312321113323333211100000000000001696003895023101553211110004300023201232034333210002111520120010000000000004623238999100354331035431214530000087530158665322442120017975320000001310698775211664321000000000000442266300012000000000000018957022810013320010088510010254310132101110540230157022001420000000000000027202699520000026940014987200000000000018375499861253317542000000000000000000000000000099922876743335771010134333110105533330007865012103432100000000000000006469879800245465120166426830227304621134551258632100000000000000381995988500299512655310000000000021029984115333331122100111223431223335100332101500112421240320320112776441212110000000000000466745258992010432003210121442101332654323664100343321033320002200210110121321001000000000000001600621315700020213344489753221000000000000079101103842111000000000000000022099966469101210123433376301588200000117423478121033079861330211245103771553232167500111100000000000000000000000000329400039000315661135532100000000003799995130553123258640021102465402633211012000440010002202110054110000774200352137531032000551310223144332212110000000000029998299965522352203000321011000000000000029963899975331143213334544313321000012202220154320000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 33 · END-USER DEVICES",
+   "big": "Which devices do we use, and why are they a risk?"
+  },
+  {
+   "title": "Edge or middle?",
+   "layout": "compare",
+   "heading": "End-user devices: edge or middle?",
+   "left": {
+    "title": "The edge",
+    "kind": "good"
+   },
+   "right": {
+    "title": "The middle",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "People use them directly",
+     "r": "Just pass data along",
+     "at": 1
+    },
+    {
+     "l": "Laptop, phone, PC, server",
+     "r": "Modem, router, switch",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Mobile devices",
+   "layout": "grid",
+   "heading": "Mobile devices",
+   "tiles": [
+    {
+     "icon": "phone",
+     "label": "Smartphone",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "label": "Laptop",
+     "at": 0
+    },
+    {
+     "icon": "phone",
+     "label": "Tablet",
+     "at": 1
+    },
+    {
+     "icon": "clock",
+     "label": "Smartwatch",
+     "at": 1
+    },
+    {
+     "icon": "camera",
+     "label": "Camera / VR",
+     "at": 2
+    },
+    {
+     "icon": "tv",
+     "label": "Games console",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Mobile risks",
+   "layout": "list",
+   "heading": "Mobile devices: the risks",
+   "head": "Risk, then protection",
+   "items": [
+    {
+     "text": "Phone: no screen lock → PIN or face lock",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "Laptop: stolen files → full-disk encryption",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Others: old software → install updates",
+     "icon": "warn",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Mobile vs fixed",
+   "layout": "compare",
+   "heading": "Mobile vs fixed devices",
+   "left": {
+    "title": "Mobile",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Fixed",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Battery, Wi-Fi or 4G",
+     "r": "Plugged in, usually cabled",
+     "at": 0
+    },
+    {
+     "l": "Lost, stolen, unsafe Wi-Fi",
+     "r": "One attack hits many users",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "title": "Fixed devices",
+   "layout": "grid",
+   "heading": "Fixed networked devices",
+   "tiles": [
+    {
+     "icon": "server",
+     "label": "Server",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "label": "PC / workstation",
+     "at": 1
+    },
+    {
+     "icon": "file",
+     "label": "Printer",
+     "at": 2
+    },
+    {
+     "icon": "database",
+     "label": "NAS",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Multi-functional devices",
+   "layout": "term",
+   "heading": "Multi-functional devices",
+   "term": "Multi-functional device",
+   "def": "Two or more devices combined in one unit.",
+   "example": "An office printer that prints, scans and copies",
+   "icon": "file"
+  },
+  {
+   "title": "HarbourLine Marketing",
+   "layout": "flow",
+   "heading": "Case study: HarbourLine Marketing",
+   "steps": [
+    {
+     "head": "Tablet lost",
+     "sub": "no PIN",
+     "kind": "bad"
+    },
+    {
+     "head": "Open cupboard",
+     "sub": "server + NAS",
+     "kind": "bad"
+    },
+    {
+     "head": "Smart TV",
+     "sub": "on work Wi-Fi",
+     "kind": "bad"
+    },
+    {
+     "head": "Fix first",
+     "sub": "locks + remote wipe",
+     "kind": "good"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name the device, its category, then its risk",
+   "sub": "then suggest a specific control and say how it helps in THIS scenario"
+  }
+ ],
+ "custom": "348abba8"
+}
