@@ -1,0 +1,276 @@
+{
+ "title": "Lesson 33 - End-User Devices",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 33 · END-USER DEVICES",
+   "big": "Which devices do we use, and why are they a risk?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: the devices you actually touch. Phones, laptops, printers, and more.",
+    "Big question: which devices do we use, and why are they a risk?"
+   ]
+  },
+  {
+   "title": "Edge or middle?",
+   "layout": "compare",
+   "heading": "End-user devices: edge or middle?",
+   "left": {
+    "title": "The edge",
+    "kind": "good"
+   },
+   "right": {
+    "title": "The middle",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "People use them directly",
+     "r": "Just pass data along",
+     "at": 1
+    },
+    {
+     "l": "Laptop, phone, PC, server",
+     "r": "Modem, router, switch",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "An end-user device is one a person uses directly, that connects to a network and processes data.",
+    "They sit at the edge of the network. In the middle, routers and switches just pass data along.",
+    {
+     "cap": "So the modem isn't an end-user device. But a server is, because it stores and processes data.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Mobile devices",
+   "layout": "grid",
+   "heading": "Mobile devices",
+   "tiles": [
+    {
+     "icon": "phone",
+     "label": "Smartphone",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "label": "Laptop",
+     "at": 0
+    },
+    {
+     "icon": "phone",
+     "label": "Tablet",
+     "at": 1
+    },
+    {
+     "icon": "clock",
+     "label": "Smartwatch",
+     "at": 1
+    },
+    {
+     "icon": "camera",
+     "label": "Camera / VR",
+     "at": 2
+    },
+    {
+     "icon": "tv",
+     "label": "Games console",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "Mobile devices go everywhere with you. Smartphones, laptops, and tablets.",
+    "Smartwatches and fitness trackers record your location, your heart rate, and your routine.",
+    "Even games consoles, cameras, and VR headsets hold accounts, and card details."
+   ]
+  },
+  {
+   "title": "Mobile risks",
+   "layout": "list",
+   "heading": "Mobile devices: the risks",
+   "head": "Risk, then protection",
+   "items": [
+    {
+     "text": "Phone: no screen lock → PIN or face lock",
+     "icon": "warn",
+     "at": 0
+    },
+    {
+     "text": "Laptop: stolen files → full-disk encryption",
+     "icon": "warn",
+     "at": 1
+    },
+    {
+     "text": "Others: old software → install updates",
+     "icon": "warn",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "A stolen phone with weak screen security shows the thief everything. So use a PIN, fingerprint, or face lock.",
+    "A stolen laptop's files can be read. So use full-disk encryption, and a strong login.",
+    {
+     "cap": "And consoles, smartwatches, and cameras need updating too. Your smartwatch knows where you sleep!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Mobile vs fixed",
+   "layout": "compare",
+   "heading": "Mobile vs fixed devices",
+   "left": {
+    "title": "Mobile",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Fixed",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Battery, Wi-Fi or 4G",
+     "r": "Plugged in, usually cabled",
+     "at": 0
+    },
+    {
+     "l": "Lost, stolen, unsafe Wi-Fi",
+     "r": "One attack hits many users",
+     "at": 1
+    }
+   ],
+   "lines": [
+    "Mobile devices run on batteries, go everywhere, and join Wi-Fi or 4G.",
+    "Fixed devices are plugged in, stay put, and are shared. So their main risk is different: one attack hits many users."
+   ]
+  },
+  {
+   "title": "Fixed devices",
+   "layout": "grid",
+   "heading": "Fixed networked devices",
+   "tiles": [
+    {
+     "icon": "server",
+     "label": "Server",
+     "kind": "bad",
+     "at": 0
+    },
+    {
+     "icon": "laptop",
+     "label": "PC / workstation",
+     "at": 1
+    },
+    {
+     "icon": "file",
+     "label": "Printer",
+     "at": 2
+    },
+    {
+     "icon": "database",
+     "label": "NAS",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "Servers are always on, providing files, email, and logins. Attack one, and every user it serves is hit.",
+    "A PC sits on one desk. A workstation is a high-spec PC, for video or 3D design. Left logged in, it's an open door.",
+    "Printers and scanners are shared, and they have no screen, so they're easy to forget. But they hold real documents.",
+    "And a NAS, network attached storage, is a box where lots of staff save their files."
+   ]
+  },
+  {
+   "title": "Multi-functional devices",
+   "layout": "term",
+   "heading": "Multi-functional devices",
+   "term": "Multi-functional device",
+   "def": "Two or more devices combined in one unit.",
+   "example": "An office printer that prints, scans and copies",
+   "icon": "file",
+   "lines": [
+    "A multi-functional device combines two or more devices in one unit. Like the office printer that prints, scans, and copies.",
+    "Your smartphone is one too: a phone, camera, music player, and payment card.",
+    {
+     "cap": "The catch? One attack can expose the data from every job it does.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "HarbourLine Marketing",
+   "layout": "flow",
+   "heading": "Case study: HarbourLine Marketing",
+   "steps": [
+    {
+     "head": "Tablet lost",
+     "sub": "no PIN",
+     "kind": "bad"
+    },
+    {
+     "head": "Open cupboard",
+     "sub": "server + NAS",
+     "kind": "bad"
+    },
+    {
+     "head": "Smart TV",
+     "sub": "on work Wi-Fi",
+     "kind": "bad"
+    },
+    {
+     "head": "Fix first",
+     "sub": "locks + remote wipe",
+     "kind": "good"
+    }
+   ],
+   "lines": [
+    "HarbourLine Marketing has twenty five staff. A director lost her work tablet on a train. It had no PIN.",
+    "The printer, NAS, and server sit in a kitchen cupboard that's rarely shut.",
+    "And a smart TV shares the same Wi-Fi as the laptops and the server. If it's hacked, it's a way in.",
+    {
+     "cap": "Fix first? Screen locks, and remote wipe, because a lost device is leaking data right now.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Name the device, its category, then its risk",
+   "sub": "then suggest a specific control and say how it helps in THIS scenario",
+   "lines": [
+    "Top tip for the exam. Name the device, say if it's mobile or fixed, give its risk, then a control that fits the scenario.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "A laptop is stolen. Which control stops the thief reading its files?",
+   "o": [
+    "A brighter screen",
+    "Full-disk encryption",
+    "Bluetooth"
+   ],
+   "a": 1,
+   "e": "Encryption makes the files unreadable without the key."
+  },
+  {
+   "after": "c6",
+   "q": "Why does an office printer that prints, scans and copies need extra security?",
+   "o": [
+    "It uses more ink",
+    "One attack exposes every job's data",
+    "It's mobile"
+   ],
+   "a": 1,
+   "e": "It's a multi-functional device, so one attack hits every function."
+  }
+ ]
+}
