@@ -1,0 +1,785 @@
+{
+ "id": "lesson-33-b2-1-1-end-user-devices",
+ "title": "Lesson 33 - B2.1.1 End-User Devices",
+ "code": "IT · Unit 2 · B2.1.1",
+ "subject": "Information Technology",
+ "added": "2026-12-17",
+ "bigQuestion": "Which devices do we use and why are they a risk?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Have a go at each one before reading the answer.",
+   "points": [
+    "1. Devices you've used in the last 24 hours that connected to a network: e.g. your phone, a laptop, a school PC, a smartwatch, a games console, a smart TV or speaker",
+    "2. Who owns them? Some are yours (phone, console), some the school's (classroom PCs, printers), some a workplace's (a work laptop or till)",
+    "3. Which hold things you wouldn't want a stranger to see? Usually your phone (messages, photos, banking) and any device you're logged in to",
+    "Prior knowledge: network types (LAN, WLAN, PAN) and how devices connect; cyber threats such as hacking, malware and unauthorised access",
+    "Today: what an end-user device is and where it sits on a network, mobile and fixed devices, and multi-functional devices. Next: connectivity devices (B2.1.2): switches, routers and access points"
+   ]
+  },
+  {
+   "heading": "What is an end-user device?",
+   "text": "An end-user device is a device that a person uses directly, which can connect to a network and process data.",
+   "points": [
+    "Example: your smartphone. You tap the screen, it connects by Wi-Fi or 4G, and it runs apps such as email and banking",
+    "We use them every day for work, study, shopping and chatting",
+    "Every device is a possible way in for an attacker, so each one needs securing"
+   ]
+  },
+  {
+   "heading": "Edge or middle?",
+   "text": "End-user devices sit at the edge of a network, where people use them. Infrastructure devices sit in the middle and just pass data along.",
+   "table": {
+    "head": [
+     "The edge: end-user devices",
+     "The middle: infrastructure"
+    ],
+    "rows": [
+     [
+      "Server, workstation, desktop PCs, laptop, smartphone, tablet",
+      "Modem, router/firewall, switch, Wi-Fi access point"
+     ],
+     [
+      "People use them directly to do work and process data",
+      "They move data between devices and networks"
+     ]
+    ]
+   },
+   "points": [
+    "Is the modem an end-user device? No: nobody uses it directly. It just converts the signal and passes data along",
+    "A server is not a connectivity device. It's a fixed end-user device because it stores and processes data, even though nobody sits at it"
+   ],
+   "diagram": {
+    "src": "diagrams/end-user-devices.svg",
+    "alt": "At the top, in the middle of the network, are infrastructure devices that only pass data along: the internet connects to a modem, then a router and firewall, then a switch and a Wi-Fi access point. At the bottom, at the edge, are end-user devices that people use directly. Fixed devices are plugged in and usually cabled to the switch: a server, desktop PCs and a workstation. Mobile devices join by Wi-Fi or 4G/5G and go everywhere: a laptop, a smartphone and a tablet. The modem is not an end-user device because nobody uses it directly; it just passes data along.",
+    "caption": "People use the edge. The middle just passes data along."
+   }
+  },
+  {
+   "heading": "Mobile devices",
+   "text": "Mobile end-user devices go everywhere with you, which makes them easier to lose, or to steal.",
+   "table": {
+    "head": [
+     "Device",
+     "What it is",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Smartphone",
+      "A mobile phone running iOS or Android, logged in to your accounts",
+      "The phone in your pocket"
+     ],
+     [
+      "Laptop, netbook or notebook",
+      "A portable computer running Windows, macOS or Linux",
+      "A laptop you take to college"
+     ],
+     [
+      "Tablet",
+      "A large touchscreen device, like a big phone",
+      "An iPad used to take orders"
+     ],
+     [
+      "Handheld games console",
+      "Consoles and other entertainment devices hold accounts and card details",
+      "A Nintendo Switch"
+     ],
+     [
+      "Smartwatch / fitness tracker",
+      "Records your location, heart rate and routine",
+      "A fitness band"
+     ],
+     [
+      "Camera, VR / AR headset",
+      "Store photos, videos and accounts",
+      "A VR training headset"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Mobile devices: the risks",
+   "text": "Each kind of mobile device carries its own risk, and its own protection.",
+   "table": {
+    "head": [
+     "Device",
+     "Risk",
+     "Protect it with"
+    ],
+    "rows": [
+     [
+      "Smartphones and tablets",
+      "Always connected and logged in to email, banking and work apps. A stolen phone with weak screen security shows the thief everything",
+      "A PIN, fingerprint or face lock"
+     ],
+     [
+      "Laptops / notebooks",
+      "Store work files and join lots of different networks. If it's stolen, files saved on it can be read",
+      "Full-disk encryption and a strong login"
+     ],
+     [
+      "Other mobile devices (consoles, smartwatches, cameras, VR headsets)",
+      "Easy to forget, but each one holds data and runs software that needs updating",
+      "Install updates when they come out"
+     ]
+    ]
+   },
+   "points": [
+    "A smartwatch knows where you sleep and the route you walk: useful to a stalker or a burglar",
+    "Watch for clue words in scenarios: stolen, not encrypted, default password, not updated, saved login"
+   ]
+  },
+  {
+   "heading": "Mobile vs fixed devices",
+   "text": "End-user devices are either mobile or fixed.",
+   "table": {
+    "head": [
+     "",
+     "Mobile devices",
+     "Fixed networked devices"
+    ],
+    "rows": [
+     [
+      "Power and place",
+      "Battery-powered and go everywhere",
+      "Plugged in and stay in one place"
+     ],
+     [
+      "Connection",
+      "Wi-Fi, 4G/5G or Bluetooth",
+      "Usually cabled (Ethernet) and shared"
+     ],
+     [
+      "Main risk",
+      "Lost, stolen or joined to unsafe Wi-Fi",
+      "One attack hits many users"
+     ]
+    ]
+   },
+   "points": [
+    "A fixed device is less likely to be stolen because it's plugged in, often heavy, and kept in one place inside the building"
+   ]
+  },
+  {
+   "heading": "Fixed networked devices",
+   "text": "Fixed devices are shared or always on, so a problem with one can affect lots of people.",
+   "table": {
+    "head": [
+     "Device",
+     "What it is",
+     "Used by",
+     "Watch out"
+    ],
+    "rows": [
+     [
+      "Servers",
+      "Powerful computers that are always on, providing files, email, websites and logins",
+      "Every device it serves",
+      "Attack one and every user it serves is affected"
+     ],
+     [
+      "PCs and workstations",
+      "A PC is a normal desktop. A workstation is a high-spec PC for video editing, 3D design or engineering",
+      "Usually one person at a desk",
+      "Left logged in, it's an open door for anyone walking past"
+     ],
+     [
+      "Printers, scanners, NAS",
+      "Shared devices. NAS (Network Attached Storage) is central storage many users save files to",
+      "Lots of staff, over the network",
+      "No screen or keyboard, so easy to forget, but they hold real data"
+     ]
+    ]
+   },
+   "points": [
+    "A school printer could have private documents waiting in its queue right now, e.g. exam papers or student reports",
+    "A problem with a server affects more people than a problem with one PC, because every user the server provides email or files to is hit at once"
+   ]
+  },
+  {
+   "heading": "Multi-functional devices",
+   "text": "A multi-functional device (MFD) combines two or more devices in one unit.",
+   "points": [
+    "The office MFD prints, scans and copies, all through one network connection",
+    "A smartphone is a phone, camera, music player, games device, fitness tracker and payment card",
+    "Why it matters: one attack can expose the data from every job the device does",
+    "If an attacker took control of the office MFD, printed, scanned and copied documents could all leak, e.g. confidential reports or signed forms"
+   ],
+   "diagram": {
+    "src": "diagrams/mfd.svg",
+    "alt": "An office multi-functional device in the middle does four jobs through one network connection: print, scan, copy and email scans. An arrow leads to a warning: one attack exposes the data from every job, including printed, scanned and copied documents.",
+    "caption": "One device, many jobs: one attack exposes them all."
+   }
+  },
+  {
+   "heading": "Case study: HarbourLine Marketing",
+   "text": "A 25-person marketing agency. Staff work in the office, at home and at client sites. Everyone has a company laptop; most check work email on their own phones. A director lost her work tablet on a train: it had no PIN. The printer, NAS and server sit in a kitchen cupboard that's rarely shut, and a smart TV shares the same Wi-Fi.",
+   "points": [
+    "Mobile device: the director's tablet (lost with no PIN, so anyone can open it) or the laptops (could be stolen with files on them)",
+    "Fixed device: the server or NAS in the open cupboard (anyone could reach or unplug it; an attack hits everyone)",
+    "Multi-functional device: the all-in-one printer that receives confidential pitch decks over Wi-Fi",
+    "Controls: PIN/face lock and remote wipe on tablets and phones; full-disk encryption on laptops; lock the cupboard and change default passwords; put the smart TV on a separate network",
+    "Fix first: e.g. screen locks and remote wipe on mobile devices, because a lost device with no PIN is already exposing data and it's quick and cheap to fix",
+    "The smart TV is a risk even though nobody works on it: it's on the same Wi-Fi as the laptops and server, so if it's hacked it's a way into the work network"
+   ]
+  },
+  {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes and extras from your teacher's revision booklet.",
+   "points": [
+    "Printers and NAS boxes often have web control pages with default passwords, so change them when they're plugged in",
+    "Mobile devices often join many different networks, so they're more likely to meet unsafe Wi-Fi",
+    "Don't call a server a connectivity device: it stores and processes data, so it's a fixed end-user device",
+    "An all-in-one printer is a fixed device AND a multi-functional device: say both if the question asks for the category and the risk"
+   ]
+  },
+  {
+   "heading": "Plenary and exam technique",
+   "text": "Check you can answer these.",
+   "points": [
+    "A mobile device and its risk: e.g. a smartphone, which could be stolen and opened if it has no screen lock",
+    "A fixed device and why one attack hits many users: e.g. a server, because it provides files, email and logins to every device it serves",
+    "A multi-functional device combines two or more devices in one unit, e.g. an office printer that prints, scans and copies",
+    "It needs extra security because one attack can expose the data from every job it does",
+    "Suggest a control = name a specific measure and say how it reduces the risk in THIS scenario"
+   ]
+  }
+ ],
+ "keyIdea": "End-user devices are the ones people use directly, at the edge of the network; infrastructure (modem, router, switch, access point) sits in the middle and just passes data along. Mobile devices (phones, laptops, tablets, consoles, smartwatches, cameras, VR headsets) go everywhere, so they're easily lost or stolen and join unsafe Wi-Fi: protect them with screen locks, encryption and updates. Fixed devices (servers, PCs, workstations, printers, scanners, NAS) are shared or always on, so one attack can hit many users. A multi-functional device does several jobs at once, so one attack exposes all of them.",
+ "flashcards": [
+  [
+   "End-user device",
+   "A device a person uses directly, which can connect to a network and process data"
+  ],
+  [
+   "Infrastructure device",
+   "A device in the middle of the network that just passes data along, e.g. a modem, router, switch or access point"
+  ],
+  [
+   "Edge of the network",
+   "Where end-user devices sit and people use them"
+  ],
+  [
+   "Mobile device",
+   "A battery-powered end-user device that goes everywhere, connecting by Wi-Fi, 4G/5G or Bluetooth"
+  ],
+  [
+   "Fixed networked device",
+   "An end-user device that's plugged in, stays in one place and is usually cabled and shared"
+  ],
+  [
+   "Smartphone",
+   "A mobile phone running iOS or Android, logged in to your accounts"
+  ],
+  [
+   "Laptop / netbook / notebook",
+   "A portable computer running Windows, macOS or Linux"
+  ],
+  [
+   "Tablet",
+   "A large touchscreen device, like a big phone"
+  ],
+  [
+   "Smartwatch / fitness tracker",
+   "A wearable that records location, heart rate and routine"
+  ],
+  [
+   "Handheld games console",
+   "An entertainment device that holds accounts and card details"
+  ],
+  [
+   "VR / AR headset",
+   "A headset that stores photos, videos and accounts"
+  ],
+  [
+   "Server",
+   "A powerful always-on computer providing files, email, websites and logins; attack one and every user it serves is hit"
+  ],
+  [
+   "PC vs workstation",
+   "A PC is a normal desktop; a workstation is a high-spec PC for video editing, 3D design or engineering"
+  ],
+  [
+   "NAS (Network Attached Storage)",
+   "A central storage box that many users save files to over the network"
+  ],
+  [
+   "Multi-functional device (MFD)",
+   "A device that combines two or more devices in one unit, e.g. a printer that prints, scans and copies"
+  ],
+  [
+   "Why MFDs are riskier",
+   "One attack can expose the data from every job the device does"
+  ],
+  [
+   "Screen lock (PIN, fingerprint, face)",
+   "Stops a thief seeing everything on a stolen phone or tablet"
+  ],
+  [
+   "Full-disk encryption",
+   "Scrambles everything on a laptop's drive, so stolen files can't be read"
+  ],
+  [
+   "Why fixed devices are less often stolen",
+   "They're plugged in, often heavy, and stay in one place inside the building"
+  ],
+  [
+   "Mobile device main risk",
+   "Lost, stolen, or joined to unsafe Wi-Fi"
+  ],
+  [
+   "Fixed device main risk",
+   "One attack hits many users"
+  ],
+  [
+   "Is a server an end-user device?",
+   "Yes: a fixed end-user device, because it stores and processes data, even though nobody sits at it"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is an end-user device?",
+   "o": [
+    "A device that only passes data along",
+    "A device a person uses directly, which connects to a network and processes data",
+    "Any cable on a network",
+    "A device with no screen"
+   ],
+   "a": 1,
+   "e": "People use them directly, at the edge of the network."
+  },
+  {
+   "q": "Which of these is an infrastructure device, not an end-user device?",
+   "o": [
+    "Laptop",
+    "Server",
+    "Network switch",
+    "Tablet"
+   ],
+   "a": 2,
+   "e": "A switch just passes data along in the middle."
+  },
+  {
+   "q": "Is a modem an end-user device?",
+   "o": [
+    "Yes, because it has lights",
+    "No: nobody uses it directly; it just passes data along",
+    "Yes, because it's in the office",
+    "Only if it has Wi-Fi"
+   ],
+   "a": 1,
+   "e": "It converts the signal and passes data on."
+  },
+  {
+   "q": "Why does a server count as a fixed end-user device?",
+   "o": [
+    "Someone sits at it all day",
+    "It stores and processes data",
+    "It moves data between networks",
+    "It's battery-powered"
+   ],
+   "a": 1,
+   "e": "It isn't a connectivity device; it stores and processes data."
+  },
+  {
+   "q": "Which is the main risk for mobile devices?",
+   "o": [
+    "One attack hits many users",
+    "Lost, stolen or joined to unsafe Wi-Fi",
+    "They can't be updated",
+    "They're too heavy"
+   ],
+   "a": 1,
+   "e": "They go everywhere with you."
+  },
+  {
+   "q": "Which is the main risk for fixed networked devices?",
+   "o": [
+    "They're lost on trains",
+    "One attack hits many users",
+    "They run out of battery",
+    "They can't join a network"
+   ],
+   "a": 1,
+   "e": "They're shared or always on."
+  },
+  {
+   "q": "How should a laptop be protected so stolen files can't be read?",
+   "o": [
+    "A brighter screen",
+    "Full-disk encryption and a strong login",
+    "A bigger battery",
+    "Turning off Bluetooth only"
+   ],
+   "a": 1,
+   "e": "Encryption makes the files unreadable without the key."
+  },
+  {
+   "q": "Best protection for a stolen smartphone with weak screen security?",
+   "o": [
+    "A PIN, fingerprint or face lock",
+    "A phone case",
+    "A bigger screen",
+    "More storage"
+   ],
+   "a": 0,
+   "e": "Without a screen lock, the thief sees everything."
+  },
+  {
+   "q": "What is a workstation?",
+   "o": [
+    "Any laptop",
+    "A high-spec PC for video editing, 3D design or engineering",
+    "A Wi-Fi access point",
+    "A shared printer"
+   ],
+   "a": 1,
+   "e": "A normal desktop is a PC; a high-spec one is a workstation."
+  },
+  {
+   "q": "What is a NAS?",
+   "o": [
+    "A type of router",
+    "Central storage many users save files to over the network",
+    "A mobile phone",
+    "An antivirus program"
+   ],
+   "a": 1,
+   "e": "Network Attached Storage."
+  },
+  {
+   "q": "Why are printers and NAS boxes easy to forget about?",
+   "o": [
+    "They're very small",
+    "They have no screen or keyboard, but still hold real data",
+    "They never connect to a network",
+    "They're mobile"
+   ],
+   "a": 1,
+   "e": "Out of sight, but full of data."
+  },
+  {
+   "q": "What is a multi-functional device?",
+   "o": [
+    "A device with two batteries",
+    "A device that combines two or more devices in one unit",
+    "A device with no network connection",
+    "Any mobile phone case"
+   ],
+   "a": 1,
+   "e": "E.g. a printer that prints, scans and copies."
+  },
+  {
+   "q": "Why does a multi-functional device need extra security?",
+   "o": [
+    "It costs more",
+    "One attack can expose the data from every job it does",
+    "It uses more electricity",
+    "It's always mobile"
+   ],
+   "a": 1,
+   "e": "Compromise one device, get every function's data."
+  },
+  {
+   "q": "Why is a server attack worse than an attack on one tablet?",
+   "o": [
+    "Servers are cheaper",
+    "The server provides files, email and logins to every device it serves",
+    "Tablets have no data",
+    "Servers can't be patched"
+   ],
+   "a": 1,
+   "e": "Every user it serves is affected."
+  },
+  {
+   "q": "A smart TV is on the same Wi-Fi as staff laptops and the server. Why is that a risk?",
+   "o": [
+    "It slows the TV down",
+    "If the TV is hacked, it's a way into the work network",
+    "TVs can't connect to Wi-Fi",
+    "It uses up printer ink"
+   ],
+   "a": 1,
+   "e": "Weak devices on the same network give attackers a route in."
+  },
+  {
+   "q": "Which is a mobile end-user device?",
+   "o": [
+    "NAS",
+    "Server",
+    "Fitness tracker",
+    "Firewall appliance"
+   ],
+   "a": 2,
+   "e": "It's worn and goes everywhere."
+  }
+ ],
+ "apply": {
+  "title": "Mobile, fixed or infrastructure?",
+  "intro": "Worksheet items. Ask: does a person use it directly? Does it move around, or stay put? Or does it just pass data along?",
+  "items": [
+   {
+    "task": "A network switch in a wall cabinet.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 0,
+    "e": "It just passes data along."
+   },
+   {
+    "task": "An engineer's portable computer used at client sites.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 1,
+    "e": "A laptop goes everywhere."
+   },
+   {
+    "task": "An always-on file and email computer in a locked room.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 2,
+    "e": "A server stores and processes data, so it's a fixed end-user device."
+   },
+   {
+    "task": "A Wi-Fi router that connects the office to the internet.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 0,
+    "e": "It moves data between networks."
+   },
+   {
+    "task": "A wrist-worn fitness tracker paired with a personal phone.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 1,
+    "e": "Worn and goes everywhere."
+   },
+   {
+    "task": "A network firewall appliance.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 0,
+    "e": "It filters and passes traffic along."
+   },
+   {
+    "task": "An all-in-one printer that prints, scans and copies.",
+    "o": [
+     "Infrastructure",
+     "Mobile end-user",
+     "Fixed end-user"
+    ],
+    "a": 2,
+    "e": "A fixed multi-functional device."
+   },
+   {
+    "task": "An engineer's high-spec portable computer is stolen from a coffee shop. Months of client CAD files on it weren't encrypted. Which device?",
+    "o": [
+     "Phone / tablet",
+     "Laptop",
+     "Smartwatch",
+     "Other mobile"
+    ],
+    "a": 1,
+    "e": "Risk: unencrypted files can be read. Control: full-disk encryption."
+   },
+   {
+    "task": "A photographer's Wi-Fi camera backs up to the hotel Wi-Fi and still uses the default factory password. Which device?",
+    "o": [
+     "Phone / tablet",
+     "Laptop",
+     "Smartwatch",
+     "Other mobile"
+    ],
+    "a": 3,
+    "e": "A camera is 'other mobile'. Risk: the default password."
+   },
+   {
+    "task": "A finance manager goes to lunch with her desktop still logged in to payroll. Which device?",
+    "o": [
+     "Server",
+     "PC / workstation",
+     "Printer / NAS"
+    ],
+    "a": 1,
+    "e": "Left logged in = an open door. Control: a timed screen lock."
+   },
+   {
+    "task": "An accountancy firm's central storage box sits in the open office with its admin password still 'admin'.",
+    "o": [
+     "Server",
+     "PC / workstation",
+     "Printer / NAS"
+    ],
+    "a": 2,
+    "e": "A NAS with a default password."
+   },
+   {
+    "task": "Confidential meeting minutes are left in the network device's print queue overnight.",
+    "o": [
+     "Server",
+     "PC / workstation",
+     "Printer / NAS"
+    ],
+    "a": 2,
+    "e": "A printer holding real data. Control: secure (PIN) print release."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "Hillside Vets is a veterinary practice. Vets take tablets on farm visits to look up animal records and photograph injuries. Reception staff book appointments on desktop PCs. All customer and animal records are kept on a server in the back office. A multi-functional device prints invoices and scans lab results.",
+   "q": "1(a). State one mobile end-user device used at Hillside Vets.",
+   "m": 1,
+   "pts": [
+    "Tablet"
+   ],
+   "tip": "State = name it."
+  },
+  {
+   "sc": "Hillside Vets is a veterinary practice. Vets take tablets on farm visits to look up animal records and photograph injuries. Reception staff book appointments on desktop PCs. All customer and animal records are kept on a server in the back office. A multi-functional device prints invoices and scans lab results.",
+   "q": "1(b). State one fixed networked device used at Hillside Vets.",
+   "m": 1,
+   "pts": [
+    "Desktop PC / server / multi-functional device"
+   ],
+   "tip": "Any one from the scenario."
+  },
+  {
+   "sc": "Hillside Vets is a veterinary practice. Vets take tablets on farm visits to look up animal records and photograph injuries. Reception staff book appointments on desktop PCs. All customer and animal records are kept on a server in the back office. A multi-functional device prints invoices and scans lab results.",
+   "q": "1(c). Explain one reason why an attack on the server would affect more people than an attack on one tablet.",
+   "m": 2,
+   "pts": [
+    "The server holds all customer and animal records and provides them to every device",
+    "So an attack stops or exposes the records for every vet and receptionist, not just one person"
+   ],
+   "tip": "Point + linked reason, using Hillside's details."
+  },
+  {
+   "sc": "Hillside Vets is a veterinary practice. Vets take tablets on farm visits to look up animal records and photograph injuries. Reception staff book appointments on desktop PCs. All customer and animal records are kept on a server in the back office. A multi-functional device prints invoices and scans lab results.",
+   "q": "1(d). A vet's tablet is stolen. It has no screen lock. Describe the risk this creates for Hillside Vets.",
+   "m": 3,
+   "pts": [
+    "Anyone who finds or steals it can open it straight away",
+    "They can see animal and customer records (and photos) through the logged-in apps",
+    "This is a data breach of customers' personal data (GDPR fines, loss of trust) and could let them reach the server"
+   ],
+   "tip": "Describe = three linked points."
+  },
+  {
+   "sc": "",
+   "q": "2. Explain why a server is a fixed end-user device and not an infrastructure device.",
+   "m": 2,
+   "pts": [
+    "It stores and processes data (files, email, logins), rather than just passing data along",
+    "So it counts as an end-user device, even though nobody sits at it"
+   ],
+   "tip": "Contrast with switches and routers."
+  },
+  {
+   "sc": "",
+   "q": "3. Explain why a multi-functional device needs extra security.",
+   "m": 2,
+   "pts": [
+    "It does several jobs (print, scan, copy) through one network connection",
+    "So one attack can expose the data from every job, e.g. scanned and printed documents"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "HarbourLine Marketing is a small agency with around 25 staff. Staff work in the office two days a week and from home or client sites the rest of the time. Each member of staff has a company laptop they take everywhere, and most use their personal smartphones to check work email. The account director recently lost her work tablet on the train; it had no PIN. In the office, one all-in-one printer receives confidential pitch decks over Wi-Fi, and a small network-attached storage box in the kitchen cupboard holds the shared design library. The server that runs the project management software sits next to it on the same shelf, and the cupboard door is rarely closed. Several staff wear smartwatches that mirror notifications from work email and Slack. The office smart TV is on the same Wi-Fi network as the laptops and the server.",
+   "q": "4(a). Identify one mobile end-user device at HarbourLine and describe the risk it carries.",
+   "m": 2,
+   "pts": [
+    "The account director's tablet (or the laptops / personal phones / smartwatches)",
+    "It was lost with no PIN, so anyone can open it and read work email and client files"
+   ],
+   "tip": "Device, then its risk from the scenario."
+  },
+  {
+   "sc": "HarbourLine Marketing is a small agency with around 25 staff. Staff work in the office two days a week and from home or client sites the rest of the time. Each member of staff has a company laptop they take everywhere, and most use their personal smartphones to check work email. The account director recently lost her work tablet on the train; it had no PIN. In the office, one all-in-one printer receives confidential pitch decks over Wi-Fi, and a small network-attached storage box in the kitchen cupboard holds the shared design library. The server that runs the project management software sits next to it on the same shelf, and the cupboard door is rarely closed. Several staff wear smartwatches that mirror notifications from work email and Slack. The office smart TV is on the same Wi-Fi network as the laptops and the server.",
+   "q": "4(b). Identify one fixed networked device at HarbourLine and describe the risk it carries.",
+   "m": 2,
+   "pts": [
+    "The server or NAS in the kitchen cupboard",
+    "The cupboard is rarely closed, so anyone could reach, unplug or tamper with it, and an attack hits every member of staff"
+   ],
+   "tip": "Device, then its risk."
+  },
+  {
+   "sc": "HarbourLine Marketing is a small agency with around 25 staff. Staff work in the office two days a week and from home or client sites the rest of the time. Each member of staff has a company laptop they take everywhere, and most use their personal smartphones to check work email. The account director recently lost her work tablet on the train; it had no PIN. In the office, one all-in-one printer receives confidential pitch decks over Wi-Fi, and a small network-attached storage box in the kitchen cupboard holds the shared design library. The server that runs the project management software sits next to it on the same shelf, and the cupboard door is rarely closed. Several staff wear smartwatches that mirror notifications from work email and Slack. The office smart TV is on the same Wi-Fi network as the laptops and the server.",
+   "q": "4(c). Suggest one control HarbourLine could put in place for its mobile devices, and explain how it reduces the risk.",
+   "m": 2,
+   "pts": [
+    "A PIN/biometric screen lock with remote wipe (or full-disk encryption on laptops)",
+    "So a lost tablet or laptop can't be opened, and its data can be wiped before anyone reads it"
+   ],
+   "tip": "Specific control + how it helps HarbourLine."
+  },
+  {
+   "sc": "HarbourLine Marketing is a small agency with around 25 staff. Staff work in the office two days a week and from home or client sites the rest of the time. Each member of staff has a company laptop they take everywhere, and most use their personal smartphones to check work email. The account director recently lost her work tablet on the train; it had no PIN. In the office, one all-in-one printer receives confidential pitch decks over Wi-Fi, and a small network-attached storage box in the kitchen cupboard holds the shared design library. The server that runs the project management software sits next to it on the same shelf, and the cupboard door is rarely closed. Several staff wear smartwatches that mirror notifications from work email and Slack. The office smart TV is on the same Wi-Fi network as the laptops and the server.",
+   "q": "4(d). Explain why the smart TV could be a risk, even though nobody uses it for work.",
+   "m": 2,
+   "pts": [
+    "It's on the same Wi-Fi network as the laptops and the server",
+    "So if the TV (often weakly secured) is hacked, attackers have a way into the work network"
+   ],
+   "tip": "Link it to the shared Wi-Fi."
+  },
+  {
+   "sc": "Rowan Print Shop has added a Network Attached Storage (NAS) device and a multi-functional printer to its network. Both were plugged straight in. Customers can plug their USB sticks into the printer to print files.",
+   "q": "5(a). Explain one risk of the NAS being plugged straight in.",
+   "m": 2,
+   "pts": [
+    "It may still have its default admin password and settings",
+    "So an attacker on the network could log in and read or delete the shop's stored files"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "Rowan Print Shop has added a Network Attached Storage (NAS) device and a multi-functional printer to its network. Both were plugged straight in. Customers can plug their USB sticks into the printer to print files.",
+   "q": "5(b). Explain one risk of letting customers plug USB sticks into the printer.",
+   "m": 2,
+   "pts": [
+    "A customer's USB stick could carry malware",
+    "Which could infect the printer and spread across the network, or reach other customers' scanned/printed files"
+   ],
+   "tip": "Point + linked reason."
+  }
+ ],
+ "long": [
+  {
+   "sc": "HarbourLine Marketing is a small agency with around 25 staff. Staff work in the office two days a week and from home or client sites the rest of the time. Each member of staff has a company laptop they take everywhere, and most use their personal smartphones to check work email. The account director recently lost her work tablet on the train; it had no PIN. In the office, one all-in-one printer receives confidential pitch decks over Wi-Fi, and a small network-attached storage box in the kitchen cupboard holds the shared design library. The server that runs the project management software sits next to it on the same shelf, and the cupboard door is rarely closed. Several staff wear smartwatches that mirror notifications from work email and Slack. The office smart TV is on the same Wi-Fi network as the laptops and the server.",
+   "q": "Evaluate the security of HarbourLine's end-user devices, and recommend which control should be put in place first.",
+   "m": 9,
+   "pts": [
+    "Strength: every member of staff has a company laptop, so the business controls the main work device",
+    "Weakness: the director's tablet was lost with no PIN, so client data is exposed now",
+    "Weakness: staff read work email on personal phones that HarbourLine can't control (BYOD)",
+    "Weakness: the server and NAS sit in an open kitchen cupboard; anyone can reach or unplug them, and one attack hits everyone",
+    "Weakness: the all-in-one printer receives confidential pitch decks over Wi-Fi; one attack exposes every job it does",
+    "Weakness: smartwatches show work notifications; the smart TV shares the work Wi-Fi",
+    "Controls: screen locks and remote wipe; full-disk encryption; lock the cupboard and change default passwords; a separate network for the TV",
+    "Conclusion: e.g. fix mobile screen locks and remote wipe first, because a lost device is exposing data right now and it's quick and cheap"
+   ],
+   "tip": "Level 3 (7–9): both strengths and weaknesses linked to HarbourLine's devices, with a justified choice of what to fix first (cost, speed, risk removed)."
+  }
+ ]
+}

@@ -415,6 +415,18 @@
    "marks": 31,
    "long": 9,
    "video": true
+  },
+  {
+   "id": "lesson-33-b2-1-1-end-user-devices",
+   "title": "Lesson 33 - B2.1.1 End-User Devices",
+   "code": "IT · Unit 2 · B2.1.1",
+   "subject": "Information Technology",
+   "added": "2026-12-17",
+   "cards": 22,
+   "quiz": 16,
+   "apply": 12,
+   "marks": 23,
+   "long": 9
   }
  ],
  "diagrams": [
@@ -428,6 +440,7 @@
   "diagrams/dns-spoofing.svg",
   "diagrams/dos-vs-ddos.svg",
   "diagrams/encryption-basics.svg",
+  "diagrams/end-user-devices.svg",
   "diagrams/evil-twin.svg",
   "diagrams/firewall-layers.svg",
   "diagrams/firewall-ports.svg",
@@ -439,6 +452,7 @@
   "diagrams/logical-topologies.svg",
   "diagrams/lost-device-response.svg",
   "diagrams/mantrap.svg",
+  "diagrams/mfd.svg",
   "diagrams/mobile-lifecycle.svg",
   "diagrams/network-types.svg",
   "diagrams/nist-csf.svg",
