@@ -731,6 +731,37 @@ def build():
         "Client/server: one server with arrows to three client computers; the server gives files, logins and email, and IT controls it all from one place. "
         "Thin client: one server that does all the work, linked to three basic screens that only show the screen and send clicks back.", b)
 
+    # ---------- Lesson 33: end-user devices at the edge ----------
+    b = T(20, 26, "END-USER DEVICES SIT AT THE EDGE", "h", "start")
+    b += R(170, 44, 420, 176, "amb", 14) + T(184, 64, "THE MIDDLE: INFRASTRUCTURE (passes data along)", "h", "start")
+    b += cloud(70, 110, "ic", 1.0) + T(70, 146, "Internet", "s")
+    b += node(190, 90, 100, 40, "Modem", None, "box") + A(102, 110, 190, 110, "ln")
+    b += node(320, 90, 130, 40, "Router/firewall", None, "box") + A(290, 110, 320, 110, "ln")
+    b += node(250, 160, 100, 40, "Switch", None, "box") + P("M385 130 L300 160", "ln")
+    b += node(460, 160, 110, 40, "Wi-Fi AP", None, "box") + P("M400 130 L515 160", "ln")
+    b += R(20, 236, 720, 140, "good", 14) + T(34, 256, "THE EDGE: END-USER DEVICES (people use them directly)", "h", "start")
+    fixed = [("Server", 80, server), ("Desktop PC", 190, computer), ("Desktop PC", 290, computer), ("Workstation", 390, computer)]
+    for nm, x, ic in fixed:
+        b += ic(x, 300) + T(x, 336, nm, "s") + P(f"M{x} 284 L300 200", "ln")
+    mob = [("Laptop", 500), ("Smartphone", 590), ("Tablet", 680)]
+    for nm, x in mob:
+        b += f'<rect x="{x - 10}" y="284" width="20" height="32" rx="4" class="ic"/>' + T(x, 336, nm, "s") + P(f"M{x} 284 L515 200", "ln-acc dash")
+    b += T(250, 362, "fixed: plugged in, usually cabled", "s tx-good") + T(590, 362, "mobile: Wi-Fi or 4G/5G, go everywhere", "s tx-good")
+    svg("end-user-devices", 760, 392, "End-user devices at the edge of a network",
+        "At the top, in the middle of the network, are infrastructure devices that only pass data along: the internet connects to a modem, then a router and firewall, then a switch and a Wi-Fi access point. "
+        "At the bottom, at the edge, are end-user devices that people use directly. Fixed devices are plugged in and usually cabled to the switch: a server, desktop PCs and a workstation. "
+        "Mobile devices join by Wi-Fi or 4G/5G and go everywhere: a laptop, a smartphone and a tablet. The modem is not an end-user device because nobody uses it directly; it just passes data along.", b)
+
+    # ---------- Lesson 33: multi-functional device ----------
+    b = T(20, 26, "A MULTI-FUNCTIONAL DEVICE: ONE DEVICE, MANY JOBS", "h", "start")
+    b += R(280, 60, 200, 120, "acc", 14) + T(380, 100, "Office MFD", "tb") + T(380, 124, "one network connection", "s")
+    for i, (job, x) in enumerate([("Print", 80), ("Scan", 200), ("Copy", 560), ("Email scans", 680)]):
+        b += node(x - 50, 80 if i in (0, 3) else 150, 100, 40, job, None, "box")
+        b += P(f"M{x + (50 if x < 380 else -50)} {100 if i in (0, 3) else 170} L{280 if x < 380 else 480} 120", "ln")
+    b += A(380, 180, 380, 214, "bad") + R(170, 216, 420, 56, "bad", 12) + T(380, 240, "one attack exposes every job's data:", "t") + T(380, 260, "printed, scanned and copied documents", "s")
+    svg("mfd", 760, 290, "A multi-functional device",
+        "An office multi-functional device in the middle does four jobs through one network connection: print, scan, copy and email scans. An arrow leads to a warning: one attack exposes the data from every job, including printed, scanned and copied documents.", b)
+
 
 if __name__ == "__main__":
     build()

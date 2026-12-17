@@ -1,0 +1,432 @@
+{
+ "title": "Lesson 32 - Network Topologies and Architecture",
+ "audio": "videos/lesson-32-b1-2-b1-3-network-topologies-and-architecture.mp3?v=4f9286db",
+ "duration": 176.11,
+ "chapters": [
+  {
+   "t": 0.5,
+   "title": "Intro"
+  },
+  {
+   "t": 11.39,
+   "title": "Star"
+  },
+  {
+   "t": 27.82,
+   "title": "Bigger stars"
+  },
+  {
+   "t": 48.87,
+   "title": "Mesh and ad-hoc"
+  },
+  {
+   "t": 73.26,
+   "title": "Bus and ring"
+  },
+  {
+   "t": 91.17,
+   "title": "Peer-to-peer"
+  },
+  {
+   "t": 110.7,
+   "title": "Client/server and thin client"
+  },
+  {
+   "t": 141.09,
+   "title": "Riverside Hotel"
+  },
+  {
+   "t": 163.16,
+   "title": "Exam tip"
+  }
+ ],
+ "lines": [
+  {
+   "id": "c0l0",
+   "t0": 0.5,
+   "t1": 3.22,
+   "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy."
+  },
+  {
+   "id": "c0l1",
+   "t0": 3.57,
+   "t1": 6.75,
+   "cap": "Today: the shapes networks come in, and which computer does which job."
+  },
+  {
+   "id": "c0l2",
+   "t0": 7.1,
+   "t1": 10.49,
+   "cap": "Big question: how should a network be laid out, and who does which job?"
+  },
+  {
+   "id": "c1l0",
+   "t0": 11.39,
+   "t1": 16.86,
+   "cap": "A topology is the shape of a network. In a star, every device has its own cable to one switch in the middle."
+  },
+  {
+   "id": "c1l1",
+   "t0": 17.21,
+   "t1": 21.06,
+   "cap": "One broken cable only knocks out one device, and it's easy to add new ones."
+  },
+  {
+   "id": "c1l2",
+   "t0": 21.41,
+   "t1": 26.92,
+   "cap": "But if the switch dies, all thirty-two computers go offline at once. That's a single point of failure.",
+   "ram": "worried"
+  },
+  {
+   "id": "c2l0",
+   "t0": 27.82,
+   "t1": 35.18,
+   "cap": "When one star isn't big enough, plug smaller switches into one main switch. That's an extended star. Great for a building with floors."
+  },
+  {
+   "id": "c2l1",
+   "t0": 35.53,
+   "t1": 44.17,
+   "cap": "Hospitals and universities go further, with layers: a fast core, then distribution, then access switches. That's a hierarchical, or tree, topology."
+  },
+  {
+   "id": "c2l2",
+   "t0": 44.52,
+   "t1": 47.97,
+   "cap": "The layers make it easy to keep A&E's network apart from the admin office."
+  },
+  {
+   "id": "c3l0",
+   "t0": 48.87,
+   "t1": 55.56,
+   "cap": "In a mesh, devices link to lots of others, so if one link breaks, data takes another route. The internet works like this."
+  },
+  {
+   "id": "c3l1",
+   "t0": 55.91,
+   "t1": 61.26,
+   "cap": "A wireless mesh does it with Wi-Fi points, to get rid of dead spots in homes, hotels, and stadiums."
+  },
+  {
+   "id": "c3l2",
+   "t0": 61.61,
+   "t1": 65.21,
+   "cap": "But more hops can slow things down, and every point has to be secured."
+  },
+  {
+   "id": "c3l3",
+   "t0": 65.56,
+   "t1": 70.87,
+   "cap": "And an ad-hoc network is made on the spot, like hotspotting your laptop to your phone. Quick, but hard to control.",
+   "ram": "point"
+  },
+  {
+   "id": "c3l4",
+   "t0": 71.22,
+   "t1": 72.36,
+   "cap": "Time for a quick check!",
+   "ram": "point"
+  },
+  {
+   "id": "c4l0",
+   "t0": 73.26,
+   "t1": 79.94,
+   "cap": "Logical topology is how data moves. In a bus, data goes to everyone on one shared line, and each device checks: is this for me?"
+  },
+  {
+   "id": "c4l1",
+   "t0": 80.29,
+   "t1": 87.13,
+   "cap": "In a ring, data is passed on in order, and a token decides who can send. Like a talking stick. So, no collisions."
+  },
+  {
+   "id": "c4l2",
+   "t0": 87.48,
+   "t1": 90.27,
+   "cap": "But if one device in the ring breaks, the data can't be passed on.",
+   "ram": "worried"
+  },
+  {
+   "id": "c5l0",
+   "t0": 91.17,
+   "t1": 97.03,
+   "cap": "Architecture is about which job each device does. In peer-to-peer, there's no server, and every device is equal."
+  },
+  {
+   "id": "c5l1",
+   "t0": 97.38,
+   "t1": 103.51,
+   "cap": "It's cheap, so it's great for homes and tiny offices. Napster used it to swap music, back in 1999."
+  },
+  {
+   "id": "c5l2",
+   "t0": 103.86,
+   "t1": 109.8,
+   "cap": "But with no central control, every PC has to be set up by hand. No good for two hundred staff!"
+  },
+  {
+   "id": "c6l0",
+   "t0": 110.7,
+   "t1": 117.34,
+   "cap": "In client/server, servers provide files, logins, email, and printing. Our PCs, the clients, ask for them."
+  },
+  {
+   "id": "c6l1",
+   "t0": 117.69,
+   "t1": 124.81,
+   "cap": "IT controls accounts, updates, and backups from one place. Secure, but it costs more, and needs IT staff."
+  },
+  {
+   "id": "c6l2",
+   "t0": 125.16,
+   "t1": 131.35,
+   "cap": "A thin client goes further. It's a basic screen, and the server runs everything. Think supermarket tills."
+  },
+  {
+   "id": "c6l3",
+   "t0": 131.7,
+   "t1": 137.35,
+   "cap": "Cheap, and the data stays safe. But if the server crashes on a Saturday afternoon, every till stops!",
+   "ram": "worried"
+  },
+  {
+   "id": "c6l4",
+   "t0": 137.7,
+   "t1": 140.19,
+   "cap": "Okay, quick check! Have a go at this one.",
+   "ram": "point"
+  },
+  {
+   "id": "c7l0",
+   "t0": 141.09,
+   "t1": 145.97,
+   "cap": "The Riverside Hotel wants Wi-Fi everywhere, even by the pool. A wireless mesh covers it."
+  },
+  {
+   "id": "c7l1",
+   "t0": 146.32,
+   "t1": 153.01,
+   "cap": "Three reception PCs need the same live booking records. So client/server: one copy, no double-booking."
+  },
+  {
+   "id": "c7l2",
+   "t0": 153.36,
+   "t1": 156.04,
+   "cap": "Payments are locked down on the server, away from guest Wi-Fi."
+  },
+  {
+   "id": "c7l3",
+   "t0": 156.39,
+   "t1": 162.26,
+   "cap": "And the distinction move: name the trade-off. The server's a single point of failure, so add a backup server.",
+   "ram": "point"
+  },
+  {
+   "id": "c8l0",
+   "t0": 163.16,
+   "t1": 170.48,
+   "cap": "Top tip for the exam. Recommend a topology or architecture, justify it with the scenario's details, then name a trade-off, and how to reduce it."
+  },
+  {
+   "id": "c8l1",
+   "t0": 170.83,
+   "t1": 174.56,
+   "cap": "Now go and smash the quiz. Don't worry, I'll remember your score!"
+  }
+ ],
+ "questions": [
+  {
+   "at": 72.51,
+   "q": "Wi-Fi points pass data between each other, and traffic goes round a broken one. Which topology?",
+   "o": [
+    "Star",
+    "Wireless mesh",
+    "Ad-hoc"
+   ],
+   "a": 1,
+   "e": "Access points passing data on, with other routes = wireless mesh."
+  },
+  {
+   "at": 140.34,
+   "q": "Supermarket tills are basic screens. The server runs everything. Which architecture?",
+   "o": [
+    "Peer-to-peer",
+    "Client/server",
+    "Thin client"
+   ],
+   "a": 2,
+   "e": "Devices that do almost no work themselves = thin client."
+  }
+ ],
+ "envStep": 0.04,
+ "env": "0000000000000299999841000000000000344339995411166422445333333430473122201640210000000000003279993434395124146114401401331123331000000012320100410563111047430310103543000000000000795011811002100265122515668413540026658866489882000000000003444794189631230104563000000000000000000000000003512000985411232110023336520032345565001210000000000000000004764405531373142140698322043111021443011654124300121233223124201111112310000000000000059765188312321088613203422345572022573024442202543212000001110210045421300139412344222110001100000000000053035002121362020099754110016520017511011340120014301210485146200243321210002210000110000000000000007931433332555351008842120057543221100000000000000000000000005997799753307653331121018723656400000440155057886723423820234114421221456678976523024100110000000000000395345786021199867614204644310000000000000169830001265128651422121000045321110000000000000665410301387621100000000244676641994110122203762003999356410000034014665432212100000200673110218731855414422131266322133210000000154334300123312133101210121000000000000099625892377554012014531131026960110167550121000000000000576999824630140355323212101154200234341143311134102200001899201322330232110003100110000000000000000000000000000000146569621100002027662225421243201446510111133143233323320002553444320002530010014310130114300224576142123100000000000000000009999234553049993021377400035431221000000000000000000000075699886530772310494223132005996104530004431010000102521593300099911420085201101112454332312720214455310012220543121100000000000000078234799610950021123232388400232211017533311100012154032000242100032100112222200022111000000000000066779951172010343014100321476524343230098027620039111033023334445400112001143100086422100000000000001159800003424860120143113332100000000000033999731692017720022885100000000000000000000000000039901310341010003545201333211751056401222233200010000000000000001686149331058620120045311103611323321212344222565034432100000011210201205631102341001000321332023221000000000000589889865512764202231112000221103322122221432100011110218940044222416665411031013222421000000000000000004941405799102312006310000000000000003579995699920287993598742110000000000002613400044314219983210122214422136420010020254111013852120035121231000000000000000000000000008801215730244221205421111102880022101004119752210032100100000000000000006620189912000253312431045676222155443132112244136324048962102135200022100000000000011110468201214531202986300041129995542223102298766542013111101100000000000001489300551678866410101136518701466263110073000134201234544346444101444321000000000000099347116578424785224300165216864310271047100464201223244343134120120212339301012000531002111000000000000000016999317600110145301665242121034310000000000000000000000000000035411089653133262123358740210023367722422100330574200057666311356302333210023335432100011011421112110000000000000006990029995233254412104011999853111025110022122100000000000007996033985100441155443120137420011730016320120002307710320111444467530464101110000000000000001100124999999710000042102293454056678898300000001368874031276530214432123207531000000000000000200098851279754210242210243102210000000000000025155920997432410121159985321000332332999344477641276033002100000000000000019740121540144530133002322100100000000000036999700000025885099803234406994653664200000000000000000331561012222654011015611132134331224730101044410200001444310262024011321210540001100000000000056022997410000039720036985100000000000047291999751353247531000000000000000000000000006967993544298612301237875235741107963015468513334433103544133302322100232210000000000000002769998655222421111312212100000000000000000499997343820121310177631003437741215662134589765587620160043335301054300010000000000000000449961199875402157323227663154100006976221950033244677404620082142001211000000000000187554311232142000055533221132333122122232100110153110232000331000000000000076682363219851233322344101000037776403797415310000000000000000153453999346223322443540036441100059543333210000000234641035371073002101114431021000000000000000000000000003286001294005169511276431000000000001430277866630110018655113321000242455100024000133200000003201105653011022333454545531002641139822169666554540219995295000000114511113201243111210000000000029998299965522252203000321011000000000000009973799976331143313324644312322000012202120154320000000000000000000000000000000000000000",
+ "scenes": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 32 · TOPOLOGIES & ARCHITECTURE",
+   "big": "How should a network be laid out, and who does which job?"
+  },
+  {
+   "title": "Star",
+   "layout": "list",
+   "heading": "Star topology",
+   "head": "One switch in the middle",
+   "items": [
+    {
+     "text": "Every device has its own cable",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "One broken cable = one device down",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Switch fails = everyone offline",
+     "icon": "cross",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Bigger stars",
+   "layout": "list",
+   "heading": "Extended star and hierarchical (tree)",
+   "head": "Joining stars together",
+   "items": [
+    {
+     "text": "Extended star: a star of stars",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "Hierarchical: core, distribution, access",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "Keeps departments apart",
+     "icon": "tick",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Mesh and ad-hoc",
+   "layout": "list",
+   "heading": "Mesh, wireless mesh and ad-hoc",
+   "head": "Many routes, or no kit at all",
+   "items": [
+    {
+     "text": "Mesh: data goes round a broken link",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Wireless mesh: no more dead spots",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Ad-hoc: quick, but hard to control",
+     "icon": "warn",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "title": "Bus and ring",
+   "layout": "compare",
+   "heading": "How data moves: logical bus and ring",
+   "left": {
+    "title": "Logical bus",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Logical ring",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Everyone hears it",
+     "r": "Passed on in order",
+     "at": 0
+    },
+    {
+     "l": "One sends at a time",
+     "r": "Token decides who sends",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "title": "Peer-to-peer",
+   "layout": "term",
+   "heading": "Network architecture",
+   "term": "Peer-to-peer",
+   "def": "No server. Every device is equal, and shares and receives files.",
+   "example": "Cheap, but no central control",
+   "icon": "laptop"
+  },
+  {
+   "title": "Client/server and thin client",
+   "layout": "compare",
+   "heading": "Client/server vs thin client",
+   "left": {
+    "title": "Client/server",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Thin client",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Server gives files, logins, email",
+     "r": "Server does ALL the work",
+     "at": 0
+    },
+    {
+     "l": "PCs do their own work",
+     "r": "Basic screens, data stays on the server",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "title": "Riverside Hotel",
+   "layout": "flow",
+   "heading": "Case study: the Riverside Hotel",
+   "steps": [
+    {
+     "head": "Wi-Fi everywhere",
+     "sub": "wireless mesh"
+    },
+    {
+     "head": "3 reception PCs",
+     "sub": "same live bookings"
+    },
+    {
+     "head": "Client/server",
+     "sub": "no double-booking",
+     "kind": "good"
+    },
+    {
+     "head": "Backup server",
+     "sub": "for busy Saturdays",
+     "kind": "good"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Recommend, justify, then name the trade-off",
+   "sub": "use the scenario's details, reject one other option, and say how to reduce the risk"
+  }
+ ],
+ "custom": "72fcab6e"
+}

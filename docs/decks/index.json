@@ -413,7 +413,8 @@
    "quiz": 18,
    "apply": 12,
    "marks": 31,
-   "long": 9
+   "long": 9,
+   "video": true
   }
  ],
  "diagrams": [

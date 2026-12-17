@@ -77,9 +77,9 @@ StudyVideo.scenes['lesson-32-b1-2-b1-3-network-topologies-and-architecture'] = f
   const apEls = aps.map(([x, y], i) => { const a = v.pop(v.put(g3, ap, x, y), c3.at(1, 0.8 + i * 0.3)); return a; });
   const apLinks = aps.map(([x, y], i) => v.draw(g3, `M${x} ${y} L${aps[(i + 1) % 4][0]} ${aps[(i + 1) % 4][1]}`, c3.at(1, 2 + i * 0.2), GOOD, 3, 0.3, '8 6'));
   const pe = v.pop(v.put(g3, P('person'), 805, 620, 0.4), c3.at(1, 3)); v.pop(v.put(g3, K.tick(12), 850, 540), c3.at(1, 3.6));
-  v.pop(v.put(g3, K.chip('more hops = slower', 'amb', 15), 680, 300), c3.at(2, 0.4));
-  v.pop(v.put(g3, K.chip('secure every point', 'bad', 15), 940, 300), c3.at(2, 1.8));
-  [house, ...apEls, ...apLinks, pe].forEach((e) => v.hide(e, c3.at(3, 0)));
+  const h1 = v.pop(v.put(g3, K.chip('more hops = slower', 'amb', 15), 680, 300), c3.at(2, 0.4));
+  const h2 = v.pop(v.put(g3, K.chip('secure every point', 'bad', 15), 940, 300), c3.at(2, 1.8));
+  [h1, h2, house, ...apEls, ...apLinks, pe].forEach((e) => v.hide(e, c3.at(3, 0)));
   // ad-hoc: phone hotspot to a laptop
   v.pop(v.put(g3, P('phone'), 640, 420, 0.6), c3.at(3, 0.6));
   v.pop(v.put(g3, waves(GOLD), 690, 400, 0.8), c3.at(3, 1.2));

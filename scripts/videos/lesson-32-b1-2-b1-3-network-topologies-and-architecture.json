@@ -42,7 +42,7 @@
     "A topology is the shape of a network. In a star, every device has its own cable to one switch in the middle.",
     "One broken cable only knocks out one device, and it's easy to add new ones.",
     {
-     "cap": "But if the switch dies, all thirty-two PCs go offline at once. That's a single point of failure.",
+     "cap": "But if the switch dies, all thirty-two computers go offline at once. That's a single point of failure.",
      "ram": "worried"
     }
    ]
