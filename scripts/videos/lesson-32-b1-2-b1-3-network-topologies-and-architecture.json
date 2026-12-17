@@ -1,0 +1,260 @@
+{
+ "title": "Lesson 32 - Network Topologies and Architecture",
+ "voice": "en_GB-northern_english_male-medium",
+ "chapters": [
+  {
+   "title": "Intro",
+   "layout": "intro",
+   "chip": "LESSON 32 · TOPOLOGIES & ARCHITECTURE",
+   "big": "How should a network be laid out, and who does which job?",
+   "lines": [
+    {
+     "cap": "Hiya! I'm Ram-sey, and I'm your revision buddy.",
+     "say": "Hiya! I'm Ramsey, and I'm your revision buddy."
+    },
+    "Today: the shapes networks come in, and which computer does which job.",
+    "Big question: how should a network be laid out, and who does which job?"
+   ]
+  },
+  {
+   "title": "Star",
+   "layout": "list",
+   "heading": "Star topology",
+   "head": "One switch in the middle",
+   "items": [
+    {
+     "text": "Every device has its own cable",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "One broken cable = one device down",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Switch fails = everyone offline",
+     "icon": "cross",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "A topology is the shape of a network. In a star, every device has its own cable to one switch in the middle.",
+    "One broken cable only knocks out one device, and it's easy to add new ones.",
+    {
+     "cap": "But if the switch dies, all thirty-two PCs go offline at once. That's a single point of failure.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Bigger stars",
+   "layout": "list",
+   "heading": "Extended star and hierarchical (tree)",
+   "head": "Joining stars together",
+   "items": [
+    {
+     "text": "Extended star: a star of stars",
+     "icon": "dot",
+     "at": 0
+    },
+    {
+     "text": "Hierarchical: core, distribution, access",
+     "icon": "dot",
+     "at": 1
+    },
+    {
+     "text": "Keeps departments apart",
+     "icon": "tick",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "When one star isn't big enough, plug smaller switches into one main switch. That's an extended star. Great for a building with floors.",
+    "Hospitals and universities go further, with layers: a fast core, then distribution, then access switches. That's a hierarchical, or tree, topology.",
+    "The layers make it easy to keep A&E's network apart from the admin office."
+   ]
+  },
+  {
+   "title": "Mesh and ad-hoc",
+   "layout": "list",
+   "heading": "Mesh, wireless mesh and ad-hoc",
+   "head": "Many routes, or no kit at all",
+   "items": [
+    {
+     "text": "Mesh: data goes round a broken link",
+     "icon": "tick",
+     "at": 0
+    },
+    {
+     "text": "Wireless mesh: no more dead spots",
+     "icon": "tick",
+     "at": 1
+    },
+    {
+     "text": "Ad-hoc: quick, but hard to control",
+     "icon": "warn",
+     "at": 3
+    }
+   ],
+   "lines": [
+    "In a mesh, devices link to lots of others, so if one link breaks, data takes another route. The internet works like this.",
+    "A wireless mesh does it with Wi-Fi points, to get rid of dead spots in homes, hotels, and stadiums.",
+    "But more hops can slow things down, and every point has to be secured.",
+    {
+     "cap": "And an ad-hoc network is made on the spot, like hotspotting your laptop to your phone. Quick, but hard to control.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Bus and ring",
+   "layout": "compare",
+   "heading": "How data moves: logical bus and ring",
+   "left": {
+    "title": "Logical bus",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Logical ring",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Everyone hears it",
+     "r": "Passed on in order",
+     "at": 0
+    },
+    {
+     "l": "One sends at a time",
+     "r": "Token decides who sends",
+     "at": 1
+    }
+   ],
+   "lines": [
+    "Logical topology is how data moves. In a bus, data goes to everyone on one shared line, and each device checks: is this for me?",
+    "In a ring, data is passed on in order, and a token decides who can send. Like a talking stick. So, no collisions.",
+    {
+     "cap": "But if one device in the ring breaks, the data can't be passed on.",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Peer-to-peer",
+   "layout": "term",
+   "heading": "Network architecture",
+   "term": "Peer-to-peer",
+   "def": "No server. Every device is equal, and shares and receives files.",
+   "example": "Cheap, but no central control",
+   "icon": "laptop",
+   "lines": [
+    "Architecture is about which job each device does. In peer-to-peer, there's no server, and every device is equal.",
+    "It's cheap, so it's great for homes and tiny offices. Napster used it to swap music, back in 1999.",
+    "But with no central control, every PC has to be set up by hand. No good for two hundred staff!"
+   ]
+  },
+  {
+   "title": "Client/server and thin client",
+   "layout": "compare",
+   "heading": "Client/server vs thin client",
+   "left": {
+    "title": "Client/server",
+    "kind": "acc"
+   },
+   "right": {
+    "title": "Thin client",
+    "kind": "acc"
+   },
+   "rows": [
+    {
+     "l": "Server gives files, logins, email",
+     "r": "Server does ALL the work",
+     "at": 0
+    },
+    {
+     "l": "PCs do their own work",
+     "r": "Basic screens, data stays on the server",
+     "at": 2
+    }
+   ],
+   "lines": [
+    "In client/server, servers provide files, logins, email, and printing. Our PCs, the clients, ask for them.",
+    "IT controls accounts, updates, and backups from one place. Secure, but it costs more, and needs IT staff.",
+    "A thin client goes further. It's a basic screen, and the server runs everything. Think supermarket tills.",
+    {
+     "cap": "Cheap, and the data stays safe. But if the server crashes on a Saturday afternoon, every till stops!",
+     "ram": "worried"
+    }
+   ]
+  },
+  {
+   "title": "Riverside Hotel",
+   "layout": "flow",
+   "heading": "Case study: the Riverside Hotel",
+   "steps": [
+    {
+     "head": "Wi-Fi everywhere",
+     "sub": "wireless mesh"
+    },
+    {
+     "head": "3 reception PCs",
+     "sub": "same live bookings"
+    },
+    {
+     "head": "Client/server",
+     "sub": "no double-booking",
+     "kind": "good"
+    },
+    {
+     "head": "Backup server",
+     "sub": "for busy Saturdays",
+     "kind": "good"
+    }
+   ],
+   "lines": [
+    "The Riverside Hotel wants Wi-Fi everywhere, even by the pool. A wireless mesh covers it.",
+    "Three reception PCs need the same live booking records. So client/server: one copy, no double-booking.",
+    "Payments are locked down on the server, away from guest Wi-Fi.",
+    {
+     "cap": "And the distinction move: name the trade-off. The server's a single point of failure, so add a backup server.",
+     "ram": "point"
+    }
+   ]
+  },
+  {
+   "title": "Exam tip",
+   "layout": "tip",
+   "tip": "Recommend, justify, then name the trade-off",
+   "sub": "use the scenario's details, reject one other option, and say how to reduce the risk",
+   "lines": [
+    "Top tip for the exam. Recommend a topology or architecture, justify it with the scenario's details, then name a trade-off, and how to reduce it.",
+    "Now go and smash the quiz. Don't worry, I'll remember your score!"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "after": "c3",
+   "q": "Wi-Fi points pass data between each other, and traffic goes round a broken one. Which topology?",
+   "o": [
+    "Star",
+    "Wireless mesh",
+    "Ad-hoc"
+   ],
+   "a": 1,
+   "e": "Access points passing data on, with other routes = wireless mesh."
+  },
+  {
+   "after": "c6",
+   "q": "Supermarket tills are basic screens. The server runs everything. Which architecture?",
+   "o": [
+    "Peer-to-peer",
+    "Client/server",
+    "Thin client"
+   ],
+   "a": 2,
+   "e": "Devices that do almost no work themselves = thin client."
+  }
+ ]
+}
