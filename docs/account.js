@@ -293,7 +293,29 @@
     offline: 'You\'re offline. Connect to the internet and try again.'
   };
   const say = (kind, text) => { notice = { kind, html: esc(text) }; };
-  const privacy = `<p class="muted small-note">Your account stores only your username, a scrambled (hashed) password and your study progress. Questions you ask the AI helper and work you send for AI marking are saved for 30 days and can be seen by the site owner. No email or real name needed, so please don't use your full name as your username.</p>`;
+  const privacy = `<p class="muted small-note">Your account stores only your username, a scrambled (hashed) password and your study progress. If you turn on the iPhone widget setting, a short summary of your progress can be read with your username. Questions you ask the AI helper and work you send for AI marking are saved for 30 days and can be seen by the site owner. No email or real name needed, so please don't use your full name as your username.</p>`;
+
+  // ---------- iPhone widget sharing (functions/api/widget.js) ----------
+  // Off by default. When on, the widget can read a short summary of this account's progress by username.
+  async function renderWidgetCard() {
+    if (!$('ac-widget')) return;
+    const r = await api('GET', 'api/widget?me=1');
+    const box = $('ac-widget'); // the page may have been redrawn while this loaded
+    if (!box) return;
+    if (!r.ok) { box.innerHTML = '<p class="muted">The widget setting couldn\'t load. Check your connection.</p>'; return; }
+    const on = !!r.data.share;
+    box.innerHTML = `<div><div class="code">IPHONE WIDGET</div><h3 style="margin:4px 0 0">Let my widget see my progress</h3></div>
+      <p>Turn this on so the <strong>Study Hub Today</strong> widget on your iPhone shows the same progress as this site: your overall %, lessons at 100%, the lesson to do next and whether you've done Today's revision.</p>
+      <p class="muted small-note">While it's on, anyone who knows your username can see that short summary (no answers, marks or AI feedback). It's off unless you turn it on, and you can turn it off at any time.</p>
+      <div class="row"><button class="btn ${on ? 'ghost' : ''}" id="ac-widget-go" type="button" aria-pressed="${on}">${on ? 'Turn off' : 'Turn on'}</button><span class="status">${on ? '✓ On: your widget can see your progress' : 'Off'}</span></div>`;
+    const b = box.querySelector('#ac-widget-go');
+    b.onclick = async () => {
+      b.disabled = true;
+      const res = await api('POST', 'api/widget', { share: !on });
+      if (!res.ok) { b.disabled = false; box.querySelector('.status').textContent = 'That didn\'t work. Try again.'; return; }
+      renderWidgetCard();
+    };
+  }
 
   function render() {
     const body = $('ac-body');
@@ -312,6 +334,7 @@
           <div class="row"><button class="btn" id="ac-syncnow" type="button">Sync now</button><button class="btn ghost" id="ac-logout" type="button">Sign out</button></div>
           <p class="muted small-note">Signing out removes your progress from this device (it stays safe in your account). Good for shared computers.</p>
         </div>
+        <div class="card stack" id="ac-widget"><p class="muted">Checking your widget setting…</p></div>
         <details class="card"><summary><strong>Change my password</strong></summary>
           <form class="stack" id="ac-pw-form" style="margin-top:10px">
             <p>If an admin gave you a temporary password, change it here to one only you know. This signs you out on your other devices.</p>
@@ -365,6 +388,7 @@
     on('ac-copy', async () => { try { await navigator.clipboard.writeText(recovery); $('ac-copy').textContent = 'Copied ✓'; } catch (e) { $('ac-copy').textContent = 'Select and copy it yourself'; } });
     on('ac-saved', () => { recovery = null; if (goAfter !== null) leaveGate(); else render(); });
     on('ac-syncnow', () => fullSync());
+    if ($('ac-widget')) renderWidgetCard();
     on('ac-logout', logout);
     // Show / hide the password so people can check what they typed (especially when creating an account).
     on('ac-pw-show', () => {
