@@ -627,6 +627,110 @@ def build():
         "Three risks: the device, which may be shared or personal (fix: a company laptop and screen lock); the network, which is home or public Wi-Fi (fix: a VPN and changing the router password); "
         "and the surroundings, where others can see or hear (fix: a private space for calls).", b)
 
+    # ---------- Lesson 32: physical topologies ----------
+    def sw(cx, cy, w=46, cls="acc"):
+        return R(cx - w / 2, cy - 11, w, 22, cls, 5)
+    b = T(20, 26, "PHYSICAL TOPOLOGIES", "h", "start")
+    panels = [("Star", 30), ("Extended star", 270), ("Hierarchical (tree)", 510)]
+    for nm, x in panels:
+        b += R(x, 40, 220, 214, "dim", 12) + T(x + 110, 64, nm, "tb")
+    # star
+    cx, cy = 140, 160
+    for i in range(6):
+        import math
+        a = math.pi * 2 * i / 6
+        px, py = cx + 70 * math.cos(a), cy + 60 * math.sin(a)
+        b += P(f"M{cx} {cy} L{px:.0f} {py:.0f}", "ln") + computer(round(px), round(py))
+    b += sw(cx, cy) + T(cx, 244, "one central switch", "s")
+    # extended star
+    b += sw(380, 110, 54, "amb")
+    for i, x in enumerate([310, 380, 450]):
+        b += P(f"M380 110 L{x} 160", "ln") + sw(x, 160, 40)
+        for dx in (-16, 16):
+            b += P(f"M{x} 160 L{x + dx} 200", "ln") + f'<rect x="{x + dx - 8}" y="196" width="16" height="11" rx="2" class="ic"/>'
+    b += T(380, 244, "small stars on a main switch", "s")
+    # hierarchical
+    b += sw(620, 96, 54, "amb")
+    for x in (570, 670):
+        b += P(f"M620 96 L{x} 146", "ln") + sw(x, 146, 40, "acc")
+        for dx in (-22, 22):
+            b += P(f"M{x} 146 L{x + dx} 196", "ln") + sw(x + dx, 196, 30, "box")
+    b += T(620, 230, "core \u2192 distribution \u2192 access", "s") + T(620, 247, "layers: easy to keep apart", "s")
+    # second row: mesh, wireless mesh, ad-hoc
+    rows = [("Mesh", 30), ("Wireless mesh", 270), ("Ad-hoc", 510)]
+    for nm, x in rows:
+        b += R(x, 266, 220, 200, "dim", 12) + T(x + 110, 290, nm, "tb")
+    pts = [(80, 330), (190, 330), (60, 400), (140, 420), (210, 400)]
+    for i in range(len(pts)):
+        for j in range(i + 1, len(pts)):
+            if (i, j) not in ((0, 4), (1, 2)):
+                b += P(f"M{pts[i][0]} {pts[i][1]} L{pts[j][0]} {pts[j][1]}", "ln")
+    for x, y in pts:
+        b += computer(x, y)
+    b += T(140, 456, "many routes between devices", "s")
+    wp = [(320, 340), (420, 330), (460, 410), (360, 420)]
+    for i in range(4):
+        x1, y1 = wp[i]; x2, y2 = wp[(i + 1) % 4]
+        b += P(f"M{x1} {y1} L{x2} {y2}", "ln-acc dash")
+    for x, y in wp:
+        b += f'<circle cx="{x}" cy="{y}" r="12" class="acc"/>' + P(f"M{x - 6} {y - 2} q6 -7 12 0 M{x - 3} {y + 2} q3 -3 6 0", "ic")
+    b += T(380, 456, "Wi-Fi points pass data on", "s")
+    b += computer(560, 370) + computer(680, 370) + f'<rect x="612" y="396" width="16" height="26" rx="3" class="ic"/>'
+    b += P("M578 370 L662 370", "ln-acc dash") + P("M570 384 L612 408 M670 384 L628 408", "ln-acc dash")
+    b += T(620, 352, "no router, no switch", "s") + T(620, 456, "quick, but hard to control", "s")
+    svg("topologies", 760, 486, "Physical network topologies",
+        "Six small diagrams. Star: six computers, each with its own cable to one central switch. "
+        "Extended star: a main switch with three smaller switches plugged into it, each with its own computers: small stars on a main switch. "
+        "Hierarchical or tree: layers of switches, a core switch at the top, distribution switches in the middle and access switches at the bottom, which makes it easy to keep parts apart. "
+        "Mesh: five computers each linked to several others, so data has many routes. "
+        "Wireless mesh: four Wi-Fi points linked to each other wirelessly in a loop, passing data on. "
+        "Ad-hoc: two laptops and a phone linked straight to each other with no router or switch: quick, but hard to control.", b)
+
+    # ---------- Lesson 32: logical bus vs logical ring ----------
+    b = T(20, 26, "HOW DATA MOVES: LOGICAL BUS VS LOGICAL RING", "h", "start")
+    b += T(190, 58, "Logical bus", "tb") + P("M40 130 H340", "ln-acc")
+    for x in (70, 150, 230, 310):
+        b += P(f"M{x} 130 V160", "ln") + computer(x, 176)
+    for x in (110, 190, 270):
+        b += A(150, 112, x + 40, 112, "acc") if x == 190 else ""
+    b += T(190, 104, "message goes to everyone", "s") + T(190, 222, "each checks: is this for me?", "s") + T(190, 242, "only one can send at a time", "s")
+    b += P("M380 44 V250", "ln dash")
+    import math
+    b += T(570, 58, "Logical ring", "tb") + '<circle cx="570" cy="150" r="62" class="ln-acc" fill="none"/>'
+    for i in range(5):
+        a = -math.pi / 2 + math.pi * 2 * i / 5
+        b += computer(round(570 + 62 * math.cos(a)), round(150 + 62 * math.sin(a)) + 6)
+    b += f'<circle cx="632" cy="124" r="9" class="solid-amb"/>' + T(650, 120, "token", "s", "start")
+    b += T(570, 236, "passed on in order; the token", "s") + T(570, 254, "decides who sends: no collisions", "s")
+    svg("logical-topologies", 760, 272, "Logical bus and logical ring",
+        "On the left, a logical bus: four computers hang off one shared line. A message goes to everyone; each device checks whether it is for them, and only one device can send at a time. "
+        "On the right, a logical ring: five computers in a circle pass data on in order. A token travels round the ring and decides who can send, so there are no collisions.", b)
+
+    # ---------- Lesson 32: network architectures ----------
+    b = T(20, 26, "NETWORK ARCHITECTURE: WHAT JOB EACH DEVICE DOES", "h", "start")
+    cols = [("Peer-to-peer", 30, "good"), ("Client/server", 275, "acc"), ("Thin client", 520, "amb")]
+    for nm, x, cls in cols:
+        b += R(x, 40, 210, 250, "dim", 12) + T(x + 105, 64, nm, "tb")
+    p2 = [(85, 120), (185, 120), (85, 200), (185, 200)]
+    for i in range(4):
+        for j in range(i + 1, 4):
+            b += P(f"M{p2[i][0]} {p2[i][1]} L{p2[j][0]} {p2[j][1]}", "ln")
+    for x, y in p2:
+        b += computer(x, y)
+    b += T(135, 248, "no server: all equal", "s") + T(135, 268, "cheap, no central control", "s")
+    b += server(380, 106) + T(380, 138, "server", "s")
+    for x in (310, 380, 450):
+        b += A(380, 146, x, 190, "acc", both=True) + computer(x, 208)
+    b += T(380, 248, "server gives files, logins", "s") + T(380, 268, "email; IT controls it all", "s")
+    b += server(625, 106) + T(625, 138, "does all the work", "s")
+    for x in (560, 625, 690):
+        b += A(625, 146, x, 190, "ln", both=True) + f'<rect x="{x - 13}" y="196" width="26" height="18" rx="3" class="ic"/>'
+    b += T(625, 248, "basic screens: show it,", "s") + T(625, 268, "send clicks back", "s")
+    svg("architectures", 760, 308, "Peer-to-peer, client/server and thin client",
+        "Three columns. Peer-to-peer: four computers all linked to each other with no server; all equal, cheap, but no central control. "
+        "Client/server: one server with arrows to three client computers; the server gives files, logins and email, and IT controls it all from one place. "
+        "Thin client: one server that does all the work, linked to three basic screens that only show the screen and send clicks back.", b)
+
 
 if __name__ == "__main__":
     build()

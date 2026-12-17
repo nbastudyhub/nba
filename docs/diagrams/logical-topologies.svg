@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img" aria-labelledby="t d"><title id="t">Logical bus and logical ring</title><desc id="d">On the left, a logical bus: four computers hang off one shared line. A message goes to everyone; each device checks whether it is for them, and only one device can send at a time. On the right, a logical ring: five computers in a circle pass data on in order. A token travels round the ring and decides who can send, so there are no collisions.</desc><style>
+.bg{fill:#0a2b4b}
+.t{font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f2f6fa}
+.tb{font:700 17px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f2f6fa}
+.s{font:500 13px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#a3bbd0}
+.m{font:600 13px ui-monospace,Menlo,Consolas,monospace;fill:#f2f6fa}
+.h{font:700 12px ui-monospace,Menlo,Consolas,monospace;fill:#629cc3;letter-spacing:.08em}
+.w{fill:#ffffff}
+.box{fill:#0f3557;stroke:#2c5a80;stroke-width:1.5}
+.acc{fill:#123c60;stroke:#629cc3;stroke-width:1.5}
+.bad{fill:#3d1a2c;stroke:#ff5a5c;stroke-width:1.5}
+.good{fill:#0f3b3a;stroke:#4cc38a;stroke-width:1.5}
+.amb{fill:#33301f;stroke:#f2b544;stroke-width:1.5}
+.dim{fill:#0c3052;stroke:#24496b;stroke-width:1.5}
+.solid-acc{fill:#629cc3}.solid-bad{fill:#3f7aa3}.solid-good{fill:#2f9a5f}.solid-amb{fill:#c98f22}.solid-ink{fill:#f2f6fa}
+.ln{stroke:#a3bbd0;stroke-width:2;fill:none}
+.ln-acc{stroke:#629cc3;stroke-width:2.2;fill:none}
+.ln-bad{stroke:#ff5a5c;stroke-width:2.2;fill:none}
+.ln-good{stroke:#4cc38a;stroke-width:2.2;fill:none}
+.dash{stroke-dasharray:6 5}
+.tx-acc{fill:#629cc3}.tx-bad{fill:#ff5a5c}.tx-good{fill:#4cc38a}.tx-amb{fill:#f2b544}
+.ic{fill:none;stroke:#f2f6fa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-bad{fill:none;stroke:#ff5a5c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-acc{fill:none;stroke:#629cc3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mk-ln{fill:#a3bbd0}.mk-acc{fill:#629cc3}.mk-bad{fill:#ff5a5c}.mk-good{fill:#4cc38a}
+</style><defs><marker id="a-ln" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-ln"/></marker><marker id="a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-acc"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-bad"/></marker><marker id="a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="mk-good"/></marker></defs><rect class="bg" width="760" height="272" rx="16"/><text x="20" y="26" class="h" text-anchor="start">HOW DATA MOVES: LOGICAL BUS VS LOGICAL RING</text><text x="190" y="58" class="tb" text-anchor="middle">Logical bus</text><path d="M40 130 H340" class="ln-acc"/><path d="M70 130 V160" class="ln"/><rect x="55" y="163" width="30" height="20" rx="3" class="ic"/><path d="M63 189 h14 M70 183 v6" class="ic"/><path d="M150 130 V160" class="ln"/><rect x="135" y="163" width="30" height="20" rx="3" class="ic"/><path d="M143 189 h14 M150 183 v6" class="ic"/><path d="M230 130 V160" class="ln"/><rect x="215" y="163" width="30" height="20" rx="3" class="ic"/><path d="M223 189 h14 M230 183 v6" class="ic"/><path d="M310 130 V160" class="ln"/><rect x="295" y="163" width="30" height="20" rx="3" class="ic"/><path d="M303 189 h14 M310 183 v6" class="ic"/><path d="M150 112 L230 112" class="ln-acc" marker-end="url(#a-acc)"/><text x="190" y="104" class="s" text-anchor="middle">message goes to everyone</text><text x="190" y="222" class="s" text-anchor="middle">each checks: is this for me?</text><text x="190" y="242" class="s" text-anchor="middle">only one can send at a time</text><path d="M380 44 V250" class="ln dash"/><text x="570" y="58" class="tb" text-anchor="middle">Logical ring</text><circle cx="570" cy="150" r="62" class="ln-acc" fill="none"/><rect x="555" y="81" width="30" height="20" rx="3" class="ic"/><path d="M563 107 h14 M570 101 v6" class="ic"/><rect x="614" y="124" width="30" height="20" rx="3" class="ic"/><path d="M622 150 h14 M629 144 v6" class="ic"/><rect x="591" y="193" width="30" height="20" rx="3" class="ic"/><path d="M599 219 h14 M606 213 v6" class="ic"/><rect x="519" y="193" width="30" height="20" rx="3" class="ic"/><path d="M527 219 h14 M534 213 v6" class="ic"/><rect x="496" y="124" width="30" height="20" rx="3" class="ic"/><path d="M504 150 h14 M511 144 v6" class="ic"/><circle cx="632" cy="124" r="9" class="solid-amb"/><text x="650" y="120" class="s" text-anchor="start">token</text><text x="570" y="236" class="s" text-anchor="middle">passed on in order; the token</text><text x="570" y="254" class="s" text-anchor="middle">decides who sends: no collisions</text></svg>

@@ -1,0 +1,808 @@
+{
+ "id": "lesson-32-b1-2-b1-3-network-topologies-and-architecture",
+ "title": "Lesson 32 - B1.2-B1.3 Network Topologies and Architecture",
+ "code": "IT · Unit 2 · B1.2–B1.3",
+ "subject": "Information Technology",
+ "added": "2026-12-17",
+ "bigQuestion": "How should a network be laid out, and who does which job?",
+ "sections": [
+  {
+   "heading": "Flying start (warm-up)",
+   "text": "Have a go at each one before reading the answer.",
+   "points": [
+    "1. A Teams message to a friend on the floor above: your PC → the switch in your room → a main switch (and the internet, to Microsoft's servers and back) → the switch upstairs → your friend's PC. It passes through several devices, not straight across",
+    "2. A LAN covers one site; a WAN joins sites that are far apart, using lines owned by other companies",
+    "3. If the main switch in the room stops working, every PC plugged into it loses the network: that's a single point of failure",
+    "Prior knowledge: network types (LAN, WLAN, WAN, SAN, PAN, the internet) and physical vs logical diagrams from last lesson",
+    "Today: physical topologies (star, extended star, tree, mesh, wireless mesh, ad-hoc), logical topologies (bus and ring), and network architecture (peer-to-peer, client/server, thin client). Exam questions ask you to recommend a topology and architecture for a business, with reasons"
+   ]
+  },
+  {
+   "heading": "What is a network topology?",
+   "text": "A network topology is the shape of a network: how the devices are connected (physical) and how data moves between them (logical).",
+   "points": [
+    "Example: a classroom uses a star topology. Every PC has its own cable back to one switch in the corner of the room",
+    "Why it matters: it helps plan where cables, switches and Wi-Fi points go",
+    "It also shows the weak spots: if the middle box fails, who loses the network?",
+    "Topology = how things are connected. Architecture = what job each device does"
+   ]
+  },
+  {
+   "heading": "Star topology",
+   "text": "Every device has its own cable to one central box (a switch), and all messages go through the middle. It's the most common layout.",
+   "table": {
+    "head": [
+     "Advantages",
+     "Disadvantages"
+    ],
+    "rows": [
+     [
+      "One broken cable only knocks out one device",
+      "If the switch fails, everyone is offline (a single point of failure)"
+     ],
+     [
+      "Easy to add a new device",
+      "Only as many devices as the switch has ports"
+     ]
+    ]
+   },
+   "points": [
+    "A room with 32 PCs on one switch: if the switch dies, all 32 PCs lose the network at once"
+   ],
+   "diagram": {
+    "src": "diagrams/topologies.svg",
+    "alt": "Six small diagrams. Star: six computers, each with its own cable to one central switch. Extended star: a main switch with three smaller switches plugged into it, each with its own computers: small stars on a main switch. Hierarchical or tree: layers of switches, core at the top, distribution in the middle and access at the bottom, which makes it easy to keep parts apart. Mesh: five computers each linked to several others, so data has many routes. Wireless mesh: four Wi-Fi points linked to each other wirelessly, passing data on. Ad-hoc: two laptops and a phone linked straight to each other with no router or switch: quick, but hard to control.",
+    "caption": "The six physical topologies. Look for the middle box, the layers, or the links between devices."
+   }
+  },
+  {
+   "heading": "When one star isn't big enough: extended star and hierarchical (tree)",
+   "text": "Bigger sites join several stars together.",
+   "table": {
+    "head": [
+     "Topology",
+     "How it works",
+     "Used for"
+    ],
+    "rows": [
+     [
+      "Extended star",
+      "A star of stars: smaller switches plug into one main switch",
+      "A building with several floors, e.g. one switch per floor linked to a main switch"
+     ],
+     [
+      "Hierarchical (tree)",
+      "Set out in layers like a family tree: core → distribution → access",
+      "Hospitals, universities and big firms. Easy to keep departments apart"
+     ]
+    ]
+   },
+   "points": [
+    "What makes a tree hierarchical rather than just an extended star: it's planned in clear layers (a fast core backbone, then distribution, then access switches), not just switches hung off one main switch",
+    "A hospital keeps A&E's network separate from the admin office so a fault, overload or attack in admin can't stop urgent patient care, and clinical data stays apart from general office traffic"
+   ]
+  },
+  {
+   "heading": "Mesh and wireless mesh",
+   "text": "In a mesh, devices link to lots of other devices, so data has more than one route. If one link breaks, data takes another way. The internet works like this.",
+   "points": [
+    "Wireless mesh: Wi-Fi points pass data between each other to get rid of dead spots, e.g. mesh Wi-Fi at home, stadiums and hotels. If one point fails, traffic goes round it through the others",
+    "The catch: more hops can slow things down, and every point must be secured",
+    "A wireless mesh suits a stadium better than one star network: it covers a huge area without running cables to every point, and if one access point fails traffic reroutes, so the concourse doesn't lose Wi-Fi"
+   ]
+  },
+  {
+   "heading": "Ad-hoc networks",
+   "text": "An ad-hoc network is a quick network made on the spot. Devices connect straight to each other, wired or wireless, with no router or switch. It's often linked to BYOD.",
+   "table": {
+    "head": [
+     "Advantage",
+     "Disadvantage"
+    ],
+    "rows": [
+     [
+      "Quick and free to set up",
+      "Hard to secure or control from one place"
+     ]
+    ]
+   },
+   "points": [
+    "You use these already: hotspotting your laptop to your phone, or AirDropping a photo",
+    "Example: a wedding photographer at a venue with no Wi-Fi shares files straight between her phone, laptop and the videographer's laptop"
+   ]
+  },
+  {
+   "heading": "How data moves: logical bus and logical ring",
+   "text": "Logical topology is about how data flows, not where the cables go.",
+   "table": {
+    "head": [
+     "",
+     "Logical bus",
+     "Logical ring"
+    ],
+    "rows": [
+     [
+      "How data moves",
+      "Data goes to everyone on one shared line",
+      "Data is passed on in order, device to device"
+     ],
+     [
+      "Who can send",
+      "Each device checks 'is this for me?'; only one device can send at a time",
+      "A 'token' decides who can send, so there are no crashes (collisions)"
+     ],
+     [
+      "Think of it as",
+      "Shouting a name across the class",
+      "Passing a talking stick round a circle"
+     ]
+    ]
+   },
+   "points": [
+    "In a ring, if one device breaks, the data can't be passed on, so the ring stops working (unless there's a way round)",
+    "Old 1990s office networks used one shared cable where every PC sees every message: a logical bus",
+    "An old factory control system that passes a message between devices in a fixed order, where only the holder can send: a logical ring"
+   ],
+   "diagram": {
+    "src": "diagrams/logical-topologies.svg",
+    "alt": "On the left, a logical bus: four computers hang off one shared line. A message goes to everyone; each device checks whether it is for them, and only one device can send at a time. On the right, a logical ring: five computers in a circle pass data on in order. A token travels round the ring and decides who can send, so there are no collisions.",
+    "caption": "Bus: everyone hears it. Ring: it's passed along in order with a token."
+   }
+  },
+  {
+   "heading": "Network architecture: P2P, client/server and thin client",
+   "text": "Architecture is about what job each device does.",
+   "table": {
+    "head": [
+     "Architecture",
+     "How it works",
+     "Advantages",
+     "Disadvantages",
+     "Good for"
+    ],
+    "rows": [
+     [
+      "Peer-to-peer (P2P)",
+      "No server. Every device is equal, and each one shares and receives files",
+      "Cheap: nothing extra to buy",
+      "No central control: each device is set up by hand",
+      "Homes, small offices, quick sharing"
+     ],
+     [
+      "Client/server",
+      "Servers provide services (files, email, logins, printing, websites); clients (our PCs) ask for them. IT controls accounts, updates and backups from one place",
+      "Secure and easy to manage",
+      "Costs more and needs IT staff; server down = lots of people stuck",
+      "Schools, banks, most organisations"
+     ],
+     [
+      "Thin client",
+      "A basic device that does almost no work itself. The server runs the apps and keeps the files; the thin client shows the screen and sends your clicks back",
+      "Cheap devices, and data stays safe on the server",
+      "If the server or network fails, every device stops",
+      "Call centres, supermarket tills, GP reception desks"
+     ]
+    ]
+   },
+   "points": [
+    "Napster (1999) let millions swap music straight from each other's PCs (peer-to-peer). It was shut down in 2001",
+    "P2P wouldn't work well for 200 staff: there's no central control, so every PC's security and sharing would have to be set up by hand",
+    "When you log in to a school PC, your password is checked by a server, not your PC: that's client/server",
+    "If the supermarket's server crashes at 5pm on a Saturday, every thin-client till stops. Reduce the risk with a backup server, or tills that can keep working offline for a while"
+   ],
+   "diagram": {
+    "src": "diagrams/architectures.svg",
+    "alt": "Three columns. Peer-to-peer: four computers all linked to each other with no server; all equal, cheap, but no central control. Client/server: one server with arrows to three client computers; the server gives files, logins and email, and IT controls it all from one place. Thin client: one server that does all the work, linked to three basic screens that only show the screen and send clicks back.",
+    "caption": "Is there a server? If so, does the device do its own work (client/server) or almost none (thin client)?"
+   }
+  },
+  {
+   "heading": "Case study: the Riverside Hotel",
+   "text": "The Riverside Hotel has 4 floors and 60 rooms. Guests want Wi-Fi everywhere, even out by the pool. Booking and payments must be kept away from guest Wi-Fi. Staff carry handheld devices. Three reception PCs need the same live booking records, which must sync with head office in Leeds.",
+   "points": [
+    "Topology: e.g. a hierarchical/extended star for the wired network, with a wireless mesh for guest Wi-Fi everywhere (including the pool). Keep guest Wi-Fi in a separate segment from bookings and payments",
+    "Architecture: client/server, because three reception PCs need the same live booking records",
+    "Merit answer: 'I would use client/server because it has a server... It is more secure than peer-to-peer and easier to manage.'",
+    "Distinction answer: 'Client/server suits the Riverside best. Three reception PCs need the same live booking records, so storing them once on a server means no room is double-booked. Payments can be locked down on the server, away from guest Wi-Fi. The trade-off is that the server is a single point of failure: if it crashes on a busy Saturday, reception can't check anyone in, so the hotel needs a backup server.'",
+    "What makes B a Distinction: it uses the hotel's own details, explains WHY (no double-booking, payments kept apart), and names a trade-off and how to reduce it"
+   ]
+  },
+  {
+   "heading": "Revision booklet: watch out",
+   "text": "Common mistakes from your teacher's revision booklet. Check you avoid them.",
+   "points": [
+    "Physical topology is the cabling layout. Logical topology is how data flows. A network can be a physical star and a logical bus",
+    "In a logical bus, all devices see data sent on the shared medium, so traffic can be seen by other devices",
+    "A thin client depends on the server and the network. If they fail, the thin client can't work",
+    "Peer-to-peer is cheap for small groups, but security is set on each machine, not centrally",
+    "Ad-hoc networks mix wired and wireless for BYOD and are hard to control, so they're a security risk"
+   ]
+  },
+  {
+   "heading": "Plenary and exam technique",
+   "text": "Check you can answer these.",
+   "points": [
+    "A two-person home business sharing a printer and a few files: peer-to-peer, because it's cheap and there's no need for a server or IT staff",
+    "A 200-seat call centre where staff use the same system all day: thin client (or client/server), because the server runs the one system centrally and devices are cheap",
+    "A large hospital that must keep clinical and admin networks apart: hierarchical (tree) topology, because its layers make it easy to keep departments separate",
+    "Challenge: thin client can't work at all if its server goes down; the risk is that everyone stops at once, so it needs a backup server and resilient network",
+    "Recommend / justify = name a specific choice and say why it suits THIS scenario. Then defend it against one option you rejected, and explain one way it could fail and how to reduce that risk"
+   ]
+  }
+ ],
+ "keyIdea": "Physical topology is how devices are connected: star (one central switch, a single point of failure), extended star and hierarchical tree (layers, easy to keep departments apart), mesh and wireless mesh (many routes, so data goes round a failure) and ad-hoc (quick, but hard to control). Logical topology is how data moves: a bus sends to everyone, a ring passes data on in order with a token. Architecture is what each device does: peer-to-peer (no server, cheap, no control), client/server (central control and security, but costs more) and thin client (cheap devices, data safe on the server, but nothing works if the server fails).",
+ "flashcards": [
+  [
+   "Network topology",
+   "The shape of a network: how devices are connected (physical) and how data moves between them (logical)"
+  ],
+  [
+   "Physical topology",
+   "How the devices and cables are actually connected"
+  ],
+  [
+   "Logical topology",
+   "How data flows between devices, whatever the cabling"
+  ],
+  [
+   "Star topology",
+   "Every device has its own cable to one central switch; all messages go through the middle"
+  ],
+  [
+   "Single point of failure",
+   "One part that, if it fails, stops everything, e.g. the central switch in a star"
+  ],
+  [
+   "Extended star",
+   "A star of stars: smaller switches plug into one main switch, e.g. one per floor"
+  ],
+  [
+   "Hierarchical (tree) topology",
+   "Switches set out in layers (core, distribution, access); used by hospitals, universities and big firms; easy to keep departments apart"
+  ],
+  [
+   "Core / distribution / access",
+   "The three layers of a hierarchical network: fast backbone, then building switches, then room or ward switches"
+  ],
+  [
+   "Mesh topology",
+   "Devices link to lots of other devices, so data has more than one route and can go round a broken link"
+  ],
+  [
+   "Wireless mesh",
+   "Wi-Fi points pass data between each other to remove dead spots; more hops can slow it, and every point must be secured"
+  ],
+  [
+   "Ad-hoc network",
+   "A quick network made on the spot: devices connect straight to each other with no router or switch; hard to secure"
+  ],
+  [
+   "Logical bus",
+   "Data goes to everyone on one shared line; each device checks if it's for them; only one can send at a time"
+  ],
+  [
+   "Logical ring",
+   "Data is passed on in order from device to device; a token decides who can send, so there are no collisions"
+  ],
+  [
+   "Token",
+   "The 'talking stick' in a logical ring: only the device holding it can send"
+  ],
+  [
+   "Collision",
+   "When two devices send at the same time on a shared line and the data crashes"
+  ],
+  [
+   "Network architecture",
+   "What job each device does on the network"
+  ],
+  [
+   "Peer-to-peer (P2P)",
+   "No server: every device is equal and shares and receives files; cheap but no central control"
+  ],
+  [
+   "Client/server",
+   "Servers provide services (files, email, logins, printing); clients ask for them; IT controls everything centrally"
+  ],
+  [
+   "Server",
+   "A computer that provides services, such as files, logins, email or printing, to clients"
+  ],
+  [
+   "Client",
+   "A device that asks a server for services, e.g. a school PC"
+  ],
+  [
+   "Thin client",
+   "A basic device that does almost no work; the server runs the apps and keeps the files, and it shows the screen and sends clicks back"
+  ],
+  [
+   "Napster (1999–2001)",
+   "A peer-to-peer service that let millions swap music straight from each other's PCs; shut down in 2001"
+  ],
+  [
+   "Physical star, logical bus",
+   "A network can be cabled as a star but still send data to everyone like a bus"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is the main weakness of a star topology?",
+   "o": [
+    "One broken cable stops everyone",
+    "If the central switch fails, everyone is offline",
+    "It can't have more than two devices",
+    "Data goes round in a circle"
+   ],
+   "a": 1,
+   "e": "The switch is a single point of failure."
+  },
+  {
+   "q": "In a star, what happens if one device's cable breaks?",
+   "o": [
+    "Only that device loses the network",
+    "Every device loses the network",
+    "The switch shuts down",
+    "Data reroutes through another device"
+   ],
+   "a": 0,
+   "e": "Each device has its own cable, so only that one is affected."
+  },
+  {
+   "q": "Smaller switches on each floor all plug into one main switch. Which topology?",
+   "o": [
+    "Star",
+    "Ad-hoc",
+    "Extended star",
+    "Logical ring"
+   ],
+   "a": 2,
+   "e": "A star of stars = extended star."
+  },
+  {
+   "q": "Which topology is set out in layers like core, distribution and access?",
+   "o": [
+    "Mesh",
+    "Hierarchical (tree)",
+    "Ad-hoc",
+    "Logical bus"
+   ],
+   "a": 1,
+   "e": "Hierarchical networks are built in layers."
+  },
+  {
+   "q": "Why does a mesh topology keep working if one link breaks?",
+   "o": [
+    "It has no cables",
+    "It uses a token",
+    "Data takes another route",
+    "It has a backup switch"
+   ],
+   "a": 2,
+   "e": "Devices link to many others, so there's more than one path."
+  },
+  {
+   "q": "What's a catch of wireless mesh?",
+   "o": [
+    "It can't remove dead spots",
+    "More hops can slow things down, and every point must be secured",
+    "It only works with one device",
+    "It needs a token"
+   ],
+   "a": 1,
+   "e": "Each hop adds delay, and each access point is a way in."
+  },
+  {
+   "q": "You share your phone's data with your laptop on a train. Which topology?",
+   "o": [
+    "Ad-hoc",
+    "Star",
+    "Hierarchical",
+    "Client/server"
+   ],
+   "a": 0,
+   "e": "A quick device-to-device network with no router = ad-hoc."
+  },
+  {
+   "q": "Why are ad-hoc networks a security risk?",
+   "o": [
+    "They're very expensive",
+    "They're hard to secure or control from one place",
+    "They always use cables",
+    "They block all traffic"
+   ],
+   "a": 1,
+   "e": "No central kit means no central control."
+  },
+  {
+   "q": "In a logical bus, how does a device know a message is for it?",
+   "o": [
+    "It holds the token",
+    "Each device checks every message: is this for me?",
+    "The switch sends it only there",
+    "The server tells it"
+   ],
+   "a": 1,
+   "e": "Everyone hears every message on the shared line."
+  },
+  {
+   "q": "What does the token do in a logical ring?",
+   "o": [
+    "Encrypts the data",
+    "Decides who can send, so there are no collisions",
+    "Connects to the internet",
+    "Stores the files"
+   ],
+   "a": 1,
+   "e": "Only the device holding the token can send."
+  },
+  {
+   "q": "In a logical ring, what happens if one device breaks?",
+   "o": [
+    "Nothing changes",
+    "Data speeds up",
+    "The data can't be passed on, so the ring stops",
+    "Data goes to everyone"
+   ],
+   "a": 2,
+   "e": "Data is passed in order, so a broken device breaks the chain."
+  },
+  {
+   "q": "Which architecture has no server, with every device equal?",
+   "o": [
+    "Peer-to-peer",
+    "Client/server",
+    "Thin client",
+    "Hierarchical"
+   ],
+   "a": 0,
+   "e": "P2P: every device shares and receives."
+  },
+  {
+   "q": "Why is client/server more secure than P2P?",
+   "o": [
+    "It has no cables",
+    "IT controls accounts, updates and backups from one place",
+    "It's cheaper",
+    "Every device is equal"
+   ],
+   "a": 1,
+   "e": "Central control of security, logins and backups."
+  },
+  {
+   "q": "A thin client…",
+   "o": [
+    "does all the processing itself",
+    "stores all the files locally",
+    "shows the screen and sends clicks to a server that does the work",
+    "has no network connection"
+   ],
+   "a": 2,
+   "e": "The server runs the apps and keeps the files."
+  },
+  {
+   "q": "What's the biggest risk of thin clients?",
+   "o": [
+    "They store too much data",
+    "If the server or network fails, every device stops",
+    "They're expensive",
+    "They can't use a keyboard"
+   ],
+   "a": 1,
+   "e": "They depend completely on the server and network."
+  },
+  {
+   "q": "What's the difference between topology and architecture?",
+   "o": [
+    "They mean the same",
+    "Topology = how things are connected; architecture = what job each device does",
+    "Architecture = the cables; topology = the server",
+    "Topology is only for Wi-Fi"
+   ],
+   "a": 1,
+   "e": "Layout vs roles."
+  },
+  {
+   "q": "True or false? Peer-to-peer networks make it easy to manage security centrally.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "e": "False. In P2P, security is set on each machine."
+  },
+  {
+   "q": "True or false? A thin client stores very little data on the device.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "e": "True. The server keeps the files, so losing a thin client is low risk."
+  }
+ ],
+ "apply": {
+  "title": "Name the topology or architecture",
+  "intro": "Worksheet scenarios. Look for the clue words.",
+  "items": [
+   {
+    "task": "A supermarket has three shop floors. Each floor has its own switch, and all three floor switches connect back to a main switch in the basement.",
+    "o": [
+     "Star",
+     "Extended star",
+     "Wireless mesh",
+     "Ad-hoc"
+    ],
+    "a": 1,
+    "e": "Floor switches into one main switch = extended star."
+   },
+   {
+    "task": "A wedding photographer at a venue with no Wi-Fi sets her phone and the videographer's laptop to share files straight with her laptop.",
+    "o": [
+     "Star",
+     "Hierarchical",
+     "Ad-hoc",
+     "Wireless mesh"
+    ],
+    "a": 2,
+    "e": "Direct device-to-device with no kit = ad-hoc."
+   },
+   {
+    "task": "A stadium covers its concourse with wireless access points that pass traffic to each other. If one fails, traffic goes round it.",
+    "o": [
+     "Wireless mesh",
+     "Star",
+     "Extended star",
+     "Ad-hoc"
+    ],
+    "a": 0,
+    "e": "Access points passing traffic between each other = wireless mesh."
+   },
+   {
+    "task": "A hospital uses three layers: a fast backbone connects a switch in each building, which then feeds a switch on each ward.",
+    "o": [
+     "Star",
+     "Ad-hoc",
+     "Extended star",
+     "Hierarchical (tree)"
+    ],
+    "a": 3,
+    "e": "Planned layers (core, distribution, access) = hierarchical."
+   },
+   {
+    "task": "A new dental practice with twelve PCs runs one cable from each PC back to a single switch in the manager's office.",
+    "o": [
+     "Star",
+     "Mesh",
+     "Hierarchical",
+     "Ad-hoc"
+    ],
+    "a": 0,
+    "e": "Each PC to one switch = star."
+   },
+   {
+    "task": "An office network from the 1990s uses one shared cable. Every PC sees every message and decides whether it's meant for it.",
+    "o": [
+     "Logical bus",
+     "Logical ring"
+    ],
+    "a": 0,
+    "e": "Everyone hears it = logical bus."
+   },
+   {
+    "task": "Data is passed from one device to the next in a set order until it gets back to the device that sent it.",
+    "o": [
+     "Logical bus",
+     "Logical ring"
+    ],
+    "a": 1,
+    "e": "Passed along in order = logical ring."
+   },
+   {
+    "task": "Three flatmates share a printer at home. Each laptop can share files with the others, and there's no central machine.",
+    "o": [
+     "Peer-to-peer",
+     "Client/server",
+     "Thin client"
+    ],
+    "a": 0,
+    "e": "No server, all equal = P2P."
+   },
+   {
+    "task": "A GP surgery uses basic reception devices that do almost no processing or storage. Patient records and apps run from a central machine.",
+    "o": [
+     "Peer-to-peer",
+     "Client/server",
+     "Thin client"
+    ],
+    "a": 2,
+    "e": "Devices that do almost nothing = thin client."
+   },
+   {
+    "task": "A law firm of 60 staff keeps all case files in one central place, with access rules set by the IT manager. Staff use ordinary office laptops.",
+    "o": [
+     "Peer-to-peer",
+     "Client/server",
+     "Thin client"
+    ],
+    "a": 1,
+    "e": "Central files and control, but laptops do their own work = client/server."
+   },
+   {
+    "task": "A music studio sets up a quick network so three engineers can swap recordings straight between their PCs.",
+    "o": [
+     "Peer-to-peer",
+     "Client/server",
+     "Thin client"
+    ],
+    "a": 0,
+    "e": "Direct sharing, no server = P2P."
+   },
+   {
+    "task": "A bank manages 5,000 staff accounts centrally. Logins, files, email and printing all run from dedicated machines in a secure data centre.",
+    "o": [
+     "Peer-to-peer",
+     "Client/server",
+     "Thin client"
+    ],
+    "a": 1,
+    "e": "Dedicated servers providing services = client/server."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "sc": "",
+   "q": "1. State what is meant by a network topology.",
+   "m": 1,
+   "pts": [
+    "The shape/layout of a network: how devices are connected (physical) and how data moves between them (logical)"
+   ],
+   "tip": "One clear sentence."
+  },
+  {
+   "sc": "A classroom has 32 PCs, each with its own cable to one switch.",
+   "q": "2. Explain one disadvantage of this topology.",
+   "m": 2,
+   "pts": [
+    "The switch is a single point of failure",
+    "So if it fails, all 32 PCs lose the network at once"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "",
+   "q": "3. Describe how data moves in a logical ring.",
+   "m": 3,
+   "pts": [
+    "Data is passed from one device to the next in a fixed order",
+    "A token goes round the ring, and only the device holding it can send",
+    "So there are no collisions (and the data travels round until it reaches the right device)"
+   ],
+   "tip": "Describe = linked points in order."
+  },
+  {
+   "sc": "A stadium needs Wi-Fi across its whole concourse.",
+   "q": "4. Explain why a wireless mesh suits the stadium better than one star network.",
+   "m": 2,
+   "pts": [
+    "Access points pass data between each other, covering a huge area without cables to each point",
+    "If one access point fails, traffic goes round it, so the concourse keeps its Wi-Fi"
+   ],
+   "tip": "Link both points to the stadium."
+  },
+  {
+   "sc": "A supermarket chain runs all its tills as low-spec terminals. When the central server goes down for maintenance, every till in the country stops.",
+   "q": "5. Explain one way the supermarket could reduce the risk of every till stopping.",
+   "m": 2,
+   "pts": [
+    "Have a backup server / failover (or let tills work offline for a while)",
+    "So if the main server goes down, the tills keep working and sales aren't lost"
+   ],
+   "tip": "Name the measure, then say how it helps."
+  },
+  {
+   "sc": "A music studio uses peer-to-peer so three engineers can swap recordings.",
+   "q": "6. Explain why P2P would stop working well if the studio grew to 50 engineers.",
+   "m": 2,
+   "pts": [
+    "There's no central control: every PC has to be set up and secured by hand",
+    "So with 50 PCs, managing sharing, security and backups becomes slow and error-prone"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "The Riverside Hotel has 4 floors and 60 rooms. Guests want Wi-Fi everywhere, even out by the pool. Booking and payments must be kept away from guest Wi-Fi. Staff carry handheld devices round the building. Three reception PCs need the same live booking records, and bookings must sync with head office in Leeds.",
+   "q": "7. Recommend an architecture for the Riverside Hotel's booking system. Justify your choice.",
+   "m": 4,
+   "pts": [
+    "Client/server",
+    "Three reception PCs need the same live booking records, so storing them once on a server stops double-booking",
+    "Payments can be locked down on the server, away from guest Wi-Fi",
+    "Trade-off: the server is a single point of failure, so the hotel needs a backup server"
+   ],
+   "tip": "Use the hotel's details (Answer B style): reason, security, trade-off and fix."
+  },
+  {
+   "sc": "Meridian Health Centre is a new GP surgery on a single site. The building has fourteen consulting rooms across two floors, a busy reception with four PCs at the front desk, and a back-office team of six administrators. The clinical records system must be tightly controlled and checked: the practice manager wants a clear log of who has opened which patient record. Reception staff need the same patient records as the doctors. Several visiting nurses bring tablets that move between consulting rooms during the day. The practice has a small IT budget and wants the network to be cheap to look after day-to-day.",
+   "q": "8(a). Recommend a physical topology for Meridian Health Centre, and justify your choice.",
+   "m": 3,
+   "pts": [
+    "Star / extended star (a switch on each floor linked to a main switch)",
+    "It's a single site over two floors, so each floor's PCs cable to their floor switch",
+    "Easy to add devices and cheap to look after; a broken cable only affects one PC (plus Wi-Fi access points for the nurses' tablets)"
+   ],
+   "tip": "Recommend, then justify with Meridian's details."
+  },
+  {
+   "sc": "Meridian Health Centre is a new GP surgery on a single site. The building has fourteen consulting rooms across two floors, a busy reception with four PCs at the front desk, and a back-office team of six administrators. The clinical records system must be tightly controlled and checked: the practice manager wants a clear log of who has opened which patient record. Reception staff need the same patient records as the doctors. Several visiting nurses bring tablets that move between consulting rooms during the day. The practice has a small IT budget and wants the network to be cheap to look after day-to-day.",
+   "q": "8(b). Recommend a network architecture (peer-to-peer, client/server or thin client), and justify your choice.",
+   "m": 3,
+   "pts": [
+    "Client/server",
+    "Clinical records are kept once on a server so reception and doctors see the same records",
+    "The server can log who opened which patient record and control access, as the practice manager wants"
+   ],
+   "tip": "Link to the audit log and shared records."
+  },
+  {
+   "sc": "Meridian Health Centre is a new GP surgery on a single site. The building has fourteen consulting rooms across two floors, a busy reception with four PCs at the front desk, and a back-office team of six administrators. The clinical records system must be tightly controlled and checked: the practice manager wants a clear log of who has opened which patient record. Reception staff need the same patient records as the doctors. Several visiting nurses bring tablets that move between consulting rooms during the day. The practice has a small IT budget and wants the network to be cheap to look after day-to-day.",
+   "q": "8(c). Identify one trade-off in your design, and explain how the practice could reduce its impact.",
+   "m": 3,
+   "pts": [
+    "The server (or central switch) is a single point of failure",
+    "If it crashes at 8:30 on Monday, no one can open patient records or book appointments",
+    "Reduce it with a backup server / regular tested backups / a spare switch, so service can be restored quickly"
+   ],
+   "tip": "Name the trade-off, its effect on Meridian, and a fix."
+  },
+  {
+   "sc": "Oaklands Library has 30 public PCs. Members of the public often save files and change settings. The council wants to replace the PCs with thin clients connected to a server.",
+   "q": "9(a). Explain one security benefit of thin clients for the library.",
+   "m": 2,
+   "pts": [
+    "Files and settings are kept on the server, not the public device",
+    "So members of the public can't save malware or change settings, and losing a device exposes little data"
+   ],
+   "tip": "Link to the public PCs."
+  },
+  {
+   "sc": "Oaklands Library has 30 public PCs. Members of the public often save files and change settings. The council wants to replace the PCs with thin clients connected to a server.",
+   "q": "9(b). Explain one drawback of thin clients for the library.",
+   "m": 2,
+   "pts": [
+    "They depend on the server and the network",
+    "So if either fails, all 30 public PCs stop working at once"
+   ],
+   "tip": "Point + linked reason."
+  },
+  {
+   "sc": "",
+   "q": "10. Explain why client/server is more suitable than peer-to-peer for a council with 400 staff.",
+   "m": 2,
+   "pts": [
+    "Client/server gives central control of accounts, security, updates and backups",
+    "So IT can manage 400 users from one place instead of setting up each PC by hand"
+   ],
+   "tip": "Point + linked reason."
+  }
+ ],
+ "long": [
+  {
+   "sc": "Meridian Health Centre is a new GP surgery on a single site. The building has fourteen consulting rooms across two floors, a busy reception with four PCs at the front desk, and a back-office team of six administrators. The clinical records system must be tightly controlled and checked: the practice manager wants a clear log of who has opened which patient record. Reception staff need the same patient records as the doctors. Several visiting nurses bring tablets that move between consulting rooms during the day. The practice has a small IT budget and wants the network to be cheap to look after day-to-day.",
+   "q": "The practice manager wants the cheapest option. Evaluate whether Meridian Health Centre should use thin clients instead of client/server.",
+   "m": 9,
+   "pts": [
+    "For thin clients: cheap devices and easy to look after, which suits the small IT budget",
+    "For: patient records stay on the server, not on devices, so a lost or stolen device exposes little data",
+    "For: central logging of who opened which record is easy, as everything runs on the server",
+    "Against: thin clients can't work at all if the server or network fails, so a crash at 8:30 on Monday stops every room and reception",
+    "Against: visiting nurses' tablets move between rooms; they need reliable Wi-Fi to the server everywhere",
+    "Against: the server must be more powerful, and a backup server/failover adds cost",
+    "Client/server: devices can do some work locally, but are dearer and hold more data",
+    "Conclusion: e.g. thin clients are suitable only with a backup server and resilient network; otherwise client/server is safer for a GP surgery"
+   ],
+   "tip": "Level 3 (7–9): weigh cost, security and reliability using Meridian's details, then give a justified recommendation and how to reduce the main risk."
+  }
+ ]
+}

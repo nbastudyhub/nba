@@ -402,9 +402,22 @@
    "marks": 31,
    "long": 27,
    "video": true
+  },
+  {
+   "id": "lesson-32-b1-2-b1-3-network-topologies-and-architecture",
+   "title": "Lesson 32 - B1.2-B1.3 Network Topologies and Architecture",
+   "code": "IT · Unit 2 · B1.2–B1.3",
+   "subject": "Information Technology",
+   "added": "2026-12-17",
+   "cards": 23,
+   "quiz": 18,
+   "apply": 12,
+   "marks": 31,
+   "long": 9
   }
  ],
  "diagrams": [
+  "diagrams/architectures.svg",
   "diagrams/assurance-journey.svg",
   "diagrams/attack-vectors.svg",
   "diagrams/backup-types.svg",
@@ -422,6 +435,7 @@
   "diagrams/integrity-check.svg",
   "diagrams/key-exchange.svg",
   "diagrams/logical-diagram.svg",
+  "diagrams/logical-topologies.svg",
   "diagrams/lost-device-response.svg",
   "diagrams/mantrap.svg",
   "diagrams/mobile-lifecycle.svg",
@@ -435,6 +449,7 @@
   "diagrams/sdn.svg",
   "diagrams/security-layers.svg",
   "diagrams/sql-injection.svg",
+  "diagrams/topologies.svg",
   "diagrams/trusted-computing.svg",
   "diagrams/virtual-machines.svg",
   "diagrams/virus-vs-worm.svg",
